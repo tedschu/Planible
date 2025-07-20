@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 const saltRounds = 10;
 import { PrismaClient } from "../generated/prisma/client.ts";
+import { hash } from "crypto";
 
 const prisma = new PrismaClient();
 
@@ -237,6 +238,49 @@ router.get("/check-reset-token/:token", async (req, res) => {
 
     res.status(200).json({
       email: findToken.email,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+router.post("/update-password", async (req, res) => {
+  try {
+    const { password, token } = req.body;
+
+    const user = await prisma.user.findUnique({
+      where: {
+        password_reset_token: token,
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({ error: "Invalid or expired token." });
+    }
+
+    // Check if token is expired
+    const isExpired = new Date() > new Date(user.password_reset_token_expires);
+    if (isExpired) {
+      return res.status(400).json({ error: "Token has expired" });
+    }
+
+    const hashPassword = await bcrypt.hash(password, saltRounds);
+
+    // Update password and clear the reset token
+    const updateUserPass = await prisma.user.update({
+      where: {
+        password_reset_token: token,
+      },
+      data: {
+        password: hashPassword,
+        password_reset_token: null,
+        password_reset_token_expires: null,
+      },
+    });
+
+    res.status(200).json({
+      message: "Successfully updated password!",
     });
   } catch (error) {
     console.error(error);

@@ -1,6 +1,6 @@
 import Header from "../components/Header";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 function ResetPassword() {
   const [pass, setPass] = useState("");
@@ -9,13 +9,14 @@ function ResetPassword() {
   const [searchParams] = useSearchParams();
   const [userEmail, setUserEmail] = useState("");
   const [isValidToken, setIsValidToken] = useState(false);
+  const [successfulReset, setSuccessfulReset] = useState(false);
 
   const searchParamToken = searchParams.get("token");
 
-  console.log("Here's searchParams: ", searchParamToken);
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-  const submit = async (e) => {
-    e.preventDefault();
+    resetPassword();
   };
 
   // Handles form values
@@ -25,7 +26,6 @@ function ResetPassword() {
     const { name, value } = event.target;
 
     setPass(value);
-    console.log(pass);
   };
 
   useEffect(() => {
@@ -36,7 +36,6 @@ function ResetPassword() {
 
   const checkResetToken = async () => {
     try {
-      console.log("Inside checkResetToken...");
       const response = await fetch(
         `/auth/check-reset-token/${searchParamToken}`,
         {
@@ -48,8 +47,6 @@ function ResetPassword() {
       );
 
       const data = await response.json();
-
-      console.log(data);
 
       if (!response.ok) {
         setShowUserMessage(true);
@@ -70,7 +67,41 @@ function ResetPassword() {
     }
   };
 
-  // TODO / PAGE LOAD: GRAB TOKEN FROM PARAMS, CALL FUNCTION TO FIND TOKEN AND RETURN EMAIL, STORE / DISPLAY EMAIL
+  // Resets the password
+  const resetPassword = async () => {
+    try {
+      const response = await fetch("/auth/update-password", {
+        method: "POST",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          password: pass,
+          token: searchParamToken,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setUserMessage(data.message);
+        setShowUserMessage(true);
+        setSuccessfulReset(true);
+      }
+
+      if (!response.ok) {
+        setUserMessage("Something went wrong.");
+        setShowUserMessage(true);
+      }
+
+      console.log(data);
+    } catch (error) {
+      console.error(error);
+      setShowUserMessage(true);
+      setUserMessage("Something went wrong. Try again.");
+    }
+  };
+
   // TODO / FUNCTION CALL: ON SUBMIT, POST TO UPDATE AUTH ROUTE FOR NEW PASSWORD, RETURN CONFIRMATION, DIRECT USER TO /LOGIN
   return (
     <>
@@ -78,7 +109,7 @@ function ResetPassword() {
         <div className="backgroundImage"></div>
         <Header variant="header-fixed" />
         <div className="loginContentContainer">
-          {isValidToken && (
+          {isValidToken && !successfulReset && (
             <>
               <p style={{ textAlign: "center", margin: "0 0 10px 0" }}>
                 Update your password{" "}
@@ -112,6 +143,11 @@ function ResetPassword() {
             >
               {userMessage}
             </div>
+          )}
+          {(!isValidToken || successfulReset) && (
+            <Link to={"/login"} style={{ margin: "10px 0 0 0" }}>
+              Login
+            </Link>
           )}
         </div>
       </div>
