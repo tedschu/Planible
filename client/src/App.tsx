@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import "./index.css";
 import DestinationUnknown from "./pages/DestinationUnknown";
-import { Plan } from "./types/types";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -15,6 +14,8 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { QuestionsResponsesProvider } from "./contexts/QuestionsResponsesContext";
 import { AppProvider } from "./contexts/AppContext";
 import Register from "./pages/Register";
+import ProtectedRoutes from "./components/ProtectedRoutes";
+import ResetPassword from "./pages/ResetPassword";
 
 // Component that handles user data fetching
 function AppContent() {
@@ -74,18 +75,46 @@ function AppContent() {
   return (
     <Routes>
       <Route index element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
       <Route path="/path" element={<Path />} />
       <Route path="/build-plan" element={<DestinationKnown />} />
       <Route path="/find-destination" element={<DestinationUnknown />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/me" element={<Me />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+
+      {/* Protected routes, e.g. must be logged in */}
+      <Route
+        path="/me"
+        element={
+          <ProtectedRoutes>
+            <Me />
+          </ProtectedRoutes>
+        }
+      />
       <Route
         path="/your-destination-plan"
-        element={<ResultsDestinationUnknown />}
+        element={
+          <ProtectedRoutes>
+            <ResultsDestinationUnknown />
+          </ProtectedRoutes>
+        }
       />
-      <Route path="/your-plan" element={<ResultsDestinationKnown />} />
-      <Route path="/plans/:plan_id" element={<PlanDetail />} />
+      <Route
+        path="/your-plan"
+        element={
+          <ProtectedRoutes>
+            <ResultsDestinationKnown />
+          </ProtectedRoutes>
+        }
+      />
+      <Route
+        path="/plans/:plan_id"
+        element={
+          <ProtectedRoutes>
+            <PlanDetail />
+          </ProtectedRoutes>
+        }
+      />
     </Routes>
   );
 }

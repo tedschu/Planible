@@ -21,7 +21,8 @@
     "unsplash-js": "^7.0.19"
   },
   "scripts": {
-    "start:dev": "concurrently \"nodemon ./index.js\" \"cd .. && cd client && npm run dev\""
+    "start:dev": "concurrently \"nodemon ./index.js\" \"cd .. && cd client && npm run dev\"",
+    "start": "node index.js"
   },
   "devDependencies": {
     "prisma": "^6.8.2"

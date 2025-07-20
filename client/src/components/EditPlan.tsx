@@ -1,23 +1,19 @@
-import { PlanKnown } from "../types/types";
-import { useAuth } from "../contexts/AuthContext";
+// import { useAuth } from "../contexts/AuthContext";
 import { useState } from "react";
 import { useAppContext } from "../contexts/AppContext";
 import { useNavigate } from "react-router-dom";
-import { div, text } from "motion/react-client";
 import { CircularProgress } from "@mui/material";
+import { Destination } from "../types/types";
 
 function EditPlan() {
   const storedToken = localStorage.getItem("token");
 
-  const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn, token, setToken } =
-    useAuth();
+  // const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn, token, setToken } =
+  //   useAuth();
   const {
-    plan,
     setPlan,
-    isEditModalOpen,
     setIsEditModalOpen,
-    shouldRefreshPlans,
-    setShouldRefreshPlans,
+
     revisedPlan,
     setRevisedPlan,
   } = useAppContext();
@@ -76,6 +72,9 @@ function EditPlan() {
         // Pass plan_data and plan_id to functions, which call routes, returning the updated plan data to store in Plan state
 
         if (revisedPlan?.plan_key === "second_destination") {
+          if (revisedPlan?.plan_id == null) {
+            throw new Error("plan_id is missing or invalid");
+          }
           updatedResult = await updateSecondDestination(
             textData,
             revisedPlan.plan_id
@@ -86,9 +85,12 @@ function EditPlan() {
             textData,
             revisedPlan?.plan_id
           );
+          if (revisedPlan?.plan_id == null) {
+            throw new Error("plan_id is missing or invalid");
+          }
           updatedResult = await updateDestination(
             textData,
-            revisedPlan?.plan_id
+            revisedPlan.plan_id
           );
         }
       } else {
@@ -111,7 +113,7 @@ function EditPlan() {
   // WHEN A PLAN HAS >= 1 REVISIONS, GRAY OUT THE EDIT BUTTON AND DON'T ALLOW CLICKS
   // ALSO ADD IN FUNCTION TO CALL ANTHROPIC MULTIPLE TIMES IF SYSTEM IS OVERLOADED
 
-  const updateDestination = async (plan_data, plan_id) => {
+  const updateDestination = async (plan_data: Destination, plan_id: number) => {
     console.log("updateDestination called with:", { plan_data, plan_id });
     console.log("plan_id typeof: ", typeof plan_data);
 
@@ -142,7 +144,10 @@ function EditPlan() {
     }
   };
 
-  const updateSecondDestination = async (plan_data, plan_id) => {
+  const updateSecondDestination = async (
+    plan_data: Destination,
+    plan_id: number
+  ) => {
     try {
       const response = await fetch(
         "/api/users/plan-update-second-destination",

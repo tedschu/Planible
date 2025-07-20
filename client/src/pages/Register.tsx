@@ -1,22 +1,36 @@
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { UserInfo } from "../types/types";
 import { useAuth } from "../contexts/AuthContext";
+import { p } from "motion/react-client";
 
 function Register() {
   // Will always show as a modal, whereas login will be a page accessed from hamburger menu
-  const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn, token, setToken } =
-    useAuth();
+  const { userInfo, setUserInfo, setIsLoggedIn, setToken } = useAuth();
 
   const [registerError, setRegisterError] = useState(false);
   const [loginFailed, setLoginFailed] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const navigate = useNavigate();
 
   // Submit button for account registration via Dandylion
   const submitRegister = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (
+      userInfo.email === "" ||
+      userInfo.firstName === "" ||
+      userInfo.password === ""
+    ) {
+      setRegisterError(true);
+      setErrorMessage("Make sure you've filled out all the fields.");
+      setTimeout(() => {
+        setRegisterError(false);
+      }, 3000);
+      return;
+    }
 
     registerUser();
   };
@@ -68,6 +82,10 @@ function Register() {
     } catch (error) {
       console.error("Error during registration:", error);
       setRegisterError(true);
+      setErrorMessage(error.message);
+      setTimeout(() => {
+        setRegisterError(false);
+      }, 3000);
     }
   };
 
@@ -112,8 +130,9 @@ function Register() {
   return (
     <>
       <div className="registerPageContainer">
+        <div className="backgroundImage"></div>
         <div className="registerModalContentContainer">
-          <h1>Create a Dandylion account to view and create plans!</h1>
+          <h1>Create a Dandylion.ai account to view and create plans!</h1>
           <p>[Continue with Google]</p>
           <p>OR</p>
           {/* Conditionally render register form as default. */}
@@ -151,7 +170,9 @@ function Register() {
                 />
 
                 <div className="registerButtonContainer">
-                  <button className="register">Create account</button>
+                  <button className="register" style={{ color: "white" }}>
+                    Create account
+                  </button>
                 </div>
               </form>
               <h4>
@@ -190,6 +211,9 @@ function Register() {
                 </div>
               </form>
             </>
+          )}
+          {registerError && (
+            <p style={{ color: "red", fontWeight: "bold" }}>{errorMessage}</p>
           )}
         </div>
       </div>

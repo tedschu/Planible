@@ -1,5 +1,4 @@
 // DandelionSeedsCSS.jsx
-import React from "react";
 import "../dandelion-seeds.css"; // Import the CSS
 
 const DandelionSeedsCSS = () => {

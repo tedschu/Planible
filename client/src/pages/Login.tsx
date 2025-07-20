@@ -1,15 +1,19 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { UserInfo } from "../types/types";
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import Header from "../components/Header";
+import { p } from "motion/react-client";
 
 function Login() {
-  const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn, token, setToken } =
-    useAuth();
+  const { userInfo, setUserInfo, setIsLoggedIn, setToken } = useAuth();
   const [loginFailed, setLoginFailed] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [showUserMessage, setShowUserMessage] = useState(false);
+  const [userMessage, setUserMessage] = useState("");
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   // Submit button for account registration via Dandylion
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -52,8 +56,12 @@ function Login() {
       console.log("HEre is data from response:", data);
 
       if (!response.ok) {
-        throw new Error("Login failed");
+        // throw new Error("Login failed");
+        setErrorMessage(data.message);
         setLoginFailed(true);
+        setTimeout(() => {
+          setLoginFailed(false);
+        }, 6000);
       } else {
         localStorage.setItem("token", data.token); // SETS TOKEN TO LOCALSTORAGE IN BROWSER
         localStorage.setItem("userId", data.id); // SETS USER ID INTO LOCALSTORAGE TO HELP WITH RENDERING USER DATA ON GAME AND ACCOUNT PAGES
@@ -64,13 +72,49 @@ function Login() {
         }));
         setIsLoggedIn(true);
         setLoginFailed(false);
-        navigate("/me");
+        const from = location.state?.from?.pathname || "/me"; // Default to /me
+        navigate(from, { replace: true });
       }
     } catch (error) {
       console.error("Error during login", error);
       setLoginFailed(true);
     }
   }
+
+  const handleForgottenPassword = async (email: string) => {
+    console.log("Starting forgot password for:", email); // Debug log
+
+    try {
+      console.log("aabout to make fetch request...");
+      const response = await fetch("/auth/forgot-password", {
+        method: "POST",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+        }),
+      });
+
+      console.log("Response status:", response.status); // Debug log
+      console.log("Response ok:", response.ok); // Debug log
+
+      if (response.ok) {
+        setLoginFailed(false);
+        setShowUserMessage(true);
+        setUserMessage(
+          "If that email exists, you'll receive an email link shortly."
+        );
+        console.log("Should have set showUserMessage to true"); // Debug log
+      } else {
+        console.log("Response not ok, status:", response.status);
+        const errorData = await response.json();
+        console.log("Error data:", errorData);
+      }
+    } catch (error) {
+      console.error("Fetch error:", error);
+    }
+  };
 
   return (
     <>
@@ -103,13 +147,52 @@ function Login() {
               <button className="register">Sign in</button>
             </div>
           </form>
-          {loginFailed && (
-            <div
-              className="loginFailAlert"
-              style={{ color: "var(--error)", marginTop: "20px" }}
-            >
-              Login error. Forget your password?
+          {loginFailed && errorMessage === "Password doesn't match" && (
+            <>
+              <div className="loginForgotPassword">
+                <h4>Password doesn't match. Want to reset?</h4>
+                <button
+                  type="button"
+                  className="register"
+                  style={{ margin: "10px 0 0 0" }}
+                  onClick={() => {
+                    handleForgottenPassword(userInfo.email);
+                  }}
+                >
+                  Email me reset link
+                </button>
+              </div>
+            </>
+          )}
+
+          {showUserMessage && (
+            <div className="loginForgotPassword">
+              <h4>{userMessage}</h4>{" "}
             </div>
+          )}
+
+          <div className="loginRegisterContainer">
+            <p>
+              Don't have an account?{" "}
+              <span
+                style={{ cursor: "pointer", textDecoration: "underline" }}
+                onClick={() => navigate("/register")}
+              >
+                Register here.
+              </span>
+            </p>
+          </div>
+
+          {loginFailed && errorMessage !== "Password doesn't match" && (
+            <p
+              style={{
+                color: "var(--error)",
+                fontWeight: "bold",
+                margin: "15px 0 0 0",
+              }}
+            >
+              {errorMessage}
+            </p>
           )}
         </div>
       </div>

@@ -10,27 +10,14 @@ import Step8 from "../components/destinationUnknownPath/Step8_Unknown";
 import Step9 from "../components/destinationUnknownPath/Step9_Unknown";
 import Step10 from "../components/destinationUnknownPath/Step10_Unknown";
 import JourneyProgress from "../components/JourneyProgress";
-import star_background from "../assets/images/starry-background.png";
 
 import { AnimatePresence, motion } from "motion/react";
-import DandelionSeedsCSS from "../components/DandelionSeedsCSS";
-import dandelion_corner_2 from "../assets/dandelion_corner_2.png";
-import moon from "../assets/moon.png";
-import { useEffect } from "react";
-import { useAuth } from "../contexts/AuthContext";
+
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
-import { useAppContext } from "../contexts/AppContext";
 
 function DestinationUnknown() {
   // const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn } = useAuth();
-  const {
-    currentStep,
-    setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsUnknown,
-    setQuestionPromptsUnknown,
-  } = useQuestionsResponses();
+  const { currentStep } = useQuestionsResponses();
   // const {
   //   plan,
   //   setPlan,

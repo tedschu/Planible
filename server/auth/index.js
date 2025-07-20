@@ -80,6 +80,12 @@ router.post("/login", async (req, res) => {
       },
     });
 
+    if (!user) {
+      return res
+        .status(401)
+        .send({ message: "Email isn't registered with Dandylion.ai." });
+    }
+
     //checks if the user exists
     const userMatch = await prisma.user.findUnique({
       where: {
@@ -99,7 +105,7 @@ router.post("/login", async (req, res) => {
 
     const passMatch = await bcrypt.compare(password, userMatch.password);
     if (!passMatch) {
-      return res.status(401).send({ message: "Invalid login credentials" });
+      return res.status(401).send({ message: "Password doesn't match" });
     }
 
     await prisma.user.update({
@@ -130,5 +136,63 @@ router.post("/login", async (req, res) => {
     res.sendStatus(500);
   }
 });
+// 1: generate a token and expiration date/time, store in DB
+// 2: send email to user with link pointing to url/reset-password?token=12913
+// 3: User clicks on link, on page load check the param and find the user for that param
+// 4: Allow user to update password for that ID
+
+router.post("/forgot-password", async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    const resetToken = crypto.randomUUID();
+    const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+
+    console.log("Here is token and expiresAt: ", resetToken, expiresAt);
+
+    const savedToken = await prisma.user.update({
+      where: {
+        email: email,
+      },
+      data: {
+        password_reset_token: resetToken,
+        password_reset_token_expires: expiresAt,
+      },
+    });
+
+    console.log(savedToken);
+
+    if (savedToken.password_reset_token) {
+      console.log("About to call sendresetemail...");
+      sendResetEmail(resetToken, email);
+    }
+
+    res.status(200).json({
+      message: "If that email exists, you'll receive a reset link shortly.",
+    });
+  } catch (error) {}
+});
+
+const sendResetEmail = async (resetToken, email) => {
+  try {
+    const sendResetEmailResponse = await fetch(
+      `${process.env.BASE_URL}/api/emails/send-password-reset`,
+      {
+        method: "POST",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          token: resetToken,
+          email: email,
+        }),
+      }
+    );
+
+    console.log(sendResetEmailResponse);
+  } catch (error) {
+    console.error(error);
+  }
+};
 
 export default router;

@@ -2,19 +2,31 @@ import { motion } from "motion/react";
 import { useRef, useEffect, useState } from "react";
 import airplane from "../assets/images/airplane.png";
 
-function JourneyProgress({ currentStep, totalSteps }) {
-  const pathRef = useRef(null);
+interface JourneyProgressProps {
+  currentStep: number;
+  totalSteps: number;
+}
+
+function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
+  const pathRef = useRef<SVGPathElement | null>(null);
   const [pathLength, setPathLength] = useState(0);
-  const [planePosition, setPlanePosition] = useState({ x: 0, y: 0, angle: 0 });
-  const [milestonePositions, setMilestonePositions] = useState([]);
+  const [planePosition, setPlanePosition] = useState<{
+    x: number;
+    y: number;
+    angle: number;
+    distance: number;
+  }>({ x: 0, y: 0, angle: 0, distance: 0 });
+  const [milestonePositions, setMilestonePositions] = useState<
+    { x: number; y: number }[]
+  >([]);
 
   const journeyProgressStyle = {
-    position: "absolute",
+    position: "absolute" as const,
     top: "40px",
     left: "2%",
     right: "2%",
     height: "300px",
-    pointerEvents: "none",
+    pointerEvents: "none" as React.CSSProperties["pointerEvents"],
     zIndex: 2,
   };
 

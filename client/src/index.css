@@ -1453,6 +1453,23 @@ p {
   font-size: 17px;
 }
 
+.loginRegisterContainer {
+  margin: 15px 0 0 0;
+}
+
+.loginForgotPassword {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0 0 0;
+}
+
+.loginForgotPassword h4 {
+  margin: 5px 0;
+  text-align: center;
+}
+
 /* other classes */
 
 .bottomContentContainer {
@@ -1546,19 +1563,6 @@ p {
   align-items: center;
   width: 100%;
   min-height: 100vh;
-  background: linear-gradient(
-    to bottom,
-    #0e1f46,
-    #1d305b,
-    #223667,
-    #2b4583,
-    #365396,
-    #336589,
-    #2d7a8d,
-    #44b1a0,
-    #54d1be,
-    #dece14
-  );
 }
 
 .registerModalOverlay {

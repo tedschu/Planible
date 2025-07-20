@@ -1,7 +1,3 @@
-import { motion } from "motion/react";
-import beach from "../../assets/images/beach.png";
-import bee from "../../assets/bee.png";
-import { useState } from "react";
 import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
@@ -9,17 +5,14 @@ import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext"
 
 function Step1() {
   const {
-    currentStep,
     setCurrentStep,
     userResponses,
     setUserResponses,
     questionPromptsKnown,
-    setQuestionPromptsKnown,
   } = useQuestionsResponses();
-  const { plan, setPlan, showBadWordsAlert, setShowBadWordsAlert } =
-    useAppContext();
+  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
-  const [showTipBox, setShowTipBox] = useState(true);
+  // const [showTipBox, setShowTipBox] = useState(true);
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const tempObj = { ...userResponses };

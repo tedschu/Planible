@@ -1,8 +1,5 @@
-import { body, text } from "motion/react-client";
-import { Plan } from "../../types/types";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import pyramid from "../../assets/images/pyramids.png";
 import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import RegisterWithPlan from "../RegisterWithPlan";
@@ -12,17 +9,14 @@ import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext"
 import FormAlert from "../FormAlert";
 
 function Step10() {
-  const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn } = useAuth();
+  const { isLoggedIn } = useAuth();
   const {
-    currentStep,
     setCurrentStep,
     userResponses,
     setUserResponses,
     questionPromptsUnknown,
-    setQuestionPromptsUnknown,
   } = useQuestionsResponses();
-  const { plan, setPlan, showBadWordsAlert, setShowBadWordsAlert } =
-    useAppContext();
+  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
   const [showFormAlert, setShowFormAlert] = useState(false);
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {

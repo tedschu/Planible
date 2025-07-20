@@ -9,15 +9,9 @@ function SharePlan() {
   const [previouslySharedEmails, setPreviouslySharedEmails] = useState<
     string[]
   >([]);
-  const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn, token, setToken } =
-    useAuth();
-  const {
-    planShareData,
-    isShareModalOpen,
-    setIsShareModalOpen,
-    shouldRefreshPlans,
-    setShouldRefreshPlans,
-  } = useAppContext();
+  const { userInfo } = useAuth();
+  const { planShareData, setIsShareModalOpen, setShouldRefreshPlans } =
+    useAppContext();
   const [showAlert, setShowAlert] = useState(false);
 
   useEffect(() => {
@@ -91,36 +85,39 @@ function SharePlan() {
 
       const data = await response.json();
 
-      // Then send the email invites
-      const emailResponse = await fetch("/api/emails/send-plan-invites", {
-        method: "POST",
-        headers: {
-          "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
-        },
-        body: JSON.stringify({
-          emails: sharedEmails,
-          planData: {
-            planID: planShareData.planID,
-            destination: planShareData.destination,
+      if (response.ok) {
+        // Only send emails if the first request succeeded
+        const emailResponse = await fetch("/api/emails/send-plan-invites", {
+          method: "POST",
+          headers: {
+            "Content-type": "application/json",
+            Authorization: `Bearer ${storedToken}`,
           },
-          senderName: userInfo.firstName,
-          senderEmail: userInfo.email,
-          imageUrl: planShareData.imageUrl,
-        }),
-      });
+          body: JSON.stringify({
+            emails: sharedEmails,
+            planData: {
+              planID: planShareData.planID,
+              destination: planShareData.destination,
+            },
+            senderName: userInfo.firstName,
+            senderEmail: userInfo.email,
+            imageUrl: planShareData.imageUrl,
+          }),
+        });
 
-      const emailData = await emailResponse.json();
+        const emailData = await emailResponse.json();
 
-      if (emailData.success) {
-        console.log("Invites sent successfully!", emailData.message);
-        // You could show a success message to the user here
+        if (emailData.success) {
+          console.log("Invites sent successfully!", emailData.message);
+          setShouldRefreshPlans(true);
+          setIsShareModalOpen(false);
+        } else {
+          console.error("Failed to send invites:", emailData.message);
+        }
       } else {
-        console.error("Failed to send invites:", emailData.message);
+        console.error("Failed to share plan with users:", data.message);
+        // Handle the error appropriately - maybe show an error message to user
       }
-
-      setShouldRefreshPlans(true);
-      setIsShareModalOpen(false);
     } catch (error) {
       console.error("Error sharing emails", error);
     }
@@ -259,12 +256,14 @@ function SharePlan() {
               <div className="shareExistingPillContainer">
                 {previouslySharedEmails.map((email, index) => {
                   return (
-                    <div className="emailPillExisting">
+                    <div className="emailPillExisting" key={index}>
                       {email}{" "}
                       <div
-                        onClick={() =>
-                          deleteEmailFromPlan(email, planShareData.planID)
-                        }
+                        onClick={() => {
+                          if (planShareData.planID !== null) {
+                            deleteEmailFromPlan(email, planShareData.planID);
+                          }
+                        }}
                         style={{
                           backgroundColor: "var(--brand-slate-light)",
                           marginLeft: "7px",

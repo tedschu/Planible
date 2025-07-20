@@ -1,14 +1,12 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import tokyo from "../assets/images/destinations/tokyo.png";
-import kyoto from "../assets/images/destinations/kyoto.png";
-import marrakesh from "../assets/images/destinations/marrakesh.png";
-import mexicoCity from "../assets/images/destinations/mexico-city.png";
+
 import kauai from "../assets/images/destinations/kauai.png";
 import spain from "../assets/images/destinations/spain.png";
 
 const FanOutImages = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,7 +39,7 @@ const FanOutImages = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const containerStyle = {
+  const containerStyle: React.CSSProperties = {
     position: "relative",
     width: "100%",
     height: "300px",
@@ -52,8 +50,8 @@ const FanOutImages = () => {
     perspective: "1000px",
   };
 
-  const getImageStyle = (index) => {
-    const baseStyle = {
+  const getImageStyle = (index: number) => {
+    const baseStyle: React.CSSProperties = {
       position: "absolute",
       width: "230px",
       height: "350px",
@@ -105,10 +103,13 @@ const FanOutImages = () => {
             backgroundImage: `url(${image})`, // Use backgroundImage with the imported image
           }}
           onMouseEnter={(e) => {
-            e.target.style.transform += " scale(1.05)";
+            const target = e.target as HTMLDivElement;
+            target.style.transform += " scale(1.05)";
           }}
           onMouseLeave={(e) => {
-            const index = parseInt(e.target.getAttribute("data-index"));
+            const index = parseInt(
+              (e.target as HTMLDivElement).getAttribute("data-index") || "0"
+            );
             let translateX = 0;
             let rotateZ = 0;
 
@@ -120,12 +121,12 @@ const FanOutImages = () => {
               rotateZ = 15 * scrollProgress;
             }
 
-            e.target.style.transform = `translateX(${translateX}px) rotateZ(${rotateZ}deg)`;
+            (
+              e.target as HTMLDivElement
+            ).style.transform = `translateX(${translateX}px) rotateZ(${rotateZ}deg)`;
           }}
           data-index={index}
-        >
-          {image.content}
-        </div>
+        ></div>
       ))}
     </div>
   );

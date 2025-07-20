@@ -88,6 +88,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setIsLoggedIn,
     token,
     setToken,
+    logout,
+    checkTokenExpiration,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

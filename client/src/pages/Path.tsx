@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import arrow from "../assets/icons/arrow_forward.png";
-import bee from "../assets/bee.png";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAuth } from "../contexts/AuthContext";
 import MapIcon from "@mui/icons-material/Map";
@@ -9,8 +8,7 @@ import DirectionsIcon from "@mui/icons-material/Directions";
 import beach from "../assets/images/beach copy.png";
 
 function Path() {
-  const { currentStep, setCurrentStep, setUserResponses } =
-    useQuestionsResponses();
+  const { setCurrentStep, setUserResponses } = useQuestionsResponses();
   const { isLoggedIn } = useAuth();
 
   const navigate = useNavigate();

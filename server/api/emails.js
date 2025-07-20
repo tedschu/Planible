@@ -125,4 +125,33 @@ Happy travels!
   }
 });
 
+// SEND EMAIL TO USER FOR PASSWORD RESET
+router.post("/send-password-reset", async (req, res) => {
+  try {
+    console.log("Hitting the send-password-reset email route...");
+    const { token, email } = req.body;
+
+    // Create the email template
+    const msg = {
+      to: email,
+      from: "noreply@dandylion.ai",
+      subject: "Reset your Dandylion.ai password",
+      html: `<a href="${process.env.FRONTEND_URL}/reset-password?token=${token}">Reset Password</a>`,
+    };
+
+    await sgMail.send(msg);
+
+    res.status(200).json({
+      success: true,
+    });
+  } catch (error) {
+    console.error("Error sending emails:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to send reset email",
+      error: error.message,
+    });
+  }
+});
+
 export default router;

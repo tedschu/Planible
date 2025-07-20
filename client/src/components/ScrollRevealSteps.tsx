@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import MapIcon from "@mui/icons-material/Map";
 import DirectionsIcon from "@mui/icons-material/Directions";
@@ -14,7 +14,9 @@ const ScrollRevealSteps = () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const stepIndex = parseInt(entry.target.dataset.stepIndex);
+            const stepIndex = parseInt(
+              (entry.target as HTMLElement).dataset.stepIndex!
+            );
             // Add delay based on step index for staggered animation
             setTimeout(() => {
               setVisibleSteps((prev) => new Set([...prev, stepIndex]));
@@ -35,7 +37,15 @@ const ScrollRevealSteps = () => {
     return () => observer.disconnect();
   }, []);
 
-  const getStepStyle = (stepIndex, isVisible) => ({
+  interface StepStyle {
+    opacity: number;
+    transform: string;
+    transition: string;
+    transitionDelay: string;
+  }
+
+  // @ts-ignore
+  const getStepStyle = (stepIndex: number, isVisible: boolean): StepStyle => ({
     opacity: isVisible ? 1 : 0,
     transform: isVisible ? "translateY(0)" : "translateY(30px)",
     transition: "all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
@@ -49,6 +59,7 @@ const ScrollRevealSteps = () => {
       {/* Step 1 */}
       <div
         className="homeBottomHowToContentContainer"
+        // @ts-ignore
         ref={(el) => (stepsRef.current[0] = el)}
         data-step-index="0"
         style={getStepStyle(0, visibleSteps.has(0))}
@@ -113,6 +124,7 @@ const ScrollRevealSteps = () => {
       {/* Step 2 */}
       <div
         className="homeBottomHowToContentContainer"
+        // @ts-ignore
         ref={(el) => (stepsRef.current[1] = el)}
         data-step-index="1"
         style={getStepStyle(1, visibleSteps.has(1))}
@@ -170,6 +182,7 @@ const ScrollRevealSteps = () => {
       {/* Step 3 */}
       <div
         className="homeBottomHowToContentContainer"
+        // @ts-ignore
         ref={(el) => (stepsRef.current[2] = el)}
         data-step-index="2"
         style={getStepStyle(2, visibleSteps.has(2))}

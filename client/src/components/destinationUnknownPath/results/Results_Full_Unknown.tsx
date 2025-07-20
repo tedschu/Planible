@@ -1,5 +1,3 @@
-import destinationImage from "../../../assets/output.png";
-import secondDestinationImage from "../../../assets/output2.png";
 import { Plan, Destination } from "../../../types/types";
 import ShareIcon from "@mui/icons-material/Share";
 import ModeEditIcon from "@mui/icons-material/ModeEdit";
@@ -19,10 +17,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   const {
     isShareModalOpen,
     setIsShareModalOpen,
-    planShareData,
     setPlanShareData,
     setPlan,
-    revisedPlan,
     setRevisedPlan,
     isEditModalOpen,
     setIsEditModalOpen,

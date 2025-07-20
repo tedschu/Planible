@@ -1,5 +1,4 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { Plan, PlanKnown } from "../types/types";
 import { useEffect, useState } from "react";
 import Results_Full_Unknown from "../components/destinationUnknownPath/results/Results_Full_Unknown";
 import Results_Full_Known from "../components/destinationKnownPath/results/Results_Full_Known";

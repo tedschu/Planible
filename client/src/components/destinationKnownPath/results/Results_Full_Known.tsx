@@ -6,7 +6,6 @@ import SharePlan from "../../SharePlan";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import EditPlan from "../../EditPlan";
-import { pre } from "motion/react-client";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -17,16 +16,14 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   const {
     isShareModalOpen,
     setIsShareModalOpen,
-    planShareData,
     setPlanShareData,
     isEditModalOpen,
     setIsEditModalOpen,
-    revisedPlan,
     setRevisedPlan,
   } = useAppContext();
   const [showShareButton, setShowShareButton] = useState(true);
 
-  const storedToken = localStorage.getItem("token");
+  // const storedToken = localStorage.getItem("token");
   const user_id = localStorage.getItem("userId");
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {

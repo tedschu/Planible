@@ -1,33 +1,15 @@
 import { useNavigate } from "react-router-dom";
-import beeLogo from "../assets/bee.png";
-import prague from "../assets/prague_homepage.png";
-import kyoto from "../assets/images/destinations/kyoto.png";
-import paraguay from "../assets/images/destinations/paraguay.png";
-import mexico from "../assets/images/destinations/mexico.png";
-import example_result from "../assets/recommendation-example_cropped.png";
 import { useState, useEffect } from "react";
-import { QuestionsResponsesProvider } from "../contexts/QuestionsResponsesContext";
 import { useAuth } from "../contexts/AuthContext";
-import { div } from "motion/react-client";
-import background from "../assets/images/background.png";
 import beach from "../assets/images/beach copy.png";
-import DestinationCards from "../components/FanOutImages";
 import FanOutImages from "../components/FanOutImages";
-import MapIcon from "@mui/icons-material/Map";
-import DirectionsIcon from "@mui/icons-material/Directions";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
-import itineraryExample from "../assets/images/itinerary-example.png";
-import itineraryExample2 from "../assets/images/itinerary-example-2.png";
-import itineraryExample3 from "../assets/images/itinerary-example-3.png";
-import { Stack } from "@mui/material";
 import ScrollRevealSteps from "../components/ScrollRevealSteps";
 
 function Home() {
   const storedToken = localStorage.getItem("token");
 
   const { isLoggedIn, token, setUserInfo } = useAuth();
-  const [showAlert, setShowAlert] = useState(false);
+  const [showAlert] = useState(false);
 
   const navigate = useNavigate();
 

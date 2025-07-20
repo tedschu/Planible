@@ -9,7 +9,6 @@ import peru from "../assets/images/destinations/peru.png";
 import newOrleans from "../assets/images/destinations/new_orleans.png";
 import olympic from "../assets/images/destinations/olympic_national_park.png";
 import thailand from "../assets/images/destinations/thailand.png";
-import { CircularProgress } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import LinearProgress from "@mui/material/LinearProgress";
 import Box from "@mui/material/Box";

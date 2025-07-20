@@ -1,5 +1,3 @@
-import destinationImage from "../../../assets/output.png";
-import secondDestinationImage from "../../../assets/output2.png";
 import { Plan } from "../../../types/types";
 
 type ResultsProps = {

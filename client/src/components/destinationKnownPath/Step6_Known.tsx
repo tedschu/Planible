@@ -1,4 +1,3 @@
-import chicago from "../../assets/images/chicago.png";
 import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
@@ -6,15 +5,12 @@ import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext"
 
 function Step6() {
   const {
-    currentStep,
     setCurrentStep,
     userResponses,
     setUserResponses,
     questionPromptsKnown,
-    setQuestionPromptsKnown,
   } = useQuestionsResponses();
-  const { plan, setPlan, showBadWordsAlert, setShowBadWordsAlert } =
-    useAppContext();
+  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const tempObj = { ...userResponses };

@@ -1,14 +1,10 @@
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
-import { useAuth } from "../contexts/AuthContext";
+// import { useAuth } from "../contexts/AuthContext";
 import { useAppContext } from "../contexts/AppContext";
 import { useNavigate } from "react-router-dom";
-import { h2, span } from "motion/react-client";
-import testIMage from "../assets/images/destinations/italy.png";
 import SharePlan from "../components/SharePlan";
 import ShareIcon from "@mui/icons-material/Share";
-import DandelionSeedsCSS from "../components/DandelionSeedsCSS";
-import star_background from "../assets/images/starry-background.png";
 
 type Plan = {
   plan_data: {
@@ -46,9 +42,8 @@ type SharedPlan = {
 };
 
 function Me() {
-  const { userInfo } = useAuth();
+  // const { userInfo } = useAuth();
   const {
-    planShareData,
     setPlanShareData,
     isShareModalOpen,
     setIsShareModalOpen,

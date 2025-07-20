@@ -1,12 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import { UserInfo } from "../types/types";
 import MenuIcon from "@mui/icons-material/Menu";
-import { Button } from "@mui/material";
 import * as React from "react";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { IconButton } from "@mui/material";
-import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
 interface HeaderProps {
@@ -30,6 +27,11 @@ function Header({ variant }: HeaderProps) {
     localStorage.removeItem("userId");
     // window.location.reload();
     setIsLoggedIn(false);
+    setUserInfo({
+      firstName: "",
+      email: "",
+      password: "",
+    });
     navigate("/");
   };
 
