@@ -170,9 +170,12 @@ router.post("/forgot-password", async (req, res) => {
     res.status(200).json({
       message: "If that email exists, you'll receive a reset link shortly.",
     });
-  } catch (error) {}
+  } catch (error) {
+    console.error(error);
+  }
 });
 
+// Helper function to call send email route in emails.js
 const sendResetEmail = async (resetToken, email) => {
   try {
     const sendResetEmailResponse = await fetch(
@@ -192,7 +195,53 @@ const sendResetEmail = async (resetToken, email) => {
     console.log(sendResetEmailResponse);
   } catch (error) {
     console.error(error);
+    res.status(500).json({ error: "Something went wrong" });
   }
 };
+
+router.get("/check-reset-token/:token", async (req, res) => {
+  try {
+    const token = req.params.token;
+    console.log("Inside route...");
+
+    // Take in token, find if token exists in User table
+    // If token exists, verify that it is not expired
+    // If not, send res.status(200).json response to client with email
+
+    const findToken = await prisma.user.findUnique({
+      where: {
+        password_reset_token: token,
+      },
+      select: {
+        email: true,
+        password_reset_token_expires: true,
+      },
+    });
+
+    // Finds if token exists in table
+    if (!findToken) {
+      return res.status(404).json({
+        error:
+          "This email link may have expired. Try to reset your password again.",
+      });
+    }
+
+    // Finds if token is expired
+    const isExpired =
+      new Date() > new Date(findToken.password_reset_token_expires);
+    if (isExpired) {
+      return res
+        .status(400)
+        .json({ error: "The email link has expired. Try to reset again." });
+    }
+
+    res.status(200).json({
+      email: findToken.email,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
 
 export default router;
