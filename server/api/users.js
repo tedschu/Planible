@@ -3,9 +3,11 @@ const router = express.Router();
 import jwt from "jsonwebtoken";
 
 // import { PrismaClient } from "../generated/prisma/client.ts";
-import { PrismaClient } from "@prisma/client";
+// import { PrismaClient } from "@prisma/client";
 import verifyToken from "../utilities/verifyToken.mjs";
 import { verify } from "crypto";
+import pkg from "@prisma/client";
+const { PrismaClient } = pkg;
 
 const prisma = new PrismaClient();
 

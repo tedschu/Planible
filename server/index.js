@@ -21,9 +21,10 @@ import remainingCallRoutes from "./api/process-remaining-calls.js";
 import emailRoutes from "./api/emails.js";
 
 // import { PrismaClient } from "./generated/prisma/client.ts";
-import { PrismaClient } from "@prisma/client";
+import pkg from "@prisma/client";
+const { PrismaClient } = pkg;
 
-// const prisma = new PrismaClient();
+const prisma = new PrismaClient();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
