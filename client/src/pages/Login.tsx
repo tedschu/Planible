@@ -3,7 +3,6 @@ import { UserInfo } from "../types/types";
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import Header from "../components/Header";
-import { p } from "motion/react-client";
 
 function Login() {
   const { userInfo, setUserInfo, setIsLoggedIn, setToken } = useAuth();
@@ -51,9 +50,6 @@ function Login() {
       );
 
       const data = await response.json();
-
-      console.log("Here is userInfo: ", userInfo);
-      console.log("HEre is data from response:", data);
 
       if (!response.ok) {
         // throw new Error("Login failed");

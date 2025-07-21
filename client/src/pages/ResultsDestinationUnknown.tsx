@@ -1,34 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { Plan } from "../types/types";
-import destinationImage from "../assets/output.png";
-import secondDestinationImage from "../assets/output2.png";
 import Header from "../components/Header";
 import ResultsLoadingState from "../components/ResultsLoadingState";
 import Results_Pre_Unknown from "../components/destinationUnknownPath/results/Results_Pre_Unknown";
 import Results_Full_Unknown from "../components/destinationUnknownPath/results/Results_Full_Unknown";
-import moon from "../assets/moon.png";
-import DandelionSeedsCSS from "../components/DandelionSeedsCSS";
-import dandelion_corner_2 from "../assets/dandelion_corner_2.png";
-import { text } from "motion/react-client";
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
 
 function ResultsDestinationUnknown() {
-  const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn } = useAuth();
-  const {
-    currentStep,
-    setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsUnknown,
-  } = useQuestionsResponses();
+  const { userInfo } = useAuth();
+  const { userResponses, questionPromptsUnknown } = useQuestionsResponses();
   const { plan, setPlan, showAPIErrorMessage, setShowAPIErrorMessage } =
     useAppContext();
 
   // State tracking whether first API call is complete
   const [hasResponse, setHasResponse] = useState(false);
-  const [isSecondDestinationOpen, setIsSecondDestinationOpen] = useState(false);
 
   const [showFullResults, setShowFullResults] = useState(false);
   const [isAnthropicLoading, setIsAnthropicLoading] = useState(false);

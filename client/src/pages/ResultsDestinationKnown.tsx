@@ -1,34 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { Plan, PlanKnown } from "../types/types";
-import destinationImage from "../assets/output.png";
-import secondDestinationImage from "../assets/output2.png";
+import { Plan } from "../types/types";
 import Header from "../components/Header";
 import ResultsLoadingState from "../components/ResultsLoadingState";
 import Results_Pre_Known from "../components/destinationKnownPath/results/Results_Pre_Known";
 import Results_Full_Known from "../components/destinationKnownPath/results/Results_Full_Known";
-import moon from "../assets/moon.png";
-import DandelionSeedsCSS from "../components/DandelionSeedsCSS";
-import dandelion_corner_2 from "../assets/dandelion_corner_2.png";
-import { text } from "motion/react-client";
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
 
 function ResultsDestinationKnown() {
-  const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn } = useAuth();
-  const {
-    currentStep,
-    setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsUnknown,
-  } = useQuestionsResponses();
+  const { userInfo } = useAuth();
+  const { userResponses, questionPromptsUnknown } = useQuestionsResponses();
   const { plan, setPlan, showAPIErrorMessage, setShowAPIErrorMessage } =
     useAppContext();
 
   // State tracking whether first API call is complete
   const [hasResponse, setHasResponse] = useState(false);
-  const [isSecondDestinationOpen, setIsSecondDestinationOpen] = useState(false);
 
   const [showFullResults, setShowFullResults] = useState(false);
   const [isAnthropicLoading, setIsAnthropicLoading] = useState(false);
@@ -314,8 +301,8 @@ function ResultsDestinationKnown() {
   return (
     <>
       <div className="resultPageContainer">
-        <div className="backgrounImage"></div>
-        <Header variant="header-fixed" />
+        <div className="backgroundImage"></div>
+        <Header variant="header-relative" />
         {/* <img className="moon scrollout" src={moon} alt="" /> */}
 
         {/* Loading state component, including progress bar and image carousel */}

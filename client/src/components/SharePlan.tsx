@@ -147,6 +147,8 @@ function SharePlan() {
     } catch (error) {}
   };
 
+  console.log(userInfo);
+
   return (
     <>
       <div className="shareModalOverlay">

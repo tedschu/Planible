@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./index.css";
 import DestinationUnknown from "./pages/DestinationUnknown";
-import { Route, Routes, useNavigate } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Me from "./pages/Me";
@@ -20,7 +20,7 @@ import ResetPassword from "./pages/ResetPassword";
 // Component that handles user data fetching
 function AppContent() {
   const { setUserInfo, setIsLoggedIn } = useAuth();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
 
   const getUserData = async () => {

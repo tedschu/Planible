@@ -1,5 +1,3 @@
-import React, { SetStateAction } from "react";
-
 export type UserResponses = {
   response1: string;
   response2: string;

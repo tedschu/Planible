@@ -23,7 +23,7 @@ function ResetPassword() {
   const setFormValues = (
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
-    const { name, value } = event.target;
+    const { value } = event.target;
 
     setPass(value);
   };

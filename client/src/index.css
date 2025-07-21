@@ -1419,15 +1419,16 @@ p {
 .loginContentContainer {
   width: 90%;
   max-width: 350px;
-  border-radius: 10px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 5px;
+  padding: 25px;
   box-sizing: border-box;
   position: relative;
-  min-height: 60vh;
+  background: rgba(45, 64, 73, 0.5);
+  border: 1px solid var(--brand-slate);
 }
 
 .loginContentContainer * {
@@ -1584,10 +1585,10 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: white;
   width: 85%;
   min-height: fit-content;
-  border: 3px solid var(--brand-gold);
+  border: 1px solid var(--brand-slate);
+  background: rgba(45, 64, 73, 0.4);
   border-radius: 12px;
   padding: 10px;
   box-sizing: border-box;
@@ -1597,7 +1598,7 @@ p {
 }
 
 .registerModalContentContainer * {
-  color: var(--brand-slate);
+  color: white;
   text-align: center;
 }
 

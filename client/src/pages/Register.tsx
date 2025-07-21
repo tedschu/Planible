@@ -2,16 +2,16 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { UserInfo } from "../types/types";
 import { useAuth } from "../contexts/AuthContext";
-import { p } from "motion/react-client";
+import Header from "../components/Header";
 
 function Register() {
   // Will always show as a modal, whereas login will be a page accessed from hamburger menu
   const { userInfo, setUserInfo, setIsLoggedIn, setToken } = useAuth();
 
   const [registerError, setRegisterError] = useState(false);
-  const [loginFailed, setLoginFailed] = useState(false);
-  const [showLogin, setShowLogin] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  // const [showUserMessage, setShowUserMessage] = useState(false);
+  // const [userMessage, setUserMessage] = useState("");
 
   const navigate = useNavigate();
 
@@ -33,12 +33,6 @@ function Register() {
     }
 
     registerUser();
-  };
-
-  const submitLogin = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    loginUser();
   };
 
   // Handles form values
@@ -76,60 +70,27 @@ function Register() {
       } else {
         localStorage.setItem("token", data.token);
         localStorage.setItem("userId", data.user.id);
+        setToken(data.token); // Add this line
+        setUserInfo((prev) => ({ ...prev, firstName: data.firstName })); // And this
         setIsLoggedIn(true);
         navigate("/me");
       }
     } catch (error) {
       console.error("Error during registration:", error);
       setRegisterError(true);
-      setErrorMessage(error.message);
+      setErrorMessage(
+        error instanceof Error ? error.message : "An unknown error occurred."
+      );
       setTimeout(() => {
         setRegisterError(false);
       }, 3000);
     }
   };
 
-  async function loginUser() {
-    try {
-      const response = await fetch(
-        "/auth/login", //path to login (see vite.config)
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: userInfo.email,
-            password: userInfo.password,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      console.log("Here is userInfo: ", userInfo);
-      console.log("HEre is data from response:", data);
-
-      if (!response.ok) {
-        throw new Error("Login failed");
-        setLoginFailed(true);
-      } else {
-        localStorage.setItem("token", data.token); // SETS TOKEN TO LOCALSTORAGE IN BROWSER
-        localStorage.setItem("userId", data.id); // SETS USER ID INTO LOCALSTORAGE TO HELP WITH RENDERING USER DATA ON GAME AND ACCOUNT PAGES
-        setToken(data.token);
-        setIsLoggedIn(true);
-        setLoginFailed(false);
-        navigate("/me");
-      }
-    } catch (error) {
-      console.error("Error during login", error);
-      setLoginFailed(true);
-    }
-  }
-
   return (
     <>
       <div className="registerPageContainer">
+        <Header variant="header-fixed" />
         <div className="backgroundImage"></div>
         <div className="registerModalContentContainer">
           <h1>Create a Dandylion.ai account to view and create plans!</h1>
@@ -137,81 +98,55 @@ function Register() {
           <p>OR</p>
           {/* Conditionally render register form as default. */}
           {/* If user clicks "already have an account," render login form instead */}
-          {!showLogin && (
-            <>
-              <form
-                action=""
-                className="registerForm"
-                onSubmit={submitRegister}
-              >
-                <label htmlFor="firstName">First name:</label>
-                <input
-                  type="text"
-                  placeholder="Alice"
-                  name="firstName"
-                  value={userInfo.firstName}
-                  onChange={setFormValues}
-                />
-                <label htmlFor="email">Email:</label>
-                <input
-                  type="text"
-                  placeholder="name@example.com"
-                  name="email"
-                  value={userInfo.email}
-                  onChange={setFormValues}
-                />
-                <label htmlFor="password">Password:</label>
-                <input
-                  type="password"
-                  //   placeholder="example: Count Woofula"
-                  name="password"
-                  value={userInfo.password}
-                  onChange={setFormValues}
-                />
 
-                <div className="registerButtonContainer">
-                  <button className="register" style={{ color: "white" }}>
-                    Create account
-                  </button>
-                </div>
-              </form>
-              <h4>
-                Already have an account?{" "}
-                <span
-                  onClick={() => setShowLogin(true)}
-                  style={{ cursor: "pointer" }}
-                >
-                  Sign in
-                </span>
-              </h4>
-            </>
-          )}
-          {showLogin && (
-            <>
-              <form action="" className="registerForm" onSubmit={submitLogin}>
-                <label htmlFor="email">Email:</label>
-                <input
-                  type="text"
-                  placeholder="name@example.com"
-                  name="email"
-                  value={userInfo.email}
-                  onChange={setFormValues}
-                />
-                <label htmlFor="password">Password:</label>
-                <input
-                  type="password"
-                  //   placeholder="example: Count Woofula"
-                  name="password"
-                  value={userInfo.password}
-                  onChange={setFormValues}
-                />
+          <form action="" className="registerForm" onSubmit={submitRegister}>
+            <label htmlFor="firstName">First name:</label>
+            <input
+              id="firstName"
+              type="text"
+              placeholder="Alice"
+              name="firstName"
+              value={userInfo.firstName}
+              onChange={setFormValues}
+              className="loginInput"
+            />
+            <label htmlFor="email">Email:</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="name@example.com"
+              name="email"
+              value={userInfo.email}
+              onChange={setFormValues}
+              className="loginInput"
+            />
+            <label htmlFor="password">Password:</label>
+            <input
+              id="password"
+              type="password"
+              //   placeholder="example: Count Woofula"
+              name="password"
+              value={userInfo.password}
+              onChange={setFormValues}
+              className="loginInput"
+            />
 
-                <div className="registerButtonContainer">
-                  <button className="register">Sign in</button>
-                </div>
-              </form>
-            </>
-          )}
+            <div className="registerButtonContainer">
+              <button className="register" style={{ color: "white" }}>
+                Create account
+              </button>
+            </div>
+          </form>
+          <h4>
+            Already have an account?{" "}
+            <span
+              onClick={() => navigate("/login")}
+              style={{ cursor: "pointer" }}
+            >
+              Sign in
+            </span>
+          </h4>
+
           {registerError && (
             <p style={{ color: "red", fontWeight: "bold" }}>{errorMessage}</p>
           )}

@@ -20,7 +20,9 @@ import planRoutes from "./api/plans.js";
 import remainingCallRoutes from "./api/process-remaining-calls.js";
 import emailRoutes from "./api/emails.js";
 
-import { PrismaClient } from "./generated/prisma/client.ts";
+// import { PrismaClient } from "./generated/prisma/client.ts";
+import { PrismaClient } from "@prisma/client";
+
 const prisma = new PrismaClient();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -54,11 +56,11 @@ app.use("/api/plans", planRoutes);
 app.use("/api/process-remaining-calls", remainingCallRoutes);
 app.use("/api/emails", emailRoutes);
 
-app.use(express.static(path.join(__dirname, "/../client/dist")));
+app.use(express.static(path.join(__dirname, "../client/dist")));
 
 if (process.env.NODE_ENV === "production") {
   app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "/../client/dist/index.html"));
+    res.sendFile(path.join(__dirname, "../client/dist/index.html"));
   });
 }
 
