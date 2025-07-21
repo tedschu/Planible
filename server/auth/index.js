@@ -3,7 +3,8 @@ const router = express.Router();
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 const saltRounds = 10;
-import { PrismaClient } from "../generated/prisma/client.ts";
+// import { PrismaClient } from "../generated/prisma/client.ts";
+import { PrismaClient } from "@prisma/client";
 
 import { hash } from "crypto";
 
