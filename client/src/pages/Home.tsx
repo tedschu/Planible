@@ -66,11 +66,12 @@ function Home() {
             </h1>
             {isLoggedIn ? (
               <button
-                className="login"
                 style={{
                   alignSelf: "center",
                   justifySelf: "flex-end",
                   margin: "0 20px 0 0",
+                  backgroundColor: "var(--action-bronze)",
+                  color: "white",
                 }}
                 onClick={() => navigate("/me")}
               >

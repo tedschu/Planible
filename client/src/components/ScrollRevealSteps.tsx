@@ -64,22 +64,7 @@ const ScrollRevealSteps = () => {
         data-step-index="0"
         style={getStepStyle(0, visibleSteps.has(0))}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: "-10px",
-            left: "-10px",
-            backgroundColor: "var(--forest-green)",
-            padding: "10px",
-            height: "20px",
-            width: "20px",
-            borderRadius: "50%",
-            color: "white",
-            fontWeight: "bold",
-          }}
-        >
-          1
-        </div>
+        <div className="homeScrollRevealSteps">1</div>
         <h3>Where are you at in your planning?</h3>
         <div className="homeBottomHowToBox">
           <div className="homeBottomHowToContentBox">
@@ -129,22 +114,7 @@ const ScrollRevealSteps = () => {
         data-step-index="1"
         style={getStepStyle(1, visibleSteps.has(1))}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: "-10px",
-            left: "-10px",
-            backgroundColor: "var(--forest-green)",
-            padding: "10px",
-            height: "20px",
-            width: "20px",
-            borderRadius: "50%",
-            color: "white",
-            fontWeight: "bold",
-          }}
-        >
-          2
-        </div>
+        <div className="homeScrollRevealSteps">2</div>
         <h3>Tell us about yourself</h3>
         <p style={{ color: "var(--brand-slate-light)", fontSize: "16px" }}>
           Answer a few questions so we can match you with destinations and
@@ -187,22 +157,7 @@ const ScrollRevealSteps = () => {
         data-step-index="2"
         style={getStepStyle(2, visibleSteps.has(2))}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: "-10px",
-            left: "-10px",
-            backgroundColor: "var(--forest-green)",
-            padding: "10px",
-            height: "20px",
-            width: "20px",
-            borderRadius: "50%",
-            color: "white",
-            fontWeight: "bold",
-          }}
-        >
-          3
-        </div>
+        <div className="homeScrollRevealSteps">3</div>
         <h3>Explore your custom journey</h3>
         <div className="homeBottomItineraryContent">
           <img src={itineraryExample} alt="" />

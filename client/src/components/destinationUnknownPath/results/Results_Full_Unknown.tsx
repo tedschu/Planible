@@ -1,4 +1,4 @@
-import { Plan, Destination } from "../../../types/types";
+import { Plan, Destination, PlanKey } from "../../../types/types";
 import ShareIcon from "@mui/icons-material/Share";
 import ModeEditIcon from "@mui/icons-material/ModeEdit";
 import { useAppContext } from "../../../contexts/AppContext";
@@ -50,13 +50,17 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     setIsShareModalOpen(true);
   };
 
-  const openEditModal = (id: number, planData: Destination) => {
+  const openEditModal = (
+    id: number,
+    planData: Destination,
+    planKey: string
+  ) => {
     setRevisedPlan((prevState) => ({
       ...prevState,
       plan_id: id,
       plan_data: planData,
       plan_type: "DESTINATION_UNKNOWN",
-      plan_key: "destination",
+      plan_key: planKey as PlanKey,
       user_feedback: "",
     }));
 
@@ -161,7 +165,11 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                   type="button"
                   className="icons"
                   onClick={() =>
-                    openEditModal(planID, plan.plan_data.destination)
+                    openEditModal(
+                      planID,
+                      plan.plan_data.destination,
+                      "destination"
+                    )
                   }
                 >
                   <ModeEditIcon sx={{ fontSize: "large" }} />
@@ -321,8 +329,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       {plan?.plan_data.second_destination?.location && (
         <>
           <div className="resultContentContainer">
-            {isShareModalOpen && <SharePlan />}
-
+            {isShareModalOpen && <SharePlan />}{" "}
+            {isEditModalOpen && <EditPlan />}
             {showShareButton && (
               <>
                 <div className="iconsContainer">
@@ -342,7 +350,17 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                   </button>
 
                   {plan.was_modified_second_destination === false && (
-                    <button type="button" className="icons">
+                    <button
+                      type="button"
+                      className="icons"
+                      onClick={() =>
+                        openEditModal(
+                          planID,
+                          plan.plan_data.second_destination,
+                          "second_destination"
+                        )
+                      }
+                    >
                       <ModeEditIcon sx={{ fontSize: "large" }} />
                     </button>
                   )}

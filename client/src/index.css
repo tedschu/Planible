@@ -405,6 +405,9 @@ button {
 
 .planContentBlock {
   margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .planContentBlock > h2 {
@@ -412,6 +415,9 @@ button {
 }
 
 .resultsInfoBox {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   background-color: var(--back-light-sage);
   border-radius: 10px;
   padding: 5px 15px 15px 15px;
@@ -467,6 +473,9 @@ button {
 
 .itineraryListItemContent {
   margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .itineraryListItemTime {
@@ -878,7 +887,7 @@ button {
   box-shadow: 3px 3px 7px lightgray;
   box-sizing: border-box;
   background-color: white;
-  padding: 10px 20px;
+  padding: 15px 20px;
   position: relative;
 }
 
@@ -898,6 +907,7 @@ button {
 
 .homeBottomHowToBox {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 15px;
@@ -1021,7 +1031,7 @@ button {
   background-color: var(--back-light-sage);
   padding: 10px;
   font-size: 15px;
-  text-align: left;
+  text-align: center;
   border-radius: 7px;
   transition: transform 0.2s ease-in-out;
   display: flex;
@@ -1031,6 +1041,19 @@ button {
 
 .homeBottomItineraryBox:hover {
   transform: translate(10px);
+}
+
+.homeScrollRevealSteps {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  background-color: var(--ocean-blue);
+  padding: 10px;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  color: white;
+  font-weight: bold;
 }
 
 /* **** PATH SCREEN **** */
@@ -1103,13 +1126,13 @@ button {
   justify-content: center;
   margin: 0 0 0 10px;
 }
-/* 
+
 .pathSelectorBoxText * {
-  color: white;
-} */
+  text-align: left;
+}
 
 .pathSelectorBoxText > h3 {
-  font-size: 18px;
+  font-size: 16px;
   margin: 5px 0;
 }
 
@@ -1512,7 +1535,8 @@ p {
 
 .questionImageGridContainer {
   display: flex;
-
+  align-items: center;
+  justify-content: center;
   width: 80%;
 }
 
@@ -1687,10 +1711,6 @@ p {
     padding: 1px;
   }
 
-  .itineraryListItemContent {
-    margin-bottom: 0px;
-  }
-
   .itineraryDayHeader {
     width: 100%;
     text-align: left;
@@ -1756,5 +1776,13 @@ p {
 
   .homeBottomItineraryContent img {
     width: 50%;
+  }
+
+  .homeBottomHowToBox {
+    flex-direction: row;
+  }
+
+  .homeBottomItineraryBox {
+    text-align: left;
   }
 }
