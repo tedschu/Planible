@@ -66,6 +66,11 @@ app.use(express.static(path.join(__dirname, "../client/dist")));
 //   });
 // }
 
+// Testing this client-side routing pattern:
+app.get(/^(?!\/api).*/, (req, res) => {
+  res.sendFile(path.resolve(__dirname, "../client/dist/index.html"));
+});
+
 // Handles errors in serving (middleware)
 app.use((err, req, res, next) => {
   console.error("server error", err);
