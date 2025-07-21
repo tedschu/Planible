@@ -6,8 +6,8 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
-  moduleFormat = "esm"
+  // output   = "../generated/prisma"
+  // moduleFormat = "esm"
 }
 
 datasource db {
