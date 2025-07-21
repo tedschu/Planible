@@ -58,12 +58,13 @@ app.use("/api/process-remaining-calls", remainingCallRoutes);
 app.use("/api/emails", emailRoutes);
 
 app.use(express.static(path.join(__dirname, "../client/dist")));
+// app.use("*", express.static(path.join(__dirname, "../client/dist")));
 
-if (process.env.NODE_ENV === "production") {
-  app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "../client/dist/index.html"));
-  });
-}
+// if (process.env.NODE_ENV === "production") {
+//   app.get("*", (req, res) => {
+//     res.sendFile(path.join(__dirname, "../client/dist/index.html"));
+//   });
+// }
 
 // Handles errors in serving (middleware)
 app.use((err, req, res, next) => {
