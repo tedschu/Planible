@@ -20,8 +20,8 @@ import planRoutes from "./api/plans.js";
 import remainingCallRoutes from "./api/process-remaining-calls.js";
 import emailRoutes from "./api/emails.js";
 
-// import { PrismaClient } from "./generated/prisma/client.ts";
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "./generated/prisma/client.ts";
+// import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
