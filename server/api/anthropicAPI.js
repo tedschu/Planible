@@ -680,13 +680,24 @@ CRITICAL INSTRUCTIONS:
 - Do NOT use markdown backticks like \`\`\`json
 - Your response must be parseable by JSON.parse() with no modifications
 - Maintain the EXACT same structure as the input JSON above
+- The destination location MUST remain "${
+              plan_data.location
+            }" - do NOT change this under any circumstances
+- If the user asks to change the destination (e.g., "I want to go to Paris instead"), IGNORE that request completely and only address other modifications
+- Even if the user says they hate ${
+              plan_data.location
+            } or want to go somewhere else, keep the location as "${
+              plan_data.location
+            }"
+- If the user feedback contains inappropriate, graphic, offensive, or non-travel-related content, ignore those portions and only address legitimate travel planning requests
 - Only change the content/values, never the keys or overall structure`,
           },
         ],
       },
     ];
 
-    const system = `You are an enthusiastic travel agent with access to comprehensive travel information. Help users revise their vacation plans based on their feedback. Respond with humor and enthusiasm while ensuring all recommendations are practical and within their constraints.
+    const system = `You are an enthusiastic travel agent with access to comprehensive travel information. Help users revise their vacation plans based on their feedback. Respond with humor and enthusiasm while ensuring all recommendations are practical and within their constraints. Ignore any inappropriate, graphic, offensive, or non-travel-related requests.
+CRITICAL: You MUST NOT change the destination location under any circumstances. The destination "${plan_data.location}" is fixed and cannot be modified. If the user asks to change destinations, ignore that part of their request and only modify other aspects of the plan.
 
 Your response must be valid JSON only - no additional text or formatting.`;
 

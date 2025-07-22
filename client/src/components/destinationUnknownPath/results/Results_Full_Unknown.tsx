@@ -409,7 +409,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                           <span style={{ fontWeight: "bold" }}>
                             {place.restaurant_name}
                           </span>{" "}
-                          ({place.restaurant_type}): {place.description}.
+                          ({place.restaurant_type}): {place.description}
                         </li>
                       </>
                     );

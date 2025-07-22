@@ -4,6 +4,8 @@ import { useAppContext } from "../contexts/AppContext";
 import { useNavigate } from "react-router-dom";
 import { CircularProgress } from "@mui/material";
 import { Destination } from "../types/types";
+import { containsBadWords } from "../utils/containsBadWords";
+import BadWordsAlert from "./BadWordsAlert";
 
 function EditPlan() {
   const storedToken = localStorage.getItem("token");
@@ -13,9 +15,10 @@ function EditPlan() {
   const {
     setPlan,
     setIsEditModalOpen,
-
     revisedPlan,
     setRevisedPlan,
+    showBadWordsAlert,
+    setShowBadWordsAlert,
   } = useAppContext();
 
   const [isAnthropicLoading, setIsAnthropicLoading] = useState(false);
@@ -35,11 +38,21 @@ function EditPlan() {
   };
 
   const handleClick = () => {
-    // Will need to call Anthropic API and then use a conditional to PATCH the data based on the plan type
-    console.log("click!");
-    setIsAnthropicLoading(true);
+    // Checks for bad / inappropriate language in the user response
+    if (containsBadWords(revisedPlan?.user_feedback ?? "")) {
+      setShowBadWordsAlert(true);
+      setTimeout(() => {
+        setShowBadWordsAlert(false);
+      }, 3000);
+      return;
+    }
 
-    getRevisedPlanData();
+    // Ensures there is a value for user_feedback
+    if (revisedPlan?.user_feedback.trim()) {
+      setIsAnthropicLoading(true);
+
+      getRevisedPlanData();
+    }
   };
 
   const getRevisedPlanData = async () => {
@@ -109,8 +122,6 @@ function EditPlan() {
     }
   };
 
-  // TODO: ENSURE THERE'S A COUNTER VARIABLE INCREMENTING WHEN A PLAN IS REVISED (REVISIONS++)
-  // WHEN A PLAN HAS >= 1 REVISIONS, GRAY OUT THE EDIT BUTTON AND DON'T ALLOW CLICKS
   // ALSO ADD IN FUNCTION TO CALL ANTHROPIC MULTIPLE TIMES IF SYSTEM IS OVERLOADED
 
   const updateDestination = async (plan_data: Destination, plan_id: number) => {
@@ -257,6 +268,7 @@ function EditPlan() {
               </div>
             )}
           </form>
+          {showBadWordsAlert && <BadWordsAlert />}
           {isAnthropicLoading && (
             <div style={{ margin: "15px 0" }}>
               <CircularProgress />
