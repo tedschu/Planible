@@ -690,7 +690,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: bottom;
   z-index: -1;
   transform: scale(1);
   transition: transform 0.5s ease-out;
@@ -703,6 +703,22 @@ button {
   width: 100%;
   min-height: 100vh;
   background-image: url("../src/assets/images/starry-background.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: scroll; /* This allows it to scroll with content */
+  z-index: -1;
+  transform: scale(1);
+  transition: transform 0.5s ease-out;
+}
+
+.backgroundImageDay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-image: url("../src/assets/images/background-village.png");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -1641,13 +1657,20 @@ p {
   max-width: 800px;
   /* border: 1px solid var(--action-bronze); */
   border-radius: 8px;
-  background-color: rgb(45, 64, 73, 0.9);
+  background-color: rgb(45, 64, 73, 0.5);
   padding: 20px;
   gap: 20px;
 }
 
 .accountContentContainer * {
   color: white;
+}
+
+.accountUserStatsBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .accountContentBox {
@@ -1659,7 +1682,7 @@ p {
   /* border: 1px solid var(--action-bronze); */
   border-radius: 8px;
   background-color: white;
-  box-shadow: 5px 3px 3px rgb(63, 63, 63);
+  /* box-shadow: 5px 3px 3px rgb(63, 63, 63); */
   border-radius: 8px;
 }
 
@@ -1688,6 +1711,10 @@ p {
 .accountItemBoxActionButtons button {
   font-size: 11px;
   padding: 5px;
+}
+
+.deleteAccount {
+  background-color: var(--error);
 }
 
 /* ***** REGISTER PAGE AND MODAL COMPONENT STYLING ***** */

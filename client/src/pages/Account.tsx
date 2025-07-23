@@ -1,25 +1,51 @@
 import Header from "../components/Header";
 import { useAuth } from "../contexts/AuthContext";
 import EditIcon from "@mui/icons-material/Edit";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Account() {
   const { userInfo, setUserInfo } = useAuth();
 
   const [userMessage, setUserMessage] = useState("");
+  const [userStats, setUserStats] = useState({
+    joinedDate: "",
+    numOfPlans: 0,
+  });
 
-  console.log(userInfo);
-
-  // Create a subcomponent for each row within this component with its own state value, isEditing
-  // isEditing will control whether a text field or input is shown
-  // e.g. each current accountItemBox will be a component
-  // email, first name, password, delete account functionality
+  // TODO: CREATE POP-UP FOR DELETE ACCOUNT / "ARE YOU SURE?"
 
   interface AccountItemFieldProps {
     itemKey: string;
     itemValue: string;
     inputType: string;
   }
+
+  useEffect(() => {
+    getUserStats();
+  }, []);
+
+  const getUserStats = async () => {
+    try {
+      const response = await fetch("/api/users/my-user-stats", {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setUserStats({
+          joinedDate: data.formattedDate,
+          numOfPlans: data.numberOfPlans,
+        });
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   // React subcomponent representing each account field (row): first name, email, password
   // Uses fragments to insert inside of accountContainer
@@ -178,7 +204,7 @@ function Account() {
               style={{
                 border: "1px solid lightgray",
                 borderRadius: "8px",
-                padding: "0 5px",
+                padding: "0 10px",
               }}
               type={inputType}
               value={tempValue}
@@ -223,11 +249,16 @@ function Account() {
   return (
     <div className="accountContainer">
       <Header variant="header-fixed" />
-      <div className="backgroundImage"></div>
+      <div className="backgroundImageDay"></div>
 
       <div className="accountContentContainer">
-        <h2 style={{ fontSize: "18px" }}>Hey, {userInfo.firstName}. </h2>
-
+        <div className="accountUserStatsBox">
+          <h2 style={{ fontSize: "20px", margin: "5px" }}>
+            Welcome back, {userInfo.firstName}.{" "}
+          </h2>
+          <p>Joined Dandylion on {userStats.joinedDate}</p>
+          <p>You have {userStats.numOfPlans} plans created</p>
+        </div>
         <div className="accountContentBox">
           {/* Add three accountItemBox components once it's built */}
           <AccountItemField
@@ -242,10 +273,13 @@ function Account() {
           />
           <AccountItemField
             itemKey="Password"
-            itemValue="not shown"
+            itemValue="(not shown)"
             inputType="password"
           />
         </div>
+        <button type="button" className="deleteAccount">
+          Delete account
+        </button>
         {userMessage && <p>{userMessage}</p>}
       </div>
     </div>

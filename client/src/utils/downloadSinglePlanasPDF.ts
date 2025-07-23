@@ -8,6 +8,8 @@ export const downloadSinglePlanAsPDF = async (
   const pdf = new jsPDF("p", "pt", "a4"); // 'p' for portrait, 'pt' for points, 'a4' for size
   const padding = 20; // Example padding
 
+  console.log(planTitle, elementIds);
+
   for (let i = 0; i < elementIds.length; i++) {
     const id = elementIds[i];
     const input = document.getElementById(id);

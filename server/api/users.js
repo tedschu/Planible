@@ -361,4 +361,34 @@ router.get("/my-accessible-plans", verifyToken, async (req, res) => {
   }
 });
 
+router.get("/my-user-stats", verifyToken, async (req, res) => {
+  try {
+    // First get date joined
+    // Then sum number of plans (ex. 3)
+
+    const dateJoined = await prisma.user.findUnique({
+      where: {
+        id: req.user,
+      },
+      select: {
+        created_at: true,
+      },
+    });
+
+    const formattedDate = new Date(dateJoined.created_at).toLocaleDateString(
+      "en-US"
+    );
+
+    const numberOfPlans = await prisma.plan.count({
+      where: {
+        user_id: req.user,
+      },
+    });
+
+    console.log(numberOfPlans);
+
+    res.json({ formattedDate, numberOfPlans });
+  } catch (error) {}
+});
+
 export default router;

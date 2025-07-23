@@ -49,7 +49,7 @@ function Home() {
   const heroImage = document.querySelector(".heroImage");
   window.addEventListener("scroll", () => {
     const scrolled = window.pageYOffset;
-    const zoomFactor = 1 + scrolled * 0.0002;
+    const zoomFactor = Math.min(1 + scrolled * 0.0002, 1.5);
     if (heroImage && heroImage instanceof HTMLElement) {
       heroImage.style.transform = `scale(${zoomFactor})`;
     }
