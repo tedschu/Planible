@@ -48,7 +48,10 @@ function Path() {
         {isLoggedIn && <Header variant="header-fixed" />}
         <div className="pathContentContainer">
           <h2>How can we help plan your trip?</h2>
-          <div className="pathSelectorBox">
+          <div
+            className="pathSelectorBox"
+            onClick={() => handleKnownDestinationClick()}
+          >
             <MapIcon
               style={{
                 width: "30px",
@@ -61,10 +64,7 @@ function Path() {
               }}
             ></MapIcon>
 
-            <div
-              className="pathSelectorBoxText"
-              onClick={() => handleKnownDestinationClick()}
-            >
+            <div className="pathSelectorBoxText">
               <h3>I know my destination</h3>
               <p>I want a plan for while I'm there.</p>
             </div>
