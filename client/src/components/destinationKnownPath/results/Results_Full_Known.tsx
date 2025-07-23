@@ -2,6 +2,7 @@ import { PlanKnown, DestinationKnown } from "../../../types/types";
 import ShareIcon from "@mui/icons-material/Share";
 import ModeEditIcon from "@mui/icons-material/ModeEdit";
 import { useAppContext } from "../../../contexts/AppContext";
+import { useAuth } from "../../../contexts/AuthContext";
 import SharePlan from "../../SharePlan";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -23,10 +24,8 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     setIsEditModalOpen,
     setRevisedPlan,
   } = useAppContext();
+  const { userInfo } = useAuth();
   const [showShareButton, setShowShareButton] = useState(true);
-
-  // const storedToken = localStorage.getItem("token");
-  const user_id = localStorage.getItem("userId");
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
     // Update planID state value
@@ -57,7 +56,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
   // If the user did not create the plan, do not show the share button
   useEffect(() => {
-    if (user_id !== null && parseInt(user_id) !== plan.user_id) {
+    if (userInfo.id !== null && userInfo.id !== plan.user_id) {
       setShowShareButton(false);
     }
   }, []);

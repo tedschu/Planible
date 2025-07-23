@@ -1,20 +1,12 @@
 import express from "express";
 import jwt from "jsonwebtoken";
 
-// Middleware to verify token and allow for loading of user data
+// Middleware to verify token from HTTP-only cookie
 function verifyToken(req, res, next) {
-  const authHeader = req.headers["authorization"];
-
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res
-      .status(401)
-      .send({ error: "No valid authorization header was provided." });
-  }
-
-  const token = authHeader.split(" ")[1];
+  const token = req.cookies.authToken;
 
   if (!token) {
-    return res.status(500).send({ error: "No token was provided." });
+    return res.status(401).send({ error: "No authentication token provided." });
   }
 
   jwt.verify(token, process.env.JWT_SECRET, (err, decodedUser) => {

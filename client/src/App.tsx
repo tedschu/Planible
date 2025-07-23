@@ -25,19 +25,20 @@ function AppContent() {
   const [isLoading, setIsLoading] = useState(true);
 
   const getUserData = async () => {
-    const storedToken = localStorage.getItem("token");
+    // const storedToken = localStorage.getItem("token");
 
-    if (!storedToken) {
-      setIsLoggedIn(false);
-      setIsLoading(false);
-      return;
-    }
+    // if (!storedToken) {
+    //   setIsLoggedIn(false);
+    //   setIsLoading(false);
+    //   return;
+    // }
 
     try {
       // Replace with your actual API endpoint
       const response = await fetch("/api/users/me", {
+        credentials: "include",
         headers: {
-          Authorization: `Bearer ${storedToken}`,
+          // Authorization: `Bearer ${storedToken}`,
           "Content-Type": "application/json",
         },
       });
@@ -48,12 +49,12 @@ function AppContent() {
         setIsLoggedIn(true);
       } else {
         // Token is invalid or expired
-        localStorage.removeItem("token");
+        // localStorage.removeItem("token");
         setIsLoggedIn(false);
       }
     } catch (error) {
       console.error("Error fetching user data:", error);
-      localStorage.removeItem("token");
+      // localStorage.removeItem("token");
       setIsLoggedIn(false);
     } finally {
       setIsLoading(false);

@@ -4,9 +4,8 @@ const router = express.Router();
 // Counter for Anthropic API call retries
 let apiRetries = 0;
 
-const postPlan = async (textData, storedToken, planId) => {
+const postPlan = async (textData, req, planId) => {
   try {
-    console.log("here is storedToken:", storedToken);
     console.log("here is planId:", planId);
     const response = await fetch(
       `${process.env.BASE_URL}/api/users/plan-update-second-destination`,
@@ -14,7 +13,7 @@ const postPlan = async (textData, storedToken, planId) => {
         method: "PATCH",
         headers: {
           "Content-type": "application/json",
-          Authorization: storedToken,
+          Cookie: req.get("Cookie"),
         },
         body: JSON.stringify({
           second_destination: textData,
@@ -47,7 +46,6 @@ router.post("/", async (req, res) => {
     firstDestination,
     firstName,
   } = req.body;
-  const storedToken = req.headers.authorization;
 
   const getSecondTripResults = async () => {
     try {
@@ -124,7 +122,7 @@ router.post("/", async (req, res) => {
       // Reset retry counter on success
       apiRetries = 0;
 
-      await postPlan(textData, storedToken, planId);
+      await postPlan(textData, req, planId);
 
       const images = await fetch(
         `${process.env.BASE_URL}/api/gptAPI/image_second`,
@@ -156,7 +154,7 @@ router.post("/", async (req, res) => {
             method: "PUT",
             headers: {
               "Content-type": "application/json",
-              Authorization: storedToken,
+              Cookie: req.get("Cookie"),
             },
             body: JSON.stringify({
               planId: planId,

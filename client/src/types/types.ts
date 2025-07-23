@@ -15,6 +15,7 @@ export type UserInfo = {
   firstName: string;
   email: string;
   password?: string;
+  id: number | null;
 };
 
 export type QuestionPromptsUnknown = {

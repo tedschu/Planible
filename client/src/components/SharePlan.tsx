@@ -3,8 +3,6 @@ import { useAppContext } from "../contexts/AppContext";
 import { useEffect, useState } from "react";
 
 function SharePlan() {
-  const storedToken = localStorage.getItem("token");
-
   const [sharedEmails, setSharedEmails] = useState<string[]>([]);
   const [previouslySharedEmails, setPreviouslySharedEmails] = useState<
     string[]
@@ -24,9 +22,9 @@ function SharePlan() {
         `/api/users/plan-shared-users/${planShareData.planID}`,
         {
           method: "GET",
+          credentials: "include",
           headers: {
             "Content-type": "application/json",
-            Authorization: `Bearer ${storedToken}`,
           },
         }
       );
@@ -73,9 +71,9 @@ function SharePlan() {
     try {
       const response = await fetch("/api/users/share-plan-users", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
         },
         body: JSON.stringify({
           plan_id: planShareData.planID,
@@ -89,9 +87,9 @@ function SharePlan() {
         // Only send emails if the first request succeeded
         const emailResponse = await fetch("/api/emails/send-plan-invites", {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-type": "application/json",
-            Authorization: `Bearer ${storedToken}`,
           },
           body: JSON.stringify({
             emails: sharedEmails,
@@ -127,8 +125,8 @@ function SharePlan() {
     try {
       const response = await fetch("/api/users/remove-shared-user", {
         method: "DELETE",
+        credentials: "include",
         headers: {
-          Authorization: `Bearer ${storedToken}`,
           "Content-type": "application/json",
         },
         body: JSON.stringify({

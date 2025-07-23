@@ -205,12 +205,14 @@ router.get("/me", verifyToken, async (req, res) => {
       select: {
         first_name: true,
         email: true,
+        id: true,
       },
     });
 
     res.status(200).send({
       firstName: userData.first_name,
       email: userData.email,
+      id: userData.id,
     });
   } catch (error) {
     console.log(error);

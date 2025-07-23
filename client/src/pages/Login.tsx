@@ -59,12 +59,13 @@ function Login() {
           setLoginFailed(false);
         }, 6000);
       } else {
-        localStorage.setItem("token", data.token); // SETS TOKEN TO LOCALSTORAGE IN BROWSER
-        localStorage.setItem("userId", data.id); // SETS USER ID INTO LOCALSTORAGE TO HELP WITH RENDERING USER DATA ON GAME AND ACCOUNT PAGES
+        // localStorage.setItem("token", data.token); // SETS TOKEN TO LOCALSTORAGE IN BROWSER
+        // localStorage.setItem("userId", data.id); // SETS USER ID INTO LOCALSTORAGE TO HELP WITH RENDERING USER DATA ON GAME AND ACCOUNT PAGES
         setToken(data.token);
         setUserInfo((prev) => ({
           ...prev,
           firstName: data.firstName,
+          id: data.id,
         }));
         setIsLoggedIn(true);
         setLoginFailed(false);

@@ -1,14 +1,14 @@
-import { input } from "motion/react-client";
 import Header from "../components/Header";
 import { useAuth } from "../contexts/AuthContext";
 import EditIcon from "@mui/icons-material/Edit";
 import { useState } from "react";
-import { Preview } from "@mui/icons-material";
 
 function Account() {
-  const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn } = useAuth();
-  const user_id = Number(localStorage.getItem("userId"));
-  const storedToken = localStorage.getItem("token");
+  const { userInfo, setUserInfo } = useAuth();
+
+  const [userMessage, setUserMessage] = useState("");
+
+  console.log(userInfo);
 
   // Create a subcomponent for each row within this component with its own state value, isEditing
   // isEditing will control whether a text field or input is shown
@@ -42,12 +42,27 @@ function Account() {
     const handleSaveButton = () => {
       console.log("Into handleSaveButton, and here is itemkey:", itemKey);
       if (itemKey === "First Name") {
-        console.log("Into update first name conditional...");
         updateFirstName();
-      } else if (itemKey === "email") {
-        updateEmail();
-      } else if (itemKey === "password") {
-        updatePassword();
+      } else if (itemKey === "Email") {
+        if (tempValue.includes("@") && tempValue.length > 0) {
+          updateEmail();
+        } else {
+          setIsEditing(false);
+          setUserMessage("Make sure you're using a valid email.");
+          setTimeout(() => {
+            setUserMessage("");
+          }, 3000);
+        }
+      } else if (itemKey === "Password") {
+        if (tempValue.length < 5) {
+          setIsEditing(false);
+          setUserMessage("Please make your password at least 5 characters");
+          setTimeout(() => {
+            setUserMessage("");
+          }, 3000);
+        } else {
+          updatePassword();
+        }
       }
     };
 
@@ -55,13 +70,13 @@ function Account() {
       try {
         const response = await fetch("/auth/account-update-first-name", {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-type": "application/json",
-            Authorization: `Bearer ${storedToken}`,
           },
           body: JSON.stringify({
             first_name: tempValue,
-            user_id: user_id,
+            user_id: userInfo.id,
           }),
         });
 
@@ -80,9 +95,79 @@ function Account() {
       }
     };
 
-    const updateEmail = async () => {};
+    const updateEmail = async () => {
+      try {
+        const response = await fetch("/auth/account-update-email", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            email: tempValue,
+            user_id: userInfo.id,
+          }),
+        });
 
-    const updatePassword = async () => {};
+        const data = await response.json();
+
+        if (response.ok) {
+          setUserInfo((prevValue) => ({
+            ...prevValue,
+            email: tempValue,
+          }));
+          setIsEditing(false);
+        }
+
+        if (!response.ok) {
+          setUserMessage(data.error);
+          setTimeout(() => {
+            setUserMessage("");
+          }, 3000);
+          setIsEditing(false);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    // TODO: UPDATE PASSWORD FUNCTION AND ROUTE
+    const updatePassword = async () => {
+      try {
+        const response = await fetch("/auth/account-update-password", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            password: tempValue,
+            user_id: userInfo.id,
+          }),
+        });
+
+        const data = await response.json();
+        console.log(data);
+
+        if (response.ok) {
+          setIsEditing(false);
+          setUserMessage(data.message);
+          setTimeout(() => {
+            setUserMessage("");
+          }, 3000);
+        }
+
+        if (!response.ok) {
+          setUserMessage(data.error);
+          setTimeout(() => {
+            setUserMessage("");
+          }, 3000);
+          setIsEditing(false);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
     return (
       <>
@@ -161,6 +246,7 @@ function Account() {
             inputType="password"
           />
         </div>
+        {userMessage && <p>{userMessage}</p>}
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { CircularProgress } from "@mui/material";
 import { Link } from "react-router-dom";
 import EditPlan from "../../EditPlan";
+import { useAuth } from "../../../contexts/AuthContext";
 
 type ResultsProps = {
   plan: Plan;
@@ -23,11 +24,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     isEditModalOpen,
     setIsEditModalOpen,
   } = useAppContext();
+  const { userInfo } = useAuth();
 
-  const storedToken = localStorage.getItem("token");
   const [showShareButton, setShowShareButton] = useState(true);
-
-  const user_id = localStorage.getItem("userId");
 
   const [isSecondPlanLoading, setIsSecondPlanLoading] = useState(true);
 
@@ -69,7 +68,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
 
   // If the user did not create the plan, do not show the share button
   useEffect(() => {
-    if (user_id !== null && parseInt(user_id) !== plan.user_id) {
+    if (userInfo.id !== null && userInfo.id !== plan.user_id) {
       setShowShareButton(false);
     }
   }, []);
@@ -86,9 +85,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       try {
         const response = await fetch(`/api/plans/${planID}`, {
           method: "GET",
+          credentials: "include",
           headers: {
             "Content-type": "application/json",
-            Authorization: `Bearer ${storedToken}`,
           },
         });
 

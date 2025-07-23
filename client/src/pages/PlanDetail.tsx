@@ -10,8 +10,6 @@ function PlanDetail() {
   const { plan, setPlan } = useAppContext();
   const [planError, setPlanError] = useState(false);
 
-  const storedToken = localStorage.getItem("token");
-
   const navigate = useNavigate();
 
   const planId = parseInt(plan_id || "0");
@@ -27,9 +25,9 @@ function PlanDetail() {
     try {
       const response = await fetch("/api/users/my-accessible-plans", {
         method: "GET",
+        credentials: "include",
         headers: {
           "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
         },
       });
 
@@ -50,9 +48,9 @@ function PlanDetail() {
     try {
       const response = await fetch(`/api/plans/${plan_id}`, {
         method: "GET",
+        credentials: "include",
         headers: {
           "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
         },
       });
 

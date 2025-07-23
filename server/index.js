@@ -3,6 +3,8 @@ import express from "express";
 const app = express();
 // allows frontend to make requests to backend
 import cors from "cors";
+// allows middleware to parse cookie data
+import cookieParser from "cookie-parser";
 
 // Node.js utility for working with file / directory paths
 import path from "path";
@@ -36,6 +38,8 @@ const __dirname = path.dirname(__filename);
 app.use(cors());
 // JSON parsing middleware that's native to Express
 app.use(express.json());
+
+app.use(cookieParser());
 
 // Logging incoming requests for debugging
 app.use((req, res, next) => {

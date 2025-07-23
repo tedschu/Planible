@@ -27,8 +27,6 @@ function ResultsDestinationUnknown() {
   // and is just counting api calls.
   const apiRetriesRef = useRef(0);
 
-  const storedToken = localStorage.getItem("token");
-
   // On page load, calls getTripResults() IF all userResponse fields are populated
   useEffect(() => {
     if (hasResponse) return;
@@ -139,10 +137,10 @@ function ResultsDestinationUnknown() {
             // CALL ROUTE TO COMPLETE SERVER-SIDE DESTINATION / IMAGE CALLS (POST)
             fetch("/api/process-remaining-calls", {
               method: "POST",
+              credentials: "include",
               keepalive: true,
               headers: {
                 "Content-type": "application/json",
-                Authorization: `Bearer ${storedToken}`,
               },
               body: JSON.stringify({
                 planId: planData?.planId,
@@ -203,9 +201,9 @@ function ResultsDestinationUnknown() {
       if (imgData.success && imgData.imageUrl) {
         const postImage = await fetch("/api/plans/update-first-image", {
           method: "PUT",
+          credentials: "include",
           headers: {
             "Content-type": "application/json",
-            Authorization: `Bearer ${storedToken}`,
           },
           body: JSON.stringify({
             planId: planId,
@@ -260,9 +258,9 @@ function ResultsDestinationUnknown() {
     try {
       const response = await fetch("/api/users/plan", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
         },
         body: JSON.stringify({
           plan_data: textData,

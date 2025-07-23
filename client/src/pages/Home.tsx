@@ -6,7 +6,7 @@ import FanOutImages from "../components/FanOutImages";
 import ScrollRevealSteps from "../components/ScrollRevealSteps";
 
 function Home() {
-  const storedToken = localStorage.getItem("token");
+  // const storedToken = localStorage.getItem("token");
 
   const { isLoggedIn, token, setUserInfo } = useAuth();
   const [showAlert] = useState(false);
@@ -21,9 +21,10 @@ function Home() {
     try {
       const response = await fetch("/api/users/me", {
         method: "GET",
+        credentials: "include",
         headers: {
           "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
+          // Authorization: `Bearer ${storedToken}`,
         },
       });
 

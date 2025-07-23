@@ -50,7 +50,7 @@ function Me() {
     shouldRefreshPlans,
     setShouldRefreshPlans,
   } = useAppContext();
-  const storedToken = localStorage.getItem("token");
+  //const storedToken = localStorage.getItem("token");
   const [userPlans, setUserPlans] = useState<Plan[]>([]);
   const [userSharedPlans, setUserSharedPlans] = useState<SharedPlan[]>([]);
 
@@ -73,9 +73,10 @@ function Me() {
     try {
       const response = await fetch("/api/users/my-plans", {
         method: "GET",
+        credentials: "include",
         headers: {
           "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
+          // Authorization: `Bearer ${storedToken}`,
         },
       });
 
@@ -94,9 +95,10 @@ function Me() {
     try {
       const response = await fetch("/api/users/plans-shared-with-me", {
         method: "GET",
+        credentials: "include",
         headers: {
           "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
+          // Authorization: `Bearer ${storedToken}`,
         },
       });
 

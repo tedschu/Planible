@@ -9,6 +9,7 @@ import pkg from "@prisma/client";
 const { PrismaClient } = pkg;
 
 import { hash } from "crypto";
+import verifyToken from "../utilities/verifyToken.mjs";
 
 const prisma = new PrismaClient();
 
@@ -54,8 +55,16 @@ router.post("/register", async (req, res) => {
       process.env.JWT_SECRET
     );
 
+    // Set HTTP-only cookie
+    res.cookie("authToken", token, {
+      httpOnly: true,
+      secure: req.secure || req.get("x-forwarded-proto") === "https",
+      sameSite: "strict",
+      maxAge: 48 * 60 * 60 * 1000, // 48 hours (matches JWT expiration)
+    });
+
     res.json({
-      token: token,
+      // token: token,
       user: {
         id: newUser.id,
         firstName: newUser.first_name,
@@ -130,8 +139,17 @@ router.post("/login", async (req, res) => {
       },
       process.env.JWT_SECRET
     );
+
+    // Set HTTP-only cookie
+    res.cookie("authToken", token, {
+      httpOnly: true,
+      secure: req.secure || req.get("x-forwarded-proto") === "https",
+      sameSite: "strict",
+      maxAge: 48 * 60 * 60 * 1000, // 48 hours (matches JWT expiration)
+    });
+
     res.status(200).send({
-      token: token,
+      // token: token,
       id: userMatch.id,
       firstName: userMatch.first_name,
       email: userMatch.email,
@@ -292,7 +310,7 @@ router.post("/update-password", async (req, res) => {
   }
 });
 
-router.post("/account-update-first-name", async (req, res) => {
+router.post("/account-update-first-name", verifyToken, async (req, res) => {
   try {
     const { first_name, user_id } = req.body;
 
@@ -320,6 +338,85 @@ router.post("/account-update-first-name", async (req, res) => {
     console.error(error);
     res.status(500).json({ error: "Something went wrong" });
   }
+});
+
+router.post("/account-update-email", verifyToken, async (req, res) => {
+  try {
+    const { email, user_id } = req.body;
+
+    const user = await prisma.user.findUnique({
+      where: {
+        id: user_id,
+      },
+    });
+
+    if (!user) return res.status(404).json({ error: "Did not find user." });
+
+    const isExistingEmail = await prisma.user.findUnique({
+      where: {
+        email: email,
+      },
+    });
+
+    if (isExistingEmail)
+      return res.status(400).json({ error: "That email already exists." });
+
+    const updateEmail = await prisma.user.update({
+      where: {
+        id: user_id,
+      },
+      data: {
+        email: email,
+      },
+    });
+
+    res.status(200).json({
+      email,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+router.post("/account-update-password", verifyToken, async (req, res) => {
+  try {
+    const { password, user_id } = req.body;
+
+    const user = await prisma.user.findUnique({
+      where: {
+        id: user_id,
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({ error: "User not found." });
+    }
+
+    const hashPassword = await bcrypt.hash(password, saltRounds);
+
+    // Update password and clear the reset token
+    const updateUserPass = await prisma.user.update({
+      where: {
+        id: user_id,
+      },
+      data: {
+        password: hashPassword,
+      },
+    });
+
+    res.status(200).json({
+      message: "Successfully updated password!",
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+router.post("/logout", verifyToken, async (req, res) => {
+  res.clearCookie("authToken");
+  res.status(200).json({ message: "Logged out successfully" });
 });
 
 export default router;

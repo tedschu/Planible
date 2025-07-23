@@ -68,10 +68,14 @@ function Register() {
       if (!response.ok) {
         throw new Error(data.error || "Registration failed.");
       } else {
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("userId", data.user.id);
+        // localStorage.setItem("token", data.token);
+        // localStorage.setItem("userId", data.user.id);
         setToken(data.token); // Add this line
-        setUserInfo((prev) => ({ ...prev, firstName: data.firstName })); // And this
+        setUserInfo((prev) => ({
+          ...prev,
+          firstName: data.firstName,
+          id: data.id,
+        })); // And this
         setIsLoggedIn(true);
         navigate("/me");
       }

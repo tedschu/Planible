@@ -8,8 +8,6 @@ import { containsBadWords } from "../utils/containsBadWords";
 import BadWordsAlert from "./BadWordsAlert";
 
 function EditPlan() {
-  const storedToken = localStorage.getItem("token");
-
   // const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn, token, setToken } =
   //   useAuth();
   const {
@@ -61,9 +59,9 @@ function EditPlan() {
         "/api/anthropicAPI/user-revised-recommendation",
         {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-type": "application/json",
-            Authorization: `Bearer ${storedToken}`,
           },
           body: JSON.stringify({
             plan_data: revisedPlan?.plan_data,
@@ -131,9 +129,9 @@ function EditPlan() {
     try {
       const response = await fetch("/api/users/plan-update-destination", {
         method: "PATCH",
+        credentials: "include",
         headers: {
           "Content-type": "application/json",
-          Authorization: `Bearer ${storedToken}`,
         },
         body: JSON.stringify({
           destination: plan_data,
@@ -164,9 +162,9 @@ function EditPlan() {
         "/api/users/plan-update-second-destination",
         {
           method: "PATCH",
+          credentials: "include",
           headers: {
             "Content-type": "application/json",
-            Authorization: `Bearer ${storedToken}`,
           },
           body: JSON.stringify({
             second_destination: plan_data,

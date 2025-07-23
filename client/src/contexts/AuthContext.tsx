@@ -4,7 +4,6 @@ import React, {
   useState,
   ReactNode,
   useCallback,
-  useEffect,
 } from "react";
 import { UserInfo } from "../types/types";
 import { useNavigate } from "react-router-dom";
@@ -14,10 +13,8 @@ type AuthContextType = {
   setUserInfo: React.Dispatch<React.SetStateAction<UserInfo>>;
   isLoggedIn: boolean;
   setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
-  token: string;
-  setToken: React.Dispatch<React.SetStateAction<string>>;
+
   logout: () => void;
-  checkTokenExpiration: () => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -27,69 +24,46 @@ type AuthProviderProps = {
 };
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  // Get stored token from localStorage
-  const storedToken = localStorage.getItem("token");
   const navigate = useNavigate();
 
   const [userInfo, setUserInfo] = useState<UserInfo>({
     firstName: "",
     email: "",
     password: "",
+    id: null,
   });
 
-  const [isLoggedIn, setIsLoggedIn] = useState(!!storedToken);
-  const [token, setToken] = useState(storedToken || "");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const logout = useCallback(() => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("userId");
-    setToken("");
+  const logout = useCallback(async () => {
+    try {
+      await fetch("/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch (error) {
+      console.error("Error during logout:", error);
+    }
+
+    // Clear client state
     setIsLoggedIn(false);
     setUserInfo({
       firstName: "",
       email: "",
       password: "",
+      id: null,
     });
+
     navigate("/");
   }, [navigate]);
-
-  const isTokenExpired = useCallback((tokenToCheck: string) => {
-    try {
-      const payloadBase64 = tokenToCheck.split(".")[1];
-      const decodedJson = atob(payloadBase64);
-      const decoded = JSON.parse(decodedJson);
-      const exp = decoded.exp;
-
-      // Check if the expiration time is past
-      return Date.now() >= exp * 1000;
-    } catch (error) {
-      console.error("Error checking token expiration:", error);
-      return true; // Treat malformed tokens as expired
-    }
-  }, []);
-
-  const checkTokenExpiration = useCallback(() => {
-    if (token && isTokenExpired(token)) {
-      logout();
-    }
-  }, [token, isTokenExpired, logout]);
-
-  // Check token expiration on mount and whenever token changes
-  useEffect(() => {
-    if (token) {
-      checkTokenExpiration();
-    }
-  }, [token, checkTokenExpiration]);
 
   const value = {
     userInfo,
     setUserInfo,
     isLoggedIn,
     setIsLoggedIn,
-    token,
-    setToken,
+
     logout,
-    checkTokenExpiration,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
