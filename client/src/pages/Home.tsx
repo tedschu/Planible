@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import beach from "../assets/images/beach copy.png";
+import backgroundVillage from "../assets/images/background-village.png";
 import FanOutImages from "../components/FanOutImages";
 import ScrollRevealSteps from "../components/ScrollRevealSteps";
 
@@ -60,7 +61,7 @@ function Home() {
       <div className="homeContainer">
         {/* TOP HALF / HERO SECTION */}
         <div className="homeHeroContainer">
-          <img src={beach} alt="hero" className="heroImage" />
+          <img src={backgroundVillage} alt="hero" className="heroImage" />
           <div className="homeHeroHeaderContainer">
             <div></div>
             <h1 style={{ fontWeight: "bold", fontSize: "25px" }}>

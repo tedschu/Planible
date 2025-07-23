@@ -1069,7 +1069,9 @@ button {
 
 .pathContentContainer {
   width: 90%;
-  background-color: var(--back-cream);
+  /* background-color: var(--back-cream); */
+  /* background: rgba(45, 64, 73, 0.5); */
+  background: rgb(247, 244, 239, 0.5);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -1083,9 +1085,28 @@ button {
   margin-top: 60px;
 }
 
+/* .loginContentContainer {
+  width: 90%;
+  max-width: 350px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-sizing: border-box;
+  position: relative;
+  background: rgba(45, 64, 73, 0.5);
+  border: 1px solid var(--brand-slate);
+}
+
+.loginContentContainer * {
+  color: white;
+} */
+
 .pathContentContainer > h2 {
   font-size: 25px;
-  color: var(--ocean-blue);
+  color: var(--brand-slate);
   text-align: center;
   padding: 0 0 10px 0;
 }
@@ -1104,17 +1125,15 @@ button {
   cursor: pointer;
   border: 1px solid lightgray;
   transition: transform 0.2s ease;
-  box-shadow: 5px 3px 3px lightgray;
   background-color: var(--back-cream);
 }
 
-.pathSelectorBox:hover,
-.pathSelectorBox:hover h3,
-.pathSelectorBox:hover p {
+.pathSelectorBox:hover {
   /* box-shadow: 5px 5px 8px var(--dark-teal); */
-  background-color: var(--forest-green);
+  /* background-color: var(--forest-green); */
   transform: scale(1.02);
-  color: white;
+  box-shadow: 2px 3px 10px rgb(125, 125, 125);
+  border: 1px solid var(--forest-green);
 }
 
 .pathSelectorBoxText {
@@ -1844,5 +1863,9 @@ p {
 
   .homeBottomItineraryBox {
     text-align: left;
+  }
+
+  .pathSelectorBoxText > h3 {
+    font-size: 18px;
   }
 }

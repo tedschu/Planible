@@ -6,6 +6,7 @@ import { useAuth } from "../contexts/AuthContext";
 import MapIcon from "@mui/icons-material/Map";
 import DirectionsIcon from "@mui/icons-material/Directions";
 import beach from "../assets/images/beach copy.png";
+import backgroundVillage from "../assets/images/background-village.png";
 
 function Path() {
   const { setCurrentStep, setUserResponses } = useQuestionsResponses();
@@ -43,17 +44,18 @@ function Path() {
   return (
     <>
       <div className="pathContainer">
-        <img src={beach} alt="" className="heroImage" />
+        <img src={backgroundVillage} alt="" className="heroImage" />
+        <Header variant="header-fixed" />
         {isLoggedIn && <Header variant="header-fixed" />}
         <div className="pathContentContainer">
           <h2>How can we help plan your trip?</h2>
           <div className="pathSelectorBox">
             <MapIcon
               style={{
-                width: "35px",
-                height: "35px",
-                fill: "var(--forest-green)",
-                backgroundColor: "white",
+                width: "30px",
+                height: "30px",
+                fill: "white",
+                backgroundColor: "var(--ocean-blue)",
                 padding: "5px",
                 borderRadius: "50%",
                 margin: "10px 0",
@@ -75,10 +77,10 @@ function Path() {
           >
             <DirectionsIcon
               style={{
-                width: "35px",
-                height: "35px",
-                fill: "var(--forest-green)",
-                backgroundColor: "white",
+                width: "30px",
+                height: "30px",
+                fill: "white",
+                backgroundColor: "var(--ocean-blue)",
                 padding: "5px",
                 borderRadius: "50%",
                 margin: "10px 0",
