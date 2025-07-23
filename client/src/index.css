@@ -507,9 +507,6 @@ button {
   align-items: center;
   width: 90%;
 }
-.resultPreviewText > h2 {
-  /* color: var(--dark-teal); */
-}
 
 .resultsUpgradeContentContainer {
   background-color: var(--brand-gold);
@@ -1734,11 +1731,6 @@ p {
 
   .locationImage {
     width: 75%;
-  }
-
-  .homeBottomBoxContainer {
-    /* flex-direction: row;
-    justify-content: space-evenly; */
   }
 
   .homeBottomBox {

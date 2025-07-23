@@ -5,7 +5,7 @@ import { useAuth } from "../contexts/AuthContext";
 import Header from "../components/Header";
 
 function Login() {
-  const { userInfo, setUserInfo, setIsLoggedIn, setToken } = useAuth();
+  const { userInfo, setUserInfo, setIsLoggedIn } = useAuth();
   const [loginFailed, setLoginFailed] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [showUserMessage, setShowUserMessage] = useState(false);
@@ -61,7 +61,6 @@ function Login() {
       } else {
         // localStorage.setItem("token", data.token); // SETS TOKEN TO LOCALSTORAGE IN BROWSER
         // localStorage.setItem("userId", data.id); // SETS USER ID INTO LOCALSTORAGE TO HELP WITH RENDERING USER DATA ON GAME AND ACCOUNT PAGES
-        setToken(data.token);
         setUserInfo((prev) => ({
           ...prev,
           firstName: data.firstName,

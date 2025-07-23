@@ -11,7 +11,7 @@ interface HeaderProps {
 }
 
 function Header({ variant }: HeaderProps) {
-  const { isLoggedIn, setIsLoggedIn, userInfo, setUserInfo } = useAuth();
+  const { isLoggedIn, userInfo, logout } = useAuth();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -23,16 +23,7 @@ function Header({ variant }: HeaderProps) {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("userId");
-    // window.location.reload();
-    setIsLoggedIn(false);
-    setUserInfo({
-      firstName: "",
-      email: "",
-      password: "",
-    });
-    navigate("/");
+    logout();
   };
 
   return (

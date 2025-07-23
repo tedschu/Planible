@@ -9,7 +9,7 @@ type RegisterWithPlanProps = {
 
 function RegisterWithPlan({ setIsModalOpen }: RegisterWithPlanProps) {
   // Will always show as a modal, whereas login will be a page accessed from hamburger menu
-  const { userInfo, setUserInfo, setIsLoggedIn, setToken } = useAuth();
+  const { userInfo, setUserInfo, setIsLoggedIn } = useAuth();
 
   const [registerError, setRegisterError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -109,7 +109,6 @@ function RegisterWithPlan({ setIsModalOpen }: RegisterWithPlanProps) {
         setLoginFailed(true);
         throw new Error("Login failed");
       } else {
-        setToken(data.token);
         setIsLoggedIn(true);
         setUserInfo((prev) => ({
           ...prev,

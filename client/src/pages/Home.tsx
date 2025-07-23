@@ -8,14 +8,14 @@ import ScrollRevealSteps from "../components/ScrollRevealSteps";
 function Home() {
   // const storedToken = localStorage.getItem("token");
 
-  const { isLoggedIn, token, setUserInfo } = useAuth();
+  const { isLoggedIn, setUserInfo } = useAuth();
   const [showAlert] = useState(false);
 
   const navigate = useNavigate();
 
   useEffect(() => {
     getUserData();
-  }, [isLoggedIn, token]);
+  }, [isLoggedIn]);
 
   const getUserData = async () => {
     try {
@@ -34,6 +34,7 @@ function Home() {
         setUserInfo({
           firstName: data.firstName,
           email: data.email,
+          id: data.id,
         });
       }
 

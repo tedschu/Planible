@@ -6,7 +6,7 @@ import Header from "../components/Header";
 
 function Register() {
   // Will always show as a modal, whereas login will be a page accessed from hamburger menu
-  const { userInfo, setUserInfo, setIsLoggedIn, setToken } = useAuth();
+  const { userInfo, setUserInfo, setIsLoggedIn } = useAuth();
 
   const [registerError, setRegisterError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -70,7 +70,6 @@ function Register() {
       } else {
         // localStorage.setItem("token", data.token);
         // localStorage.setItem("userId", data.user.id);
-        setToken(data.token); // Add this line
         setUserInfo((prev) => ({
           ...prev,
           firstName: data.firstName,
