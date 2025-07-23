@@ -170,6 +170,18 @@ button {
   background-color: var(--md-sys-color-on-primary-container);
 }
 
+.getStarted {
+  background-color: var(--ocean-blue);
+  color: white;
+  padding: 10px 20px;
+  font-size: 18px;
+  transition: background-color 0.3s ease;
+}
+
+.getStarted:hover {
+  background-color: var(--md-sys-color-on-primary-container);
+}
+
 .back {
   background-color: var(--back-cream);
   color: var(--text-secondary-gray);
@@ -658,7 +670,7 @@ button {
 
 .homeHeroContainer {
   width: 100%;
-  height: 650px;
+  height: 740px;
   overflow: hidden;
   /* background-image: url("./assets/images/background.jpg"); */
   /* background-size: cover;
@@ -1124,7 +1136,7 @@ button {
   max-width: 400px;
   cursor: pointer;
   border: 1px solid lightgray;
-  transition: transform 0.2s ease;
+  transition: transform 0.3s ease;
   background-color: var(--back-cream);
 }
 
@@ -1133,7 +1145,20 @@ button {
   /* background-color: var(--forest-green); */
   transform: scale(1.02);
   box-shadow: 2px 3px 10px rgb(125, 125, 125);
-  border: 1px solid var(--forest-green);
+  border: 1px solid var(--ocean-blue);
+}
+
+/* Target the arrow when pathSelectorBox is hovered */
+.pathSelectorBox:hover .arrow {
+  filter: brightness(0) saturate(100%) invert(39%) sepia(57%) saturate(1433%)
+    hue-rotate(184deg) brightness(95%) contrast(86%);
+  transform: scale(1.1);
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+/* Add transition to arrow for smooth effect */
+.arrow {
+  transition: all 0.3s ease;
 }
 
 .pathSelectorBoxText {

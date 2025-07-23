@@ -105,7 +105,10 @@ function Home() {
 
             <div className="buttonContainer">
               <div className="formContainer">
-                <button className="next" onClick={() => navigate("/path")}>
+                <button
+                  className="getStarted"
+                  onClick={() => navigate("/path")}
+                >
                   Get started
                 </button>
               </div>

@@ -69,7 +69,7 @@ function Path() {
               <h3>I know my destination</h3>
               <p>I want a plan for while I'm there.</p>
             </div>
-            <img src={arrow} alt="" />
+            <img src={arrow} alt="" className="arrow" />
           </div>
           <div
             className="pathSelectorBox"
@@ -90,7 +90,7 @@ function Path() {
               <h3>I need destination ideas</h3>
               <p>Help me find new places to explore.</p>
             </div>
-            <img src={arrow} alt="" />
+            <img src={arrow} alt="" className="arrow" />
           </div>
         </div>
       </div>
