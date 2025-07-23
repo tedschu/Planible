@@ -5,7 +5,6 @@ import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAuth } from "../contexts/AuthContext";
 import MapIcon from "@mui/icons-material/Map";
 import DirectionsIcon from "@mui/icons-material/Directions";
-import beach from "../assets/images/beach copy.png";
 import backgroundVillage from "../assets/images/background-village.png";
 
 function Path() {
