@@ -1,0 +1,12 @@
+[
+  {
+    "origin": [
+      "https://dandylion.ai",
+      "http://localhost:3000",
+      "http://localhost:5173"
+    ],
+    "method": ["GET"],
+    "responseHeader": ["Content-Type"],
+    "maxAgeSeconds": 3600
+  }
+]

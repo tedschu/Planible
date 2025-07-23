@@ -16,6 +16,7 @@ import { AppProvider } from "./contexts/AppContext";
 import Register from "./pages/Register";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import ResetPassword from "./pages/ResetPassword";
+import Account from "./pages/Account";
 
 // Component that handles user data fetching
 function AppContent() {
@@ -112,6 +113,14 @@ function AppContent() {
         element={
           <ProtectedRoutes>
             <PlanDetail />
+          </ProtectedRoutes>
+        }
+      />
+      <Route
+        path="/account"
+        element={
+          <ProtectedRoutes>
+            <Account></Account>
           </ProtectedRoutes>
         }
       />

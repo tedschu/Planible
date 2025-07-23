@@ -1581,6 +1581,74 @@ p {
   width: 100%;
 }
 
+/* ****** ACCOUNT PAGE STYLING ****** */
+.accountContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.accountContentContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 85%;
+  max-width: 800px;
+  /* border: 1px solid var(--action-bronze); */
+  border-radius: 8px;
+  background-color: rgb(45, 64, 73, 0.9);
+  padding: 20px;
+  gap: 20px;
+}
+
+.accountContentContainer * {
+  color: white;
+}
+
+.accountContentBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 90%;
+  /* border: 1px solid var(--action-bronze); */
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: 5px 3px 3px rgb(63, 63, 63);
+  border-radius: 8px;
+}
+
+.accountContentBox * {
+  color: var(--brand-slate);
+  font-size: 14px;
+}
+
+.accountItemBox {
+  display: grid;
+  width: 98%;
+  grid-template-columns: 25% 55% 20%;
+  margin: 3px 0;
+}
+
+.accountItemBoxEditButton {
+  justify-self: flex-end;
+}
+
+.accountItemBoxActionButtons {
+  display: flex;
+  gap: 3px;
+  justify-self: flex-end;
+}
+
+.accountItemBoxActionButtons button {
+  font-size: 11px;
+  padding: 5px;
+}
+
 /* ***** REGISTER PAGE AND MODAL COMPONENT STYLING ***** */
 .registerPageContainer {
   display: flex;

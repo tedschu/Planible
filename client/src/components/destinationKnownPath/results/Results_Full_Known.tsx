@@ -6,6 +6,8 @@ import SharePlan from "../../SharePlan";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import EditPlan from "../../EditPlan";
+import DownloadIcon from "@mui/icons-material/Download";
+import { downloadSinglePlanAsPDF } from "../../../utils/downloadSinglePlanasPDF";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -86,39 +88,55 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           Hey, early testers! Click here to share your feedback.
         </div>
       </Link>
-      <div className="resultContentContainer">
+      <div className="resultContentContainer" id="destination">
         {isShareModalOpen && <SharePlan />}
         {isEditModalOpen && <EditPlan />}
-        {showShareButton && (
-          <>
-            <div className="iconsContainer">
-              <button
-                type="button"
-                className="icons"
-                onClick={() =>
-                  openSharePlan(
-                    planID,
-                    plan.plan_data.destination.location,
-                    plan.photos_first_destination[0]
-                  )
-                }
-              >
-                <ShareIcon sx={{ fontSize: "large" }} />
-              </button>
-              {plan.was_modified_first_destination === false && (
+
+        <>
+          <div className="iconsContainer">
+            {showShareButton && (
+              <>
                 <button
                   type="button"
                   className="icons"
                   onClick={() =>
-                    openEditModal(planID, plan.plan_data.destination)
+                    openSharePlan(
+                      planID,
+                      plan.plan_data.destination.location,
+                      plan.photos_first_destination[0]
+                    )
                   }
                 >
-                  <ModeEditIcon sx={{ fontSize: "large" }} />
+                  <ShareIcon sx={{ fontSize: "large" }} />
                 </button>
-              )}
-            </div>
-          </>
-        )}
+                {plan.was_modified_first_destination === false && (
+                  <button
+                    type="button"
+                    className="icons"
+                    onClick={() =>
+                      openEditModal(planID, plan.plan_data.destination)
+                    }
+                  >
+                    <ModeEditIcon sx={{ fontSize: "large" }} />
+                  </button>
+                )}
+              </>
+            )}
+            <button
+              type="button"
+              className="icons"
+              onClick={() =>
+                downloadSinglePlanAsPDF(
+                  plan.plan_data.destination.location,
+                  "destination"
+                )
+              }
+            >
+              <DownloadIcon />
+            </button>
+          </div>
+        </>
+
         <div className="resultsFullContentContainer">
           <h1>{plan?.plan_data.destination.location}</h1>
           <p className="resultsFullDescription">

@@ -91,6 +91,13 @@ function Header({ variant }: HeaderProps) {
 
                 <MenuItem
                   style={{ fontFamily: "Parkinsans, sans-serif" }}
+                  onClick={() => navigate("/account")}
+                >
+                  Account
+                </MenuItem>
+
+                <MenuItem
+                  style={{ fontFamily: "Parkinsans, sans-serif" }}
                   onClick={handleLogout}
                 >
                   Logout

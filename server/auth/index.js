@@ -292,4 +292,34 @@ router.post("/update-password", async (req, res) => {
   }
 });
 
+router.post("/account-update-first-name", async (req, res) => {
+  try {
+    const { first_name, user_id } = req.body;
+
+    const user = await prisma.user.findUnique({
+      where: {
+        id: user_id,
+      },
+    });
+
+    if (!user) return res.status(404).json({ error: "Did not find user." });
+
+    const updateName = await prisma.user.update({
+      where: {
+        id: user_id,
+      },
+      data: {
+        first_name: first_name,
+      },
+    });
+
+    res.status(200).json({
+      first_name,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
 export default router;
