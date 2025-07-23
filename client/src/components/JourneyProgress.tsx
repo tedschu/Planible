@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useRef, useEffect, useState } from "react";
-import airplane from "../assets/images/airplane.png";
+// import airplane from "../assets/images/airplane.png";
 
 interface JourneyProgressProps {
   currentStep: number;
@@ -19,27 +19,71 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
   const [milestonePositions, setMilestonePositions] = useState<
     { x: number; y: number }[]
   >([]);
+  const [windowDimensions, setWindowDimensions] = useState({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
+
+  // Listen for window resize/orientation changes
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowDimensions({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    };
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("orientationchange", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("orientationchange", handleResize);
+    };
+  }, []);
+
+  // Responsive adjustments - using state values instead of window directly
+  // const isMobile = windowDimensions.width <= 768;
+  // const isMobileLandscape =
+  //   isMobile &&
+  //   windowDimensions.height < windowDimensions.width &&
+  //   windowDimensions.height < 500;
+
+  // Responsive adjustments
+  const isMobile = window.innerWidth <= 768;
+  const isMobileLandscape =
+    isMobile &&
+    window.innerHeight < window.innerWidth &&
+    window.innerHeight < 500;
+  const progressHeight = isMobileLandscape
+    ? "140px"
+    : isMobile
+    ? "190px"
+    : "300px";
 
   const journeyProgressStyle = {
     position: "absolute" as const,
-    top: "40px",
+    top: isMobileLandscape ? "10px" : "40px",
     left: "2%",
     right: "2%",
-    height: "300px",
+    height: progressHeight, // Use the calculated height
     pointerEvents: "none" as React.CSSProperties["pointerEvents"],
     zIndex: 2,
   };
 
-  // Responsive adjustments
-  const isMobile = window.innerWidth <= 768;
-
-  // Expanded path data to use more screen width
-  const pathData = isMobile
+  // Adjusted path data for different screen modes
+  const pathData = isMobileLandscape
+    ? "M 20 60 Q 100 50 180 45 T 340 40 T 480 35 T 560 30"
+    : isMobile
     ? "M 20 200 Q 100 170 180 140 T 340 110 T 480 80 T 560 70"
     : "M 40 250 Q 200 210 360 190 T 680 160 T 1000 120 T 1400 60";
 
-  // Expanded viewBox to accommodate wider path
-  const responsiveViewBox = isMobile ? "0 0 580 220" : "0 0 1440 300";
+  // Adjusted viewBox for different screen modes
+  const responsiveViewBox = isMobileLandscape
+    ? "0 0 580 90"
+    : isMobile
+    ? "0 0 580 220"
+    : "0 0 1440 300";
 
   // Calculate milestone positions and current progress distance
   useEffect(() => {
@@ -85,22 +129,18 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
       angle: angle,
       distance: currentDistance, // Store the distance for progress line
     });
-  }, [currentStep, totalSteps]);
+  }, [currentStep, totalSteps, isMobileLandscape, isMobile, windowDimensions]); // Added windowDimensions dependency
 
   // Responsive vehicle sizing
-  const vehicleStyle = {
-    width: isMobile ? "56px" : "100px",
-    height: isMobile ? "28px" : "50px",
-    filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-  };
+  // const vehicleStyle = {
+  //   width: isMobile ? "56px" : "100px",
+  //   height: isMobile ? "28px" : "50px",
+  //   filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
+  // };
 
-  // Calculate airplane centering offsets
-  const airplaneWidth = isMobile ? 56 : 100;
-  const airplaneHeight = isMobile ? 28 : 50;
-
-  if (isMobile) {
-    journeyProgressStyle.height = "220px";
-  }
+  // // Calculate airplane centering offsets
+  // const airplaneWidth = isMobile ? 56 : 100;
+  // const airplaneHeight = isMobile ? 28 : 50;
 
   return (
     <div style={journeyProgressStyle}>
@@ -125,7 +165,7 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
           d={pathData}
           fill="none"
           stroke="rgba(123, 160, 91, 0.3)"
-          strokeWidth={isMobile ? "3" : "4"}
+          strokeWidth={isMobileLandscape ? "2" : isMobile ? "3" : "4"}
           strokeDasharray="8,8"
           strokeLinecap="round"
         />
@@ -135,7 +175,7 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
           d={pathData}
           fill="none"
           stroke="url(#progressGradient)"
-          strokeWidth={isMobile ? "4" : "6"}
+          strokeWidth={isMobileLandscape ? "3" : isMobile ? "4" : "6"}
           strokeLinecap="round"
           strokeDasharray={pathLength}
           initial={{ strokeDashoffset: pathLength }}
@@ -165,7 +205,7 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
             key={index}
             cx={position.x}
             cy={position.y}
-            r={isMobile ? "6" : "8"}
+            r={isMobileLandscape ? "4" : isMobile ? "6" : "8"}
             fill={
               index + 1 <= currentStep ? "#d4b24f" : "rgba(123, 160, 91, 0.3)"
             }
@@ -184,7 +224,7 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
         ))}
 
         {/* Moving airplane */}
-        <motion.g
+        {/* <motion.g
           animate={{
             x: planePosition.x,
             y: planePosition.y,
@@ -201,7 +241,7 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
           >
             <img src={airplane} alt="Travel progress" style={vehicleStyle} />
           </foreignObject>
-        </motion.g>
+        </motion.g> */}
       </svg>
     </div>
   );
