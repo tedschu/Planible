@@ -6,9 +6,9 @@ function Footer() {
       <div className="footerContainer">
         <p>About (coming soon)</p>
 
-        <Link to={"/feedback"}>
-          <p>Feedback</p>
-        </Link>
+        <a href="mailto:feedback@dandylion.ai?subject=Dandylion.ai Feedback">
+          Feedback
+        </a>
         <p>Privacy & Terms of Use (coming soon)</p>
       </div>
     </>

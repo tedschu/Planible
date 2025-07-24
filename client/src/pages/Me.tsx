@@ -136,7 +136,7 @@ function Me() {
   return (
     <>
       <div className="myAccountContainer">
-        <div className="backgroundImage"></div>
+        <div className="backgroundImageDay"></div>
 
         <Header variant="header-relative" />
 
@@ -144,12 +144,16 @@ function Me() {
           {userPlans.length > 0 && (
             <>
               <h1 style={{ color: "white", textAlign: "center" }}>
-                Here are the plans you've purchased:
+                Your purchased plans:
               </h1>
 
               {userPlans.map((plan, index) => {
                 return (
-                  <div className="myAccountPlanContainer" key={index}>
+                  <div
+                    className="myAccountPlanContainer"
+                    key={index}
+                    onClick={() => navigate(`/plans/${plan.id}`)}
+                  >
                     <img
                       src={plan.photos_first_destination[0]}
                       alt=""
@@ -233,7 +237,7 @@ function Me() {
                   marginTop: "35px",
                 }}
               >
-                Here are the plans that have been shared with you:
+                Plans shared with you:
               </h1>
 
               {userSharedPlans.map((plan, index) => {

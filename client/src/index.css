@@ -170,18 +170,6 @@ button {
   background-color: var(--md-sys-color-on-primary-container);
 }
 
-.getStarted {
-  background-color: var(--ocean-blue);
-  color: white;
-  padding: 10px 20px;
-  font-size: 18px;
-  transition: background-color 0.3s ease;
-}
-
-.getStarted:hover {
-  background-color: var(--md-sys-color-on-primary-container);
-}
-
 .back {
   background-color: var(--back-cream);
   color: var(--text-secondary-gray);
@@ -370,6 +358,7 @@ button {
   box-sizing: border-box;
   /* padding: 0 0 10px 0; */
   position: relative;
+  box-shadow: 2px 2px 8px rgb(112, 112, 112);
 }
 
 .resultContentContainer h1 {
@@ -591,6 +580,10 @@ button {
   flex-wrap: wrap;
 }
 
+.footerContainer * {
+  font-size: 14px;
+}
+
 /* ***** NAV STYLING ***** */
 
 .navMenu {
@@ -662,6 +655,34 @@ button {
 
 .homeContainer h4 {
   margin: 5px;
+}
+
+.homeHeaderButton {
+  align-self: center;
+  justify-self: flex-end;
+  margin: 0 20px 0 0;
+  /* background-color: var(--action-bronze); */
+  background-color: var(--sunset-orange);
+  /* border: 2px solid var(--brand-gold); */
+  color: var(--brand-slate);
+  transition: background-color 0.3s ease;
+}
+
+.homeHeaderButton:hover {
+  background-color: #d46a27;
+  /* color: white; */
+}
+
+.getStarted {
+  background-color: var(--ocean-blue);
+  color: white;
+  padding: 10px 20px;
+  font-size: 18px;
+  transition: background-color 0.3s ease;
+}
+
+.getStarted:hover {
+  background-color: var(--md-sys-color-on-primary-container);
 }
 
 .heroText {
@@ -1258,6 +1279,12 @@ button {
   width: 95%;
 }
 
+.myAccountContentContainer > h1 {
+  background: rgba(45, 64, 73, 0.3);
+  padding: 10px 15px;
+  border-radius: 9px;
+}
+
 .myAccountPlanContainer {
   display: flex;
   flex-direction: column;
@@ -1276,6 +1303,7 @@ button {
   padding: 15px;
   box-sizing: border-box;
   transition: transform 0.2 ease-in;
+  box-shadow: 1px 1px 8px rgb(114, 114, 114);
 }
 
 .myAccountPlanContainer:hover {

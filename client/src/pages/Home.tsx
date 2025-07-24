@@ -69,28 +69,17 @@ function Home() {
             </h1>
             {isLoggedIn ? (
               <button
-                style={{
-                  alignSelf: "center",
-                  justifySelf: "flex-end",
-                  margin: "0 20px 0 0",
-                  backgroundColor: "var(--action-bronze)",
-                  color: "white",
-                }}
+                className="homeHeaderButton"
                 onClick={() => navigate("/me")}
               >
                 My plans
               </button>
             ) : (
               <button
-                className="login"
-                style={{
-                  alignSelf: "center",
-                  justifySelf: "flex-end",
-                  margin: "0 20px 0 0",
-                }}
+                className="homeHeaderButton"
                 onClick={() => navigate("/login")}
               >
-                login
+                Log in
               </button>
             )}
           </div>
