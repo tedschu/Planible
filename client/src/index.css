@@ -1177,7 +1177,8 @@ button {
   display: flex;
   width: 85%;
   /* background-color: var(--action-bronze); */
-  padding: 15px;
+  padding: 10px;
+  gap: 10px;
   justify-content: flex-start;
   align-items: center;
   position: relative;
@@ -1213,9 +1214,22 @@ button {
 
 .pathSelectorBoxText {
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: center;
-  margin: 0 0 0 10px;
+  min-width: 0;
+  overflow: auto;
+  padding-left: 4px;
+}
+
+.icon-left {
+  flex: 0 0 auto;
+  width: 35px;
+}
+
+.icon-right {
+  flex: 0 0 auto;
+  width: 25px;
 }
 
 .pathSelectorBoxText * {
@@ -1458,6 +1472,43 @@ p {
   gap: 10px;
   width: 100%;
   flex-wrap: wrap;
+}
+
+/* ***** DELETE MODAL COMPONENT ***** */
+
+.deleteAccountModalOverlay {
+  position: fixed;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(45, 64, 73, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.deleteAccountContentContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 85%;
+  max-width: 800px;
+  background-color: var(--back-sky-blue);
+  border-radius: 12px;
+  padding: 18px;
+  box-sizing: border-box;
+  position: relative;
+  text-align: center;
+}
+
+.deleteAccountContentContainer p,
+.deleteAccountContentContainer h2 {
+  text-align: center;
+  max-width: 600px;
 }
 
 /* ***** EDIT MODAL COMPONENT ***** */
@@ -1758,12 +1809,12 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 85%;
+  width: 90%;
   max-width: 800px;
   /* border: 1px solid var(--action-bronze); */
   border-radius: 8px;
   background-color: rgb(45, 64, 73, 0.5);
-  padding: 20px;
+  padding: 20px 10px;
   gap: 20px;
 }
 
@@ -1783,7 +1834,7 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 90%;
+  width: 100%;
   /* border: 1px solid var(--action-bronze); */
   border-radius: 8px;
   background-color: white;
@@ -1793,7 +1844,7 @@ p {
 
 .accountContentBox * {
   color: var(--brand-slate);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .accountItemBox {
@@ -1815,11 +1866,15 @@ p {
 
 .accountItemBoxActionButtons button {
   font-size: 11px;
-  padding: 5px;
+  padding: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .deleteAccount {
   background-color: var(--error);
+  color: white;
 }
 
 /* ***** REGISTER PAGE AND MODAL COMPONENT STYLING ***** */
@@ -2024,5 +2079,9 @@ p {
 
   .pathSelectorBoxText > h3 {
     font-size: 18px;
+  }
+
+  .accountContentBox {
+    width: 90%;
   }
 }

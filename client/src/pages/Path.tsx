@@ -47,49 +47,57 @@ function Path() {
         <Header variant="header-fixed" />
         {isLoggedIn && <Header variant="header-fixed" />}
         <div className="pathContentContainer">
-          <h2>How can we help plan your trip?</h2>
+          <h2 style={{ width: "85%" }}>How can we help plan your trip?</h2>
           <div
             className="pathSelectorBox"
             onClick={() => handleKnownDestinationClick()}
           >
-            <MapIcon
-              style={{
-                width: "30px",
-                height: "30px",
-                fill: "white",
-                backgroundColor: "var(--ocean-blue)",
-                padding: "5px",
-                borderRadius: "50%",
-                margin: "10px 0",
-              }}
-            ></MapIcon>
+            <div className="icon-left">
+              <MapIcon
+                style={{
+                  width: "25px",
+                  height: "25px",
+                  fill: "white",
+                  backgroundColor: "var(--ocean-blue)",
+                  padding: "5px",
+                  borderRadius: "50%",
+                  margin: "10px 0",
+                }}
+              ></MapIcon>
+            </div>
 
             <div className="pathSelectorBoxText">
               <h3>I know my destination</h3>
               <p>I want a plan for while I'm there.</p>
             </div>
-            <img src={arrow} alt="" className="arrow" />
+            <div className="icon-right">
+              <img src={arrow} alt="" className="arrow" />
+            </div>
           </div>
           <div
             className="pathSelectorBox"
             onClick={() => handleUnknownDestinationClick()}
           >
-            <DirectionsIcon
-              style={{
-                width: "30px",
-                height: "30px",
-                fill: "white",
-                backgroundColor: "var(--ocean-blue)",
-                padding: "5px",
-                borderRadius: "50%",
-                margin: "10px 0",
-              }}
-            />
+            <div className="icon-left">
+              <DirectionsIcon
+                style={{
+                  width: "25px",
+                  height: "25px",
+                  fill: "white",
+                  backgroundColor: "var(--ocean-blue)",
+                  padding: "5px",
+                  borderRadius: "50%",
+                  margin: "10px 0",
+                }}
+              />
+            </div>
             <div className="pathSelectorBoxText">
               <h3>I need destination ideas</h3>
               <p>Help me find new places to explore.</p>
             </div>
-            <img src={arrow} alt="" className="arrow" />
+            <div className="icon-right">
+              <img src={arrow} alt="" className="arrow" />
+            </div>
           </div>
         </div>
       </div>

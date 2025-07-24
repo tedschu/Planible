@@ -2,6 +2,9 @@ import Header from "../components/Header";
 import { useAuth } from "../contexts/AuthContext";
 import EditIcon from "@mui/icons-material/Edit";
 import { useEffect, useState } from "react";
+import DoneIcon from "@mui/icons-material/Done";
+import CloseIcon from "@mui/icons-material/Close";
+import DeleteAccountModal from "../components/DeleteAccountModal";
 
 function Account() {
   const { userInfo, setUserInfo } = useAuth();
@@ -11,6 +14,7 @@ function Account() {
     joinedDate: "",
     numOfPlans: 0,
   });
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   // TODO: CREATE POP-UP FOR DELETE ACCOUNT / "ARE YOU SURE?"
 
@@ -219,17 +223,16 @@ function Account() {
               <button
                 style={{
                   backgroundColor: "var(--success)",
-                  color: "white",
                 }}
                 onClick={() => handleSaveButton()}
               >
-                Save
+                <DoneIcon sx={{ fontSize: "medium", fill: "white" }} />
               </button>
               <button
-                style={{ backgroundColor: "var(--error)", color: "white" }}
+                style={{ backgroundColor: "var(--error)" }}
                 onClick={() => handleCancelClick()}
               >
-                Cancel
+                <CloseIcon sx={{ fontSize: "medium", fill: "white" }} />
               </button>
             </div>
           ) : (
@@ -277,11 +280,18 @@ function Account() {
             inputType="password"
           />
         </div>
-        <button type="button" className="deleteAccount">
+        <button
+          type="button"
+          className="deleteAccount"
+          onClick={() => setIsDeleteModalOpen(true)}
+        >
           Delete account
         </button>
         {userMessage && <p>{userMessage}</p>}
       </div>
+      {isDeleteModalOpen && (
+        <DeleteAccountModal setIsDeleteModalOpen={setIsDeleteModalOpen} />
+      )}
     </div>
   );
 }
