@@ -17,6 +17,7 @@ import Register from "./pages/Register";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import ResetPassword from "./pages/ResetPassword";
 import Account from "./pages/Account";
+import Feedback from "./pages/Feedback";
 
 // Component that handles user data fetching
 function AppContent() {
@@ -83,6 +84,7 @@ function AppContent() {
       <Route path="/build-plan" element={<DestinationKnown />} />
       <Route path="/find-destination" element={<DestinationUnknown />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/feedback" element={<Feedback />} />
 
       {/* Protected routes, e.g. must be logged in */}
       <Route

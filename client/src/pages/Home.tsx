@@ -4,6 +4,7 @@ import { useAuth } from "../contexts/AuthContext";
 import backgroundVillage from "../assets/images/background-village.png";
 import FanOutImages from "../components/FanOutImages";
 import ScrollRevealSteps from "../components/ScrollRevealSteps";
+import Footer from "../components/Footer";
 
 function Home() {
   // const storedToken = localStorage.getItem("token");
@@ -320,6 +321,7 @@ function Home() {
               Ready to get started?
             </button>
           </div>
+          <Footer />
         </div>
       </div>
     </>

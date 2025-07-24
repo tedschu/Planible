@@ -227,7 +227,7 @@ router.get("/plans-shared-with-me", verifyToken, async (req, res) => {
     // Includes relational fields from Plan and User tables to grab plan data, and who shared the plan
     const allPlanShares = await prisma.planShares.findMany({
       where: {
-        email: req.email,
+        email: req.email.toLowerCase(),
       },
       orderBy: {
         id: "desc",
@@ -284,7 +284,7 @@ router.post("/share-plan-users", verifyToken, async (req, res) => {
     await prisma.planShares.createMany({
       data: emails.map((email) => ({
         plan_id: plan_id,
-        email: email,
+        email: email.toLowerCase(),
         invited_by_user_id: user_id,
       })),
       skipDuplicates: true,
@@ -310,7 +310,7 @@ router.delete("/remove-shared-user", verifyToken, async (req, res) => {
     await prisma.planShares.deleteMany({
       where: {
         plan_id: plan_id,
-        email: email,
+        email: email.toLowerCase(),
       },
     });
 
@@ -341,7 +341,7 @@ router.get("/my-accessible-plans", verifyToken, async (req, res) => {
     // Gets all plan_ids from plans that were shared with the user
     const sharedPlanIds = await prisma.planShares.findMany({
       where: {
-        email: req.email,
+        email: req.email.toLowerCase(),
       },
       select: {
         plan_id: true,

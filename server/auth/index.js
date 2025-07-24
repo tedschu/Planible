@@ -10,6 +10,7 @@ const { PrismaClient } = pkg;
 
 import { hash } from "crypto";
 import verifyToken from "../utilities/verifyToken.mjs";
+import crypto from "crypto";
 
 const prisma = new PrismaClient();
 
@@ -20,7 +21,7 @@ router.post("/register", async (req, res) => {
 
     // Checks to see if email already exists
     const existingUser = await prisma.user.findUnique({
-      where: { email: email },
+      where: { email: email.toLowerCase() },
     });
 
     if (existingUser) {
@@ -38,7 +39,7 @@ router.post("/register", async (req, res) => {
     const hashPassword = await bcrypt.hash(password, saltRounds);
     const newUser = await prisma.user.create({
       data: {
-        email: email,
+        email: email.toLowerCase(),
         first_name: firstName,
         password: hashPassword,
         login_count: 1,
@@ -175,7 +176,7 @@ router.post("/forgot-password", async (req, res) => {
 
     const savedToken = await prisma.user.update({
       where: {
-        email: email,
+        email: email.toLowerCase(),
       },
       data: {
         password_reset_token: resetToken,
@@ -354,7 +355,7 @@ router.post("/account-update-email", verifyToken, async (req, res) => {
 
     const isExistingEmail = await prisma.user.findUnique({
       where: {
-        email: email,
+        email: email.toLowerCase(),
       },
     });
 
@@ -366,7 +367,7 @@ router.post("/account-update-email", verifyToken, async (req, res) => {
         id: user_id,
       },
       data: {
-        email: email,
+        email: email.toLowerCase(),
       },
     });
 

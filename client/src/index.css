@@ -580,6 +580,19 @@ button {
   top: 0;
 }
 
+/* ***** FOOTER ***** */
+.footerContainer {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0 10px 0;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+/* ***** NAV STYLING ***** */
+
 .navMenu {
   display: flex;
   justify-content: end;
@@ -788,7 +801,7 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 99%;
+  width: 100%;
   /* background-color: var(--back-light-sage); */
 
   /* background: linear-gradient(
@@ -1482,6 +1495,70 @@ p {
 
 .editPlanForm {
   width: 80%;
+}
+
+/* ***** FEEDBACK PAGE STYLING ***** */
+
+.feedbackContainer {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.feedbackContentContainer {
+  width: 90%;
+  max-width: 700px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-sizing: border-box;
+  position: relative;
+  background: rgba(45, 64, 73, 0.5);
+  /* border: 1px solid var(--brand-slate); */
+}
+
+.feedbackContentContainer h2,
+.feedbackContentContainer p {
+  color: white;
+  text-align: center;
+}
+
+.feedbackContentContainer p {
+  width: 70%;
+  margin: 0 0 10px 0;
+}
+
+.feedbackForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0 5px 0;
+  width: 85%;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+.feedbackInput {
+  background: rgb(255, 255, 255, 0.8);
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 17px;
+  width: 90%;
+  max-width: 520px;
+  margin: 3px 0;
+  color: var(--brand-slate);
 }
 
 /* ***** LOGIN SCREEN ***** */
