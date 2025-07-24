@@ -388,7 +388,61 @@ router.get("/my-user-stats", verifyToken, async (req, res) => {
     console.log(numberOfPlans);
 
     res.json({ formattedDate, numberOfPlans });
-  } catch (error) {}
+  } catch (error) {
+    console.error(error);
+  }
+});
+
+// Deletes a user account (from Account page)
+router.post("/delete-user-account", verifyToken, async (req, res) => {
+  try {
+    const user_id = req.user;
+
+    // Verifies that the user exists
+    const user = await prisma.user.findUnique({
+      where: { id: user_id },
+    });
+
+    if (!user) return res.status(400).json({ error: "User not found." });
+
+    // Use transaction to ensure all-or-nothing deletion
+    await prisma.$transaction(async (tx) => {
+      // Get plan IDs first
+      const userPlanIds = await tx.plan.findMany({
+        where: { user_id: user_id },
+        select: { id: true },
+      });
+
+      if (userPlanIds.length > 0) {
+        const planIds = userPlanIds.map((plan) => plan.id);
+
+        // Delete userResponses
+        await tx.userResponse.deleteMany({
+          where: { plan_id: { in: planIds } },
+        });
+      }
+
+      // Delete planShares
+      await tx.planShares.deleteMany({
+        where: { invited_by_user_id: user_id },
+      });
+
+      // Delete plans
+      await tx.plan.deleteMany({
+        where: { user_id: user_id },
+      });
+
+      // Delete user
+      await tx.user.delete({
+        where: { id: user_id },
+      });
+    });
+
+    res.status(200).json({ message: "User deleted." });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to delete account" });
+  }
 });
 
 export default router;

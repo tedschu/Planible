@@ -1496,6 +1496,7 @@ p {
   justify-content: center;
   align-items: center;
   width: 85%;
+  min-height: 400px;
   max-width: 800px;
   background-color: var(--back-sky-blue);
   border-radius: 12px;

@@ -1,10 +1,43 @@
 import CancelIcon from "@mui/icons-material/Cancel";
+import { useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
 
 type DeleteAccountModalType = {
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 function DeleteAccountModal({ setIsDeleteModalOpen }: DeleteAccountModalType) {
+  const [userMessage, setUserMessage] = useState("");
+  const { logout } = useAuth();
+
+  const deleteAccount = async () => {
+    try {
+      const response = await fetch("/api/users/delete-user-account", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setUserMessage(data.message);
+        setTimeout(() => {
+          logout();
+        }, 2000);
+      }
+
+      if (!response.ok) {
+        setUserMessage("There was an error. Contact support@dandylion.ai.");
+      }
+    } catch (error) {
+      console.error(error);
+      setUserMessage("There was an error. Contact support@dandylion.ai.");
+    }
+  };
+
   return (
     <>
       <div className="deleteAccountModalOverlay">
@@ -38,9 +71,14 @@ function DeleteAccountModal({ setIsDeleteModalOpen }: DeleteAccountModalType) {
             </span>{" "}
             We recommend downloading any existing plans you've created.
           </p>
-          <button className="deleteAccount" style={{ marginTop: "25px" }}>
+          <button
+            className="deleteAccount"
+            style={{ marginTop: "25px" }}
+            onClick={() => deleteAccount()}
+          >
             Delete account
           </button>
+          <h3>{userMessage && userMessage}</h3>
         </div>
       </div>
     </>

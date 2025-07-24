@@ -80,7 +80,7 @@ model PlanShares {
 model UserResponse {
   id Int @id @default(autoincrement())
   plan Plan @relation(fields: [plan_id], references: [id])
-  plan_id Int
+  plan_id Int @unique
   user_question_response_data Json
 }
 
