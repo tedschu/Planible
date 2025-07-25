@@ -62,11 +62,6 @@ function ResultsLoadingState({
         const increment = 100 / 400; // Back to your original 40-second timing
         const newProgress = oldProgress + increment;
 
-        // Log every 5% to see if it's actually progressing
-        if (newProgress % 5 < increment) {
-          console.log(`Progress: ${newProgress.toFixed(1)}%`);
-        }
-
         if (newProgress >= 100) {
           console.log("Progress complete: 100%");
           return 100;
