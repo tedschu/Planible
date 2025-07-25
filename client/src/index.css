@@ -455,6 +455,10 @@ button {
   font-size: 14px;
 }
 
+.resultsItineraryContainer h2 {
+  text-align: center;
+}
+
 .resultsItineraryH4 {
   margin: 0px;
   font-size: 15px;
