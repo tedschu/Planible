@@ -1909,7 +1909,8 @@ p {
 
 .registerModalOverlay {
   position: fixed;
-  height: 100%;
+  height: 100vh;
+  min-height: 100vh;
   top: 0;
   left: 0;
   right: 0;
@@ -1921,6 +1922,7 @@ p {
   z-index: 2;
   overflow-y: auto;
   padding: 20px 0;
+  box-sizing: border-box;
 }
 
 .registerModalContentContainer {
