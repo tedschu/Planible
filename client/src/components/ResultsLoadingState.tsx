@@ -54,7 +54,6 @@ function ResultsLoadingState({
 
   const [progress, setProgress] = useState(0);
   useEffect(() => {
-    console.log("Progress bar useEffect starting - setting progress to 0");
     setProgress(0);
 
     const timer = setInterval(() => {
@@ -63,7 +62,6 @@ function ResultsLoadingState({
         const newProgress = oldProgress + increment;
 
         if (newProgress >= 100) {
-          console.log("Progress complete: 100%");
           return 100;
         }
 
@@ -72,7 +70,6 @@ function ResultsLoadingState({
     }, 100);
 
     return () => {
-      console.log("Progress bar cleanup - clearing interval");
       clearInterval(timer);
     };
   }, []);

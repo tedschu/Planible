@@ -116,7 +116,12 @@ function Step10() {
         </form>
         {showBadWordsAlert && <BadWordsAlert />}
         {showFormAlert && <FormAlert />}
-        {isModalOpen && <RegisterWithPlan setIsModalOpen={setIsModalOpen} />}
+        {isModalOpen && (
+          <RegisterWithPlan
+            setIsModalOpen={setIsModalOpen}
+            planType="DESTINATION_UNKNOWN"
+          />
+        )}
       </div>
     </>
   );

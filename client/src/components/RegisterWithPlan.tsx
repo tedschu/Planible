@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { UserInfo } from "../types/types";
+import { UserInfo, PlanType } from "../types/types";
 import { useAuth } from "../contexts/AuthContext";
 import CancelIcon from "@mui/icons-material/Cancel";
 
 type RegisterWithPlanProps = {
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  planType: PlanType;
 };
 
-function RegisterWithPlan({ setIsModalOpen }: RegisterWithPlanProps) {
+function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
   // Will always show as a modal, whereas login will be a page accessed from hamburger menu
   const { userInfo, setUserInfo, setIsLoggedIn } = useAuth();
 
@@ -72,7 +73,11 @@ function RegisterWithPlan({ setIsModalOpen }: RegisterWithPlanProps) {
           id: data.id,
         }));
         setIsModalOpen(false);
-        navigate("/your-destination-plan");
+        if (planType === "DESTINATION_UNKNOWN") {
+          navigate("/your-destination-plan");
+        } else if (planType === "DESTINATION_KNOWN") {
+          navigate("your-plan");
+        }
       }
     } catch (error) {
       console.error("Error during registration:", error);
@@ -117,7 +122,11 @@ function RegisterWithPlan({ setIsModalOpen }: RegisterWithPlanProps) {
           id: data.id,
         }));
         setLoginFailed(false);
-        navigate("/your-destination-plan");
+        if (planType === "DESTINATION_UNKNOWN") {
+          navigate("/your-destination-plan");
+        } else if (planType === "DESTINATION_KNOWN") {
+          navigate("your-plan");
+        }
         setIsModalOpen(false);
       }
     } catch (error) {
