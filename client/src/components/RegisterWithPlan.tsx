@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { UserInfo } from "../types/types";
 import { useAuth } from "../contexts/AuthContext";
+import CancelIcon from "@mui/icons-material/Cancel";
 
 type RegisterWithPlanProps = {
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -142,11 +143,11 @@ function RegisterWithPlan({ setIsModalOpen }: RegisterWithPlanProps) {
             }}
             onClick={() => setIsModalOpen(false)}
           >
-            X
+            <CancelIcon />
           </p>
           <div className="registerModalText">
             <h1 style={{ margin: "10px 0 5px 0" }}>
-              Almost there! Your custom travel plan is ready
+              Almost there! Your custom travel plan is nearly ready
             </h1>
             <p
               style={{

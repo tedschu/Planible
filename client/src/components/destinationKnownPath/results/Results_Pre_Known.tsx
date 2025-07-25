@@ -77,7 +77,7 @@ function Results_Pre_Known({
           {hasResponse && (
             <button
               style={{
-                backgroundColor: "var(--action-coral",
+                backgroundColor: "var(--ocean-blue)",
                 color: "white",
                 margin: "10px 0px",
               }}

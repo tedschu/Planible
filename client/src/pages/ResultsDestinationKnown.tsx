@@ -300,7 +300,7 @@ function ResultsDestinationKnown() {
     <>
       <div className="resultPageContainer">
         <div className="backgroundImage"></div>
-        <Header variant="header-relative" />
+        {hasResponse && <Header variant="header-relative" />}
         {/* <img className="moon scrollout" src={moon} alt="" /> */}
 
         {/* Loading state component, including progress bar and image carousel */}

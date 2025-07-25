@@ -53,18 +53,22 @@ function ResultsLoadingState({
   };
 
   const [progress, setProgress] = useState(0);
-
   useEffect(() => {
-    setProgress(0); // Start at 0
+    console.log("Progress bar useEffect starting - setting progress to 0");
+    setProgress(0);
 
     const timer = setInterval(() => {
       setProgress((oldProgress) => {
-        const increment = 100 / 400;
-
+        const increment = 100 / 400; // Back to your original 40-second timing
         const newProgress = oldProgress + increment;
 
-        // Stop at 100%
+        // Log every 5% to see if it's actually progressing
+        if (newProgress % 5 < increment) {
+          console.log(`Progress: ${newProgress.toFixed(1)}%`);
+        }
+
         if (newProgress >= 100) {
+          console.log("Progress complete: 100%");
           return 100;
         }
 
@@ -73,6 +77,7 @@ function ResultsLoadingState({
     }, 100);
 
     return () => {
+      console.log("Progress bar cleanup - clearing interval");
       clearInterval(timer);
     };
   }, []);
@@ -96,7 +101,7 @@ function ResultsLoadingState({
                 margin: "10px 0 25px 0",
                 backgroundColor: "#e0e0e0",
                 "& .MuiLinearProgress-bar": {
-                  backgroundColor: "var(--brand-blue)",
+                  backgroundColor: "var(--ocean-blue)",
                 },
               }}
             >

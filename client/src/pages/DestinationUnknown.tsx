@@ -9,7 +9,7 @@ import Step7 from "../components/destinationUnknownPath/Step7_Unknown";
 import Step8 from "../components/destinationUnknownPath/Step8_Unknown";
 import Step9 from "../components/destinationUnknownPath/Step9_Unknown";
 import Step10 from "../components/destinationUnknownPath/Step10_Unknown";
-import JourneyProgress from "../components/JourneyProgress";
+// import JourneyProgress from "../components/JourneyProgress";
 
 import { AnimatePresence, motion } from "motion/react";
 
@@ -76,7 +76,7 @@ function DestinationUnknown() {
         /> */}
 
         <div className="backgroundImage"></div>
-        <JourneyProgress currentStep={currentStep} totalSteps={10} />
+        {/* <JourneyProgress currentStep={currentStep} totalSteps={10} /> */}
 
         {/* <img src={dandelion_corner_2} className="dandelion_corner" alt="" />
         <DandelionSeedsCSS /> */}

@@ -97,7 +97,7 @@ body,
   background-position: center;
   background-repeat: no-repeat;
   min-height: 100vh; */
-
+  /* min-height: 100vh; */
   /* background-attachment: fixed; */
   padding: 0;
   margin: 0;
@@ -192,6 +192,11 @@ button {
   /* background-color: #f5efdf; */
   width: 100%;
   transition: background 2s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
 
   /* Handles data attribute / shifts in background: sunrise to sunset effect */
   /* .pageContainer[data-question="1"],
@@ -255,6 +260,15 @@ button {
     ); */
 }
 
+.content-with-progress {
+  width: 100%;
+  max-width: 950px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 2%; /* Replaces the left/right positioning */
+}
+
 .stepContainer {
   text-align: center;
   max-width: 950px;
@@ -266,7 +280,7 @@ button {
   width: 95%;
   position: relative;
   /* Brings the form down a bit to accommodate the airplane progress animation */
-  margin-top: 40px;
+  /* margin-top: 40px; */
 }
 
 .moon {
@@ -522,6 +536,7 @@ button {
 
 .resultsUpgradeContentContainer * {
   color: var(--brand-slate);
+  text-align: center;
 }
 
 .resultsUpgradeContentContainer > h2 {
@@ -1894,7 +1909,7 @@ p {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgb(45, 64, 73, 0.8);
+  background-color: rgb(45, 64, 73, 0.9);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1909,7 +1924,7 @@ p {
   width: 85%;
   min-height: fit-content;
   border: 1px solid var(--brand-slate);
-  background: rgba(45, 64, 73, 0.4);
+  background: var(--back-cream);
   border-radius: 12px;
   padding: 10px;
   box-sizing: border-box;
@@ -1919,7 +1934,7 @@ p {
 }
 
 .registerModalContentContainer * {
-  color: white;
+  color: var(--brand-slate);
   text-align: center;
 }
 

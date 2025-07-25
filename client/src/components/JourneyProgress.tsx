@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { useRef, useEffect, useState } from "react";
-// import airplane from "../assets/images/airplane.png";
 
 interface JourneyProgressProps {
   currentStep: number;
@@ -42,7 +41,7 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
     };
   }, []);
 
-  // Responsive adjustments - using state values instead of window directly
+  // // Responsive adjustments - using state values instead of window directly
   // const isMobile = windowDimensions.width <= 768;
   // const isMobileLandscape =
   //   isMobile &&
@@ -62,11 +61,10 @@ function JourneyProgress({ currentStep, totalSteps }: JourneyProgressProps) {
     : "300px";
 
   const journeyProgressStyle = {
-    position: "absolute" as const,
-    top: isMobileLandscape ? "10px" : "40px",
-    left: "2%",
-    right: "2%",
-    height: progressHeight, // Use the calculated height
+    position: "relative" as const,
+    width: "100%",
+    height: progressHeight,
+    marginBottom: isMobileLandscape ? "10px" : "20px", // Space between progress and form
     pointerEvents: "none" as React.CSSProperties["pointerEvents"],
     zIndex: 2,
   };

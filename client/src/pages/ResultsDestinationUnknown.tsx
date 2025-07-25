@@ -311,7 +311,7 @@ function ResultsDestinationUnknown() {
     <>
       <div className="resultPageContainer">
         <div className="backgroundImage"></div>
-        <Header variant="header-fixed" />
+        {hasResponse && <Header variant="header-relative" />}
         {/* <img className="moon scrollout" src={moon} alt="" /> */}
 
         {/* <img src={dandelion_corner_2} className="dandelion_corner" alt="" />
