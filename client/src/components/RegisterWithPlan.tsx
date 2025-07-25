@@ -76,7 +76,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
         if (planType === "DESTINATION_UNKNOWN") {
           navigate("/your-destination-plan");
         } else if (planType === "DESTINATION_KNOWN") {
-          navigate("your-plan");
+          navigate("/your-plan");
         }
       }
     } catch (error) {
@@ -125,7 +125,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
         if (planType === "DESTINATION_UNKNOWN") {
           navigate("/your-destination-plan");
         } else if (planType === "DESTINATION_KNOWN") {
-          navigate("your-plan");
+          navigate("/your-plan");
         }
         setIsModalOpen(false);
       }
