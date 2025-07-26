@@ -57,7 +57,7 @@ function Step10() {
     if (!isLoggedIn) {
       openModal();
     } else if (isLoggedIn) {
-      navigate("/your-plan");
+      navigate("/your-destination-plan");
     }
   }
 

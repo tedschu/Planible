@@ -56,8 +56,10 @@ function ResultsDestinationUnknown() {
       // Calls Anthropic API, passing questions and user responses (and user's first name)
       // Returns primary and secondary recommendation objects
       // const response = await fetch("/api/anthropicAPI/recommendation", {
+
       const response = await fetch(
         "/api/anthropicAPI/recommendation-unknown-first",
+
         {
           method: "POST",
           headers: {

@@ -38,7 +38,187 @@ async function callAnthropicAPI(messages, system = "") {
   }
 }
 
+// TEST: Generic call function with inclusion of Anthropic web to get more relevant results
+async function callAnthropicAPIWithWebSearch(messages, system = "") {
+  try {
+    const response = await anthropic.messages.create({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 10000,
+      temperature: 0.4,
+      system: system,
+      messages: messages,
+      tools: [
+        {
+          type: "web_search_20250305",
+          name: "web_search",
+          max_uses: 5,
+          // allowed_domains: ["tripadvisor.com", "yelp.com", "opentable.com", "nps.gov", "timeout.com"] // Optional: restrict to trusted travel sites
+        },
+      ],
+    });
+
+    return response.content[0].text;
+  } catch (error) {
+    console.error("error calling the anthropic API:", error);
+    throw error;
+  }
+}
+
 // routes
+
+// TEST ROUTE (SHORTENED PROMPT TO SEE IF IT WORKS WITH WEB SEARCH)
+// "Unknown" path (e.g. user needs a destination and itinerary / suggestions) call to get recommendations
+router.post("/recommendation-unknown-first-test", async (req, res) => {
+  try {
+    // get passed info from body, put it into message and system prompt arrays, call on caller function, return results
+    const {
+      question1,
+      response1,
+      question2,
+      response2,
+      question3,
+      response3,
+      question4,
+      response4,
+      question5,
+      response5,
+      question6,
+      response6,
+      question7,
+      response7,
+      question8,
+      response8,
+      question9,
+      response9,
+      question10,
+      response10,
+      firstName,
+    } = req.body;
+
+    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+    const responseString = JSON.stringify({
+      question1: question1,
+      response1: response1,
+      question2: question2,
+      response2: response2,
+      question3: question3,
+      response3: response3,
+      question4: question4,
+      response4: response4,
+      question5: question5,
+      response5: response5,
+      question6: question6,
+      response6: response6,
+      question7: question7,
+      response7: response7,
+      question8: question8,
+      response8: response8,
+      question9: question9,
+      response9: response9,
+      question10: question10,
+      response10: response10,
+      firstName: firstName,
+    });
+
+    const messages = [
+      {
+        role: "user",
+        content: [
+          {
+            type: "text",
+            text: `Based on these user preferences, recommend a travel destination and create detailed recommendations using web search for verification.
+
+User data: ${responseString}
+
+Use web search to find current restaurants, hotels, and activities that match their specific preferences in your chosen destination.
+
+
+Return ONLY this JSON structure:
+
+{
+  "destination": {
+    "location": "string",
+    "overview": "string", 
+    "places_to_stay": [
+      {
+        "name": "string",
+        "type": "string",
+        "location": "string", 
+        "why_recommended": "string",
+        "price_range": "string"
+      }
+    ],
+    "things_to_do": [
+      {
+        "destination_name": "string",
+        "description": "string"
+      }
+    ],
+    "restaurants": [
+      {
+        "restaurant_name": "name of restaurant",
+        "restaurant_type": "type of cuisine",
+        "description": "overview of the restaurant and why it fits the user"
+      }
+    ],
+    "time_to_go": "Best months/seasons to visit based on user preferences",
+    "length_of_stay": "Length of stay based on user input",
+    "estimated_cost": "Cost range with brief explanation",
+    "helpful_tips": "Key insights for travel to this destination",
+    "itinerary": [
+      {
+        "day_num": 1,
+        "summary": "Brief summary of the day's destinations",
+        "morning": "Detailed recommendations for activities and dining",
+        "afternoon": "Detailed recommendations for activities and dining",
+        "evening": "Detailed recommendations for activities and dining"
+      }
+    ]
+  },
+  second_destination: {
+    // leave this as an empty object
+  }
+}
+
+IMPORTANT FORMATTING RULES:
+1. Include 3-4 places_to_stay entries
+2. Include 6-8 things_to_do entries
+3. Include 3-4 restaurant entries
+4. Create itinerary for the full length of stay specified by user
+5. All text must be single-line strings with no actual line breaks
+6. Use specific names for restaurants, attractions, and accommodations
+7. Ensure cost estimates align with user's stated budget
+8. Do not recommend destinations in the user's home city
+
+Your response must be parseable by JSON.parse() with no modifications.`,
+          },
+        ],
+      },
+    ];
+
+    const system =
+      "Imagine that you are a travel agent, but with all of the information from the internet at your disposal. You are helping users find a vacation destination that best fits their preferences based on information that they give you. You should respond with a sense of humor, and enthusiasm for the trip that they are planning. ";
+
+    // Call anthropic API function to hit the API and return a response
+    // const response = await callAnthropicAPI(messages, system);
+    const response = await callAnthropicAPIWithWebSearch(messages, system);
+
+    console.log(response);
+    const parsedResponse = JSON.parse(response);
+
+    // const cleanedResponse = response.replace(/\\'/g, "'");
+
+    //const finalResponse = JSON.parse(response);
+
+    res.json(parsedResponse);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
 
 // "Unknown" path (e.g. user needs a destination and itinerary / suggestions) call to get recommendations
 router.post("/recommendation-unknown-first", async (req, res) => {
@@ -104,6 +284,19 @@ router.post("/recommendation-unknown-first", async (req, res) => {
 Make sure that your recommendations follow the parameters of the user's responses. For example, if they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
 
 Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
+
+RESEARCH-DRIVEN APPROACH:
+1. First determine the best destination based on user preferences
+2. Then conduct web searches to find current, highly-rated options in that destination
+3. Use search results to populate your recommendations with real, verified places
+4. Always include the destination name in your search queries
+
+For example, once you determine the destination is "New Orleans":
+- Search: "New Orleans vegetarian restaurants casual craft cocktails 2025"
+- Search: "New Orleans boutique hotels French Quarter highly rated"
+- Search: "New Orleans jazz venues live music recommendations"
+
+Base your final JSON recommendations on what you discover through these searches.
 
 Here is the user object with the questions and responses:
 
@@ -225,6 +418,7 @@ Your response must be parseable by JSON.parse() with no modifications.`,
 
     // Call anthropic API function to hit the API and return a response
     const response = await callAnthropicAPI(messages, system);
+    // const response = await callAnthropicAPIWithWebSearch(messages, system);
 
     console.log(response);
     const parsedResponse = JSON.parse(response);
