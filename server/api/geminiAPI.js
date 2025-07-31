@@ -6,7 +6,9 @@ import "dotenv/config"; // Use this if you are using a .env file
 import { type } from "os";
 
 // Pass the key directly from the environment variables
-const ai = new GoogleGenAI(process.env.GEMINI_API_KEY);
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+});
 
 const groundingTool = {
   googleSearch: {},
