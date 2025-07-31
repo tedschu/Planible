@@ -115,6 +115,7 @@ function ResultsDestinationKnown() {
               plan_type: "DESTINATION_KNOWN",
               photos_first_destination: [],
               photos_second_destination: [],
+              was_modified_first_destination: false, // added
             });
             setHasResponse(true);
 
@@ -304,7 +305,11 @@ function ResultsDestinationKnown() {
     <>
       <div className="resultPageContainer">
         <div className="backgroundImage"></div>
-        {hasResponse && <Header variant="header-relative" />}
+        {hasResponse ? (
+          <Header variant="header-relative" />
+        ) : (
+          <Header variant="header-fixed" />
+        )}
         {/* <img className="moon scrollout" src={moon} alt="" /> */}
 
         {/* Loading state component, including progress bar and image carousel */}

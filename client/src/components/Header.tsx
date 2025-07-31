@@ -5,6 +5,8 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { IconButton } from "@mui/material";
 import { useAuth } from "../contexts/AuthContext";
+import logo_light from "../assets/logo_white_font_small.png";
+// import logo_dark from "../assets/logo_dark_font_small.png";
 
 interface HeaderProps {
   variant: string;
@@ -30,9 +32,10 @@ function Header({ variant }: HeaderProps) {
     <>
       <div className={`header ${variant}`}>
         <div></div>
-        <h1 onClick={() => navigate("/")} style={{ color: "white" }}>
+        {/* <h1 onClick={() => navigate("/")} style={{ color: "white" }}>
           dandylion.ai
-        </h1>
+        </h1> */}
+        <img src={logo_light} alt="" />
         <div className="navMenu">
           {isLoggedIn && (
             <>
@@ -58,6 +61,7 @@ function Header({ variant }: HeaderProps) {
                     "aria-labelledby": "basic-button",
                   },
                 }}
+                disableScrollLock={true}
               >
                 <MenuItem
                   style={{

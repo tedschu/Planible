@@ -314,9 +314,12 @@ function ResultsDestinationUnknown() {
     <>
       <div className="resultPageContainer">
         <div className="backgroundImage"></div>
-        {hasResponse && <Header variant="header-relative" />}
+        {hasResponse ? (
+          <Header variant="header-relative" />
+        ) : (
+          <Header variant="header-fixed" />
+        )}{" "}
         {/* <img className="moon scrollout" src={moon} alt="" /> */}
-
         {/* <img src={dandelion_corner_2} className="dandelion_corner" alt="" />
         <DandelionSeedsCSS /> */}
         {/* Loading state component, including progress bar and image carousel */}
@@ -326,7 +329,6 @@ function ResultsDestinationUnknown() {
             setShowAPIErrorMessage={setShowAPIErrorMessage}
           />
         )}
-
         {/* Partial (unpaid) results content */}
         {hasResponse && plan && !showFullResults && (
           <>
@@ -337,7 +339,6 @@ function ResultsDestinationUnknown() {
             />
           </>
         )}
-
         {/* Full (paid) results content */}
         {hasResponse && plan && showFullResults && (
           <>

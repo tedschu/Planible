@@ -5,6 +5,8 @@ import backgroundVillage from "../assets/images/background-village.png";
 import FanOutImages from "../components/FanOutImages";
 import ScrollRevealSteps from "../components/ScrollRevealSteps";
 import Footer from "../components/Footer";
+import logo_light from "../assets/logo_white_font_small.png";
+// import logo_dark from "../assets/logo_dark_font_small.png";
 
 function Home() {
   // const storedToken = localStorage.getItem("token");
@@ -64,9 +66,10 @@ function Home() {
           <img src={backgroundVillage} alt="hero" className="heroImage" />
           <div className="homeHeroHeaderContainer">
             <div></div>
-            <h1 style={{ fontWeight: "bold", fontSize: "25px" }}>
+            {/* <h1 style={{ fontWeight: "bold", fontSize: "25px" }}>
               dandylion.ai
-            </h1>
+            </h1> */}
+            <img src={logo_light} alt="" />
             {isLoggedIn ? (
               <button
                 className="homeHeaderButton"
@@ -120,7 +123,7 @@ function Home() {
                 itinerary in minutes.
               </h1>
               <p>
-                Most travelers spend 20+ hours planning a single trip. Kinda
+                Most travelers spend 20+ hours planning a single trip. Kind of
                 takes the fun out of it, right? Whether you're stuck choosing a
                 destination or know where you're going but need help with the
                 details, we create a curated plan built around your travel
