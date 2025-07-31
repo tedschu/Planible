@@ -69,10 +69,10 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
         setIsLoggedIn(true);
         setUserInfo((prev) => ({
           ...prev,
-          firstName: data.firstName,
           id: data.id,
         }));
         setIsModalOpen(false);
+
         if (planType === "DESTINATION_UNKNOWN") {
           navigate("/your-destination-plan");
         } else if (planType === "DESTINATION_KNOWN") {
@@ -135,6 +135,8 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
       setErrorMessage("Oops. " + error);
     }
   }
+
+  console.log(userInfo);
 
   return (
     <>

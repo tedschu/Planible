@@ -52,6 +52,8 @@ function ResultsDestinationUnknown() {
 
     setIsGeminiLoading(true);
 
+    console.log("Here is firstName inside getTripResults:", userInfo.firstName);
+
     try {
       // Calls Gemini API, passing questions and user responses (and user's first name)
       // Returns primary and secondary recommendation objects

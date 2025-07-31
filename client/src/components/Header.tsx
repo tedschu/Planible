@@ -35,7 +35,11 @@ function Header({ variant }: HeaderProps) {
         {/* <h1 onClick={() => navigate("/")} style={{ color: "white" }}>
           dandylion.ai
         </h1> */}
-        <img src={logo_light} alt="" />
+        <img
+          src={logo_light}
+          alt="dandylion logo"
+          onClick={() => navigate("/")}
+        />
         <div className="navMenu">
           {isLoggedIn && (
             <>

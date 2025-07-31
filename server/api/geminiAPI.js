@@ -17,7 +17,7 @@ const groundingTool = {
 async function callGeminiAPI(contents, systemInstruction) {
   try {
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-pro", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
+      model: "gemini-2.5-flash", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
       contents: contents, // this is the prompt
       config: {
         systemInstruction: systemInstruction, // this is the system prompt
@@ -134,6 +134,8 @@ router.post("/recommendation-unknown-first-gemini", async (req, res) => {
       response10: response10,
       firstName: firstName,
     });
+
+    console.log("HEre is firstName inside the Gemini route:", firstName);
 
     const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning recommendations on a vacation destination that you think would be the best fit for them based on their responses in the format specified below ("destination"). Only return the JSON object requested below, nothing else. Do not ask for confirmation - provide the complete JSON response immediately.
 
