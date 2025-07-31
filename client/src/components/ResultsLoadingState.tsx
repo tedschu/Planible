@@ -58,7 +58,7 @@ function ResultsLoadingState({
 
     const timer = setInterval(() => {
       setProgress((oldProgress) => {
-        const increment = 100 / 500; // 50 seconds
+        const increment = 100 / 900; // 90 seconds
         const newProgress = oldProgress + increment;
 
         if (newProgress >= 100) {
