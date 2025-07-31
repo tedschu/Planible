@@ -10,7 +10,7 @@ import { useAppContext } from "../contexts/AppContext";
 
 function ResultsDestinationKnown() {
   const { userInfo } = useAuth();
-  const { userResponses, questionPromptsUnknown } = useQuestionsResponses();
+  const { userResponses, questionPromptsKnown } = useQuestionsResponses();
   const { plan, setPlan, showAPIErrorMessage, setShowAPIErrorMessage } =
     useAppContext();
 
@@ -18,7 +18,7 @@ function ResultsDestinationKnown() {
   const [hasResponse, setHasResponse] = useState(false);
 
   const [showFullResults, setShowFullResults] = useState(false);
-  const [isAnthropicLoading, setIsAnthropicLoading] = useState(false);
+  const [isGeminiLoading, setIsGeminiLoading] = useState(false);
 
   // Stores planID from the DB route response, to pass to Results_Full component (enables sharing functionality)
   const [planId, setPlanId] = useState<number>();
@@ -48,54 +48,58 @@ function ResultsDestinationKnown() {
   // Gets trip recommendation for first destination, and then call to server to complete
   // image and second_destination calls (to save load time + ensure calls complete even if user navs away)
   const getTripResults = async () => {
-    if (isAnthropicLoading) return;
+    if (isGeminiLoading) return;
 
-    setIsAnthropicLoading(true);
+    setIsGeminiLoading(true);
 
     try {
-      // Calls Anthropic API, passing questions and user responses (and user's first name)
+      // Calls Gemini API, passing questions and user responses (and user's first name)
       // Returns primary and secondary recommendation objects
-      // const response = await fetch("/api/anthropicAPI/recommendation", {
-      const response = await fetch("/api/anthropicAPI/recommendation-known", {
-        method: "POST",
-        headers: {
-          "Content-type": "application/json",
-        },
-        body: JSON.stringify({
-          question1: questionPromptsUnknown?.question1,
-          response1: userResponses.response1,
-          question2: questionPromptsUnknown?.question2,
-          response2: userResponses.response2,
-          question3: questionPromptsUnknown?.question3,
-          response3: userResponses.response3,
-          question4: questionPromptsUnknown?.question4,
-          response4: userResponses.response4,
-          question5: questionPromptsUnknown?.question5,
-          response5: userResponses.response5,
-          question6: questionPromptsUnknown?.question6,
-          response6: userResponses.response6,
-          question7: questionPromptsUnknown?.question7,
-          response7: userResponses.response7,
-          question8: questionPromptsUnknown?.question8,
-          response8: userResponses.response8,
-          firstName: userInfo?.firstName,
-        }),
-      });
+      // The original anthropic call:
+      // const response = await fetch("/api/anthropicAPI/recommendation-known", {
+      const response = await fetch(
+        "/api/geminiAPI/recommendation-known-gemini",
+        {
+          method: "POST",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            question1: questionPromptsKnown?.question1,
+            response1: userResponses.response1,
+            question2: questionPromptsKnown?.question2,
+            response2: userResponses.response2,
+            question3: questionPromptsKnown?.question3,
+            response3: userResponses.response3,
+            question4: questionPromptsKnown?.question4,
+            response4: userResponses.response4,
+            question5: questionPromptsKnown?.question5,
+            response5: userResponses.response5,
+            question6: questionPromptsKnown?.question6,
+            response6: userResponses.response6,
+            question7: questionPromptsKnown?.question7,
+            response7: userResponses.response7,
+            question8: questionPromptsKnown?.question8,
+            response8: userResponses.response8,
+            firstName: userInfo?.firstName,
+          }),
+        }
+      );
 
-      console.log("Here's the Anthropic response: ", response);
+      console.log("Here's the Gemini response: ", response);
 
       if (!response.ok) {
         const textResponse = await response.text();
         console.error("server response:", textResponse);
 
-        // Retries the Anthropic API every 3 seconds (for 3 tries) if there's a
+        // Retries the Gemini API every 3 seconds (for 3 tries) if there's a
         // 529 error, meaning the API is currently overloaded
         if (response.status == 529 || response.status == 500) {
-          console.log("Error: Anthropic API is overloaded");
-          setTimeout(retryAnthropicAPIOnError, 4000);
+          console.log("Error: Gemini API is overloaded");
+          setTimeout(retryGeminiAPIOnError, 4000);
           return;
         } else {
-          setIsAnthropicLoading(false);
+          setIsGeminiLoading(false);
           throw new Error("failed to get the recommendation");
         }
       }
@@ -152,10 +156,10 @@ function ResultsDestinationKnown() {
           console.error("error processing API response:", error);
           throw new Error("Failing to process recommenadtion data");
         } finally {
-          setIsAnthropicLoading(false);
+          setIsGeminiLoading(false);
         }
       } else {
-        setIsAnthropicLoading(false);
+        setIsGeminiLoading(false);
         throw new Error("Empty response from API");
       }
     } catch (error) {
@@ -163,7 +167,7 @@ function ResultsDestinationKnown() {
     }
   };
 
-  // Calls OpenAI API, passing location and overview info from Anthropic response, userId, planId
+  // Calls OpenAI API, passing location and overview info from Gemini response, userId, planId
   // Returns a postcard-style image for the location
   const getFirstImage = async (
     planId: number,
@@ -231,18 +235,18 @@ function ResultsDestinationKnown() {
     }
   };
 
-  // Calls Anthropic API up to 3 times via getTripResults() if there is a 529 error
-  // from Anthropic response.
-  const retryAnthropicAPIOnError = () => {
+  // Calls Gemini API up to 3 times via getTripResults() if there is a 529 error
+  // from Gemini response.
+  const retryGeminiAPIOnError = () => {
     let maxRetries = 3;
 
-    console.log("Anthropic API error...retrying...");
+    console.log("Gemini API error...retrying...");
 
     if (apiRetriesRef.current < maxRetries) {
       getTripResults();
       apiRetriesRef.current += 1;
     } else {
-      setIsAnthropicLoading(false);
+      setIsGeminiLoading(false);
       setShowAPIErrorMessage(true);
     }
   };
@@ -259,21 +263,21 @@ function ResultsDestinationKnown() {
           plan_data: textData,
           plan_type: "DESTINATION_KNOWN",
           form_data: {
-            question1: questionPromptsUnknown?.question1,
+            question1: questionPromptsKnown?.question1,
             response1: userResponses.response1,
-            question2: questionPromptsUnknown?.question2,
+            question2: questionPromptsKnown?.question2,
             response2: userResponses.response2,
-            question3: questionPromptsUnknown?.question3,
+            question3: questionPromptsKnown?.question3,
             response3: userResponses.response3,
-            question4: questionPromptsUnknown?.question4,
+            question4: questionPromptsKnown?.question4,
             response4: userResponses.response4,
-            question5: questionPromptsUnknown?.question5,
+            question5: questionPromptsKnown?.question5,
             response5: userResponses.response5,
-            question6: questionPromptsUnknown?.question6,
+            question6: questionPromptsKnown?.question6,
             response6: userResponses.response6,
-            question7: questionPromptsUnknown?.question7,
+            question7: questionPromptsKnown?.question7,
             response7: userResponses.response7,
-            question8: questionPromptsUnknown?.question8,
+            question8: questionPromptsKnown?.question8,
             response8: userResponses.response8,
             firstName: userInfo?.firstName,
           },

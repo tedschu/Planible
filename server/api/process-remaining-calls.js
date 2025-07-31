@@ -1,14 +1,14 @@
 import express from "express";
 const router = express.Router();
 
-// Counter for Anthropic API call retries
+// Counter for Gemini API call retries
 let apiRetries = 0;
 
 const postPlan = async (textData, req, planId) => {
   try {
     console.log("here is planId:", planId);
     const response = await fetch(
-      `${process.env.BASE_URL}/api/users/plan-update-second-destination`,
+      `${process.env.BASE_URL}/api/users/plan-add-second-destination`,
       {
         method: "PATCH",
         headers: {
@@ -50,7 +50,9 @@ router.post("/", async (req, res) => {
   const getSecondTripResults = async () => {
     try {
       const secondDestinationResponse = await fetch(
-        `${process.env.BASE_URL}/api/anthropicAPI/recommendation-unknown-second`,
+        // `${process.env.BASE_URL}/api/anthropicAPI/recommendation-unknown-second`,
+        `${process.env.BASE_URL}/api/geminiAPI/recommendation-unknown-second-gemini`,
+
         {
           method: "POST",
           headers: {
@@ -85,7 +87,7 @@ router.post("/", async (req, res) => {
 
       if (!secondDestinationResponse.ok) {
         const textResponse = await secondDestinationResponse.text();
-        console.error("Anthropic API error response:", textResponse);
+        console.error("Gemini API error response:", textResponse);
         console.log("Here is textResponse: ", textResponse);
 
         // Handle retry for overloaded API
@@ -93,7 +95,7 @@ router.post("/", async (req, res) => {
           secondDestinationResponse.status === 529 ||
           secondDestinationResponse.status === 500
         ) {
-          console.log("Error: Anthropic API is overloaded");
+          console.log("Error: Gemini API is overloaded");
 
           // Implement retry logic properly
           if (apiRetries < 3) {
@@ -106,18 +108,18 @@ router.post("/", async (req, res) => {
           } else {
             apiRetries = 0; // Reset counter
             throw new Error(
-              `Anthropic API failed after 3 retries. Status: ${secondDestinationResponse.status}`
+              `Gemini API failed after 3 retries. Status: ${secondDestinationResponse.status}`
             );
           }
         }
 
         throw new Error(
-          `Anthropic API error: ${secondDestinationResponse.status} - ${textResponse}`
+          `Gemini API error: ${secondDestinationResponse.status} - ${textResponse}`
         );
       }
 
       const textData = await secondDestinationResponse.json();
-      console.log("Here is textData from Anthropic call: ", textData);
+      console.log("Here is textData from Gemini call: ", textData);
 
       // Reset retry counter on success
       apiRetries = 0;

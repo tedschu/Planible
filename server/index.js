@@ -16,6 +16,7 @@ const port = process.env.PORT || 8080;
 // Imports the router modules for the API and other route files (google, anthropic)  and stores in varaibles
 import anthropicRoutes from "./api/anthropicAPI.js";
 import gptRoutes from "./api/gptAPI.js";
+import geminiRoutes from "./api/geminiAPI.js";
 import authRoutes from "./auth/index.js";
 import userRoutes from "./api/users.js";
 import planRoutes from "./api/plans.js";
@@ -55,6 +56,7 @@ app.use((req, res, next) => {
 // ALl incoming requests (GET, PUT, etc.) to this route will be handled by this router
 app.use("/api/anthropicAPI", anthropicRoutes);
 app.use("/api/gptAPI", gptRoutes);
+app.use("/api/geminiAPI", geminiRoutes);
 app.use("/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/plans", planRoutes);

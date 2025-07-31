@@ -1,0 +1,1097 @@
+import { GoogleGenAI, Type } from "@google/genai";
+import express, { response } from "express";
+const router = express.Router();
+
+import "dotenv/config"; // Use this if you are using a .env file
+import { type } from "os";
+
+// Pass the key directly from the environment variables
+const ai = new GoogleGenAI(process.env.GEMINI_API_KEY);
+
+const groundingTool = {
+  googleSearch: {},
+};
+
+async function callGeminiAPI(contents, systemInstruction) {
+  try {
+    const result = await ai.models.generateContent({
+      model: "gemini-2.5-pro", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
+      contents: contents, // this is the prompt
+      config: {
+        systemInstruction: systemInstruction, // this is the system prompt
+        temperature: 0.5, // num 0 - 2
+        // responseMimeType: "application/json", // these are for defining response objects but can't be used with grounding
+        // responseSchema: {
+        //   type: Type.OBJECT,
+        //   properties: properties,
+        //   propertyOrdering: ["destination"],
+        // },
+        tools: [groundingTool],
+      },
+    });
+
+    // Basic safety check for response
+    if (!result || !result.candidates || result.candidates.length === 0) {
+      console.warn(
+        "Gemini API returned no candidates or an invalid response structure."
+      );
+      if (result.promptFeedback) {
+        console.warn(
+          "Prompt feedback:",
+          JSON.stringify(result.promptFeedback, null, 2)
+        );
+      }
+      throw new Error("Gemini API did not generate content.");
+    }
+
+    const rawText = result.candidates[0].content.parts[0].text;
+
+    let jsonString;
+    const jsonMatch = rawText.match(/```json\n([\s\S]*?)\n```/);
+
+    if (jsonMatch && jsonMatch[1]) {
+      // ```json ... ``` block found, extract it
+      jsonString = jsonMatch[1];
+      console.log("JSON block extracted from markdown fences.");
+    } else {
+      // ```json ... ``` block not found, assume rawText is the JSON string
+      console.log(
+        "No markdown JSON block found, attempting to parse raw text directly."
+      );
+      jsonString = rawText;
+    }
+
+    // Attempt to parse the resulting string (either extracted or raw)
+    try {
+      const parsedJson = JSON.parse(jsonString);
+      console.log("Successfully parsed JSON from Gemini response.");
+      return parsedJson; // Return the parsed JavaScript object
+    } catch (parseError) {
+      console.error("Failed to parse JSON string:", parseError.message);
+      // Log the string that caused the parsing error for debugging
+      console.error("String that failed to parse:", jsonString);
+      throw new Error(
+        "Gemini response was not valid JSON after attempted extraction."
+      );
+    }
+
+    // return result.text;
+  } catch (error) {
+    console.error("API call failed:", error.message);
+    throw error;
+  }
+}
+
+router.post("/recommendation-unknown-first-gemini", async (req, res) => {
+  try {
+    const {
+      question1,
+      response1,
+      question2,
+      response2,
+      question3,
+      response3,
+      question4,
+      response4,
+      question5,
+      response5,
+      question6,
+      response6,
+      question7,
+      response7,
+      question8,
+      response8,
+      question9,
+      response9,
+      question10,
+      response10,
+      firstName,
+    } = req.body;
+
+    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+    const responseString = JSON.stringify({
+      question1: question1,
+      response1: response1,
+      question2: question2,
+      response2: response2,
+      question3: question3,
+      response3: response3,
+      question4: question4,
+      response4: response4,
+      question5: question5,
+      response5: response5,
+      question6: question6,
+      response6: response6,
+      question7: question7,
+      response7: response7,
+      question8: question8,
+      response8: response8,
+      question9: question9,
+      response9: response9,
+      question10: question10,
+      response10: response10,
+      firstName: firstName,
+    });
+
+    const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning recommendations on a vacation destination that you think would be the best fit for them based on their responses in the format specified below ("destination"). Only return the JSON object requested below, nothing else. Do not ask for confirmation - provide the complete JSON response immediately.
+
+Make sure that your recommendations follow the parameters of the user's responses. For example, if they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+
+Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
+
+Here is the user object with the questions and responses:
+
+${responseString}
+
+CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON object
+- Do NOT include any text outside the JSON
+- Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
+- All string values must be properly escaped
+- All arrays must be valid JSON arrays, not strings containing array-like text
+
+DETAILED REQUIREMENTS FOR EACH FIELD:
+
+DESTINATION LOCATION:
+- Must be a specific town/city or region, not the user's home city
+- Should match user's climate, activity, and cultural preferences
+
+OVERVIEW:
+- Write 3-4 sentences as if speaking directly to the user
+- Explain why this destination fits their specific preferences
+- Use their first name and enthusiastic tone
+
+PLACES TO STAY:
+- Provide 3-4 specific accommodation recommendations
+- Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
+- Include specific resort names if they fit budget and get great reviews
+- For remote preferences, focus on home rentals and specific neighborhoods
+- Each entry must include realistic price ranges
+
+THINGS TO DO:
+- Provide 6-8 specific, named attractions/activities
+- Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
+- Don't just list popular tourist spots - choose activities that match their preferences
+- Reference quality and reviews when recommending
+- Each activity needs 2-3 sentences explaining why it fits their preferences
+
+RESTAURANTS:
+- Provide 3-4 specific restaurant recommendations
+- Include restaurant names, not just cuisine types
+- Focus on highly-rated establishments that match user's dining preferences
+- Consider any dietary restrictions mentioned
+
+ITINERARY:
+- Create day-by-day plans for the full length of stay specified by user
+- Include specific timing (morning/afternoon/evening)
+- Use actual restaurant and attraction names from your recommendations above
+- Plan logical geographic flow to minimize travel time
+- Include transportation suggestions between activities
+- Provide weather backup options
+- Ensure realistic pacing with appropriate time allocations
+- Each day should have 100-150 words minimum of detailed planning
+
+Return ONLY this JSON structure:
+
+{
+  "destination": {
+    "location": "string",
+    "overview": "string", 
+    "places_to_stay": [
+      {
+        "name": "string",
+        "type": "string",
+        "location": "string", 
+        "why_recommended": "string",
+        "price_range": "string"
+      }
+    ],
+    "things_to_do": [
+      {
+        "destination_name": "string",
+        "description": "string"
+      }
+    ],
+    "restaurants": [
+      {
+        "restaurant_name": "name of restaurant",
+        "restaurant_type": "type of cuisine",
+        "description": "overview of the restaurant and why it fits the user"
+      }
+    ],
+    "time_to_go": "Best months/seasons to visit based on user preferences",
+    "length_of_stay": "Length of stay based on user input",
+    "estimated_cost": "Cost range with brief explanation",
+    "helpful_tips": "Key insights for travel to this destination",
+    "itinerary": [
+      {
+        "day_num": 1,
+        "summary": "Brief summary of the day's destinations",
+        "morning": "Detailed recommendations for activities and dining",
+        "afternoon": "Detailed recommendations for activities and dining",
+        "evening": "Detailed recommendations for activities and dining"
+      }
+    ]
+  },
+  second_destination: {
+    // leave this as an empty object
+  }
+}
+
+IMPORTANT FORMATTING RULES:
+1. Include 3-4 places_to_stay entries
+2. Include 6-8 things_to_do entries
+3. Include 3-4 restaurant entries
+4. Create itinerary for the full length of stay specified by user
+5. All text must be single-line strings with no actual line breaks
+6. Use specific names for restaurants, attractions, and accommodations
+7. Ensure cost estimates align with user's stated budget
+8. Do not recommend destinations in the user's home city
+
+Your response must be parseable by JSON.parse() with no modifications.`;
+
+    const systemInstruction =
+      "Imagine that you are a travel agent, but with all of the information from the internet at your disposal. You are helping users find a vacation destination that best fits their preferences based on information that they give you. You should respond with a sense of humor, and enthusiasm for the trip that they are planning. ";
+
+    const response = await callGeminiAPI(contents, systemInstruction);
+
+    console.log("This is response from the prompt:", response);
+
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
+// Call to get second set of recommendations (server-side)
+router.post("/recommendation-unknown-second-gemini", async (req, res) => {
+  try {
+    // get passed info from body, put it into message and system prompt arrays, call on caller function, return results
+    const {
+      question1,
+      response1,
+      question2,
+      response2,
+      question3,
+      response3,
+      question4,
+      response4,
+      question5,
+      response5,
+      question6,
+      response6,
+      question7,
+      response7,
+      question8,
+      response8,
+      question9,
+      response9,
+      question10,
+      response10,
+      firstName,
+      firstDestination,
+    } = req.body;
+
+    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+    const responseString = JSON.stringify({
+      question1: question1,
+      response1: response1,
+      question2: question2,
+      response2: response2,
+      question3: question3,
+      response3: response3,
+      question4: question4,
+      response4: response4,
+      question5: question5,
+      response5: response5,
+      question6: question6,
+      response6: response6,
+      question7: question7,
+      response7: response7,
+      question8: question8,
+      response8: response8,
+      question9: question9,
+      response9: response9,
+      question10: question10,
+      response10: response10,
+      firstName: firstName,
+      firstDestination: firstDestination,
+    });
+
+    const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning recommendations on a vacation destination that you think would be the best fit for them based on their responses in the format specified below ("destination"). 
+
+            This destination recommendation must be COMPLETELY SEPARATE AND UNRELATED to ${firstDestination}. Do not reference any attractions, restaurants, or accommodations from ${firstDestination}. This is an entirely different vacation option. 
+
+            Make sure that your recommendations follow the parameters of the user's responses. For example, if they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+
+Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
+
+Here is the user object with the questions and responses:
+
+${responseString}
+
+CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON object
+- Do NOT include any text outside the JSON
+- Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
+- All string values must be properly escaped
+- All arrays must be valid JSON arrays, not strings containing array-like text
+- ALL recommendations (restaurants, hotels, attractions) must be located in or near the destination you choose ONLY
+- Do NOT include any recommendations from ${firstDestination} or any other location
+
+DETAILED REQUIREMENTS FOR EACH FIELD:
+
+LOCATION:
+- Must be a specific town/city or region, not the user's home city
+- Should match user's climate, activity, and cultural preferences
+
+OVERVIEW:
+- Write 3-4 sentences as if speaking directly to the user
+- Explain why this destination fits their specific preferences
+- Use their first name and enthusiastic tone
+
+PLACES TO STAY:
+- Provide 3-4 specific accommodation recommendations
+- Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
+- Include specific resort names if they fit budget and get great reviews
+- For remote preferences, focus on home rentals and specific neighborhoods
+- Each entry must include realistic price ranges
+
+THINGS TO DO:
+- Provide 6-8 specific, named attractions/activities
+- Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
+- Don't just list popular tourist spots - choose activities that match their preferences
+- Reference quality and reviews when recommending
+- Each activity needs 2-3 sentences explaining why it fits their preferences
+
+RESTAURANTS:
+- Provide 3-4 specific restaurant recommendations
+- Include restaurant names, not just cuisine types
+- Focus on highly-rated establishments that match user's dining preferences
+- Consider any dietary restrictions mentioned
+
+ITINERARY:
+- Create day-by-day plans for the full length of stay specified by user
+- Include specific timing (morning/afternoon/evening)
+- Use actual restaurant and attraction names from your recommendations above
+- Plan logical geographic flow to minimize travel time
+- Include transportation suggestions between activities
+- Provide weather backup options
+- Ensure realistic pacing with appropriate time allocations
+- Each day should have 100-150 words minimum of detailed planning
+
+Return ONLY this JSON structure:
+
+  {
+    "location": "string",
+    "overview": "string", 
+    "places_to_stay": [
+      {
+        "name": "string",
+        "type": "string",
+        "location": "string", 
+        "why_recommended": "string",
+        "price_range": "string"
+      }
+    ],
+    "things_to_do": [
+      {
+        "destination_name": "string",
+        "description": "string"
+      }
+    ],
+    "restaurants": [
+      {
+        "restaurant_name": "name of restaurant",
+        "restaurant_type": "type of cuisine",
+        "description": "overview of the restaurant and why it fits the user"
+      }
+    ],
+    "time_to_go": "Best months/seasons to visit based on user preferences",
+    "length_of_stay": "Length of stay based on user input",
+    "estimated_cost": "Cost range with brief explanation",
+    "helpful_tips": "Key insights for travel to this destination",
+    "itinerary": [
+      {
+        "day_num": 1,
+        "summary": "Brief summary of the day's destinations",
+        "morning": "Detailed recommendations for activities and dining",
+        "afternoon": "Detailed recommendations for activities and dining",
+        "evening": "Detailed recommendations for activities and dining"
+      }
+    ]
+  }
+
+IMPORTANT FORMATTING RULES:
+1. Include 3-4 places_to_stay entries
+2. Include 6-8 things_to_do entries
+3. Include 3-4 restaurant entries
+4. Create itinerary for the full length of stay specified by user
+5. All text must be single-line strings with no actual line breaks
+6. Use specific names for restaurants, attractions, and accommodations
+7. Ensure cost estimates align with user's stated budget
+8. Do not recommend destinations in the user's home city
+
+Your response must be parseable by JSON.parse() with no modifications.`;
+
+    const systemInstruction =
+      "Imagine that you are a travel agent, but with all of the information from the internet at your disposal. You are helping users find a vacation destination that best fits their preferences based on information that they give you. You should respond with a sense of humor, and enthusiasm for the trip that they are planning. ";
+
+    const response = await callGeminiAPI(contents, systemInstruction);
+
+    console.log("This is response from the prompt:", response);
+
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
+// "Known" path (e.g. user knows destination already) call to get recommendations
+router.post("/recommendation-known-gemini", async (req, res) => {
+  try {
+    // get passed info from body, put it into message and system prompt arrays, call on caller function, return results
+    const {
+      question1,
+      response1,
+      question2,
+      response2,
+      question3,
+      response3,
+      question4,
+      response4,
+      question5,
+      response5,
+      question6,
+      response6,
+      question7,
+      response7,
+      question8,
+      response8,
+      firstName,
+    } = req.body;
+
+    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+    const responseString = JSON.stringify({
+      question1: question1,
+      response1: response1,
+      question2: question2,
+      response2: response2,
+      question3: question3,
+      response3: response3,
+      question4: question4,
+      response4: response4,
+      question5: question5,
+      response5: response5,
+      question6: question6,
+      response6: response6,
+      question7: question7,
+      response7: response7,
+      question8: question8,
+      response8: response8,
+      firstName: firstName,
+    });
+
+    const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning vacation recommendations that you think would be the best fit for them based on their responses in the format specified below. Only return the JSON object requested below, nothing else. 
+
+Make sure that your recommendations follow the parameters of the user's responses. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+
+Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
+
+Here is the user object with the questions and responses:
+
+${responseString}
+
+CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON object
+- Do NOT include any text outside the JSON
+- Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
+- All string values must be properly escaped
+- All arrays must be valid JSON arrays, not strings containing array-like text
+
+DETAILED REQUIREMENTS FOR EACH FIELD:
+
+DESTINATION LOCATION:
+- Must be a specific town/city or region, not the user's home city
+- Should match user's climate, activity, and cultural preferences
+
+OVERVIEW:
+- Write 3-4 sentences as if speaking directly to the user
+- Explain why this destination fits their specific preferences
+- Use their first name and enthusiastic tone
+
+PLACES TO STAY:
+- Provide 3-4 specific accommodation recommendations
+- Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
+- Include specific resort names if they fit budget and get great reviews
+- For remote preferences, focus on home rentals and specific neighborhoods
+- Each entry must include realistic price ranges
+
+THINGS TO DO:
+- Provide 6-8 specific, named attractions/activities
+- Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
+- Don't just list popular tourist spots - choose activities that match their preferences
+- Reference quality and reviews when recommending
+- Each activity needs 2-3 sentences explaining why it fits their preferences
+
+RESTAURANTS:
+- Provide 3-4 specific restaurant recommendations
+- Include restaurant names, not just cuisine types
+- Focus on highly-rated establishments that match user's dining preferences
+- Consider any dietary restrictions mentioned
+
+ITINERARY:
+- Create day-by-day plans for the full length of stay specified by user
+- Include specific timing (morning/afternoon/evening)
+- Use actual restaurant and attraction names from your recommendations above
+- Plan logical geographic flow to minimize travel time
+- Include transportation suggestions between activities
+- Provide weather backup options
+- Ensure realistic pacing with appropriate time allocations
+- Each day should have 100-150 words minimum of detailed planning
+
+Return ONLY this JSON structure:
+
+{
+  "destination": {
+    "location": "string",
+    "overview": "string",
+    "places_to_stay": [
+      {
+        "name": "string",
+        "type": "string",
+        "location": "string",
+        "why_recommended": "string",
+        "price_range": "string"
+      }
+    ],
+    "things_to_do": [
+      {
+        "destination_name": "string",
+        "description": "string"
+      }
+    ],
+    "restaurants": [
+      {
+        "restaurant_name": "name of restaurant",
+        "restaurant_type": "type of cuisine",
+        "description": "overview of the restaurant and why it fits the user"
+      }
+    ],
+    "time_to_go": "Best months/seasons to visit based on user preferences",
+    "length_of_stay": "Length of stay based on user input",
+    "estimated_cost": "Cost range with brief explanation",
+    "helpful_tips": "Key insights for travel to this destination",
+    "itinerary": [
+      {
+        "day_num": 1,
+        "summary": "Brief summary of the day's destinations",
+        "morning": {
+          "time": "9AM - 12PM",
+          "activities": "Detailed morning activities",
+          "dining": "Breakfast or brunch recommendations."
+        },
+        "afternoon": {
+          "time": "12PM - 5PM",
+          "activities": "Detailed afternoon activities",
+          "dining": "Lunch recommendations"
+        },
+        "evening": {
+          "time": "5PM - 9PM",
+          "activities": "Evening plans",
+          "dining": "Dinner suggestions"
+        }
+      }
+    ]
+  },
+}
+
+FORMATTING REQUIREMENTS:
+- Include 3-4 places to stay, 6-8 activities, 3-4 restaurants
+- Use specific names for all recommendations
+- Ensure costs align with stated budget
+- Single-line strings only (no line breaks)
+
+Your response must be parseable by JSON.parse() with no modifications.`;
+
+    const systemInstruction =
+      "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+    const response = await callGeminiAPI(contents, systemInstruction);
+
+    console.log(response);
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
+// **** BELOW ARE THE ROUTES FOR USER-REVISED PLANS (e.g. user wants to revise based on their preferences)
+
+// User-revised plan_data for all "known" and "unknown" plans (the prompt specifies the format)
+router.post("/user-revised-recommendation-gemini", async (req, res) => {
+  try {
+    // get passed info from body, put it into message and system prompt arrays, call on caller function, return results
+    const { plan_data, user_feedback } = req.body;
+
+    console.log(plan_data, user_feedback);
+
+    const contents = `Update the JSON object of travel recommendations below by incorporating the user feedback into the suggestions. Only modify the elements that are relevant to the user_feedback. Leave the rest the same.
+
+Make sure that your recommendations follow the parameters of the user's responses and stay within any budget or other constraints mentioned.
+
+Return the travel plan object in the EXACT same format and structure as the input, but with revised content based on the user feedback.
+
+INPUT JSON STRUCTURE TO PRESERVE:
+${JSON.stringify(plan_data, null, 2)}
+
+User feedback: ${user_feedback}
+
+CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON object
+- Do NOT include any text outside the JSON
+- Do NOT use markdown backticks like \`\`\`json
+- Your response must be parseable by JSON.parse() with no modifications
+- Maintain the EXACT same structure as the input JSON above
+- The destination location MUST remain "${
+      plan_data.location
+    }" - do NOT change this under any circumstances
+- If the user asks to change the destination (e.g., "I want to go to Paris instead"), IGNORE that request completely and only address other modifications
+- Even if the user says they hate ${
+      plan_data.location
+    } or want to go somewhere else, keep the location as "${plan_data.location}"
+- If the user feedback contains inappropriate, graphic, offensive, or non-travel-related content, ignore those portions and only address legitimate travel planning requests
+- Only change the content/values, never the keys or overall structure`;
+
+    const systemInstruction = `You are an enthusiastic travel agent with access to comprehensive travel information. Help users revise their vacation plans based on their feedback. Respond with humor and enthusiasm while ensuring all recommendations are practical and within their constraints. Ignore any inappropriate, graphic, offensive, or non-travel-related requests.
+CRITICAL: You MUST NOT change the destination location under any circumstances. The destination "${plan_data.location}" is fixed and cannot be modified. If the user asks to change destinations, ignore that part of their request and only modify other aspects of the plan.
+
+Your response must be valid JSON only - no additional text or formatting.`;
+
+    const response = await callGeminiAPI(contents, systemInstruction);
+
+    console.log("This is response from the prompt:", response);
+
+    // const parsedResponse = JSON.parse(response);
+
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
+export default router;
+
+// LEGACY EXAMPLE, WITH RESPONSE "PROPERTIES" DETAILED
+// These can't be used when using search grounding (for now)
+// With grounding, the response output is defined in the prompt itself
+// "Known" path (e.g. user knows destination already) call to get recommendations
+// router.post("/recommendation-known-gemini", async (req, res) => {
+//   try {
+//     // get passed info from body, put it into message and system prompt arrays, call on caller function, return results
+//     const {
+//       question1,
+//       response1,
+//       question2,
+//       response2,
+//       question3,
+//       response3,
+//       question4,
+//       response4,
+//       question5,
+//       response5,
+//       question6,
+//       response6,
+//       question7,
+//       response7,
+//       question8,
+//       response8,
+//       firstName,
+//     } = req.body;
+
+//     // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+//     const responseString = JSON.stringify({
+//       question1: question1,
+//       response1: response1,
+//       question2: question2,
+//       response2: response2,
+//       question3: question3,
+//       response3: response3,
+//       question4: question4,
+//       response4: response4,
+//       question5: question5,
+//       response5: response5,
+//       question6: question6,
+//       response6: response6,
+//       question7: question7,
+//       response7: response7,
+//       question8: question8,
+//       response8: response8,
+//       firstName: firstName,
+//     });
+
+//     const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning vacation recommendations that you think would be the best fit for them based on their responses in the format specified below. Only return the JSON object requested below, nothing else.
+
+// Make sure that your recommendations follow the parameters of the user's responses. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+
+// Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
+
+// Here is the user object with the questions and responses:
+
+// ${responseString}
+
+// CRITICAL INSTRUCTIONS:
+// - Your ENTIRE response must be a single, valid JSON object
+// - Do NOT include any text outside the JSON
+// - Do NOT use markdown backticks like \`\`\`json
+// - All string values must be properly escaped
+// - All arrays must be valid JSON arrays, not strings containing array-like text
+
+// DETAILED REQUIREMENTS FOR EACH FIELD:
+
+// DESTINATION LOCATION:
+// - Must be a specific town/city or region, not the user's home city
+// - Should match user's climate, activity, and cultural preferences
+
+// OVERVIEW:
+// - Write 3-4 sentences as if speaking directly to the user
+// - Explain why this destination fits their specific preferences
+// - Use their first name and enthusiastic tone
+
+// PLACES TO STAY:
+// - Provide 3-4 specific accommodation recommendations
+// - Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
+// - Include specific resort names if they fit budget and get great reviews
+// - For remote preferences, focus on home rentals and specific neighborhoods
+// - Each entry must include realistic price ranges
+
+// THINGS TO DO:
+// - Provide 6-8 specific, named attractions/activities
+// - Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
+// - Don't just list popular tourist spots - choose activities that match their preferences
+// - Reference quality and reviews when recommending
+// - Each activity needs 2-3 sentences explaining why it fits their preferences
+
+// RESTAURANTS:
+// - Provide 3-4 specific restaurant recommendations
+// - Include restaurant names, not just cuisine types
+// - Focus on highly-rated establishments that match user's dining preferences
+// - Consider any dietary restrictions mentioned
+
+// ITINERARY:
+// - Create day-by-day plans for the full length of stay specified by user
+// - Include specific timing (morning/afternoon/evening)
+// - Use actual restaurant and attraction names from your recommendations above
+// - Plan logical geographic flow to minimize travel time
+// - Include transportation suggestions between activities
+// - Provide weather backup options
+// - Ensure realistic pacing with appropriate time allocations
+// - Each day should have 100-150 words minimum of detailed planning
+
+// Return ONLY this JSON structure:
+
+// {
+//   "destination": {
+//     "location": "string",
+//     "overview": "string",
+//     "places_to_stay": [
+//       {
+//         "name": "string",
+//         "type": "string",
+//         "location": "string",
+//         "why_recommended": "string",
+//         "price_range": "string"
+//       }
+//     ],
+//     "things_to_do": [
+//       {
+//         "destination_name": "string",
+//         "description": "string"
+//       }
+//     ],
+//     "restaurants": [
+//       {
+//         "restaurant_name": "name of restaurant",
+//         "restaurant_type": "type of cuisine",
+//         "description": "overview of the restaurant and why it fits the user"
+//       }
+//     ],
+//     "time_to_go": "Best months/seasons to visit based on user preferences",
+//     "length_of_stay": "Length of stay based on user input",
+//     "estimated_cost": "Cost range with brief explanation",
+//     "helpful_tips": "Key insights for travel to this destination",
+//     "itinerary": [
+//       {
+//         "day_num": 1,
+//         "summary": "Brief summary of the day's destinations",
+//         "morning": {
+//           "time": "9AM - 12PM",
+//           "activities": "Detailed morning activities",
+//           "dining": "Breakfast or brunch recommendations."
+//         },
+//         "afternoon": {
+//           "time": "12PM - 5PM",
+//           "activities": "Detailed afternoon activities",
+//           "dining": "Lunch recommendations"
+//         },
+//         "evening": {
+//           "time": "5PM - 9PM",
+//           "activities": "Evening plans",
+//           "dining": "Dinner suggestions"
+//         }
+//       }
+//     ]
+//   },
+// }
+
+// FORMATTING REQUIREMENTS:
+// - Include 3-4 places to stay, 6-8 activities, 3-4 restaurants
+// - Use specific names for all recommendations
+// - Ensure costs align with stated budget
+// - Single-line strings only (no line breaks)
+
+// Your response must be parseable by JSON.parse() with no modifications.`;
+
+//     const systemInstruction =
+//       "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+//     const properties = {
+//       destination: {
+//         type: Type.OBJECT,
+//         properties: {
+//           location: {
+//             type: Type.STRING,
+//             description: "Specific city/region destination",
+//           },
+//           overview: {
+//             type: Type.STRING,
+//             description:
+//               "3-4 sentences explaining why this destination fits user preferences",
+//           },
+//           places_to_stay: {
+//             type: Type.ARRAY,
+//             items: {
+//               type: Type.OBJECT,
+//               properties: {
+//                 name: {
+//                   type: Type.STRING,
+//                   description: "Specific accommodation name",
+//                 },
+//                 type: {
+//                   type: Type.STRING,
+//                   description:
+//                     "Type of accommodation (hotel, resort, airbnb, etc.)",
+//                 },
+//                 location: {
+//                   type: Type.STRING,
+//                   description: "Specific area/neighborhood within destination",
+//                 },
+//                 why_recommended: {
+//                   type: Type.STRING,
+//                   description: "Explanation of why this fits user preferences",
+//                 },
+//                 price_range: {
+//                   type: Type.STRING,
+//                   description: "Realistic price range per night",
+//                 },
+//               },
+//               propertyOrdering: [
+//                 "name",
+//                 "type",
+//                 "location",
+//                 "why_recommended",
+//                 "price_range",
+//               ],
+//             },
+//             description: "3-4 specific accommodation recommendations",
+//           },
+//           things_to_do: {
+//             type: Type.ARRAY,
+//             items: {
+//               type: Type.OBJECT,
+//               properties: {
+//                 destination_name: {
+//                   type: Type.STRING,
+//                   description: "Specific name of attraction/activity",
+//                 },
+//                 description: {
+//                   type: Type.STRING,
+//                   description:
+//                     "2-3 sentences explaining why it fits user preferences",
+//                 },
+//               },
+//               propertyOrdering: ["destination_name", "description"],
+//             },
+//             description: "6-8 specific named attractions/activities",
+//           },
+//           restaurants: {
+//             type: Type.ARRAY,
+//             items: {
+//               type: Type.OBJECT,
+//               properties: {
+//                 restaurant_name: {
+//                   type: Type.STRING,
+//                   description: "Specific restaurant name",
+//                 },
+//                 restaurant_type: {
+//                   type: Type.STRING,
+//                   description: "Type of cuisine",
+//                 },
+//                 description: {
+//                   type: Type.STRING,
+//                   description: "Overview and why it fits the user",
+//                 },
+//               },
+//               propertyOrdering: [
+//                 "restaurant_name",
+//                 "restaurant_type",
+//                 "description",
+//               ],
+//             },
+//             description: "3-4 specific restaurant recommendations",
+//           },
+//           time_to_go: {
+//             type: Type.STRING,
+//             description: "Best months/seasons based on user preferences",
+//           },
+//           length_of_stay: {
+//             type: Type.STRING,
+//             description: "Recommended length based on user input",
+//           },
+//           estimated_cost: {
+//             type: Type.STRING,
+//             description: "Cost range with brief explanation",
+//           },
+//           helpful_tips: {
+//             type: Type.STRING,
+//             description: "Key insights for travel to this destination",
+//           },
+//           itinerary: {
+//             type: Type.ARRAY,
+//             items: {
+//               type: Type.OBJECT,
+//               properties: {
+//                 day_num: {
+//                   type: Type.INTEGER,
+//                   description: "Day number",
+//                 },
+//                 summary: {
+//                   type: Type.STRING,
+//                   description: "Brief summary of the day's destinations",
+//                 },
+//                 morning: {
+//                   type: Type.OBJECT,
+//                   properties: {
+//                     time: {
+//                       type: Type.STRING,
+//                       description: "9AM - 12PM",
+//                     },
+//                     activities: {
+//                       type: Type.STRING,
+//                       description: "Detailed morning activities",
+//                     },
+//                     dining: {
+//                       type: Type.STRING,
+//                       description: "Breakfast or brunch recommendations",
+//                     },
+//                   },
+//                 },
+//                 afternoon: {
+//                   type: Type.OBJECT,
+//                   properties: {
+//                     time: {
+//                       type: Type.STRING,
+//                       description: "12PM - 5PM",
+//                     },
+//                     activities: {
+//                       type: Type.STRING,
+//                       description: "Detailed afternoon activities",
+//                     },
+//                     dining: {
+//                       type: Type.STRING,
+//                       description: "Lunch recommendations",
+//                     },
+//                   },
+//                 },
+//                 evening: {
+//                   type: Type.OBJECT,
+//                   properties: {
+//                     time: {
+//                       type: Type.STRING,
+//                       description: "5PM - 10PM",
+//                     },
+//                     activities: {
+//                       type: Type.STRING,
+//                       description: "Evening plans",
+//                     },
+//                     dining: {
+//                       type: Type.STRING,
+//                       description: "Dinner recommendations",
+//                     },
+//                   },
+//                 },
+//               },
+//               propertyOrdering: [
+//                 "day_num",
+//                 "summary",
+//                 "morning",
+//                 "afternoon",
+//                 "evening",
+//               ],
+//             },
+//             description: "Day-by-day itinerary for full length of stay",
+//           },
+//         },
+//         propertyOrdering: [
+//           "location",
+//           "overview",
+//           "places_to_stay",
+//           "things_to_do",
+//           "restaurants",
+//           "time_to_go",
+//           "length_of_stay",
+//           "estimated_cost",
+//           "helpful_tips",
+//           "itinerary",
+//         ],
+//       },
+//     };
+
+//     const response = await callGeminiAPI(
+//       contents,
+//       systemInstruction,
+//       properties
+//     );
+
+//     console.log(response);
+//     const parsedResponse = JSON.parse(response);
+
+//     // const cleanedResponse = response.replace(/\\'/g, "'");
+
+//     //const finalResponse = JSON.parse(response);
+
+//     res.json(parsedResponse);
+//   } catch (error) {
+//     console.error("Error returning data:", error);
+//     res.status(500).json({
+//       error: "Failed to retrieve a response",
+//       response: error.response,
+//     });
+//   }
+// });

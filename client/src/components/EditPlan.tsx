@@ -19,7 +19,7 @@ function EditPlan() {
     setShowBadWordsAlert,
   } = useAppContext();
 
-  const [isAnthropicLoading, setIsAnthropicLoading] = useState(false);
+  const [isGeminiLoading, setIsGeminiLoading] = useState(false);
 
   const navigate = useNavigate();
 
@@ -47,7 +47,7 @@ function EditPlan() {
 
     // Ensures there is a value for user_feedback
     if (revisedPlan?.user_feedback.trim()) {
-      setIsAnthropicLoading(true);
+      setIsGeminiLoading(true);
 
       getRevisedPlanData();
     }
@@ -56,7 +56,9 @@ function EditPlan() {
   const getRevisedPlanData = async () => {
     try {
       const response = await fetch(
-        "/api/anthropicAPI/user-revised-recommendation",
+        // "/api/anthropicAPI/user-revised-recommendation",
+        "/api/geminiAPI/user-revised-recommendation-gemini",
+
         {
           method: "POST",
           credentials: "include",
@@ -72,10 +74,10 @@ function EditPlan() {
 
       const textData = await response.json();
 
-      console.log("Here is text response from Anthropic: ", textData);
+      console.log("Here is text response from Gemini: ", textData);
 
       // ****  todo: update the below conditional - taken from resultsdestination component
-      // When data comes back from Anthropic: update DB, update Plan state, set isAnthropicLoading to false, set isEditModalOpen to false (close modal)
+      // When data comes back from Gemini: update DB, update Plan state, set isGeminiLoading to false, set isEditModalOpen to false (close modal)
 
       let updatedResult;
 
@@ -105,14 +107,14 @@ function EditPlan() {
           );
         }
       } else {
-        setIsAnthropicLoading(false);
-        throw new Error("Error generating revised plan_data from Anthropic");
+        setIsGeminiLoading(false);
+        throw new Error("Error generating revised plan_data from Gemini");
       }
 
       if (updatedResult) {
         // Update state values
         setPlan(updatedResult);
-        setIsAnthropicLoading(false);
+        setIsGeminiLoading(false);
         setIsEditModalOpen(false);
       }
     } catch (error) {
@@ -187,8 +189,6 @@ function EditPlan() {
     }
   };
 
-  console.log(revisedPlan);
-
   return (
     <>
       <div className="editModalOverlay">
@@ -254,7 +254,7 @@ function EditPlan() {
                 border: "1px solid var(--action-coral)",
               }}
             />
-            {!isAnthropicLoading && (
+            {!isGeminiLoading && (
               <div className="buttonContainer">
                 <button
                   type="button"
@@ -267,7 +267,7 @@ function EditPlan() {
             )}
           </form>
           {showBadWordsAlert && <BadWordsAlert />}
-          {isAnthropicLoading && (
+          {isGeminiLoading && (
             <div style={{ margin: "15px 0" }}>
               <CircularProgress />
             </div>

@@ -11,6 +11,8 @@ const { PrismaClient } = pkg;
 
 const prisma = new PrismaClient();
 
+// PLAN CREATION ROUTES
+
 // POST a new plan (Plan) and responses / questions (UserResponse) when the Anthropic API returns data
 router.post("/plan", verifyToken, async (req, res) => {
   try {
@@ -47,7 +49,83 @@ router.post("/plan", verifyToken, async (req, res) => {
   }
 });
 
-// PATCH update an "Unknown" plan with second_destination object
+// PATCH add a second_destination object to an "Unknown" plan (on plan creation)
+router.patch("/plan-add-second-destination", verifyToken, async (req, res) => {
+  try {
+    const { second_destination, plan_id } = req.body;
+
+    const existingPlan = await prisma.plan.findUnique({
+      where: {
+        id: parseInt(plan_id),
+      },
+    });
+
+    if (!existingPlan)
+      return res.status(400).json({ error: "Plan not found." });
+
+    const updatedResultData = {
+      ...existingPlan.plan_data,
+      second_destination: second_destination,
+    };
+
+    // update the plan to include second_destination data
+    const updatedPlan = await prisma.plan.update({
+      where: {
+        id: parseInt(plan_id),
+      },
+      data: {
+        plan_data: updatedResultData,
+        was_modified_second_destination: false,
+      },
+    });
+
+    res.json(updatedPlan);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// PLAN REVISION ROUTES
+
+// PATCH update an "Unknown" or "Known" plan with destination object (e.g. first destination) based on revisions
+router.patch("/plan-update-destination", verifyToken, async (req, res) => {
+  try {
+    const { destination, plan_id } = req.body;
+
+    const existingPlan = await prisma.plan.findUnique({
+      where: {
+        id: parseInt(plan_id),
+      },
+    });
+
+    if (!existingPlan)
+      return res.status(400).json({ error: "Plan not found." });
+
+    const updatedResultData = {
+      ...existingPlan.plan_data,
+      destination: destination,
+    };
+
+    // update the plan to include second_destination data
+    const updatedPlan = await prisma.plan.update({
+      where: {
+        id: parseInt(plan_id),
+      },
+      data: {
+        plan_data: updatedResultData,
+        was_modified_first_destination: true,
+      },
+    });
+
+    res.json(updatedPlan);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// PATCH update an "Unknown" plan with second_destination object based on user revisions
 router.patch(
   "/plan-update-second-destination",
   verifyToken,
@@ -87,43 +165,6 @@ router.patch(
     }
   }
 );
-
-// PATCH update an "Unknown" or "Known" plan with destination object (e.g. first destination)
-router.patch("/plan-update-destination", verifyToken, async (req, res) => {
-  try {
-    const { destination, plan_id } = req.body;
-
-    const existingPlan = await prisma.plan.findUnique({
-      where: {
-        id: parseInt(plan_id),
-      },
-    });
-
-    if (!existingPlan)
-      return res.status(400).json({ error: "Plan not found." });
-
-    const updatedResultData = {
-      ...existingPlan.plan_data,
-      destination: destination,
-    };
-
-    // update the plan to include second_destination data
-    const updatedPlan = await prisma.plan.update({
-      where: {
-        id: parseInt(plan_id),
-      },
-      data: {
-        plan_data: updatedResultData,
-        was_modified_first_destination: true,
-      },
-    });
-
-    res.json(updatedPlan);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Internal server error" });
-  }
-});
 
 // GET to pull all trips for a given user (rendered on the "Me" page)
 router.get("/my-plans", verifyToken, async (req, res) => {
@@ -361,6 +402,7 @@ router.get("/my-accessible-plans", verifyToken, async (req, res) => {
   }
 });
 
+// GETs all user data for /account page
 router.get("/my-user-stats", verifyToken, async (req, res) => {
   try {
     // First get date joined
