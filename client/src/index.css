@@ -497,6 +497,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0px;
+  width: 100%;
 }
 
 .itineraryListItemContent {
@@ -2028,6 +2029,8 @@ p {
     display: flex;
     flex-direction: row;
     gap: 10px;
+    width: 100%;
+    /* align-items: flex-start; */
   }
 
   .lineDivider {

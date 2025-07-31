@@ -197,7 +197,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                 <>
                   <li key={`${place.name} - ${index}`}>
                     <span style={{ fontWeight: "bold" }}>{place.name}</span> in{" "}
-                    {place.location}: {place.why_recommended}.{" "}
+                    {place.location}: {place.why_recommended}{" "}
                     {place.price_range}.
                   </li>
                 </>
@@ -214,7 +214,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     <span style={{ fontWeight: "bold" }}>
                       {place.restaurant_name}
                     </span>{" "}
-                    ({place.restaurant_type}): {place.description}.
+                    ({place.restaurant_type}): {place.description}
                   </li>
                 </>
               );
