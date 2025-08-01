@@ -44,6 +44,7 @@ model User {
   password_reset_token_expires DateTime?
   plan Plan[]
   planShares PlanShares[]
+  destinationImageCache DestinationImageCache[]
 }
 
 model Plan {
@@ -82,5 +83,18 @@ model UserResponse {
   plan Plan @relation(fields: [plan_id], references: [id])
   plan_id Int @unique
   user_question_response_data Json
+}
+
+// Table to store image URLs and "destination_key" for lookups
+model DestinationImageCache {
+  id Int @id @default(autoincrement())
+  destination_key String @unique
+  image_url String
+  created_at DateTime @default(now())
+  user User @relation(fields: [created_by_user_id], references: [id])
+  created_by_user_id Int
+  last_used_at DateTime?
+  used_in_plans_count Int @default(0)
+  used_in_plan_ids Int[] @default([])
 }
 

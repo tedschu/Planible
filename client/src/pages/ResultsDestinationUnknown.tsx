@@ -237,6 +237,32 @@ function ResultsDestinationUnknown() {
             ],
           };
         });
+
+        const trimmedDestination = normalizeDestination(
+          destinationData.destination.location
+        );
+
+        const postImageToCache = await fetch("/api/plans/post-cached-image", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            destination_key: trimmedDestination,
+            image_url: imgData.imageUrl,
+            user_id: userId,
+            plan_id: planId,
+          }),
+        });
+
+        if (!postImageToCache.ok) {
+          throw new Error(`HTTP error status: ${postImageToCache.status}`);
+        }
+
+        const postImageToCacheData = await postImageToCache.json();
+
+        console.log(postImageToCacheData);
       }
     } catch (error) {
       console.error("Error getting the first image:", error);
@@ -311,6 +337,14 @@ function ResultsDestinationUnknown() {
       console.error("Error posting the plan data:", error);
     }
   };
+
+  function normalizeDestination(destination: string) {
+    return destination
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "_")
+      .replace(/_+/g, "_")
+      .trim();
+  }
 
   return (
     <>

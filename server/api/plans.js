@@ -99,4 +99,35 @@ router.put("/update-second-image", verifyToken, async (req, res) => {
   }
 });
 
+// Posts photo (imageURL) to the DestinationImageCache table
+router.post("/post-cached-image", verifyToken, async (req, res) => {
+  try {
+    const { destination_key, image_url, user_id, plan_id } = req.body;
+
+    if (!destination_key || !image_url || !user_id || !plan_id) {
+      return res.status(400).json({ error: "Missing required fields" });
+    }
+
+    const newCachedImage = await prisma.destinationImageCache.create({
+      data: {
+        destination_key: destination_key,
+        image_url: image_url,
+        created_by_user_id: user_id,
+        last_used_at: new Date(),
+        used_in_plans_count: 1,
+        used_in_plan_ids: [plan_id],
+      },
+    });
+
+    return res
+      .status(201)
+      .json({ message: "ImageURL successfully added.", id: newCachedImage.id });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Failed to cache image" });
+  }
+});
+
+// TODO: CREATE PUT ROUTE TO UPDATE / INCREMENT WHEN A CACHED IMAGE IS USED
+
 export default router;

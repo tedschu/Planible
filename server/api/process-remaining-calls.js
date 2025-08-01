@@ -1,3 +1,4 @@
+// import { text } from "body-parser";
 import express from "express";
 const router = express.Router();
 
@@ -175,6 +176,33 @@ router.post("/", async (req, res) => {
           postImageData
         );
 
+        const trimmedDestination = normalizeDestination(textData.location);
+
+        const postImageToCache = await fetch(
+          `${process.env.BASE_URL}/api/plans/post-cached-image`,
+          {
+            method: "POST",
+            headers: {
+              "Content-type": "application/json",
+              Cookie: req.get("Cookie"),
+            },
+            body: JSON.stringify({
+              destination_key: trimmedDestination,
+              image_url: imgData.imageUrl,
+              user_id: userId,
+              plan_id: planId,
+            }),
+          }
+        );
+
+        if (!postImageToCache.ok) {
+          throw new Error(`HTTP error status: ${postImageToCache.status}`);
+        }
+
+        const postImageToCacheData = await postImageToCache.json();
+
+        console.log(postImageToCacheData);
+
         return postImageData;
       } else {
         throw new Error(
@@ -186,6 +214,14 @@ router.post("/", async (req, res) => {
       throw error;
     }
   };
+
+  function normalizeDestination(destination) {
+    return destination
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "_")
+      .replace(/_+/g, "_")
+      .trim();
+  }
 
   // Main execution
   try {
