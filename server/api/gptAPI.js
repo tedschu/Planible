@@ -38,7 +38,7 @@ router.post("/image", async (req, res) => {
 
     const response = await api.images.generate({
       model: "gpt-image-1",
-      prompt: `Create a vibrant, photo-realistic collage-style travel image of ${location} showcasing 3-4 different scenes that highlight the iconic landmarks and natural beauty of ${location}. Use bright, inviting colors and arrange the scenes in a postcard-style layout with a simple border. Focus on landscapes, architecture, and cityscapes rather than individual people - if people appear, show them only as small figures in crowds or distant silhouettes to emphasize scale and atmosphere. Include the location name (${location}) prominently in elegant, readable typography with good contrast, ensuring the entire text is fully visible.`,
+      prompt: `Create a photo-realistic, vibrant collage-style travel photograph of ${location} showcasing 3-4 different scenes that highlight the iconic landmarks and natural beauty of ${location}. Use professional travel photography style with bright, inviting colors and arrange the scenes in a postcard-style layout with a simple border. Focus on landscapes, architecture, and cityscapes rather than individual people - if people appear, show them only as small figures in crowds or distant silhouettes to emphasize scale and atmosphere. Include the location name (${location}) prominently in elegant, readable typography with good contrast, ensuring the entire text is fully visible.`,
       n: 1,
       size: "1024x1024",
       output_format: "jpeg",
@@ -85,7 +85,7 @@ router.post("/image_second", async (req, res) => {
 
     const response = await api.images.generate({
       model: "gpt-image-1",
-      prompt: `Create a vibrant, photo-realistic collage-style travel image of ${location} showcasing 3-4 different scenes that highlight the iconic landmarks and natural beauty of ${location}. Use bright, inviting colors and arrange the scenes in a postcard-style layout with a simple border. Focus on landscapes, architecture, and cityscapes rather than individual people - if people appear, show them only as small figures in crowds or distant silhouettes to emphasize scale and atmosphere. Include the location name (${location}) prominently in elegant, readable typography with good contrast, ensuring the entire text is fully visible.`,
+      prompt: `Create a photo-realistic, vibrant collage-style travel photograph of ${location} showcasing 3-4 different scenes that highlight the iconic landmarks and natural beauty of ${location}. Use professional travel photography style with bright, inviting colors and arrange the scenes in a postcard-style layout with a simple border. Focus on landscapes, architecture, and cityscapes rather than individual people - if people appear, show them only as small figures in crowds or distant silhouettes to emphasize scale and atmosphere. Include the location name (${location}) prominently in elegant, readable typography with good contrast, ensuring the entire text is fully visible.`,
       n: 1,
       size: "1024x1024",
       output_format: "jpeg",
