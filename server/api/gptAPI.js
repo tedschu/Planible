@@ -38,9 +38,10 @@ router.post("/image", async (req, res) => {
 
     const response = await api.images.generate({
       model: "gpt-image-1",
-      prompt: `Create a vibrant, photo-realistic image of ${location.location} in the style of travel photography. Include iconic landmarks and natural beauty. If there are multiple locations specified (for example: "Peru: machu picchu, lima"), create a collage of up to 4 scenes showing the destination's highlights. Use bright, inviting colors and a simple, postcard-style border around the top and sides of the image. Include the location (for example, "London, England") as text in the image, ensuring that the text is viewable. Avoid showing close-ups of people's faces in the image. Here is some additional context to include the image as well: ${overview}`,
+      prompt: `Create a vibrant, photo-realistic collage-style travel image of ${location} showcasing 3-4 different scenes that highlight the iconic landmarks and natural beauty of ${location}. Use bright, inviting colors and arrange the scenes in a postcard-style layout with a simple border. Focus on landscapes, architecture, and cityscapes rather than individual people - if people appear, show them only as small figures in crowds or distant silhouettes to emphasize scale and atmosphere. Include the location name (${location}) prominently in elegant, readable typography with good contrast, ensuring the entire text is fully visible.`,
       n: 1,
       size: "1024x1024",
+      output_format: "jpeg",
       // response_format: "url",
     });
 
@@ -51,12 +52,12 @@ router.post("/image", async (req, res) => {
     const imageBuffer = Buffer.from(response.data[0].b64_json, "base64");
 
     // ***** Upload to Google Cloud storage ******
-    const fileName = `users/${userId}/trips/${planId}/image_${Date.now()}.png`;
+    const fileName = `users/${userId}/trips/${planId}/image_${Date.now()}.jpg`;
     const file = bucket.file(fileName);
 
     await file.save(imageBuffer, {
       metadata: {
-        contentType: "image/png",
+        contentType: "image/jpg",
       },
     });
 
@@ -84,9 +85,10 @@ router.post("/image_second", async (req, res) => {
 
     const response = await api.images.generate({
       model: "gpt-image-1",
-      prompt: `Create a vibrant, photo-realistic image of ${location.location} in the style of travel photography. Include iconic landmarks and natural beauty. If there are multiple locations specified (for example: "Peru: machu picchu, lima"), create a collage of up to 4 scenes showing the destination's highlights. Use bright, inviting colors and a simple, postcard-style border around the top and sides of the image. Here is some additional context to include the image as well: ${overview}. Include the name of the destination, and ensure that it is fully visibile in the image.`,
+      prompt: `Create a vibrant, photo-realistic collage-style travel image of ${location} showcasing 3-4 different scenes that highlight the iconic landmarks and natural beauty of ${location}. Use bright, inviting colors and arrange the scenes in a postcard-style layout with a simple border. Focus on landscapes, architecture, and cityscapes rather than individual people - if people appear, show them only as small figures in crowds or distant silhouettes to emphasize scale and atmosphere. Include the location name (${location}) prominently in elegant, readable typography with good contrast, ensuring the entire text is fully visible.`,
       n: 1,
       size: "1024x1024",
+      output_format: "jpeg",
       // response_format: "url",
     });
 
@@ -94,12 +96,12 @@ router.post("/image_second", async (req, res) => {
       const imageBuffer = Buffer.from(response.data[0].b64_json, "base64");
 
       // ***** Upload to Google Cloud storage ******
-      const fileName = `users/${userId}/trips/${planId}/image_${Date.now()}.png`;
+      const fileName = `users/${userId}/trips/${planId}/image_${Date.now()}.jpg`;
       const file = bucket.file(fileName);
 
       await file.save(imageBuffer, {
         metadata: {
-          contentType: "image/png",
+          contentType: "image/jpg",
         },
       });
 
