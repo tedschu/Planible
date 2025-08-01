@@ -89,7 +89,11 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
       } else if (typeof error === "string") {
         errorMsg = error;
       }
-      setErrorMessage("Oops. " + errorMsg);
+      setErrorMessage(errorMsg);
+      setTimeout(() => {
+        setRegisterError(false);
+        setErrorMessage("");
+      }, 4000);
     }
   };
 
@@ -113,6 +117,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
 
       if (!response.ok) {
         setLoginFailed(true);
+        setErrorMessage(data.error);
         throw new Error("Login failed");
       } else {
         setIsLoggedIn(true);
@@ -122,6 +127,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
           id: data.id,
         }));
         setLoginFailed(false);
+        setErrorMessage("");
         if (planType === "DESTINATION_UNKNOWN") {
           navigate("/your-destination-plan");
         } else if (planType === "DESTINATION_KNOWN") {
@@ -135,8 +141,6 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
       setErrorMessage("Oops. " + error);
     }
   }
-
-  console.log(userInfo);
 
   return (
     <>
@@ -256,10 +260,9 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
               </form>
             </>
           )}
-          {registerError ||
-            (loginFailed && (
-              <h3 style={{ margin: "2px", color: "red" }}>{errorMessage}</h3>
-            ))}
+          {(registerError || loginFailed) && (
+            <h3 style={{ margin: "2px", color: "red" }}>{errorMessage}</h3>
+          )}
         </div>
       </div>
     </>

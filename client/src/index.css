@@ -267,14 +267,7 @@ button {
     ); */
 }
 
-.content-with-progress {
-  width: 100%;
-  max-width: 950px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0 2%; /* Replaces the left/right positioning */
-}
+/* ***** USER STEP FORM STYLING ***** */
 
 .stepContainer {
   text-align: center;
@@ -290,6 +283,55 @@ button {
   /* margin-top: 40px; */
 }
 
+.questionImageGridContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80%;
+}
+
+.questionImageGridContainer h3 {
+  font-size: 20px;
+  z-index: 1;
+  text-align: right;
+  margin-bottom: 8px;
+  color: white;
+  text-align: center;
+}
+
+/* FORM AND INPUT STYLING */
+
+.userForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.userForm textarea {
+  width: 90%;
+  height: 60px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 2px 3px 3px rgb(232, 232, 232);
+  font-size: 18px;
+  z-index: 1;
+  /* z-index to keep in front of dandelion seeds */
+}
+
+.userForm textarea::placeholder {
+  color: rgb(176, 176, 176);
+  font-style: italic;
+  font-size: 16px;
+}
+
+.userInputBox {
+  width: 100%;
+}
+
+/* 
 .moon {
   position: fixed;
   top: 60px;
@@ -310,7 +352,7 @@ button {
   animation-name: moonScrollout;
   animation-timeline: scroll(block nearest);
   animation-fill-mode: forwards;
-}
+} */
 
 /* Alert on step1 (both paths) to encourage detailed responses */
 .reminderBox {
@@ -1785,54 +1827,6 @@ p {
   border-radius: 6px;
   padding: 10px;
   font-size: 16px;
-}
-
-.questionImageGridContainer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80%;
-}
-
-.questionImageGridContainer h3 {
-  font-size: 20px;
-  z-index: 1;
-  text-align: right;
-  margin-bottom: 8px;
-  color: white;
-  text-align: center;
-}
-
-/* FORM AND INPUT STYLING */
-
-.userForm {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.userForm textarea {
-  width: 90%;
-  height: 60px;
-  border: none;
-  border-radius: 10px;
-  padding: 10px;
-  box-shadow: 2px 3px 3px rgb(232, 232, 232);
-  font-size: 18px;
-  z-index: 1;
-  /* z-index to keep in front of dandelion seeds */
-}
-
-.userForm textarea::placeholder {
-  color: rgb(176, 176, 176);
-  font-style: italic;
-  font-size: 16px;
-}
-
-.userInputBox {
-  width: 100%;
 }
 
 /* ****** ACCOUNT PAGE STYLING ****** */

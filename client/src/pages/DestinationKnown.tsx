@@ -56,54 +56,52 @@ function DestinationKnown() {
         /> */}
 
         <div className="backgroundImage"></div>
-        <div className="content-with-progres">
-          {/* <JourneyProgress currentStep={currentStep} totalSteps={8} /> */}
+        {/* <JourneyProgress currentStep={currentStep} totalSteps={8} /> */}
 
-          {/* <img src={dandelion_corner_2} className="dandelion_corner" alt="" />
+        {/* <img src={dandelion_corner_2} className="dandelion_corner" alt="" />
         <DandelionSeedsCSS /> */}
 
-          {/* Maps through steps array and outputs the component that matches the currentStep state */}
-          {steps.map((ComponentStep, index) => {
-            const stepNumber = index + 1;
-            return (
-              stepNumber === currentStep && (
-                <AnimatePresence mode="wait">
-                  <motion.div
+        {/* Maps through steps array and outputs the component that matches the currentStep state */}
+        {steps.map((ComponentStep, index) => {
+          const stepNumber = index + 1;
+          return (
+            stepNumber === currentStep && (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={stepNumber}
+                  {...motionProps}
+                  style={{
+                    width: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <ComponentStep
                     key={stepNumber}
-                    {...motionProps}
-                    style={{
-                      width: "100%",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
-                    <ComponentStep
-                      key={stepNumber}
-                      // currentStep={currentStep}
-                      // setCurrentStep={setCurrentStep}
-                      // userResponses={userResponses}
-                      // setUserResponses={setUserResponses}
-                      // questionPromptsKnown={questionPromptsKnown}
-                      // setQuestionPromptsKnown={setQuestionPromptsKnown}
-                      // apiResponse={apiResponse}
-                      // setApiResponse={setApiResponse}
-                      // userInfo={
-                      //   stepNumber === 0 || stepNumber === 8
-                      //     ? userInfo
-                      //     : undefined
-                      // }
-                      // setUserInfo={setUserInfo}
-                      // showBadWordsAlert={showBadWordsAlert}
-                      // setShowBadWordsAlert={setShowBadWordsAlert}
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              )
-            );
-          })}
-        </div>
+                    // currentStep={currentStep}
+                    // setCurrentStep={setCurrentStep}
+                    // userResponses={userResponses}
+                    // setUserResponses={setUserResponses}
+                    // questionPromptsKnown={questionPromptsKnown}
+                    // setQuestionPromptsKnown={setQuestionPromptsKnown}
+                    // apiResponse={apiResponse}
+                    // setApiResponse={setApiResponse}
+                    // userInfo={
+                    //   stepNumber === 0 || stepNumber === 8
+                    //     ? userInfo
+                    //     : undefined
+                    // }
+                    // setUserInfo={setUserInfo}
+                    // showBadWordsAlert={showBadWordsAlert}
+                    // setShowBadWordsAlert={setShowBadWordsAlert}
+                  />
+                </motion.div>
+              </AnimatePresence>
+            )
+          );
+        })}
       </div>
     </>
   );
