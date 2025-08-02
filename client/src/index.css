@@ -817,7 +817,7 @@ button {
   left: 0;
   width: 100%;
   min-height: 100vh;
-  background-image: url("../src/assets/images/starry-background.png");
+  background-image: url("../src/assets/images/starry-background_small.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -833,7 +833,7 @@ button {
   left: 0;
   width: 100%;
   min-height: 100vh;
-  background-image: url("../src/assets/images/background-village.png");
+  background-image: url("../src/assets/images/background-village_small.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -849,7 +849,7 @@ button {
   left: 0;
   width: 100%;
   min-height: 100vh;
-  background-image: url("../src/assets/images/starry-background-no-village.png");
+  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -1788,6 +1788,37 @@ p {
 .loginForgotPassword h4 {
   margin: 5px 0;
   text-align: center;
+}
+
+/* ***** PRIVACY AND TERMS OF USE SCREENS ***** */
+
+.privacyTermsContainer {
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.privacyTermsContentContainer {
+  width: 90%;
+  max-width: 350px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-sizing: border-box;
+  position: relative;
+  background: rgba(45, 64, 73, 0.5);
+  border: 1px solid var(--brand-slate);
+}
+
+.privacyTermsContentContainer * {
+  color: white;
 }
 
 /* other classes */

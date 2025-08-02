@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Footer() {
   return (
     <>
@@ -7,7 +9,12 @@ function Footer() {
         <a href="mailto:feedback@dandylion.ai?subject=Dandylion.ai Feedback">
           Feedback
         </a>
-        <p>Privacy & Terms of Use (coming soon)</p>
+        <Link to={"/privacy"}>
+          <p>Privacy</p>
+        </Link>
+        <Link to={"/terms"}>
+          <p>Terms of use</p>
+        </Link>
       </div>
     </>
   );

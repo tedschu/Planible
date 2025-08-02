@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
-import backgroundVillage from "../assets/images/background-village.png";
+import backgroundVillage from "../assets/images/background-village_small.webp";
 import FanOutImages from "../components/FanOutImages";
 import ScrollRevealSteps from "../components/ScrollRevealSteps";
 import Footer from "../components/Footer";

@@ -5,7 +5,7 @@ import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAuth } from "../contexts/AuthContext";
 import MapIcon from "@mui/icons-material/Map";
 import DirectionsIcon from "@mui/icons-material/Directions";
-import backgroundVillage from "../assets/images/background-village.png";
+import backgroundVillage from "../assets/images/background-village_small.webp";
 
 function Path() {
   const { setCurrentStep, setUserResponses } = useQuestionsResponses();
