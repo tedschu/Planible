@@ -46,23 +46,25 @@ export function QuestionsResponsesProvider({
 
   const [questionPromptsUnknown, setQuestionPromptsUnknown] = useState({
     question1:
-      "Let's get started. Are you traveling solo, with a partner, friends, or family?",
-    question2:
-      "What's your budget range, and what aspects of travel do you prioritize spending on?",
-    question3:
-      "What was your favorite vacation experience so far, and what made it special?",
-    question4:
-      "What's something you've always wanted to do but haven't had the chance to try yet (or just haven't done in a while)?",
+      "What's drawing you to travel right now - are you looking to celebrate something special, escape from routine, or is there a particular experience that's been calling to you?",
+    question2: "Who will be joining you on this trip?",
+    question3: "When are you planning to travel and for how long?",
+    question4: "What's your budget range for this trip?",
     question5:
-      "What climate do you prefer, and are there specific seasonal experiences you're seeking (fall foliage, winter sports, etc.)?",
-    question6:
-      "Are you drawn to natural landscapes, cultural experiences, urban environments, or a particular combination?",
-    question7: "When are you planning to travel and for how long?",
-    question8: "What's your ideal balance between relaxation and adventure?",
-    question9: "Where are you located? This will help with cost estimates.",
+      "What aspects of travel do you prioritize spending on (accommodations, food, activities, transportation)?",
+    question6: "What climate and season are you hoping for?",
+    question7:
+      "Are you drawn more to natural landscapes, cultural experiences, or urban environments?",
+    question8:
+      "What specific activities or experiences are you hoping to have on this trip?",
+    question9:
+      "Where are you located? This will help with travel logistics and cost estimates.",
     question10:
       "Are there any accessibility needs, dietary restrictions, or travel limitations I should know about?",
   });
+
+  // What's drawing you to travel right now - are you looking to celebrate something special, escape from routine, or is there a particular experience that's been calling to you?
+  // Option 2: Dynamic + Targeted Static: Use dynamic questions for the emotional/motivational stuff (which tends to be more unique), then have a curated set of static "logistics" questions that rarely come up naturally - like accessibility needs, dietary restrictions, exact location for cost estimates.
 
   const [questionPromptsKnown, setQuestionPromptsKnown] = useState({
     question1:
