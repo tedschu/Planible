@@ -84,6 +84,7 @@ function AdminLogin() {
       <div className="genPageContainer">
         <div className="backgroundImage"></div>
         <div className="genContentContainer">
+          <h2>Admin login</h2>
           <form action="" className="loginForm" onSubmit={submit}>
             <input
               className="loginInput"

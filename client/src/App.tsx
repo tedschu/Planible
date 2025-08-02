@@ -23,6 +23,7 @@ import Terms from "./pages/Terms";
 import AdminLogin from "./admin/AdminLogin";
 import AdminPlans from "./admin/AdminPlans";
 import AdminProtectedRoutes from "./components/AdminProtectedRoutes";
+import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 
 // Component that handles user data fetching
 function AppContent() {
@@ -155,11 +156,13 @@ function App() {
   return (
     <>
       <AuthProvider>
-        <QuestionsResponsesProvider>
-          <AppProvider>
-            <AppContent />
-          </AppProvider>
-        </QuestionsResponsesProvider>
+        <AdminAuthProvider>
+          <QuestionsResponsesProvider>
+            <AppProvider>
+              <AppContent />
+            </AppProvider>
+          </QuestionsResponsesProvider>
+        </AdminAuthProvider>
       </AuthProvider>
     </>
   );
