@@ -49,7 +49,7 @@ function Step5() {
         <form className="userForm" action="">
           <textarea
             autoFocus
-            placeholder="I'd love some warm weather, and I'd like to see the flowers in late Spring."
+            placeholder="I tend to prioritize good food...so mostly restaurants."
             rows={3}
             value={userResponses.response5}
             name="response5"

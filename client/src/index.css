@@ -1821,6 +1821,33 @@ p {
   color: white;
 }
 
+/* Generic container classes (e.g. for admins) */
+
+.genPageContainer {
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.genContentContainer {
+  width: 90%;
+  max-width: 350px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-sizing: border-box;
+  position: relative;
+  background: rgba(45, 64, 73, 0.5);
+  border: 1px solid var(--brand-slate);
+}
+
 /* other classes */
 
 .bottomContentContainer {

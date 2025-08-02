@@ -20,6 +20,9 @@ import Account from "./pages/Account";
 import Feedback from "./pages/Feedback";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import AdminLogin from "./admin/AdminLogin";
+import AdminPlans from "./admin/AdminPlans";
+import AdminProtectedRoutes from "./components/AdminProtectedRoutes";
 
 // Component that handles user data fetching
 function AppContent() {
@@ -129,6 +132,19 @@ function AppContent() {
           <ProtectedRoutes>
             <Account></Account>
           </ProtectedRoutes>
+        }
+      />
+
+      {/* Admin route */}
+      <Route path="/admin" element={<AdminLogin />} />
+
+      {/* Admin protected routes */}
+      <Route
+        path="/admin/plans"
+        element={
+          <AdminProtectedRoutes>
+            <AdminPlans />
+          </AdminProtectedRoutes>
         }
       />
     </Routes>

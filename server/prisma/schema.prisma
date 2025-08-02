@@ -63,6 +63,7 @@ model Plan {
   was_modified_second_destination Boolean @default(false)
   userResponse UserResponse[]
   planShares PlanShares[]
+  adminPlanRevisions AdminPlanRevisions[]
   // Note: Image S3 URL is stored in result_data Json object
 }
 
@@ -98,3 +99,48 @@ model DestinationImageCache {
   used_in_plan_ids Int[] @default([])
 }
 
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  MODERATOR
+}
+
+enum RevisionType {
+  INACCURATE_RESTAURANT
+  INACCURATE_HOTEL
+  INACCURATE_ACTIVITY
+  ITINERARY_ADJUSTMENT
+  ADDITIONAL_RESTAURANT
+  ADDITIONAL_HOTEL
+  ADDITIONAL_ACTIVITY
+  SCHEDULE_CHANGE
+  OTHER
+}
+
+enum RevisionInitiatedBy {
+  ADMIN_PROACTIVE
+  USER_FEEDBACK
+}
+
+// Tables for admin users
+model AdminUser {
+  id Int @id @default(autoincrement())
+  first_name String
+  last_name String
+  role AdminRole @default(ADMIN)
+  email String @unique
+  password String
+  adminPlanRevisions AdminPlanRevisions[]
+}
+
+model AdminPlanRevisions {
+  id Int @id @default(autoincrement())
+  plan Plan @relation(fields: [plan_id], references: [id])
+  plan_id Int
+  adminUser AdminUser @relation(fields: [admin_id], references: [id])
+  admin_id Int
+  updated_date DateTime?
+  revision_type RevisionType
+  changes_made String
+  revision_initiated_by RevisionInitiatedBy
+}

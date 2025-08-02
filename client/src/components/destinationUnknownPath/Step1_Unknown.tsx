@@ -52,7 +52,7 @@ function Step1() {
         <form className="userForm" action="">
           <textarea
             autoFocus
-            placeholder="It'll be me, my husband Jeff, and my two kids, Jack (6) and Nate (9)."
+            placeholder="We're celebrating our anniversary and want to go somewhere that we've never been before."
             rows={3}
             value={userResponses.response1}
             name="response1"

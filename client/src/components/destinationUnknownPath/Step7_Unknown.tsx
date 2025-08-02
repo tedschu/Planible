@@ -48,7 +48,7 @@ function Step7() {
         <form className="userForm" action="">
           <textarea
             autoFocus
-            placeholder="Ideally late summer or early fall, and I'd like to go for maybe 6-8 days."
+            placeholder="For this trip, it'd be nice to be in the city for a few days and then somewhere quieter for a few days as well."
             rows={3}
             value={userResponses.response7}
             name="response7"

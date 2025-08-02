@@ -49,7 +49,7 @@ function Step3() {
         <form className="userForm" action="">
           <textarea
             autoFocus
-            placeholder="Everything about Maui was amazing...the beaches, the food, the natural scenery."
+            placeholder="Ideally late summer or early fall, and I'd like to go for maybe 6-8 days."
             rows={3}
             value={userResponses.response3}
             name="response3"

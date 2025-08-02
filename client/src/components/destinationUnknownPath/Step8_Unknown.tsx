@@ -48,7 +48,7 @@ function Step8() {
         <form className="userForm" action="">
           <textarea
             autoFocus
-            placeholder="I want to hike across the park all day, every day. So I'll say adventure."
+            placeholder="Hiking, trying local cuisine, and maybe some water activities if we're near the coast."
             rows={3}
             value={userResponses.response8}
             name="response8"

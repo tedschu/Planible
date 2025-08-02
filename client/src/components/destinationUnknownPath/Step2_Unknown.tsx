@@ -49,7 +49,7 @@ function Step2() {
         <form className="userForm" action="">
           <textarea
             autoFocus
-            placeholder="I'm thinking between $3000 - $5000 in total, but I'm flexible."
+            placeholder="It'll be me, my wife Jane, and my daughter Ella (12)."
             rows={3}
             value={userResponses.response2}
             name="response2"
