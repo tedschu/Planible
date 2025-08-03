@@ -14,6 +14,7 @@ const prisma = new PrismaClient();
 
 // Logs in a user
 router.post("/login", async (req, res) => {
+  console.log("hitting route.");
   try {
     const { email, password } = req.body;
 
@@ -24,7 +25,16 @@ router.post("/login", async (req, res) => {
           mode: "insensitive",
         },
       },
+      select: {
+        id: true,
+        password: true,
+        email: true,
+        role: true,
+        first_name: true,
+      },
     });
+
+    console.log("THis is adminUser: ", adminUser);
 
     if (!adminUser) {
       return res
@@ -61,6 +71,7 @@ router.post("/login", async (req, res) => {
     res.status(200).send({
       id: adminUser.id,
       firstName: adminUser.first_name,
+      lastName: adminUser.last_name,
       email: adminUser.email,
       role: adminUser.role,
     });

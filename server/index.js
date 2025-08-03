@@ -65,7 +65,7 @@ app.use("/api/plans", planRoutes);
 app.use("/api/process-remaining-calls", remainingCallRoutes);
 app.use("/api/emails", emailRoutes);
 app.use("/admin/auth", adminAuthRoutes);
-app.use("/admin/plan", adminPlanRoutes);
+app.use("/admin/plans", adminPlanRoutes);
 
 app.use(express.static(path.join(__dirname, "../client/dist")));
 // app.use("*", express.static(path.join(__dirname, "../client/dist")));

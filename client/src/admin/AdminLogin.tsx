@@ -1,6 +1,7 @@
 // import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAdminAuth } from "../contexts/AdminAuthContext";
+import { useNavigate } from "react-router-dom";
 
 type AdminUserInfoType = {
   email: string;
@@ -8,19 +9,21 @@ type AdminUserInfoType = {
 };
 
 function AdminLogin() {
-  const { isAdminLoggedIn } = useAdminAuth();
+  const { isAdminLoggedIn, setIsAdminLoggedIn } = useAdminAuth();
 
   const [adminUserInfo, setAdminUserInfo] = useState<AdminUserInfoType>({
     email: "",
     password: "",
   });
+  const [userMessage, setUserMessage] = useState("");
+  const navigate = useNavigate();
 
   console.log(isAdminLoggedIn);
   // Submit button for account registration via Dandylion
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    // loginAdminUser();
+    loginAdminUser();
   };
 
   // Handles form values
@@ -35,56 +38,43 @@ function AdminLogin() {
     }));
   };
 
-  // async function loginAdminUser() {
-  //   try {
-  //     const response = await fetch(
-  //       "/auth/login", //path to login (see vite.config)
-  //       {
-  //         method: "POST",
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //         body: JSON.stringify({
-  //           email: adminUserInfo.email,
-  //           password: adminUserInfo.password,
-  //         }),
-  //       }
-  //     );
+  async function loginAdminUser() {
+    try {
+      const response = await fetch("/admin/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: adminUserInfo.email,
+          password: adminUserInfo.password,
+        }),
+      });
 
-  //     const data = await response.json();
+      const data = await response.json();
 
-  //     if (!response.ok) {
-  //       // throw new Error("Login failed");
-  //       setErrorMessage(data.message);
-  //       setLoginFailed(true);
-  //       setTimeout(() => {
-  //         setLoginFailed(false);
-  //       }, 6000);
-  //     } else {
-  //       // localStorage.setItem("token", data.token); // SETS TOKEN TO LOCALSTORAGE IN BROWSER
-  //       // localStorage.setItem("userId", data.id); // SETS USER ID INTO LOCALSTORAGE TO HELP WITH RENDERING USER DATA ON GAME AND ACCOUNT PAGES
-  //       setUserInfo((prev) => ({
-  //         ...prev,
-  //         firstName: data.firstName,
-  //         id: data.id,
-  //       }));
-  //       setIsLoggedIn(true);
-  //       setLoginFailed(false);
-  //       const from = location.state?.from?.pathname || "/me"; // Default to /me
-  //       navigate(from, { replace: true });
-  //     }
-  //   } catch (error) {
-  //     console.error("Error during login", error);
-  //     setLoginFailed(true);
-  //   }
-  // }
+      if (!response.ok) {
+        setUserMessage(data.message);
+        setTimeout(() => {
+          setUserMessage("");
+        }, 5000);
+      }
+
+      if (response.ok) {
+        setIsAdminLoggedIn(true);
+        navigate("/admin/plans");
+      }
+    } catch (error) {
+      console.error("Error during login", error);
+    }
+  }
 
   return (
     <>
       <div className="genPageContainer">
         <div className="backgroundImage"></div>
         <div className="genContentContainer">
-          <h2>Admin login</h2>
+          <h1>Admin login</h1>
           <form action="" className="loginForm" onSubmit={submit}>
             <input
               className="loginInput"
@@ -108,6 +98,7 @@ function AdminLogin() {
               <button className="register">Sign in</button>
             </div>
           </form>
+          {userMessage !== "" && userMessage}
         </div>
       </div>
     </>

@@ -78,25 +78,7 @@ function DestinationKnown() {
                     alignItems: "center",
                   }}
                 >
-                  <ComponentStep
-                    key={stepNumber}
-                    // currentStep={currentStep}
-                    // setCurrentStep={setCurrentStep}
-                    // userResponses={userResponses}
-                    // setUserResponses={setUserResponses}
-                    // questionPromptsKnown={questionPromptsKnown}
-                    // setQuestionPromptsKnown={setQuestionPromptsKnown}
-                    // apiResponse={apiResponse}
-                    // setApiResponse={setApiResponse}
-                    // userInfo={
-                    //   stepNumber === 0 || stepNumber === 8
-                    //     ? userInfo
-                    //     : undefined
-                    // }
-                    // setUserInfo={setUserInfo}
-                    // showBadWordsAlert={showBadWordsAlert}
-                    // setShowBadWordsAlert={setShowBadWordsAlert}
-                  />
+                  <ComponentStep key={stepNumber} />
                 </motion.div>
               </AnimatePresence>
             )

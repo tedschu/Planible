@@ -65,6 +65,8 @@ export function AdminAuthProvider({ children }: AdminAuthProviderProps) {
       console.error("Error checking admin auth:", error);
       setIsAdminLoggedIn(false);
       setAdminUser(null);
+
+      navigate("/admin/plans");
     } finally {
       setIsLoading(false);
     }
@@ -86,7 +88,7 @@ export function AdminAuthProvider({ children }: AdminAuthProviderProps) {
     setAdminUser(null);
 
     // Redirect to admin login
-    navigate("/admin/login");
+    navigate("/admin");
   }, [navigate]);
 
   // Check auth on mount

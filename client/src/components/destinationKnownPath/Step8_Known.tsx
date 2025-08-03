@@ -7,10 +7,12 @@ import { useAuth } from "../../contexts/AuthContext";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import FormAlert from "../FormAlert";
+import QuestionProgressBar from "../QuestionProgressBar";
 
 function Step8() {
   const { isLoggedIn } = useAuth();
   const {
+    currentStep,
     setCurrentStep,
     userResponses,
     setUserResponses,
@@ -111,6 +113,7 @@ function Step8() {
             </button>
           </div>
         </form>
+        <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
         {showBadWordsAlert && <BadWordsAlert />}
         {showFormAlert && <FormAlert />}
         {isModalOpen && (

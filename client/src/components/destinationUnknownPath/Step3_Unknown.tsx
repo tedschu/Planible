@@ -2,9 +2,11 @@ import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
+import QuestionProgressBar from "../QuestionProgressBar";
 
 function Step3() {
   const {
+    currentStep,
     setCurrentStep,
     userResponses,
     setUserResponses,
@@ -76,6 +78,7 @@ function Step3() {
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
         </form>
+        <QuestionProgressBar currentStep={currentStep} totalSteps={10} />
       </div>
     </>
   );

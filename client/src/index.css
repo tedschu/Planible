@@ -1607,7 +1607,7 @@ p {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 2;
+  z-index: 3;
 }
 
 .editModalContentContainer {
@@ -1825,7 +1825,7 @@ p {
 
 .genPageContainer {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
 
   display: flex;
   flex-direction: column;
@@ -1846,6 +1846,27 @@ p {
   position: relative;
   background: rgba(45, 64, 73, 0.5);
   border: 1px solid var(--brand-slate);
+}
+
+.genContentContainerWide {
+  width: 90%;
+  max-width: 800px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-sizing: border-box;
+  position: relative;
+  background: rgba(45, 64, 73, 0.5);
+  border: 1px solid var(--brand-slate);
+  margin: 20px 0;
+}
+
+.genContentContainerWide h1 {
+  color: white;
+  font-size: 16px;
 }
 
 .genContentContainer * {

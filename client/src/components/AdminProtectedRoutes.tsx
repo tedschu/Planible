@@ -9,7 +9,7 @@ function AdminProtectedRoutes({ children }: { children: ReactNode }) {
 
   if (!isAdminLoggedIn) {
     // Redirect to login with the current location so we can redirect back after login
-    return <Navigate to="/admin/login" replace />;
+    return <Navigate to="/admin" replace />;
   }
 
   return children;
