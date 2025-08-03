@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import ModeEditIcon from "@mui/icons-material/ModeEdit";
+// import ModeEditIcon from "@mui/icons-material/ModeEdit";
 import { useAppContext } from "../contexts/AppContext";
-import { Plan, Destination, PlanKey, PlanType } from "../types/types";
+import { Destination, PlanKey, PlanType } from "../types/types";
 import EditPlan from "../components/EditPlan";
 
 type UserPlan = {
@@ -27,10 +27,10 @@ function AdminPlans() {
     planCount: null,
   });
   const {
-    isShareModalOpen,
-    setIsShareModalOpen,
-    setPlanShareData,
-    setPlan,
+    // isShareModalOpen,
+    // setIsShareModalOpen,
+    // setPlanShareData,
+    // setPlan,
     revisedPlan,
     setRevisedPlan,
     isEditModalOpen,
