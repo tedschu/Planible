@@ -16,6 +16,8 @@ type AppContextType = {
   setShouldRefreshPlans: React.Dispatch<React.SetStateAction<boolean>>;
   isEditModalOpen: boolean;
   setIsEditModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  isAdminEditModalOpen: boolean;
+  setIsAdminEditModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   revisedPlan: RevisedPlan | null;
   setRevisedPlan: React.Dispatch<React.SetStateAction<RevisedPlan | null>>;
 };
@@ -47,6 +49,7 @@ export function AppProvider({ children }: AppProviderProps) {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   // Governs whether to re-render plans after a user shares plans
   // (e.g. will render the emails they just shared with)
+  const [isAdminEditModalOpen, setIsAdminEditModalOpen] = useState(false);
   const [shouldRefreshPlans, setShouldRefreshPlans] = useState(false);
 
   const value = {
@@ -64,6 +67,8 @@ export function AppProvider({ children }: AppProviderProps) {
     setShouldRefreshPlans,
     isEditModalOpen,
     setIsEditModalOpen,
+    isAdminEditModalOpen,
+    setIsAdminEditModalOpen,
     revisedPlan,
     setRevisedPlan,
   };

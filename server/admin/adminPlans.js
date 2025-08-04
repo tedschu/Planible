@@ -59,4 +59,79 @@ router.get("/all-plans", verifyAdminToken, async (req, res) => {
   } catch (error) {}
 });
 
+// PATCH update an "Unknown" or "Known" plan with destination object (e.g. first destination) based on revisions
+router.patch("/update-destination", verifyAdminToken, async (req, res) => {
+  try {
+    const { destination, plan_id } = req.body;
+
+    const existingPlan = await prisma.plan.findUnique({
+      where: {
+        id: parseInt(plan_id),
+      },
+    });
+
+    if (!existingPlan)
+      return res.status(400).json({ error: "Plan not found." });
+
+    const updatedResultData = {
+      ...existingPlan.plan_data,
+      destination: destination,
+    };
+
+    const updatedPlan = await prisma.plan.update({
+      where: {
+        id: parseInt(plan_id),
+      },
+      data: {
+        plan_data: updatedResultData,
+      },
+    });
+
+    res.status(200).json(updatedPlan);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// PATCH update an "Unknown" plan with second_destination object based on user revisions
+router.patch(
+  "/update-second-destination",
+  verifyAdminToken,
+  async (req, res) => {
+    try {
+      const { second_destination, plan_id } = req.body;
+
+      const existingPlan = await prisma.plan.findUnique({
+        where: {
+          id: parseInt(plan_id),
+        },
+      });
+
+      if (!existingPlan)
+        return res.status(400).json({ error: "Plan not found." });
+
+      const updatedResultData = {
+        ...existingPlan.plan_data,
+        second_destination: second_destination,
+      };
+
+      // update the plan to include second_destination data
+      const updatedPlan = await prisma.plan.update({
+        where: {
+          id: parseInt(plan_id),
+        },
+        data: {
+          plan_data: updatedResultData,
+        },
+      });
+
+      res.status(200).json(updatedPlan);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  }
+);
+
 export default router;

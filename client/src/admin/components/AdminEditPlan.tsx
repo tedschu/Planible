@@ -8,7 +8,7 @@ import { Destination } from "../../types/types";
 function AdminEditPlan() {
   // const { userInfo, setUserInfo, isLoggedIn, setIsLoggedIn, token, setToken } =
   //   useAuth();
-  const { setPlan, setIsEditModalOpen, revisedPlan, setRevisedPlan } =
+  const { setPlan, setIsAdminEditModalOpen, revisedPlan, setRevisedPlan } =
     useAppContext();
 
   const [isGeminiLoading, setIsGeminiLoading] = useState(false);
@@ -64,6 +64,15 @@ function AdminEditPlan() {
 
       let updatedResult;
 
+      // Check if the HTTP request was successful
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      if (!textData.location) {
+        throw new Error("Response missing expected plan data (location)");
+      }
+
       if (textData) {
         // Pass plan_data and plan_id to functions, which call routes, returning the updated plan data to store in Plan state
 
@@ -98,7 +107,7 @@ function AdminEditPlan() {
         // Update state values
         setPlan(updatedResult);
         setIsGeminiLoading(false);
-        setIsEditModalOpen(false);
+        setIsAdminEditModalOpen(false);
       }
     } catch (error) {
       console.error("error processing API response:", error);
@@ -112,7 +121,7 @@ function AdminEditPlan() {
     console.log("plan_id typeof: ", typeof plan_data);
 
     try {
-      const response = await fetch("/api/users/plan-update-destination", {
+      const response = await fetch("/admin/plans/update-destination", {
         method: "PATCH",
         credentials: "include",
         headers: {
@@ -143,20 +152,17 @@ function AdminEditPlan() {
     plan_id: number
   ) => {
     try {
-      const response = await fetch(
-        "/api/users/plan-update-second-destination",
-        {
-          method: "PATCH",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-          body: JSON.stringify({
-            second_destination: plan_data,
-            plan_id: Number(plan_id),
-          }),
-        }
-      );
+      const response = await fetch("/admin/plans/update-second-destination", {
+        method: "PATCH",
+        credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          second_destination: plan_data,
+          plan_id: Number(plan_id),
+        }),
+      });
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -178,7 +184,7 @@ function AdminEditPlan() {
         <div className="editModalContentContainer">
           <div
             className="close"
-            onClick={() => setIsEditModalOpen(false)}
+            onClick={() => setIsAdminEditModalOpen(false)}
             style={{
               position: "absolute",
               top: "6px",
@@ -195,32 +201,6 @@ function AdminEditPlan() {
               Describe what else you'd like to see in your travel plan in a
               sentence or two.
             </p>
-            <div className="editModalTextDetails">
-              <p style={{ fontWeight: "bold" }}>
-                A few things to keep in mind:
-              </p>
-              <li>
-                You can edit your plan once. If you'd like additional edits, you
-                can create a new plan.{" "}
-              </li>
-              <li>
-                You can't change your destination (ex. "I don't want to go to
-                New Orleans anymore"). To do that,{" "}
-                <span
-                  style={{ textDecoration: "underline" }}
-                  onClick={() => navigate("/path")}
-                >
-                  create a new plan
-                </span>
-                .
-              </li>
-              <li>
-                Dandylion (for the moment) doesn't plan for specific events (ex.
-                "Find me the concert at the Auditorium on June 13th."). If this
-                is a feature you'd like to see, let us know:
-                feedback@dandylion.ai.
-              </li>
-            </div>
           </div>
           <form className="editPlanForm" action="">
             <textarea

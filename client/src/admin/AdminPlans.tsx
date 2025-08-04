@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 // import ModeEditIcon from "@mui/icons-material/ModeEdit";
 import { useAppContext } from "../contexts/AppContext";
 import { Destination, PlanKey, PlanType } from "../types/types";
-import EditPlan from "../components/EditPlan";
+import AdminEditPlan from "./components/AdminEditPlan";
 
 type UserPlan = {
   plan_data: {
@@ -33,8 +33,8 @@ function AdminPlans() {
     // setPlan,
     revisedPlan,
     setRevisedPlan,
-    isEditModalOpen,
-    setIsEditModalOpen,
+    isAdminEditModalOpen,
+    setIsAdminEditModalOpen,
   } = useAppContext();
 
   const navigate = useNavigate();
@@ -58,7 +58,7 @@ function AdminPlans() {
       user_feedback: "",
     }));
 
-    setIsEditModalOpen(true);
+    setIsAdminEditModalOpen(true);
   };
 
   const getAllPlans = async () => {
@@ -87,7 +87,7 @@ function AdminPlans() {
   return (
     <>
       <div className="genPageContainer">
-        {isEditModalOpen && <EditPlan />}
+        {isAdminEditModalOpen && <AdminEditPlan />}
 
         <div className="backgroundImage"></div>
         <div className="genContentContainerWide">
@@ -108,14 +108,39 @@ function AdminPlans() {
                   className="myAccountPlanText"
                   style={{ textAlign: "left" }}
                 >
-                  <h2
-                    style={{ cursor: "pointer" }}
-                    onClick={() => navigate(`/plans/${plan.id}`)}
-                  >
-                    {plan.plan_data.destination.location}
+                  <h2>
+                    {plan.plan_data.destination.location}{" "}
+                    <span
+                      style={{ color: "blue", cursor: "pointer" }}
+                      onClick={() =>
+                        openEditModal(
+                          plan.id,
+                          plan.plan_data.destination,
+                          "destination",
+                          plan.plan_type
+                        )
+                      }
+                    >
+                      [EDIT]
+                    </span>
                   </h2>
                   {plan.plan_data.second_destination && (
-                    <h2>{plan.plan_data.second_destination.location}</h2>
+                    <h2>
+                      {plan.plan_data.second_destination.location}{" "}
+                      <span
+                        style={{ color: "blue", cursor: "pointer" }}
+                        onClick={() =>
+                          openEditModal(
+                            plan.id,
+                            plan.plan_data.second_destination,
+                            "second_destination",
+                            plan.plan_type
+                          )
+                        }
+                      >
+                        [EDIT]
+                      </span>
+                    </h2>
                   )}
 
                   <li>Created on: {plan.created_at.split(",")[0]}</li>
@@ -124,34 +149,6 @@ function AdminPlans() {
                   <li>Plan type: {plan.plan_type}</li>
                   <li>User ID: {plan.user_id}</li>
                 </div>
-                <button
-                  type="button"
-                  className="login"
-                  onClick={() =>
-                    openEditModal(
-                      plan.id,
-                      plan.plan_data.destination,
-                      "destination",
-                      plan.plan_type
-                    )
-                  }
-                >
-                  Edit first
-                </button>
-                <button
-                  type="button"
-                  className="login"
-                  onClick={() =>
-                    openEditModal(
-                      plan.id,
-                      plan.plan_data.second_destination,
-                      "second_destination",
-                      plan.plan_type
-                    )
-                  }
-                >
-                  Edit second
-                </button>
               </div>
             );
           })}
