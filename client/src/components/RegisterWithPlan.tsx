@@ -164,19 +164,14 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
             <h1 style={{ margin: "10px 0 5px 0" }}>
               Almost there! Your custom travel plan is nearly ready
             </h1>
-            <p
-              style={{
-                fontSize: "16px",
-                margin: "10px 0 7px 0",
-                color: "var(--brand-slate-light)",
-              }}
-            >
-              Your personalized plan includes:
+            <p style={{ marginBottom: "20px" }}>
+              Create a free account to view your personalized preview, then
+              unlock the full plan for $9. Here's what you'll get (and more):
             </p>
-            <li>Custom destination matching for your travel style</li>
-            <li>Day-by-day itineraries with specific recommendations </li>
-            <li>Restaurants and local experiences you'll enjoy</li>
-            <li>Accommodation suggestions within your budget</li>
+            <li>Day-by-day itineraries with specific recommendations</li>
+            <li>Restaurant and experience suggestions</li>
+            <li>Accommodation options within your budget</li>
+            <li> Save and share your plans</li>
           </div>
           <p>[Continue with Google]</p>
           <p>OR</p>
