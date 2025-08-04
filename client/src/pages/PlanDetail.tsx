@@ -4,18 +4,18 @@ import Results_Full_Unknown from "../components/destinationUnknownPath/results/R
 import Results_Full_Known from "../components/destinationKnownPath/results/Results_Full_Known";
 import Header from "../components/Header";
 import { useAppContext } from "../contexts/AppContext";
+import { useAdminAuth } from "../contexts/AdminAuthContext";
 
 function PlanDetail() {
   const { plan_id } = useParams();
   const { plan, setPlan } = useAppContext();
   const [planError, setPlanError] = useState(false);
+  const { isAdminLoggedIn } = useAdminAuth();
 
   const navigate = useNavigate();
 
   const planId = parseInt(plan_id || "0");
 
-  // TODO: BEFORE GETTING PLAN, NEED TO VERIFY THAT THE USER HAS ACCESSED (EITHER CREATED OR SHARED)
-  // PLAN DETAIL NEEDS TO NOT SHOW SHARE / EDIT BUTTONS IF THIS IS A SHARED PLAN
   useEffect(() => {
     checkPlanIds();
   }, [plan_id]);
@@ -23,6 +23,10 @@ function PlanDetail() {
   // Gets all plan IDs that the user has access to
   const checkPlanIds = async () => {
     try {
+      if (isAdminLoggedIn) {
+        await getPlanDetail();
+        return;
+      }
       const response = await fetch("/api/users/my-accessible-plans", {
         method: "GET",
         credentials: "include",
