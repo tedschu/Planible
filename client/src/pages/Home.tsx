@@ -88,12 +88,35 @@ function Home() {
           </div>
 
           <div className="homeHeroContentContainer">
-            <h2 className="heroText">
+            {/* <h2 className="heroText">
               Travel planning
               <br />
               that is
               <span className="heroBold"> so you</span>.
-            </h2>
+            </h2> */}
+
+            <h1
+              style={{
+                fontSize: "50px",
+                margin: "0",
+                color: "white",
+              }}
+            >
+              Discover your next adventure in minutes{" "}
+            </h1>
+            <div className="homeHeroWrapper">
+              <h2
+                style={{
+                  fontSize: "25px",
+                  margin: "5px",
+                  color: "white",
+                  fontWeight: "normal",
+                }}
+              >
+                Get a day-by-day itinerary built around your interests, budget,
+                and travel style.
+              </h2>
+            </div>
 
             <div className="buttonContainer">
               <div className="formContainer">
@@ -118,10 +141,7 @@ function Home() {
         <div className="homeBottomContainer">
           <div className="homeBottomContentContainer">
             <div className="homeBottomTextContainer">
-              <h1>
-                Skip the endless research. Get a personalized day-by-day
-                itinerary in minutes.
-              </h1>
+              <h1>Skip endless research with a personalized travel plan.</h1>
               <p>
                 Most travelers spend 20+ hours planning a single trip. Kind of
                 takes the fun out of it, right? Whether you're stuck choosing a

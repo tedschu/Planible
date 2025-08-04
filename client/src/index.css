@@ -882,6 +882,13 @@ button {
   width: 80%;
   margin-top: 40px;
   min-height: 600px;
+  gap: 20px;
+}
+
+.homeHeroWrapper {
+  background: rgba(45, 64, 73, 0.3);
+  padding: 5px 10px;
+  border-radius: 9px;
 }
 
 .homeHeroDestinationBox {
