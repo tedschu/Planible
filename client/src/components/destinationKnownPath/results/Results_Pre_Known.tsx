@@ -83,7 +83,7 @@ function Results_Pre_Known({
               }}
               onClick={() => tempFullResults()}
             >
-              Show full (paid) results
+              FOR TEST USERS: SHOW RESULTS
             </button>
           )}
         </div>

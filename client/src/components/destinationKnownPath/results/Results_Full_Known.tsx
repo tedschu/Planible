@@ -185,7 +185,10 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
               (destination, index) => {
                 return (
                   <>
-                    <li key={`${destination.destination_name} - ${index}`}>
+                    <li
+                      key={`${destination.destination_name} - ${index}`}
+                      // style={index > 2 ? { filter: "blur(4px)" } : {}} // BLUR OUT
+                    >
                       <span style={{ fontWeight: "bold" }}>
                         {destination.destination_name}
                       </span>
