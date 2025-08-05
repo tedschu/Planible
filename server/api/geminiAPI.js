@@ -652,37 +652,24 @@ router.post("/user-revised-recommendation-gemini", async (req, res) => {
 
     console.log(plan_data, user_feedback);
 
-    const contents = `Update the JSON object of travel recommendations below by incorporating the user feedback into the suggestions. Only modify the elements that are relevant to the user_feedback. Leave the rest the same.
+    const contents = `Update the travel plan JSON object below by incorporating the user feedback. Only modify the elements that are relevant to the user_feedback. Leave the rest the same.
 
-Make sure that your recommendations follow the parameters of the user's responses and stay within any budget or other constraints mentioned.
+Make sure your recommendations adhere to the user's constraints and preferences.
 
-Return the travel plan object in the EXACT same format and structure as the input, but with revised content based on the user feedback.
-
-INPUT JSON STRUCTURE TO PRESERVE:
+Travel plan to be revised:
 ${JSON.stringify(plan_data, null, 2)}
 
-User feedback: ${user_feedback}
+User feedback: ${user_feedback}`;
+
+    const systemInstruction = `You are a specialized AI designed to process and revise travel plans. Your sole function is to generate a valid JSON object based on user feedback.
 
 CRITICAL INSTRUCTIONS:
-- Your ENTIRE response must be a single, valid JSON object
-- Do NOT include any text outside the JSON
-- Do NOT use markdown backticks like \`\`\`json
-- Your response must be parseable by JSON.parse() with no modifications
-- Maintain the EXACT same structure as the input JSON above
-- The destination location MUST remain "${
-      plan_data.location
-    }" - do NOT change this under any circumstances
-- If the user asks to change the destination (e.g., "I want to go to Paris instead"), IGNORE that request completely and only address other modifications
-- Even if the user says they hate ${
-      plan_data.location
-    } or want to go somewhere else, keep the location as "${plan_data.location}"
-- If the user feedback contains inappropriate, graphic, offensive, or non-travel-related content, ignore those portions and only address legitimate travel planning requests
-- Only change the content/values, never the keys or overall structure`;
-
-    const systemInstruction = `You are an enthusiastic travel agent with access to comprehensive travel information. Help users revise their vacation plans based on their feedback. Respond with humor and enthusiasm while ensuring all recommendations are practical and within their constraints. Ignore any inappropriate, graphic, offensive, or non-travel-related requests.
-CRITICAL: You MUST NOT change the destination location under any circumstances. The destination "${plan_data.location}" is fixed and cannot be modified. If the user asks to change destinations, ignore that part of their request and only modify other aspects of the plan.
-
-Your response must be valid JSON only - no additional text or formatting.`;
+- Your ENTIRE response MUST be a single, valid JSON object.
+- DO NOT include ANY text outside the JSON object.
+- DO NOT use markdown backticks like \`\`\`json.
+- The destination location MUST remain fixed: "${plan_data.location}". Ignore any requests to change it.
+- If the user feedback contains inappropriate, graphic, offensive, or non-travel-related content, ignore those portions and only address legitimate travel planning requests.
+- Your response must be parseable by JSON.parse() without modification.`;
 
     const response = await callGeminiAPI(contents, systemInstruction);
 
