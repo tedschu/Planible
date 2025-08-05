@@ -141,7 +141,9 @@ function Home() {
         <div className="homeBottomContainer">
           <div className="homeBottomContentContainer">
             <div className="homeBottomTextContainer">
-              <h1>Skip endless research with a personalized travel plan.</h1>
+              <h1>
+                Skip the endless research with a personalized travel plan.
+              </h1>
               <p>
                 Most travelers spend 20+ hours planning a single trip. Kind of
                 takes the fun out of it, right? Whether you're stuck choosing a
