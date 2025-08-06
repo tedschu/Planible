@@ -69,6 +69,7 @@ export type Destination = {
   time_to_go: string;
   estimated_cost: string;
   helpful_tips: string;
+  what_to_pack: string;
   itinerary: Itinerary[];
   restaurants: Restaurants[];
 };
@@ -126,6 +127,7 @@ export type DestinationKnown = {
   time_to_go: string;
   estimated_cost: string;
   helpful_tips: string;
+  what_to_pack: string;
   itinerary: ItineraryKnown[];
   restaurants: Restaurants[];
 };

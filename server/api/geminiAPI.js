@@ -195,6 +195,70 @@ ITINERARY:
 - Ensure realistic pacing with appropriate time allocations
 - Each day should have 100-150 words minimum of detailed planning
 
+TIME TO GO:
+- Identify the optimal months/seasons for visiting this destination considering:
+  * Weather patterns (temperature, rainfall, humidity)
+  * Peak tourist seasons and crowd levels
+  * Local events, festivals, or seasonal attractions
+  * Typical pricing fluctuations throughout the year
+- CRITICALLY IMPORTANT: Compare the user's specified travel dates against these optimal conditions
+- If there's a mismatch, explicitly address it. Examples:
+  * "You're planning to visit during hurricane season (June-November)"
+  * "Your dates coincide with [major event] which means higher prices and crowds"
+  * "Visiting in [month] means you'll experience [specific weather conditions]"
+- Provide specific month recommendations, not just seasons
+- Include brief reasoning for the recommendations
+
+ESTIMATED COST:
+- Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
+- Break down the estimate into major categories:
+  * Round-trip flights: $ range
+  * Accommodation: $ per night range  
+  * Food: $ per day range
+  * Activities/attractions: $ total range
+- CRITICALLY IMPORTANT: Compare user's travel dates to typical pricing:
+  * "Your [month] dates are peak season - expect 20-30% higher costs"
+  * "Traveling in [month] offers 15-25% savings compared to peak season"
+  * "Your dates coincide with [event/holiday] causing elevated hotel rates"
+- Reference the user's stated budget and address feasibility:
+  * If budget aligns: "This fits comfortably within your $X budget"
+  * If budget is tight: "This may stretch your $X budget - consider [specific cost-saving suggestions]"
+  * If budget is too low: "Your $X budget may be challenging - typical costs are [amount] for this destination"
+- Base estimates on the specific destination, travel style, and group size mentioned by the user
+- EXAMPLE estimated_cost response: "$3,200-4,100 for 2 people (Flights: $800-1,200, Hotels: $150-200/night, Food: $120-150/day, Activities: $400-600). Your June dates are peak season with 25% higher hotel rates. This aligns well with your $4,000 budget, leaving room for souvenirs and unexpected experiences."
+
+HELPFUL TIPS: 
+- Provide 3-4 practical, destination-specific insights covering:
+  * Transportation: Best ways to get around the city/area, local transport options, traffic patterns, parking considerations
+  * Local customs: Cultural etiquette, tipping practices, business hours, local holidays that might affect travel
+  * Money matters: Preferred payment methods, currency exchange tips, typical costs for everyday items
+  * Communication: Language barriers, useful phrases, wifi availability
+  * Timing insights: Best times to visit attractions, restaurant reservation practices, local rush hours
+- Focus on insider knowledge that tourists often overlook
+- DO NOT include packing lists, clothing recommendations, or what to bring
+- Prioritize information that could prevent problems or enhance the experience
+- Make tips actionable and specific to this destination
+- EXAMPLE helpful_tips response: "Public transportation is excellent - get a 7-day MetroCard for $32. Restaurants typically open late (8-9 PM for dinner). Tipping 18-20% is expected at sit-down restaurants. Many attractions offer skip-the-line passes that save 1-2 hours during peak season. WiFi is widely available, but cell service can be spotty in the subway."
+
+WHAT TO PACK:
+- Provide destination-specific packing recommendations based on:
+  * Local weather conditions during the user's travel dates
+  * Planned activities and attractions mentioned in the itinerary
+  * Local dress codes and cultural expectations
+  * Practical items specific to this destination's challenges
+- Include 4-6 categories:
+  * Clothing: Weather-appropriate items, including specific garments for local customs/activities
+  * Footwear: Specific shoe types for walking conditions, activities, and cultural sites
+  * Electronics/Tech: Adapters, chargers, and destination-specific tech needs
+  * Health/Comfort: Climate-specific items (sunscreen, insect repellent, altitude sickness meds, etc.)
+  * Documents/Money: Required IDs, visa info, payment methods
+  * Destination-specific essentials: Unique items for this location's conditions or activities
+- Be specific about quantities and brands when relevant
+- Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
+- Account for planned activities that require special gear or clothing
+- EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
+
+
 Return ONLY this JSON structure:
 
 {
@@ -227,6 +291,7 @@ Return ONLY this JSON structure:
     "length_of_stay": "Length of stay based on user input",
     "estimated_cost": "Cost range with brief explanation",
     "helpful_tips": "Key insights for travel to this destination",
+    "what_to_pack": "Important items to pack for this destination",
     "itinerary": [
       {
         "day_num": 1,
@@ -388,6 +453,70 @@ ITINERARY:
 - Ensure realistic pacing with appropriate time allocations
 - Each day should have 100-150 words minimum of detailed planning
 
+TIME TO GO:
+- Identify the optimal months/seasons for visiting this destination considering:
+  * Weather patterns (temperature, rainfall, humidity)
+  * Peak tourist seasons and crowd levels
+  * Local events, festivals, or seasonal attractions
+  * Typical pricing fluctuations throughout the year
+- CRITICALLY IMPORTANT: Compare the user's specified travel dates against these optimal conditions
+- If there's a mismatch, explicitly address it. Examples:
+  * "You're planning to visit during hurricane season (June-November)"
+  * "Your dates coincide with [major event] which means higher prices and crowds"
+  * "Visiting in [month] means you'll experience [specific weather conditions]"
+- Provide specific month recommendations, not just seasons
+- Include brief reasoning for the recommendations
+
+ESTIMATED COST:
+- Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
+- Break down the estimate into major categories:
+  * Round-trip flights: $ range
+  * Accommodation: $ per night range  
+  * Food: $ per day range
+  * Activities/attractions: $ total range
+- CRITICALLY IMPORTANT: Compare user's travel dates to typical pricing:
+  * "Your [month] dates are peak season - expect 20-30% higher costs"
+  * "Traveling in [month] offers 15-25% savings compared to peak season"
+  * "Your dates coincide with [event/holiday] causing elevated hotel rates"
+- Reference the user's stated budget and address feasibility:
+  * If budget aligns: "This fits comfortably within your $X budget"
+  * If budget is tight: "This may stretch your $X budget - consider [specific cost-saving suggestions]"
+  * If budget is too low: "Your $X budget may be challenging - typical costs are [amount] for this destination"
+- Base estimates on the specific destination, travel style, and group size mentioned by the user
+- EXAMPLE estimated_cost response: "$3,200-4,100 for 2 people (Flights: $800-1,200, Hotels: $150-200/night, Food: $120-150/day, Activities: $400-600). Your June dates are peak season with 25% higher hotel rates. This aligns well with your $4,000 budget, leaving room for souvenirs and unexpected experiences."
+
+HELPFUL TIPS: 
+- Provide 3-4 practical, destination-specific insights covering:
+  * Transportation: Best ways to get around the city/area, local transport options, traffic patterns, parking considerations
+  * Local customs: Cultural etiquette, tipping practices, business hours, local holidays that might affect travel
+  * Money matters: Preferred payment methods, currency exchange tips, typical costs for everyday items
+  * Communication: Language barriers, useful phrases, wifi availability
+  * Timing insights: Best times to visit attractions, restaurant reservation practices, local rush hours
+- Focus on insider knowledge that tourists often overlook
+- DO NOT include packing lists, clothing recommendations, or what to bring
+- Prioritize information that could prevent problems or enhance the experience
+- Make tips actionable and specific to this destination
+- EXAMPLE helpful_tips response: "Public transportation is excellent - get a 7-day MetroCard for $32. Restaurants typically open late (8-9 PM for dinner). Tipping 18-20% is expected at sit-down restaurants. Many attractions offer skip-the-line passes that save 1-2 hours during peak season. WiFi is widely available, but cell service can be spotty in the subway."
+
+WHAT TO PACK:
+- Provide destination-specific packing recommendations based on:
+  * Local weather conditions during the user's travel dates
+  * Planned activities and attractions mentioned in the itinerary
+  * Local dress codes and cultural expectations
+  * Practical items specific to this destination's challenges
+- Include 4-6 categories:
+  * Clothing: Weather-appropriate items, including specific garments for local customs/activities
+  * Footwear: Specific shoe types for walking conditions, activities, and cultural sites
+  * Electronics/Tech: Adapters, chargers, and destination-specific tech needs
+  * Health/Comfort: Climate-specific items (sunscreen, insect repellent, altitude sickness meds, etc.)
+  * Documents/Money: Required IDs, visa info, payment methods
+  * Destination-specific essentials: Unique items for this location's conditions or activities
+- Be specific about quantities and brands when relevant
+- Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
+- Account for planned activities that require special gear or clothing
+- EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
+
+
 Return ONLY this JSON structure:
 
   {
@@ -419,6 +548,7 @@ Return ONLY this JSON structure:
     "length_of_stay": "Length of stay based on user input",
     "estimated_cost": "Cost range with brief explanation",
     "helpful_tips": "Key insights for travel to this destination",
+    "what_to_pack": "Important items to pack for this destination",
     "itinerary": [
       {
         "day_num": 1,
@@ -562,6 +692,70 @@ ITINERARY:
 - Ensure realistic pacing with appropriate time allocations
 - Each day should have 100-150 words minimum of detailed planning
 
+TIME TO GO:
+- Identify the optimal months/seasons for visiting this destination considering:
+  * Weather patterns (temperature, rainfall, humidity)
+  * Peak tourist seasons and crowd levels
+  * Local events, festivals, or seasonal attractions
+  * Typical pricing fluctuations throughout the year
+- CRITICALLY IMPORTANT: Compare the user's specified travel dates against these optimal conditions
+- If there's a mismatch, explicitly address it. Examples:
+  * "You're planning to visit during hurricane season (June-November)"
+  * "Your dates coincide with [major event] which means higher prices and crowds"
+  * "Visiting in [month] means you'll experience [specific weather conditions]"
+- Provide specific month recommendations, not just seasons
+- Include brief reasoning for the recommendations
+
+ESTIMATED COST:
+- Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
+- Break down the estimate into major categories:
+  * Round-trip flights: $ range
+  * Accommodation: $ per night range  
+  * Food: $ per day range
+  * Activities/attractions: $ total range
+- CRITICALLY IMPORTANT: Compare user's travel dates to typical pricing:
+  * "Your [month] dates are peak season - expect 20-30% higher costs"
+  * "Traveling in [month] offers 15-25% savings compared to peak season"
+  * "Your dates coincide with [event/holiday] causing elevated hotel rates"
+- Reference the user's stated budget and address feasibility:
+  * If budget aligns: "This fits comfortably within your $X budget"
+  * If budget is tight: "This may stretch your $X budget - consider [specific cost-saving suggestions]"
+  * If budget is too low: "Your $X budget may be challenging - typical costs are [amount] for this destination"
+- Base estimates on the specific destination, travel style, and group size mentioned by the user
+- EXAMPLE estimated_cost response: "$3,200-4,100 for 2 people (Flights: $800-1,200, Hotels: $150-200/night, Food: $120-150/day, Activities: $400-600). Your June dates are peak season with 25% higher hotel rates. This aligns well with your $4,000 budget, leaving room for souvenirs and unexpected experiences."
+
+HELPFUL TIPS: 
+- Provide 3-4 practical, destination-specific insights covering:
+  * Transportation: Best ways to get around the city/area, local transport options, traffic patterns, parking considerations
+  * Local customs: Cultural etiquette, tipping practices, business hours, local holidays that might affect travel
+  * Money matters: Preferred payment methods, currency exchange tips, typical costs for everyday items
+  * Communication: Language barriers, useful phrases, wifi availability
+  * Timing insights: Best times to visit attractions, restaurant reservation practices, local rush hours
+- Focus on insider knowledge that tourists often overlook
+- DO NOT include packing lists, clothing recommendations, or what to bring
+- Prioritize information that could prevent problems or enhance the experience
+- Make tips actionable and specific to this destination
+- EXAMPLE helpful_tips response: "Public transportation is excellent - get a 7-day MetroCard for $32. Restaurants typically open late (8-9 PM for dinner). Tipping 18-20% is expected at sit-down restaurants. Many attractions offer skip-the-line passes that save 1-2 hours during peak season. WiFi is widely available, but cell service can be spotty in the subway."
+
+WHAT TO PACK:
+- Provide destination-specific packing recommendations based on:
+  * Local weather conditions during the user's travel dates
+  * Planned activities and attractions mentioned in the itinerary
+  * Local dress codes and cultural expectations
+  * Practical items specific to this destination's challenges
+- Include 4-6 categories:
+  * Clothing: Weather-appropriate items, including specific garments for local customs/activities
+  * Footwear: Specific shoe types for walking conditions, activities, and cultural sites
+  * Electronics/Tech: Adapters, chargers, and destination-specific tech needs
+  * Health/Comfort: Climate-specific items (sunscreen, insect repellent, altitude sickness meds, etc.)
+  * Documents/Money: Required IDs, visa info, payment methods
+  * Destination-specific essentials: Unique items for this location's conditions or activities
+- Be specific about quantities and brands when relevant
+- Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
+- Account for planned activities that require special gear or clothing
+- EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
+
+
 Return ONLY this JSON structure:
 
 {
@@ -594,6 +788,7 @@ Return ONLY this JSON structure:
     "length_of_stay": "Length of stay based on user input",
     "estimated_cost": "Cost range with brief explanation",
     "helpful_tips": "Key insights for travel to this destination",
+    "what_to_pack": "Important items to pack for this destination",
     "itinerary": [
       {
         "day_num": 1,

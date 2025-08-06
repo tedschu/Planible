@@ -485,6 +485,7 @@ button {
   flex-direction: column;
   gap: 5px;
   background-color: var(--back-light-sage);
+  border: 2px solid var(--forest-green);
   border-radius: 10px;
   padding: 5px 15px 15px 15px;
   margin: 15px 0;

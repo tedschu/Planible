@@ -202,7 +202,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
           <div className="resultsInfoBox">
             <h2 style={{ textAlign: "center" }}>
-              Some important things to plan for:
+              Important info for your trip:
             </h2>
 
             <li>
@@ -213,6 +213,15 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
               <span style={{ fontWeight: "bold" }}>Estimated cost:</span>{" "}
               {plan?.plan_data.destination.estimated_cost}
             </li>
+
+            {plan?.plan_data?.destination?.what_to_pack && (
+              <>
+                <li>
+                  <span style={{ fontWeight: "bold" }}>What to pack:</span>{" "}
+                  {plan?.plan_data.destination?.what_to_pack}
+                </li>
+              </>
+            )}
             <li>
               <span style={{ fontWeight: "bold" }}>Other tips:</span>{" "}
               {plan?.plan_data.destination.helpful_tips}
@@ -228,7 +237,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                       <h3
                         style={{
                           margin: "10px 0 5px 0",
-                          color: "var(--teal)",
+                          color: "var(--ocean-blue)",
                           fontSize: "22px",
                         }}
                       >{`Day ${day.day_num}: ${day.summary}`}</h3>
