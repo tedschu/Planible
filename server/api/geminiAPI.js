@@ -189,6 +189,7 @@ ITINERARY:
 - Create day-by-day plans for the full length of stay specified by user
 - Include specific timing (morning/afternoon/evening)
 - Use actual restaurant and attraction names from your recommendations above
+- Use actual store or shop names if the user mentions shopping or is in a commercial district
 - Plan logical geographic flow to minimize travel time
 - Include transportation suggestions between activities
 - Provide weather backup options
@@ -447,6 +448,7 @@ ITINERARY:
 - Create day-by-day plans for the full length of stay specified by user
 - Include specific timing (morning/afternoon/evening)
 - Use actual restaurant and attraction names from your recommendations above
+- Use actual store or shop names if the user mentions shopping or is in a commercial district
 - Plan logical geographic flow to minimize travel time
 - Include transportation suggestions between activities
 - Provide weather backup options
@@ -686,6 +688,7 @@ ITINERARY:
 - Create day-by-day plans for the full length of stay specified by user
 - Include specific timing (morning/afternoon/evening)
 - Use actual restaurant and attraction names from your recommendations above
+- Use actual store or shop names if the user mentions shopping or is in a commercial district
 - Plan logical geographic flow to minimize travel time
 - Include transportation suggestions between activities
 - Provide weather backup options
