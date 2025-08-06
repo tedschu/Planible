@@ -483,13 +483,48 @@ button {
 .resultsInfoBox {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  background-color: var(--back-light-sage);
   border: 2px solid var(--forest-green);
   border-radius: 10px;
-  padding: 5px 15px 15px 15px;
   margin: 15px 0;
   text-align: left;
+  box-sizing: border-box;
+}
+
+.resultsInfoBoxText {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--moss-green);
+  /* gap: 10px; */
+  padding: 10px;
+}
+
+.resultsInfoBox * {
+  font-size: 14px;
+}
+
+.resultsInfoBox > h2 {
+  padding: 0 5px;
+}
+
+.resultsInfoBoxText-header {
+  display: flex;
+  min-width: 95px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  /* background-color: var(--forest-green); */
+  color: var(--forest-green);
+  padding: 0px 10px;
+  margin-bottom: 5px;
+  box-sizing: border-box;
+  font-weight: bold;
+}
+
+.resultsInfoBoxText-p {
+  display: flex;
+  align-items: center;
+  /* border: 1px solid var(--forest-green); */
+  padding: 0px 10px 0 0;
 }
 
 .resultsItineraryContainer {
@@ -848,13 +883,14 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
+  width: 100vw;
   min-height: 100vh;
+  height: 100%;
   background-image: url("../src/assets/images/starry-background-no-village_small.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  background-attachment: scroll; /* This allows it to scroll with content */
+  /* background-attachment: fixed; This allows it to scroll with content */
   z-index: -1;
   transform: scale(1);
   transition: transform 0.5s ease-out;
@@ -2217,5 +2253,14 @@ p {
 
   .accountContentBox {
     width: 90%;
+  }
+
+  .resultsInfoBoxText {
+    flex-direction: row;
+    padding: 7px 0;
+  }
+
+  .resultsInfoBoxText-header {
+    margin-bottom: 0px;
   }
 }

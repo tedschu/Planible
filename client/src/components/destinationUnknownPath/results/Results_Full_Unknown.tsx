@@ -240,30 +240,37 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
           </div>
 
           <div className="resultsInfoBox">
-            <h2 style={{ textAlign: "center" }}>
+            <h2 style={{ textAlign: "center", fontWeight: "normal" }}>
               Important info for your trip:
             </h2>
-
-            <li>
-              <span style={{ fontWeight: "bold" }}>Best time to go:</span>{" "}
-              {plan?.plan_data.destination.time_to_go}
-            </li>
-            <li>
-              <span style={{ fontWeight: "bold" }}>Estimated cost:</span>{" "}
-              {plan?.plan_data.destination.estimated_cost}
-            </li>
+            <div className="resultsInfoBoxText">
+              <div className="resultsInfoBoxText-header">Best time to go:</div>
+              <div className="resultsInfoBoxText-p">
+                {plan?.plan_data.destination.time_to_go}
+              </div>
+            </div>
+            <div className="resultsInfoBoxText">
+              <div className="resultsInfoBoxText-header">Estimated cost:</div>
+              <div className="resultsInfoBoxText-p">
+                {plan?.plan_data.destination.estimated_cost}
+              </div>
+            </div>
             {plan?.plan_data?.destination?.what_to_pack && (
               <>
-                <li>
-                  <span style={{ fontWeight: "bold" }}>What to pack:</span>{" "}
-                  {plan?.plan_data.destination?.what_to_pack}
-                </li>
+                <div className="resultsInfoBoxText">
+                  <div className="resultsInfoBoxText-header">What to pack:</div>
+                  <div className="resultsInfoBoxText-p">
+                    {plan?.plan_data.destination?.what_to_pack}
+                  </div>
+                </div>
               </>
             )}
-            <li>
-              <span style={{ fontWeight: "bold" }}>Other tips:</span>{" "}
-              {plan?.plan_data.destination.helpful_tips}
-            </li>
+            <div className="resultsInfoBoxText">
+              <div className="resultsInfoBoxText-header">Other tips:</div>
+              <div className="resultsInfoBoxText-p">
+                {plan?.plan_data.destination.helpful_tips}
+              </div>
+            </div>
           </div>
           <div className="resultsItineraryContainer">
             <h2>Here's an itinerary made for you:</h2>
@@ -444,30 +451,43 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               </div>
 
               <div className="resultsInfoBox">
-                <h2 style={{ textAlign: "center" }}>
+                <h2 style={{ textAlign: "center", fontWeight: "normal" }}>
                   Important info for your trip:
                 </h2>
-
-                <li>
-                  <span style={{ fontWeight: "bold" }}>Best time to go:</span>{" "}
-                  {plan?.plan_data.second_destination.time_to_go}
-                </li>
-                <li>
-                  <span style={{ fontWeight: "bold" }}>Estimated cost:</span>{" "}
-                  {plan?.plan_data.second_destination.estimated_cost}
-                </li>
-                {plan?.plan_data?.destination?.what_to_pack && (
+                <div className="resultsInfoBoxText">
+                  <div className="resultsInfoBoxText-header">
+                    Best time to go:
+                  </div>
+                  <div className="resultsInfoBoxText-p">
+                    {plan?.plan_data.second_destination.time_to_go}
+                  </div>
+                </div>
+                <div className="resultsInfoBoxText">
+                  <div className="resultsInfoBoxText-header">
+                    Estimated cost:
+                  </div>
+                  <div className="resultsInfoBoxText-p">
+                    {plan?.plan_data.second_destination.estimated_cost}
+                  </div>
+                </div>
+                {plan?.plan_data?.second_destination?.what_to_pack && (
                   <>
-                    <li>
-                      <span style={{ fontWeight: "bold" }}>What to pack:</span>{" "}
-                      {plan?.plan_data.destination?.what_to_pack}
-                    </li>
+                    <div className="resultsInfoBoxText">
+                      <div className="resultsInfoBoxText-header">
+                        What to pack:
+                      </div>
+                      <div className="resultsInfoBoxText-p">
+                        {plan?.plan_data.second_destination?.what_to_pack}
+                      </div>
+                    </div>
                   </>
                 )}
-                <li>
-                  <span style={{ fontWeight: "bold" }}>Other tips:</span>{" "}
-                  {plan?.plan_data.second_destination.helpful_tips}
-                </li>
+                <div className="resultsInfoBoxText">
+                  <div className="resultsInfoBoxText-header">Other tips:</div>
+                  <div className="resultsInfoBoxText-p">
+                    {plan?.plan_data.second_destination.helpful_tips}
+                  </div>
+                </div>
               </div>
               <div className="resultsItineraryContainer">
                 <h2>Here's an itinerary made for you:</h2>
