@@ -237,34 +237,41 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                       <div className="itineraryDayListItemContainer">
                         <div className="itineraryListItemTime">
                           <h4 className="resultsItineraryH4">Morning</h4>
-                          <p>{day.morning.time}</p>
+                          <p>{day.morning.time || "N/A"}</p>
                         </div>
                         <div className="lineDivider"></div>
                         <div className="itineraryListItemContent">
-                          <li> Activities: {day.morning.activities}</li>
-                          <li>Dining: {day.morning.dining}</li>
+                          <li>
+                            {" "}
+                            Activities: {day.morning.activities || "None"}
+                          </li>
+                          <li>Dining: {day.morning.dining || "None"}</li>
                         </div>
                       </div>
                       <div className="itineraryDayListItemContainer">
                         <div className="itineraryListItemTime">
                           <h4 className="resultsItineraryH4">Afternoon</h4>
-                          <p>{day.afternoon.time}</p>
+                          <p>{day.afternoon.time || "N/A"}</p>
                         </div>
                         <div className="lineDivider"></div>
                         <div className="itineraryListItemContent">
-                          <li>Activities: {day.afternoon.activities}</li>
-                          <li>Dining: {day.afternoon.dining}</li>
+                          <li>
+                            Activities: {day.afternoon.activities || "None"}
+                          </li>
+                          <li>Dining: {day.afternoon.dining || "None"}</li>
                         </div>
                       </div>
                       <div className="itineraryDayListItemContainer">
                         <div className="itineraryListItemTime">
                           <h4 className="resultsItineraryH4">Evening</h4>
-                          <p>{day.evening.time}</p>
+                          <p>{day.evening.time || "N/A"}</p>
                         </div>
                         <div className="lineDivider"></div>
                         <div className="itineraryListItemContent">
-                          <li>Activities: {day.evening.activities}</li>
-                          <li>Dining: {day.evening.dining}</li>
+                          <li>
+                            Activities: {day.evening.activities || "None"}
+                          </li>
+                          <li>Dining: {day.evening.dining || "None"}</li>
                         </div>
                       </div>
                     </div>
