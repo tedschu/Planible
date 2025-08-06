@@ -280,7 +280,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                         <div className="lineDivider"></div>
                         <div className="itineraryListItemContent">
                           <p className="itinerary-unknown-p-mod">
-                            {day.morning}
+                            {day?.morning}
                           </p>
                         </div>
                       </div>
@@ -291,7 +291,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                         <div className="lineDivider"></div>
                         <div className="itineraryListItemContent">
                           <p className="itinerary-unknown-p-mod">
-                            {day.afternoon}
+                            {day?.afternoon}
                           </p>
                         </div>
                       </div>
@@ -302,7 +302,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                         <div className="lineDivider"></div>
                         <div className="itineraryListItemContent">
                           <p className="itinerary-unknown-p-mod">
-                            {day.evening}
+                            {day?.evening}
                           </p>
                         </div>
                       </div>
@@ -477,7 +477,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                               <div className="lineDivider"></div>
                               <div className="itineraryListItemContent">
                                 <p className="itinerary-unknown-p-mod">
-                                  {day.morning}
+                                  {day?.morning}
                                 </p>
                               </div>
                             </div>
@@ -490,7 +490,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                               <div className="lineDivider"></div>
                               <div className="itineraryListItemContent">
                                 <p className="itinerary-unknown-p-mod">
-                                  {day.afternoon}
+                                  {day?.afternoon}
                                 </p>
                               </div>
                             </div>
@@ -501,7 +501,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                               <div className="lineDivider"></div>
                               <div className="itineraryListItemContent">
                                 <p className="itinerary-unknown-p-mod">
-                                  {day.evening}
+                                  {day?.evening}
                                 </p>
                               </div>
                             </div>
