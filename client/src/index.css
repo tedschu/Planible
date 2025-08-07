@@ -616,14 +616,19 @@ button {
 }
 
 .resultsUpgradeContentContainer {
-  background-color: var(--brand-gold);
-  width: 100%;
+  background-color: white;
+  border: 4px solid var(--coral);
+  width: 90%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   margin: 15px 0 0 0;
   padding: 0 0 15px 0;
+  border-radius: 12px;
+  box-shadow: 2px 3px 3px lightgray;
+  padding: 8px;
+  box-sizing: border-box;
 }
 
 .resultsUpgradeContentContainer * {
@@ -635,11 +640,49 @@ button {
   font-size: 20px;
 }
 
+.resultsUpgradeContentContainer > li {
+  font-size: 16px;
+}
+
 .locationImage {
   width: 95%;
   border-radius: 8px;
   margin: 15px 0;
 }
+
+/* ***** BLUR STYLES FOR PRE-PURCHASE COMPONENTS ***** */
+.imgBlur {
+  filter: blur(10px);
+}
+
+.imgBlurBackground {
+  width: 95%;
+  height: 500px;
+  margin: 25px 0 10px 0;
+  /* filter: blur(12px); */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url("../src/assets/images/destinations//marrakesh_no_title.webp");
+  background-position: top center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.textBlur {
+  filter: blur(6px);
+}
+
+/* position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-image: url("../src/assets/images/starry-background_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+
 
 /* .header {
   position: relative;

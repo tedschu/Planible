@@ -173,14 +173,14 @@ PLACES TO STAY:
 - Each entry must include realistic price ranges
 
 THINGS TO DO:
-- Provide 6-8 specific, named attractions/activities
+- Provide 7-9 specific, named attractions/activities
 - Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
 - Don't just list popular tourist spots - choose activities that match their preferences
 - Reference quality and reviews when recommending
 - Each activity needs 2-3 sentences explaining why it fits their preferences
 
 RESTAURANTS:
-- Provide 3-4 specific restaurant recommendations
+- Provide 5 specific restaurant recommendations
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
@@ -313,8 +313,8 @@ Return ONLY this JSON structure:
 
 IMPORTANT FORMATTING RULES:
 1. Include 3-4 places_to_stay entries
-2. Include 6-8 things_to_do entries
-3. Include 3-4 restaurant entries
+2. Include 7-9 things_to_do entries
+3. Include 5 restaurant entries
 4. Create itinerary for the full length of stay specified by user
 5. All text must be single-line strings with no actual line breaks
 6. Use specific names for restaurants, attractions, and accommodations
@@ -435,14 +435,14 @@ PLACES TO STAY:
 - Each entry must include realistic price ranges
 
 THINGS TO DO:
-- Provide 6-8 specific, named attractions/activities
+- Provide 7-9 specific, named attractions/activities
 - Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
 - Don't just list popular tourist spots - choose activities that match their preferences
 - Reference quality and reviews when recommending
 - Each activity needs 2-3 sentences explaining why it fits their preferences
 
 RESTAURANTS:
-- Provide 3-4 specific restaurant recommendations
+- Provide 5 specific restaurant recommendations
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
@@ -570,8 +570,8 @@ Return ONLY this JSON structure:
 
 IMPORTANT FORMATTING RULES:
 1. Include 3-4 places_to_stay entries
-2. Include 6-8 things_to_do entries
-3. Include 3-4 restaurant entries
+2. Include 7-9 things_to_do entries
+3. Include 5 restaurant entries
 4. Create itinerary for the full length of stay specified by user
 5. All text must be single-line strings with no actual line breaks
 6. Use specific names for restaurants, attractions, and accommodations
@@ -678,14 +678,14 @@ PLACES TO STAY:
 - Each entry must include realistic price ranges
 
 THINGS TO DO:
-- Provide 6-8 specific, named attractions/activities
+- Provide 7-9 specific, named attractions/activities
 - Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
 - Don't just list popular tourist spots - choose activities that match their preferences
 - Reference quality and reviews when recommending
 - Each activity needs 2-3 sentences explaining why it fits their preferences
 
 RESTAURANTS:
-- Provide 3-4 specific restaurant recommendations
+- Provide 5 specific restaurant recommendations
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
@@ -826,7 +826,7 @@ Return ONLY this JSON structure:
 }
 
 FORMATTING REQUIREMENTS:
-- Include 3-4 places to stay, 6-8 activities, 3-4 restaurants
+- Include 3-4 places to stay, 7-9 activities, 5 restaurants
 - Use specific names for all recommendations
 - Ensure costs align with stated budget
 - Single-line strings only (no line breaks)
