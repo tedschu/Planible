@@ -693,7 +693,12 @@ RESTAURANTS:
 ITINERARY:
 - Create day-by-day plans for the full length of stay specified by user
 - Include specific timing (morning/afternoon/evening)
-- Use actual restaurant and attraction names from your recommendations above
+- Use actual restaurant and attraction names from your recommendations above, in addition to other dining options and attractions that fit the user's plan.
+- For dining options, include a primary recommendation and an alternative when:
+  * The trip is 2+ days long
+  * You're recommending the same cuisine type multiple times
+  * The primary option is expensive/upscale (offer a casual alternative)
+  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
 - If the user mentions shopping or visiting commercial districts, provide:
   * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
   * 2-3 specific store names with brief descriptions of their specialty
