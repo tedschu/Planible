@@ -1,6 +1,4 @@
 import { PlanKnown } from "../../../types/types";
-import marrakesh from "../../../assets/images/destinations/marrakesh_no_title.jpg";
-import LockOutlineIcon from "@mui/icons-material/LockOutline";
 
 type ResultsProps = {
   plan: PlanKnown;
