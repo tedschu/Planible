@@ -84,6 +84,76 @@ async function callGeminiAPI(contents, systemInstruction) {
   }
 }
 
+async function callGeminiAPIFlashLite(contents, systemInstruction) {
+  try {
+    const result = await ai.models.generateContent({
+      model: "gemini-2.5-flash-lite", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
+      contents: contents, // this is the prompt
+      config: {
+        systemInstruction: systemInstruction, // this is the system prompt
+        temperature: 0.5, // num 0 - 2
+        // responseMimeType: "application/json", // these are for defining response objects but can't be used with grounding
+        // responseSchema: {
+        //   type: Type.OBJECT,
+        //   properties: properties,
+        //   propertyOrdering: ["destination"],
+        // },
+        tools: [groundingTool],
+      },
+    });
+
+    // Basic safety check for response
+    if (!result || !result.candidates || result.candidates.length === 0) {
+      console.warn(
+        "Gemini API returned no candidates or an invalid response structure."
+      );
+      if (result.promptFeedback) {
+        console.warn(
+          "Prompt feedback:",
+          JSON.stringify(result.promptFeedback, null, 2)
+        );
+      }
+      throw new Error("Gemini API did not generate content.");
+    }
+
+    const rawText = result.candidates[0].content.parts[0].text;
+
+    let jsonString;
+    const jsonMatch = rawText.match(/```json\n([\s\S]*?)\n```/);
+
+    if (jsonMatch && jsonMatch[1]) {
+      // ```json ... ``` block found, extract it
+      jsonString = jsonMatch[1];
+      console.log("JSON block extracted from markdown fences.");
+    } else {
+      // ```json ... ``` block not found, assume rawText is the JSON string
+      console.log(
+        "No markdown JSON block found, attempting to parse raw text directly."
+      );
+      jsonString = rawText;
+    }
+
+    // Attempt to parse the resulting string (either extracted or raw)
+    try {
+      const parsedJson = JSON.parse(jsonString);
+      console.log("Successfully parsed JSON from Gemini response.");
+      return parsedJson; // Return the parsed JavaScript object
+    } catch (parseError) {
+      console.error("Failed to parse JSON string:", parseError.message);
+      // Log the string that caused the parsing error for debugging
+      console.error("String that failed to parse:", jsonString);
+      throw new Error(
+        "Gemini response was not valid JSON after attempted extraction."
+      );
+    }
+
+    // return result.text;
+  } catch (error) {
+    console.error("API call failed:", error.message);
+    throw error;
+  }
+}
+
 router.post("/recommendation-unknown-first-gemini", async (req, res) => {
   try {
     const {
@@ -899,6 +969,89 @@ CRITICAL INSTRUCTIONS:
 
     // const parsedResponse = JSON.parse(response);
 
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
+// Route to return a dynamically-generated multi-select question for user form
+router.post("/generate-multi-select-question-gemini", async (req, res) => {
+  try {
+    // Previous question / answer
+    const { question1, response1 } = req.body;
+
+    // stringify the data to pass to the AAPI
+    const requestString = JSON.stringify({
+      question1: question1,
+      response1: response1,
+    });
+
+    const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Using the object below, review the question and the user's response to the question. Using the context of the first question and response, you will then be returning a follow-up question as well as 9 short potential responses to be used as chips intended to gather more specific details about the characteristics of the vacation the user would like to take, in terms of travel style and trip priorities.
+    
+    Here is the user object with the question and repsonse: 
+
+    ${requestString}
+
+    CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON object
+- Do NOT include any text outside the JSON
+- Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
+- All string values must be properly escaped
+- All arrays must be valid JSON arrays, not strings containing array-like text
+
+DETAILED REQUIREMENTS FOR EACH FIELD:
+
+QUESTION: 
+- Ensure that the question builds on the question and response provided
+- The goal of the question is to refine the travel style and trip priorities for the user, so ensure that the question generally follows the format: "What kind of trip vibe are you going for? (Select all that apply)"
+
+RESPONSE CHIPS:
+- Provide 9 short potential answers to the question above, which will be used as chips for the user to select
+- The chips should focus on TRIP STYLE & ACTIVITIES, combining what users want to DO and the PACE they prefer
+   * Examples of good chips: "Packed & Active", "Cultural Immersion", "Adventure & Outdoors", "Relaxed & Leisurely", "Food-Focused", "Nightlife & Social"
+- Avoid budget/spending topics (that's covered in a separate question)
+- Customize the 9 chips based on their destination and travel details
+- If they mention specific interests or activities in response1, include relevant chips
+- Ensure chips are relevant to their destination type (beach, city, mountains, etc.)
+- The chips should not be more than 4 words
+
+CHIP REQUIREMENTS:
+- Include BINARY OPPOSITES to force meaningful choices
+- Always include pace opposites: "Relaxed & Leisurely" AND "Packed & Active" 
+- Include style opposites like: "Deep Cultural Dive" vs "Light Sightseeing", "Foodie Focus" vs "Activity Focus", "Planned Itinerary" vs "Go With the Flow"
+- The goal is that selecting one chip should make selecting its opposite less likely
+- This forces users to prioritize rather than selecting everything
+
+EXAMPLES OF GOOD BINARY PAIRS:
+- "Relaxed & Leisurely" vs "Packed & Active"
+- "Luxury Focused" vs "Budget Conscious" 
+- "Tourist Hotspots" vs "Hidden Gems"
+- "Structured Plans" vs "Spontaneous Exploration"
+- "Social & Nightlife" vs "Quiet & Intimate"
+
+    Return ONLY this JSON structure:
+    {
+      "question": "string",
+      "response_chips": ["chip1," "chip2", "chip3"]
+    }
+
+FORMATTING REQUIREMENTS:
+- Single-line strings only (no line breaks)
+
+Your response must be parseable by JSON.parse() with no modifications.`;
+
+    const systemInstruction =
+      "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+    // NOTE THAT THIS CALLS THE SECOND CALLER FUNCTION TO HIT THE FLASH-LITE MODEL (FASTEST)
+    const response = await callGeminiAPIFlashLite(contents, systemInstruction);
+
+    console.log(response);
     res.json(response);
   } catch (error) {
     console.error("Error returning data:", error);
