@@ -424,6 +424,18 @@ button {
   box-shadow: 2px 2px 8px rgb(112, 112, 112);
 }
 
+.fade {
+  max-height: 870x;
+  overflow: hidden;
+  mask: linear-gradient(
+    to bottom,
+    black 0%,
+    black 60%,
+    rgba(0, 0, 0, 0.9) 85%,
+    transparent 100%
+  );
+}
+
 .resultContentContainer h1 {
   margin: 10px;
   font-family: "Pacifico";
@@ -652,7 +664,7 @@ button {
 
 /* ***** BLUR STYLES FOR PRE-PURCHASE COMPONENTS ***** */
 .imgBlur {
-  filter: blur(10px);
+  filter: blur(14px);
 }
 
 .imgBlurBackground {

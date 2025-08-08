@@ -193,6 +193,11 @@ ITINERARY:
   * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
   * 2-3 specific store names with brief descriptions of their specialty
   * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
+- For dining options, include a primary recommendation and an alternative when:
+  * The trip is 2+ days long
+  * You're recommending the same cuisine type multiple times
+  * The primary option is expensive/upscale (offer a casual alternative)
+  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
 - Plan logical geographic flow to minimize travel time
 - Include transportation suggestions between activities
 - Provide weather backup options
@@ -455,6 +460,11 @@ ITINERARY:
   * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
   * 2-3 specific store names with brief descriptions of their specialty
   * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
+- For dining options, include a primary recommendation and an alternative when:
+  * The trip is 2+ days long
+  * You're recommending the same cuisine type multiple times
+  * The primary option is expensive/upscale (offer a casual alternative)
+  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
 - Plan logical geographic flow to minimize travel time
 - Include transportation suggestions between activities
 - Provide weather backup options
