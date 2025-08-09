@@ -68,7 +68,7 @@ export function QuestionsResponsesProvider({
 
   const [questionPromptsKnown, setQuestionPromptsKnown] = useState({
     question1:
-      "What's your trip looking like so far? Tell us about your destination(s), dates, or other big plans.",
+      "Tell us about your trip so far. What's your destination and travel dates? Any big plans you’ve already made, or things you know you’d like to do?.",
     question2:
       "What's your budget range, and what aspects of travel do you prioritize spending on (food, activities, accommodations)?",
     question3: "Are you traveling solo, with a partner, friends, or family?",

@@ -91,7 +91,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
         {isShareModalOpen && <SharePlan />}
         {isEditModalOpen && <EditPlan />}
 
-        <>
+        <div className="resultsFullContentContainer">
+          <h1>{plan?.plan_data.destination.location}</h1>
+
           <div className="iconsContainer">
             {showShareButton && (
               <>
@@ -106,7 +108,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                     )
                   }
                 >
-                  <ShareIcon sx={{ fontSize: "large" }} />
+                  <ShareIcon sx={{ fontSize: "extra large" }} />
                 </button>
                 {plan.was_modified_first_destination === false && (
                   <button
@@ -116,7 +118,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                       openEditModal(planID, plan.plan_data.destination)
                     }
                   >
-                    <ModeEditIcon sx={{ fontSize: "large" }} />
+                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
                   </button>
                 )}
               </>
@@ -131,13 +133,10 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 )
               }
             >
-              <DownloadIcon />
+              <DownloadIcon sx={{ fontSize: "extra large" }} />
             </button>
           </div>
-        </>
 
-        <div className="resultsFullContentContainer">
-          <h1>{plan?.plan_data.destination.location}</h1>
           <p className="resultsFullDescription">
             {plan?.plan_data.destination.overview}
           </p>
@@ -294,6 +293,48 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 </>
               );
             })}
+          </div>
+          <div className="iconsContainerBottom">
+            {showShareButton && (
+              <>
+                <button
+                  type="button"
+                  className="icons"
+                  onClick={() =>
+                    openSharePlan(
+                      planID,
+                      plan.plan_data.destination.location,
+                      plan.photos_first_destination[0]
+                    )
+                  }
+                >
+                  <ShareIcon sx={{ fontSize: "extra large" }} />
+                </button>
+                {plan.was_modified_first_destination === false && (
+                  <button
+                    type="button"
+                    className="icons"
+                    onClick={() =>
+                      openEditModal(planID, plan.plan_data.destination)
+                    }
+                  >
+                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                  </button>
+                )}
+              </>
+            )}
+            <button
+              type="button"
+              className="icons"
+              onClick={() =>
+                downloadSinglePlanAsPDF(
+                  plan.plan_data.destination.location,
+                  "destination"
+                )
+              }
+            >
+              <DownloadIcon sx={{ fontSize: "extra large" }} />
+            </button>
           </div>
         </div>
       </div>
