@@ -38,6 +38,7 @@ export function QuestionsResponsesProvider({
     tripBasics: {
       destination: "",
       departingFrom: "",
+      datesTraveling: "",
       otherTravelers: "",
       plansSoFar: "",
     },

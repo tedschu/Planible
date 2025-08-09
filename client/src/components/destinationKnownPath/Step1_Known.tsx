@@ -47,21 +47,66 @@ function Step1() {
   return (
     <>
       <div className="stepContainer">
-        <div className="questionImageGridContainer">
-          <div></div>
-          <h3>{questionPromptsKnown?.question1}</h3>
-          <div></div>
-        </div>
-        <form className="userForm" action="">
-          <textarea
-            autoFocus
-            placeholder="We're flying into San Francisco on June 17, and the plan is to stay there a few nights and then go to Napa for a few nights. We have a wine tour booked on 6/20."
-            rows={3}
-            value={userResponses.response1}
-            name="response1"
-            onChange={setFormValues}
-            onKeyDown={handleKeyDown}
-          />
+        <form className="multiFormContainer" action="">
+          <h3 className="formHeader" style={{ color: "var(--brand-gold)" }}>
+            Tell us about your trip so far:
+          </h3>
+          <div className="multiFormInputBlock">
+            <div className="multiFormInputContent even">
+              <h3>Where are you going?</h3>
+              <textarea
+                name=""
+                id=""
+                className="textAreaSmall"
+                autoFocus
+                placeholder="Kauai and Maui, HI"
+              ></textarea>
+            </div>
+            <div className="multiFormInputContent even">
+              <h3>Leaving from:</h3>
+              <textarea
+                name=""
+                id=""
+                className="textAreaSmall"
+                placeholder="Cincinnati"
+              ></textarea>
+            </div>
+          </div>
+          <div className="multiFormInputBlock">
+            <div className="multiFormInputContent short">
+              <h3>Dates / date ranges:</h3>
+              <textarea
+                name=""
+                id=""
+                className="textAreaSmall"
+                placeholder="Last week of August"
+              ></textarea>
+            </div>
+            <div className="multiFormInputContent long">
+              <h3>Who are you traveling with?</h3>
+              <textarea
+                name=""
+                id=""
+                className="textAreaSmall"
+                placeholder="My partner, Ella, and our kids Jon (8) and Oscar (5)"
+              ></textarea>
+            </div>
+          </div>
+          <div className="multiFormInputPlansContainer">
+            <h3>
+              Any big plans you’ve made, or things you know you’d like to do?
+            </h3>
+            <textarea
+              placeholder="We really want to drive up the road to Hana in Maui, and also check out the volcano. The kids love to snorkel. We don't have a lot planned in Kaui yet."
+              rows={3}
+              value={userResponses.response1}
+              name="response1"
+              onChange={setFormValues}
+              onKeyDown={handleKeyDown}
+              className="textAreaBig"
+            />
+          </div>
+
           <div className="buttonContainer">
             {!showBadWordsAlert && (
               <button
@@ -74,8 +119,9 @@ function Step1() {
             )}
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
+
+          <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
         </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
       </div>
     </>
   );
