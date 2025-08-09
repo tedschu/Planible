@@ -20,6 +20,8 @@ type AppContextType = {
   setIsAdminEditModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   revisedPlan: RevisedPlan | null;
   setRevisedPlan: React.Dispatch<React.SetStateAction<RevisedPlan | null>>;
+  isLoading: boolean;
+  setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -51,6 +53,8 @@ export function AppProvider({ children }: AppProviderProps) {
   // (e.g. will render the emails they just shared with)
   const [isAdminEditModalOpen, setIsAdminEditModalOpen] = useState(false);
   const [shouldRefreshPlans, setShouldRefreshPlans] = useState(false);
+  // loading state (ex. for api calls in question flow)
+  const [isLoading, setIsLoading] = useState(false);
 
   const value = {
     plan,
@@ -71,6 +75,8 @@ export function AppProvider({ children }: AppProviderProps) {
     setIsAdminEditModalOpen,
     revisedPlan,
     setRevisedPlan,
+    isLoading,
+    setIsLoading,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

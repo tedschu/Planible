@@ -31,6 +31,33 @@ type QuestionsResponsesProviderProps = {
 export function QuestionsResponsesProvider({
   children,
 }: QuestionsResponsesProviderProps) {
+  // Testing this data structure to store "questions" (the keys) and user responses as values
+  // Will have to give a bit of context on keys (questions) to the APIs in the call instructions
+  // const [tripFormData, setTripFormData] = useState({
+  //   tripBasics: {
+  //     destination: "",
+  //     departingFrom: "",
+  //     otherTravelers: "",
+  //     plansSoFar: "",
+  //   },
+  //   budget: {
+  //     range: "",
+  //     priorities: [],
+  //   },
+  //   tripStyle: {
+  //     activities: [],
+  //     pace: "",
+  //   },
+  //   advanced: {
+  //     dietaryRestrictions: "",
+  //     placesToAvoid: "",
+  //     accommodationPreferences: "",
+  //     transporationPreferences: "",
+  //     accessibilityNeeds: "",
+  //     exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
+  //   },
+  // });
+
   const [userResponses, setUserResponses] = useState({
     response1: "",
     response2: "",

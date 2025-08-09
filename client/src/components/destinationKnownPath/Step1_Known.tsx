@@ -42,7 +42,7 @@ function Step1() {
     }
   };
 
-  console.log(currentStep);
+  // console.log(currentStep);
 
   return (
     <>
