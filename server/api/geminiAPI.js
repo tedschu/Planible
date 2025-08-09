@@ -254,6 +254,10 @@ RESTAURANTS:
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
+- Include approximate price ranges ($ to $$$$)
+- Note if reservations are typically required
+- Mention specific signature dishes or specialties
+- Only recommend restaurants that are confirmed to be currently operating (avoid permanently closed establishments)
 
 ITINERARY:
 - Create day-by-day plans for the full length of stay specified by user
@@ -521,6 +525,10 @@ RESTAURANTS:
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
+- Include approximate price ranges ($ to $$$$)
+- Note if reservations are typically required
+- Mention specific signature dishes or specialties
+- Only recommend restaurants that are confirmed to be currently operating (avoid permanently closed establishments)
 
 ITINERARY:
 - Create day-by-day plans for the full length of stay specified by user
@@ -769,6 +777,10 @@ RESTAURANTS:
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
+- Include approximate price ranges ($ to $$$$)
+- Note if reservations are typically required
+- Mention specific signature dishes or specialties
+- Only recommend restaurants that are confirmed to be currently operating (avoid permanently closed establishments)
 
 ITINERARY:
 - Create day-by-day plans for the full length of stay specified by user
