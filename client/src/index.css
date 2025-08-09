@@ -411,7 +411,7 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 85%;
+  width: 95%;
   max-width: 850px;
   background-color: var(--back-cream);
   border-radius: 10px;
@@ -474,6 +474,7 @@ button {
   font-size: 36px;
   padding: 0 5px;
   color: var(--brand-slate);
+  margin: 0 0 10px 0;
 }
 
 .resultsFullDescription {
@@ -495,7 +496,7 @@ button {
 .resultsInfoBox {
   display: flex;
   flex-direction: column;
-  border: 2px solid var(--forest-green);
+  border: 1px solid var(--moss-green);
   border-radius: 10px;
   margin: 15px 0;
   text-align: left;
@@ -542,7 +543,7 @@ button {
 .resultsItineraryContainer {
   display: flex;
   flex-direction: column;
-  margin: 5px 0 20px 0;
+  margin: 5px 0 5px 0;
   justify-content: center;
   align-items: center;
 }
@@ -630,12 +631,12 @@ button {
 .resultsUpgradeContentContainer {
   background-color: white;
   border: 4px solid var(--coral);
-  width: 90%;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: 15px 0 0 0;
+  /* margin: 15px 0 0 0; */
   padding: 0 0 15px 0;
   border-radius: 12px;
   box-shadow: 2px 3px 3px lightgray;
@@ -784,18 +785,26 @@ button {
 
 .iconsContainer {
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   justify-content: center;
   align-items: center;
-  position: absolute;
-  top: 5px;
-  right: 2px;
-  gap: 10px;
+  gap: 20px;
+  margin: 0 0 5px 0;
+}
+
+.iconsContainerBottom {
+  display: flex;
+  /* flex-direction: column; */
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 10px 0;
 }
 
 .icons {
   background-color: transparent;
   transition: transform 0.2s ease;
+  padding: 0;
 }
 
 .icons:hover {

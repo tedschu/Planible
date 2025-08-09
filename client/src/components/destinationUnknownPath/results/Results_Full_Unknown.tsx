@@ -143,43 +143,45 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
         {isShareModalOpen && <SharePlan />}
         {isEditModalOpen && <EditPlan />}
 
-        {showShareButton && (
-          <>
-            <div className="iconsContainer">
-              <button
-                type="button"
-                className="icons"
-                onClick={() =>
-                  openSharePlan(
-                    planID,
-                    plan.plan_data.destination.location,
-                    plan.plan_data.second_destination.location,
-                    plan.photos_first_destination[0]
-                  )
-                }
-              >
-                <ShareIcon sx={{ fontSize: "large" }} />
-              </button>
-              {plan.was_modified_first_destination === false && (
+        <div className="resultsFullContentContainer">
+          <h1>{plan?.plan_data.destination.location}</h1>
+
+          <div className="iconsContainer">
+            {showShareButton && (
+              <>
                 <button
                   type="button"
                   className="icons"
                   onClick={() =>
-                    openEditModal(
+                    openSharePlan(
                       planID,
-                      plan.plan_data.destination,
-                      "destination"
+                      plan.plan_data.destination.location,
+                      plan.plan_data.second_destination.location,
+                      plan.photos_first_destination[0]
                     )
                   }
                 >
-                  <ModeEditIcon sx={{ fontSize: "large" }} />
+                  <ShareIcon sx={{ fontSize: "extra large" }} />
                 </button>
-              )}
-            </div>
-          </>
-        )}
-        <div className="resultsFullContentContainer">
-          <h1>{plan?.plan_data.destination.location}</h1>
+                {plan.was_modified_first_destination === false && (
+                  <button
+                    type="button"
+                    className="icons"
+                    onClick={() =>
+                      openEditModal(
+                        planID,
+                        plan.plan_data.destination,
+                        "destination"
+                      )
+                    }
+                  >
+                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+
           <p className="resultsFullDescription">
             {plan?.plan_data.destination.overview}
           </p>
@@ -346,47 +348,48 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
           <div className="resultContentContainer">
             {isShareModalOpen && <SharePlan />}{" "}
             {isEditModalOpen && <EditPlan />}
-            {showShareButton && (
-              <>
-                <div className="iconsContainer">
-                  <button
-                    type="button"
-                    className="icons"
-                    onClick={() =>
-                      openSharePlan(
-                        planID,
-                        plan.plan_data.destination.location,
-                        plan.plan_data.second_destination.location,
-                        plan.photos_first_destination[0]
-                      )
-                    }
-                  >
-                    <ShareIcon sx={{ fontSize: "large" }} />
-                  </button>
-
-                  {plan.was_modified_second_destination === false && (
-                    <button
-                      type="button"
-                      className="icons"
-                      onClick={() =>
-                        openEditModal(
-                          planID,
-                          plan.plan_data.second_destination,
-                          "second_destination"
-                        )
-                      }
-                    >
-                      <ModeEditIcon sx={{ fontSize: "large" }} />
-                    </button>
-                  )}
-                </div>
-              </>
-            )}
             {/* <h2 style={{ color: "var(--action-coral)", fontSize: "16px" }}>
               Here's another recommendation (it's good to have options, right?)
             </h2> */}
             <div className="resultsFullContentContainer">
               <h1>{plan?.plan_data.second_destination.location}</h1>
+
+              <div className="iconsContainer">
+                {showShareButton && (
+                  <>
+                    <button
+                      type="button"
+                      className="icons"
+                      onClick={() =>
+                        openSharePlan(
+                          planID,
+                          plan.plan_data.destination.location,
+                          plan.plan_data.second_destination.location,
+                          plan.photos_first_destination[0]
+                        )
+                      }
+                    >
+                      <ShareIcon sx={{ fontSize: "extra large" }} />
+                    </button>
+                    {plan.was_modified_first_destination === false && (
+                      <button
+                        type="button"
+                        className="icons"
+                        onClick={() =>
+                          openEditModal(
+                            planID,
+                            plan.plan_data.destination,
+                            "destination"
+                          )
+                        }
+                      >
+                        <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+
               <p className="resultsFullDescription">
                 {plan?.plan_data.second_destination.overview}
               </p>
