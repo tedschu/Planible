@@ -92,7 +92,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
         {isEditModalOpen && <EditPlan />}
 
         <div className="resultsFullContentContainer">
-          <h1>{plan?.plan_data.destination.location}</h1>
+          <h1>{plan?.plan_data?.destination?.location}</h1>
 
           <div className="iconsContainer">
             {showShareButton && (
@@ -138,7 +138,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           </div>
 
           <p className="resultsFullDescription">
-            {plan?.plan_data.destination.overview}
+            {plan?.plan_data?.destination?.overview}
           </p>
           <img
             src={plan.photos_first_destination[0]}
@@ -148,23 +148,25 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           <div className="planContentBlock">
             <h2>Where to stay:</h2>
 
-            {plan?.plan_data.destination.places_to_stay.map((place, index) => {
-              return (
-                <>
-                  <li key={`${place.name} - ${index}`}>
-                    <span style={{ fontWeight: "bold" }}>{place.name}</span> in{" "}
-                    {place.location}: {place.why_recommended}{" "}
-                    {place.price_range}.
-                  </li>
-                </>
-              );
-            })}
+            {plan?.plan_data?.destination?.places_to_stay?.map(
+              (place, index) => {
+                return (
+                  <>
+                    <li key={`${place.name} - ${index}`}>
+                      <span style={{ fontWeight: "bold" }}>{place.name}</span>{" "}
+                      in {place.location}: {place.why_recommended}{" "}
+                      {place.price_range}.
+                    </li>
+                  </>
+                );
+              }
+            )}
           </div>
 
           <div className="planContentBlock">
             <h2>Places to eat:</h2>
 
-            {plan?.plan_data.destination.restaurants.map((place, index) => {
+            {plan?.plan_data?.destination?.restaurants?.map((place, index) => {
               return (
                 <>
                   <li key={`${place.restaurant_name} - ${index}`}>
@@ -180,7 +182,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
           <div className="planContentBlock">
             <h2>Here are some things to do while you're there:</h2>
-            {plan?.plan_data.destination.things_to_do.map(
+            {plan?.plan_data?.destination?.things_to_do?.map(
               (destination, index) => {
                 return (
                   <>
@@ -206,13 +208,13 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
             <div className="resultsInfoBoxText">
               <div className="resultsInfoBoxText-header">Best time to go:</div>
               <div className="resultsInfoBoxText-p">
-                {plan?.plan_data.destination.time_to_go}
+                {plan?.plan_data?.destination?.time_to_go}
               </div>
             </div>
             <div className="resultsInfoBoxText">
               <div className="resultsInfoBoxText-header">Estimated cost:</div>
               <div className="resultsInfoBoxText-p">
-                {plan?.plan_data.destination.estimated_cost}
+                {plan?.plan_data?.destination?.estimated_cost}
               </div>
             </div>
             {plan?.plan_data?.destination?.what_to_pack && (
@@ -220,7 +222,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 <div className="resultsInfoBoxText">
                   <div className="resultsInfoBoxText-header">What to pack:</div>
                   <div className="resultsInfoBoxText-p">
-                    {plan?.plan_data.destination?.what_to_pack}
+                    {plan?.plan_data?.destination?.what_to_pack}
                   </div>
                 </div>
               </>
@@ -228,13 +230,13 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
             <div className="resultsInfoBoxText">
               <div className="resultsInfoBoxText-header">Other tips:</div>
               <div className="resultsInfoBoxText-p">
-                {plan?.plan_data.destination.helpful_tips}
+                {plan?.plan_data?.destination?.helpful_tips}
               </div>
             </div>
           </div>
           <div className="resultsItineraryContainer">
             <h2>Your itinerary:</h2>
-            {plan.plan_data.destination.itinerary.map((day, index) => {
+            {plan?.plan_data?.destination?.itinerary?.map((day, index) => {
               return (
                 <>
                   <div className="itineraryDayContainer" key={index}>
