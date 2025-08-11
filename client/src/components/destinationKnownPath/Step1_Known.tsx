@@ -5,6 +5,7 @@ import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext"
 import QuestionProgressBar from "../QuestionProgressBar";
 import { text } from "motion/react-client";
 import CircularColor from "../CircularColor";
+import { useState } from "react";
 
 function Step1() {
   const {
@@ -15,11 +16,12 @@ function Step1() {
     questionPromptsKnown,
     knownDestinationData,
     setKnownDestinationData,
+    setKnownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =
     useAppContext();
 
-  // const [showTipBox, setShowTipBox] = useState(true);
+  const [answerQuestionsAlert, setAnswerQuestionsAlert] = useState("");
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const { name, value } = event.target;
@@ -34,16 +36,27 @@ function Step1() {
       setTimeout(() => {
         setShowBadWordsAlert(false);
       }, 3000);
-    } else {
-      // TODO:
-      // SET ISLOADING STATE TO TRUE
-      // MAKE CALL TO GEMINI ROUTE TO GET CHIPS
-      // SET ISLOADING STATE TO FALSE
-      setIsLoading(true);
-      getQuestionTwoChips();
-      // TURNED OFF FOR TESTING - ADD BACK:
-      // setCurrentStep(2);
+      return;
     }
+
+    if (
+      knownDestinationData.destination === "" ||
+      knownDestinationData.departingFrom === "" ||
+      knownDestinationData.datesTraveling === "" ||
+      knownDestinationData.otherTravelers === "" ||
+      knownDestinationData.plansSoFar === ""
+    ) {
+      setAnswerQuestionsAlert(
+        "Please answer all the questions (it really helps!)"
+      );
+      setTimeout(() => {
+        setAnswerQuestionsAlert("");
+      }, 3000);
+      return;
+    }
+
+    setIsLoading(true);
+    getQuestionTwoChips();
   }
 
   // Handle Enter key to trigger Next step
@@ -75,20 +88,31 @@ function Step1() {
 
       console.log("Here's the Gemini response: ", response);
 
-      // if (!response.ok) {
-      // }
+      if (!response.ok) {
+        console.warn(`API call failed with status: ${response.status}`);
+        setIsLoading(false);
+        setCurrentStep(2);
+        return;
+      }
 
       const textData = await response.json();
 
       if (textData.response_chips) {
-        setKnownDestinationData((prev) => ({
+        setKnownDestinationDynamicQuestions((prev) => ({
           ...prev,
-          tripStyleActivities: textData.response_chips,
+          tripStyleActivitiesChips: textData.response_chips,
+          destination: textData.destination || "",
+          ...(textData.question && { tripStyleQuestion: textData.question }),
         }));
-        setIsLoading(false);
-        setCurrentStep(2);
       }
-    } catch (error) {}
+
+      setIsLoading(false);
+      setCurrentStep(2);
+    } catch (error) {
+      setIsLoading(false);
+      setCurrentStep(2);
+      console.error(error);
+    }
   };
 
   console.log(knownDestinationData);
@@ -162,17 +186,31 @@ function Step1() {
           </div>
 
           <div className="buttonContainer">
-            {!showBadWordsAlert && !isLoading && (
-              <button
-                type="button"
-                className="next"
-                onClick={() => handleClick()}
-              >
-                Next step
-              </button>
-            )}
+            {!showBadWordsAlert &&
+              !isLoading &&
+              answerQuestionsAlert === "" && (
+                <button
+                  type="button"
+                  className="next"
+                  onClick={() => handleClick()}
+                >
+                  Next step
+                </button>
+              )}
             {showBadWordsAlert && <BadWordsAlert />}
             {isLoading && <CircularColor />}
+            {answerQuestionsAlert !== "" && (
+              <div
+                style={{
+                  backgroundColor: "red",
+                  color: "white",
+                  padding: "5px",
+                  borderRadius: "8px",
+                }}
+              >
+                {answerQuestionsAlert}
+              </div>
+            )}
           </div>
 
           <QuestionProgressBar currentStep={currentStep} totalSteps={8} />

@@ -396,6 +396,23 @@ button {
   max-width: 650px;
 }
 
+.chipsContainer {
+  display: flex;
+  width: 90%;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0 20px 0;
+}
+
+.chip {
+  border: 1px solid rgb(211, 211, 211, 0.8);
+  color: lightgray;
+  padding: 5px;
+  border-radius: 8px;
+}
+
 /* Legacy form styling */
 
 .userForm {

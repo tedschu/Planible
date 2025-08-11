@@ -175,3 +175,11 @@ export type KnownDestinationDataTypes = {
   accessibilityNeeds?: string;
   exploreSurroundingAreas?: string;
 };
+
+// Used to store the API-generated chips that the user selects from, and stores in KnownDestinationDataTyeps
+export type KnownDestinationDynamicQuestionTypes = {
+  tripStyleActivitiesChips: string[];
+  budgetPrioritiesChips: string[];
+  destination: string;
+  tripStyleQuestion: string;
+};

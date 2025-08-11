@@ -13,6 +13,7 @@ function Step2() {
     questionPromptsKnown,
     knownDestinationData,
     setKnownDestinationData,
+    knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
@@ -45,24 +46,20 @@ function Step2() {
   return (
     <>
       <div className="stepContainer">
-        <div className="questionImageGridContainer">
-          <div></div>{" "}
-          <h3>
-            What is the trip vibe you're going for?{" "}
-            {knownDestinationData.tripStyleActivities}
-          </h3>
-          <div></div>
-        </div>
-        <form className="userForm" action="">
-          <textarea
-            autoFocus
-            placeholder="I'm thinking between $1,500 - $2,000 in total, but I'm flexible. I usually spend the most on good restaurants."
-            rows={3}
-            value={userResponses.response2}
-            name="response2"
-            onChange={setFormValues}
-            onKeyDown={handleKeyDown}
-          />
+        <div className="multiFormContainer">
+          <h3>{knownDestinationDynamicQuestions.tripStyleQuestion}</h3>
+
+          <div className="chipsContainer">
+            {knownDestinationDynamicQuestions?.tripStyleActivitiesChips?.map(
+              (chip, index) => {
+                return (
+                  <>
+                    <div className="chip">{chip}</div>
+                  </>
+                );
+              }
+            )}
+          </div>
           <div className="buttonContainer">
             <button
               type="button"
@@ -82,8 +79,8 @@ function Step2() {
             )}
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
-        </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+          <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+        </div>
       </div>
     </>
   );

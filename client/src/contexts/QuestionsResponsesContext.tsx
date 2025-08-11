@@ -4,6 +4,7 @@ import {
   QuestionPromptsUnknown,
   QuestionPromptsKnown,
   KnownDestinationDataTypes,
+  KnownDestinationDynamicQuestionTypes,
 } from "../types/types";
 
 type QuestionsResponsesContextType = {
@@ -23,6 +24,10 @@ type QuestionsResponsesContextType = {
   setKnownDestinationData: React.Dispatch<
     React.SetStateAction<KnownDestinationDataTypes>
   >;
+  knownDestinationDynamicQuestions: KnownDestinationDynamicQuestionTypes;
+  setKnownDestinationDynamicQuestions: React.Dispatch<
+    React.SetStateAction<KnownDestinationDynamicQuestionTypes>
+  >;
 };
 
 const QuestionsResponsesContext = createContext<
@@ -33,12 +38,23 @@ type QuestionsResponsesProviderProps = {
   children: ReactNode;
 };
 
+const defaultTripStyleActivities = [
+  "Relaxed & Leisurely",
+  "Packed & Active",
+  "Cultural Immersion",
+  "Light Sightseeing",
+  "Foodie Focus",
+  "Activity Focus",
+  "Tourist Hotspots",
+  "Hidden Gems",
+  "Planned Itinerary",
+  "Go With the Flow", // <-- The missing binary opposite!
+];
+
 export function QuestionsResponsesProvider({
   children,
 }: QuestionsResponsesProviderProps) {
-  // Testing this data structure to store "questions" (the keys) and user responses as values
-  // Will have to give a bit of context on keys (questions) to the APIs in the call instructions
-  // Questions are no longer centrally stored here, but rather in the step components (as several are multi-part)
+  // Stores user responses to Known path questions
   const [knownDestinationData, setKnownDestinationData] =
     useState<KnownDestinationDataTypes>({
       destination: "",
@@ -48,7 +64,7 @@ export function QuestionsResponsesProvider({
       plansSoFar: "",
       budgetRange: "",
       budgetPriorities: [],
-      tripStyleActivities: [],
+      tripStyleActivities: defaultTripStyleActivities,
       tripStylePace: "",
       dietaryRestrictions: "",
       placesToAvoid: "",
@@ -57,6 +73,19 @@ export function QuestionsResponsesProvider({
       accessibilityNeeds: "",
       exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
     });
+
+  // Stores API-generated chips for Known path (user selects from these)
+  // User selections from these are stored in knownDestinationData context
+  const [
+    knownDestinationDynamicQuestions,
+    setKnownDestinationDynamicQuestions,
+  ] = useState<KnownDestinationDynamicQuestionTypes>({
+    tripStyleActivitiesChips: defaultTripStyleActivities,
+    destination: "",
+    tripStyleQuestion:
+      "What's the trip vibe you're going for? (select all that apply)",
+    budgetPrioritiesChips: [],
+  });
 
   const [userResponses, setUserResponses] = useState({
     response1: "",
@@ -125,6 +154,8 @@ export function QuestionsResponsesProvider({
     setCurrentStep,
     knownDestinationData,
     setKnownDestinationData,
+    knownDestinationDynamicQuestions,
+    setKnownDestinationDynamicQuestions,
   };
 
   return (

@@ -1012,7 +1012,7 @@ router.post("/generate-multi-select-question-gemini", async (req, res) => {
       plansSoFar: plansSoFar,
     });
 
-    const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Using the object below, review the question and the user's response to the question. Using the context of the first question and response, you will then be returning a follow-up question as well as 9 short potential responses to be used as chips intended to gather more specific details about the characteristics of the vacation the user would like to take, in terms of travel style and trip priorities.
+    const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Using the object below, review the question and the user's response to the question. Using the context of the first question and response, you will then be returning the destination the user specified, a question incorporating that destination, as well as 9 short potential responses to be used as chips intended to gather more specific details about the characteristics of the vacation the user would like to take, in terms of travel style and trip priorities.
     
     The user provided their trip basics: destination/dates, departure location, travel companions, and initial plans. Here is the user's trip information:
 
@@ -1027,9 +1027,31 @@ router.post("/generate-multi-select-question-gemini", async (req, res) => {
 
 DETAILED REQUIREMENTS FOR EACH FIELD:
 
+DESTINATION: 
+- Return a clean, properly capitalized destination name (if user inputs "boston", return "Boston")
+- Summarize complex itineraries into concise, recognizable names
+- Use these patterns for common scenarios:
+    * Multiple cities in same region: "San Francisco & Wine Country" (not "San Francisco, Napa, Sonoma")
+    * Multiple cities in same country: "Italy" or "Northern Italy" (not "Rome, Florence, Venice")
+    * City + surrounding areas: "Tokyo & Surroundings" (not "Tokyo, Kyoto, Osaka")
+    * Island hopping: "Hawaiian Islands" or "Greek Islands" (not listing each island)
+    * Road trip routes: "Pacific Coast Highway" or "Route 66" (if applicable)
+- Keep it under 4 words when possible
+- Use "&" instead of "and" for brevity
+- Prefer well-known regional names over lists of cities
+
 QUESTION: 
-- Ensure that the question builds on the question and response provided
-- The goal of the question is to refine the travel style and trip priorities for the user, so ensure that the question generally follows the format: "What kind of trip vibe are you going for? (Select all that apply)"
+- Return a concise question that incorporates the destination naturally
+- Use this base format: "What's the trip vibe you're going for [preposition] {destination}? (Select all that apply)"
+- Choose the correct preposition based on destination type:
+    * Cities/Towns: "in" → "What's the trip vibe you're going for in Paris? (Select all that apply)"
+    * Countries/Regions: "in" → "What's the trip vibe you're going for in Italy? (Select all that apply)"
+    * Routes/Highways: "along" → "What's the trip vibe you're going for along Route 66? (Select all that apply)"
+    * Island chains: "in the" → "What's the trip vibe you're going for in the Hawaiian Islands? (Select all that apply)"
+    * Mountain ranges/Parks: "in" → "What's the trip vibe you're going for in Yellowstone? (Select all that apply)"
+    * Coasts/Shorelines: "along the" → "What's the trip vibe you're going for along the Pacific Coast? (Select all that apply)"
+- Keep "Select all that apply" consistent (with capital S)
+- Ensure the question flows naturally when read aloud
 
 RESPONSE CHIPS:
 - Provide 9 short potential answers to the question above, which will be used as chips for the user to select
@@ -1042,15 +1064,13 @@ RESPONSE CHIPS:
 - The chips should not be more than 4 words
 
 CHIP REQUIREMENTS:
-- Include BINARY OPPOSITES to force meaningful choices
-- Always include pace opposites: "Relaxed & Leisurely" AND "Packed & Active" 
-- Include style opposites like: "Deep Cultural Dive" vs "Light Sightseeing", "Foodie Focus" vs "Activity Focus", "Planned Itinerary" vs "Go With the Flow"
-- The goal is that selecting one chip should make selecting its opposite less likely
-- This forces users to prioritize rather than selecting everything
+- Always include: "Relaxed & Leisurely" and "Packed & Active"
+- Include 2-3 other binary pairs relevant to the destination
+- Fill remaining slots with destination-specific options
+- Total of 9 chips
 
 EXAMPLES OF GOOD BINARY PAIRS:
 - "Relaxed & Leisurely" vs "Packed & Active"
-- "Luxury Focused" vs "Budget Conscious" 
 - "Tourist Hotspots" vs "Hidden Gems"
 - "Structured Plans" vs "Spontaneous Exploration"
 - "Social & Nightlife" vs "Quiet & Intimate"
@@ -1058,6 +1078,7 @@ EXAMPLES OF GOOD BINARY PAIRS:
     Return ONLY this JSON structure:
     {
       "question": "string",
+      "destination": "string",
       "response_chips": ["chip1," "chip2", "chip3"]
     }
 
