@@ -1056,10 +1056,10 @@ QUESTION:
 RESPONSE CHIPS:
 - Provide 9 short potential answers to the question above, which will be used as chips for the user to select
 - The chips should focus on TRIP STYLE & ACTIVITIES, combining what users want to DO and the PACE they prefer
-   * Examples of good chips: "Packed & Active", "Cultural Immersion", "Adventure & Outdoors", "Relaxed & Leisurely", "Food-Focused", "Nightlife & Social"
+- The chips should include binary pairs. So if one chip mentions "Adventure & Outdoors," there should be another that represents an opposite for that destination (such as "Poolside Relaxing")
 - Avoid budget/spending topics (that's covered in a separate question)
 - Customize the 9 chips based on their destination and travel details
-- If they mention specific interests or activities in response1, include relevant chips
+- If they mention specific interests or activities, include relevant chips
 - Ensure chips are relevant to their destination type (beach, city, mountains, etc.)
 - The chips should not be more than 4 words
 

@@ -115,9 +115,6 @@ function Step1() {
     }
   };
 
-  console.log(knownDestinationData);
-  console.log(isLoading);
-
   return (
     <>
       <div className="stepContainer">

@@ -399,18 +399,28 @@ button {
 .chipsContainer {
   display: flex;
   width: 90%;
+  max-width: 750px;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 11px;
   justify-content: center;
   align-items: center;
-  margin: 20px 0 20px 0;
+  margin: 20px 0 30px 0;
 }
 
 .chip {
-  border: 1px solid rgb(211, 211, 211, 0.8);
-  color: lightgray;
   padding: 5px;
   border-radius: 8px;
+}
+
+.notSelected {
+  border: 1px solid rgb(188, 188, 188, 0.7);
+  color: rgb(188, 188, 188, 0.7);
+}
+
+.selected {
+  border: 1px solid #c5defa;
+  color: var(--ocean-blue);
+  background-color: #c5defa;
 }
 
 /* Legacy form styling */

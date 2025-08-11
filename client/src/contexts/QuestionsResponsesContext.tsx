@@ -64,7 +64,7 @@ export function QuestionsResponsesProvider({
       plansSoFar: "",
       budgetRange: "",
       budgetPriorities: [],
-      tripStyleActivities: defaultTripStyleActivities,
+      tripStyleActivities: [],
       tripStylePace: "",
       dietaryRestrictions: "",
       placesToAvoid: "",

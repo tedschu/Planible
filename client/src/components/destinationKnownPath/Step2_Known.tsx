@@ -3,6 +3,8 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
+import { useState } from "react";
+import { Preview } from "@mui/icons-material";
 
 function Step2() {
   const {
@@ -16,6 +18,7 @@ function Step2() {
     knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
+  // For the chips:
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const tempObj = { ...userResponses };
@@ -34,6 +37,37 @@ function Step2() {
       setCurrentStep(3);
     }
   }
+
+  const handleChipClick = (chip: string) => {
+    // If chip exists in state, Add chip name / value to knownDestinationData.tripStyleActivities array
+    // Otherwise, remove from array
+
+    setKnownDestinationData((prev) => {
+      const currentSelections = prev.tripStyleActivities;
+
+      if (currentSelections.includes(chip)) {
+        return {
+          ...prev,
+          tripStyleActivities: currentSelections.filter(
+            (item) => item !== chip
+          ),
+        };
+      } else {
+        return {
+          ...prev,
+          tripStyleActivities: [...currentSelections, chip],
+        };
+      }
+    });
+  };
+
+  const isChipSelected = (chip: string) => {
+    // return true or false
+
+    if (knownDestinationData.tripStyleActivities.includes(chip)) {
+      return true;
+    } else return false;
+  };
 
   // Handle Enter key to trigger Next step
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -54,7 +88,17 @@ function Step2() {
               (chip, index) => {
                 return (
                   <>
-                    <div className="chip">{chip}</div>
+                    <div
+                      className={
+                        isChipSelected(chip)
+                          ? "chip selected"
+                          : "chip notSelected"
+                      }
+                      onClick={() => handleChipClick(chip)}
+                      key={index}
+                    >
+                      {chip}
+                    </div>
                   </>
                 );
               }
