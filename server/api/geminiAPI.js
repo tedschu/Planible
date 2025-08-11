@@ -28,6 +28,7 @@ async function callGeminiAPI(contents, systemInstruction) {
         //   properties: properties,
         //   propertyOrdering: ["destination"],
         // },
+        maxOutputTokens: 16384,
         tools: [groundingTool],
       },
     });
@@ -46,7 +47,15 @@ async function callGeminiAPI(contents, systemInstruction) {
       throw new Error("Gemini API did not generate content.");
     }
 
+    console.log("This is result in the Gemini caller: ", result);
+    console.log(
+      "This is result.candidates[0].content.parts:",
+      result.candidates[0].content.parts
+    );
+
     const rawText = result.candidates[0].content.parts[0].text;
+
+    console.log("THis is rawText in the Gemini caller: ", rawText);
 
     let jsonString;
     const jsonMatch = rawText.match(/```json\n([\s\S]*?)\n```/);
