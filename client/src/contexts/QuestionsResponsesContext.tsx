@@ -51,6 +51,18 @@ const defaultTripStyleActivities = [
   "Go With the Flow", // <-- The missing binary opposite!
 ];
 
+const defaultSpendPriorities = [
+  "Luxury Accommodations",
+  "Amazing Restaurants",
+  "Shopping & Souvenirs",
+  "Unique Activities",
+  "Rental Cars / Transportation",
+  "Tours & Guides",
+  "Nightlife & Entertainment",
+  "Spa & Wellness",
+  "Flights",
+];
+
 export function QuestionsResponsesProvider({
   children,
 }: QuestionsResponsesProviderProps) {

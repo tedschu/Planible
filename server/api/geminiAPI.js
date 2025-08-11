@@ -991,7 +991,7 @@ CRITICAL INSTRUCTIONS:
   }
 });
 
-// Route to return a dynamically-generated multi-select question for user form
+// Route to return a dynamically-generated multi-select ACTIVITIES question for user form
 router.post("/generate-multi-select-question-gemini", async (req, res) => {
   try {
     // Previous question / answer
@@ -1103,6 +1103,125 @@ Your response must be parseable by JSON.parse() with no modifications.`;
     });
   }
 });
+
+// Route to return a dynamically-generated multi-select budget question for user form
+router.post(
+  "/generate-multi-select-budget-question-gemini",
+  async (req, res) => {
+    try {
+      // Previous question / answer
+      const {
+        destination,
+        departingFrom,
+        datesTraveling,
+        otherTravelers,
+        plansSoFar,
+      } = req.body;
+
+      // stringify the data to pass to the AAPI
+      const requestString = JSON.stringify({
+        destination: destination,
+        departingFrom: departingFrom,
+        datesTraveling: datesTraveling,
+        otherTravelers: otherTravelers,
+        plansSoFar: plansSoFar,
+      });
+
+      const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Using the object below, review the question and the user's response to the question. Using the context of the first question and response, you will then be returning the destination the user specified, a question incorporating that destination, as well as 9 short potential responses to be used as chips intended to gather more specific details about the characteristics of the vacation the user would like to take, in terms of travel style and trip priorities.
+    
+    The user provided their trip basics: destination/dates, departure location, travel companions, and initial plans. Here is the user's trip information:
+
+    ${requestString}
+
+    CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON object
+- Do NOT include any text outside the JSON
+- Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
+- All string values must be properly escaped
+- All arrays must be valid JSON arrays, not strings containing array-like text
+
+DETAILED REQUIREMENTS FOR EACH FIELD:
+
+DESTINATION: 
+- Return a clean, properly capitalized destination name (if user inputs "boston", return "Boston")
+- Summarize complex itineraries into concise, recognizable names
+- Use these patterns for common scenarios:
+    * Multiple cities in same region: "San Francisco & Wine Country" (not "San Francisco, Napa, Sonoma")
+    * Multiple cities in same country: "Italy" or "Northern Italy" (not "Rome, Florence, Venice")
+    * City + surrounding areas: "Tokyo & Surroundings" (not "Tokyo, Kyoto, Osaka")
+    * Island hopping: "Hawaiian Islands" or "Greek Islands" (not listing each island)
+    * Road trip routes: "Pacific Coast Highway" or "Route 66" (if applicable)
+- Keep it under 4 words when possible
+- Use "&" instead of "and" for brevity
+- Prefer well-known regional names over lists of cities
+
+QUESTION: 
+- Return a concise question that incorporates the destination naturally
+- Use this base format: "What's the trip vibe you're going for [preposition] {destination}? (Select all that apply)"
+- Choose the correct preposition based on destination type:
+    * Cities/Towns: "in" → "What's the trip vibe you're going for in Paris? (Select all that apply)"
+    * Countries/Regions: "in" → "What's the trip vibe you're going for in Italy? (Select all that apply)"
+    * Routes/Highways: "along" → "What's the trip vibe you're going for along Route 66? (Select all that apply)"
+    * Island chains: "in the" → "What's the trip vibe you're going for in the Hawaiian Islands? (Select all that apply)"
+    * Mountain ranges/Parks: "in" → "What's the trip vibe you're going for in Yellowstone? (Select all that apply)"
+    * Coasts/Shorelines: "along the" → "What's the trip vibe you're going for along the Pacific Coast? (Select all that apply)"
+- Keep "Select all that apply" consistent (with capital S)
+- Ensure the question flows naturally when read aloud
+
+RESPONSE CHIPS:
+- Provide 9 short potential answers to the question above, which will be used as chips for the user to select
+- The chips should focus on TRIP STYLE & ACTIVITIES, combining what users want to DO and the PACE they prefer
+- The chips should include binary pairs. So if one chip mentions "Adventure & Outdoors," there should be another that represents an opposite for that destination (such as "Poolside Relaxing")
+- Avoid budget/spending topics (that's covered in a separate question)
+- Customize the 9 chips based on their destination and travel details
+- If they mention specific interests or activities, include relevant chips
+- Ensure chips are relevant to their destination type (beach, city, mountains, etc.)
+- The chips should not be more than 4 words
+
+CHIP REQUIREMENTS:
+- Always include: "Relaxed & Leisurely" and "Packed & Active"
+- Include 2-3 other binary pairs relevant to the destination
+- Fill remaining slots with destination-specific options
+- Total of 9 chips
+
+EXAMPLES OF GOOD BINARY PAIRS:
+- "Relaxed & Leisurely" vs "Packed & Active"
+- "Tourist Hotspots" vs "Hidden Gems"
+- "Structured Plans" vs "Spontaneous Exploration"
+- "Social & Nightlife" vs "Quiet & Intimate"
+
+    Return ONLY this JSON structure:
+    {
+      "question": "string",
+      "destination": "string",
+      "response_chips": ["chip1," "chip2", "chip3"]
+    }
+
+FORMATTING REQUIREMENTS:
+- Single-line strings only (no line breaks)
+
+Your response must be parseable by JSON.parse() with no modifications.`;
+
+      const systemInstruction =
+        "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+      // NOTE THAT THIS CALLS THE SECOND CALLER FUNCTION TO HIT THE FLASH-LITE MODEL (FASTEST)
+      const response = await callGeminiAPIFlashLite(
+        contents,
+        systemInstruction
+      );
+
+      console.log(response);
+      res.json(response);
+    } catch (error) {
+      console.error("Error returning data:", error);
+      res.status(500).json({
+        error: "Failed to retrieve a response",
+        response: error.response,
+      });
+    }
+  }
+);
 
 export default router;
 
