@@ -28,7 +28,7 @@ async function callGeminiAPI(contents, systemInstruction) {
         //   properties: properties,
         //   propertyOrdering: ["destination"],
         // },
-        maxOutputTokens: 16384,
+        maxOutputTokens: 16384, // Longer 10-12 day plans use ~7K tokens
         tools: [groundingTool],
       },
     });
@@ -107,7 +107,7 @@ async function callGeminiAPIFlashLite(contents, systemInstruction) {
         //   properties: properties,
         //   propertyOrdering: ["destination"],
         // },
-        tools: [groundingTool],
+        // tools: [groundingTool],
       },
     });
 
