@@ -61,6 +61,8 @@ const defaultSpendPriorities = [
   "Nightlife & Entertainment",
   "Spa & Wellness",
   "Flights",
+  "Cultural Experiences",
+  "Adventure Activities",
 ];
 
 export function QuestionsResponsesProvider({
@@ -96,7 +98,7 @@ export function QuestionsResponsesProvider({
     destination: "",
     tripStyleQuestion:
       "What's the trip vibe you're going for? (select all that apply)",
-    budgetPrioritiesChips: [],
+    budgetPrioritiesChips: defaultSpendPriorities,
   });
 
   const [userResponses, setUserResponses] = useState({

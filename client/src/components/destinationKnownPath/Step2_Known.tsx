@@ -5,6 +5,7 @@ import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext"
 import QuestionProgressBar from "../QuestionProgressBar";
 import { useState } from "react";
 import { Preview } from "@mui/icons-material";
+import CircularColor from "../CircularColor";
 
 function Step2() {
   const {
@@ -16,16 +17,18 @@ function Step2() {
     knownDestinationData,
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
+    setKnownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
+  const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =
+    useAppContext();
   // For the chips:
 
-  const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const tempObj = { ...userResponses };
-    tempObj[event.target.name as keyof typeof userResponses] =
-      event.target.value;
-    setUserResponses(tempObj);
-  };
+  // const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+  //   const tempObj = { ...userResponses };
+  //   tempObj[event.target.name as keyof typeof userResponses] =
+  //     event.target.value;
+  //   setUserResponses(tempObj);
+  // };
 
   function handleClick() {
     if (containsBadWords(userResponses.response2)) {
@@ -33,10 +36,58 @@ function Step2() {
       setTimeout(() => {
         setShowBadWordsAlert(false);
       }, 3000);
-    } else {
-      setCurrentStep(3);
+      return;
     }
+
+    setIsLoading(true);
+    getQuestionThreeChips();
+    // setCurrentStep(3);
   }
+
+  const getQuestionThreeChips = async () => {
+    try {
+      const response = await fetch(
+        "/api/geminiAPI/generate-multi-select-budget-question-gemini",
+        {
+          method: "POST",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            destination: knownDestinationData.destination,
+            otherTravelers: knownDestinationData.otherTravelers,
+            plansSoFar: knownDestinationData.plansSoFar,
+            tripStyleActivities: knownDestinationData.tripStyleActivities,
+          }),
+        }
+      );
+
+      console.log("Here's the Gemini response: ", response);
+
+      if (!response.ok) {
+        console.warn(`API call failed with status: ${response.status}`);
+        setIsLoading(false);
+        setCurrentStep(3);
+        return;
+      }
+
+      const textData = await response.json();
+
+      if (textData.response_chips) {
+        setKnownDestinationDynamicQuestions((prev) => ({
+          ...prev,
+          budgetPrioritiesChips: textData.response_chips,
+        }));
+      }
+
+      setIsLoading(false);
+      setCurrentStep(3);
+    } catch (error) {
+      setIsLoading(false);
+      setCurrentStep(3);
+      console.error(error);
+    }
+  };
 
   const handleChipClick = (chip: string) => {
     // If chip exists in state, Add chip name / value to knownDestinationData.tripStyleActivities array
@@ -76,6 +127,8 @@ function Step2() {
       handleClick(); // Calls the same function as the Next step button
     }
   };
+
+  console.log(knownDestinationData);
 
   return (
     <>
@@ -122,6 +175,7 @@ function Step2() {
               </button>
             )}
             {showBadWordsAlert && <BadWordsAlert />}
+            {isLoading && <CircularColor />}
           </div>
           <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
         </div>

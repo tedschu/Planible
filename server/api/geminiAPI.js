@@ -1012,7 +1012,7 @@ router.post("/generate-multi-select-question-gemini", async (req, res) => {
       plansSoFar: plansSoFar,
     });
 
-    const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Using the object below, review the question and the user's response to the question. Using the context of the first question and response, you will then be returning the destination the user specified, a question incorporating that destination, as well as 9 short potential responses to be used as chips intended to gather more specific details about the characteristics of the vacation the user would like to take, in terms of travel style and trip priorities.
+    const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Review the object below which contains the user's trip information so far, and you will then return an object that will be used as a follow-up question to gather more information.
     
     The user provided their trip basics: destination/dates, departure location, travel companions, and initial plans. Here is the user's trip information:
 
@@ -1110,26 +1110,22 @@ router.post(
   async (req, res) => {
     try {
       // Previous question / answer
-      const {
-        destination,
-        departingFrom,
-        datesTraveling,
-        otherTravelers,
-        plansSoFar,
-      } = req.body;
+      const { destination, otherTravelers, plansSoFar, tripStyleActivities } =
+        req.body;
 
       // stringify the data to pass to the AAPI
       const requestString = JSON.stringify({
         destination: destination,
-        departingFrom: departingFrom,
-        datesTraveling: datesTraveling,
         otherTravelers: otherTravelers,
         plansSoFar: plansSoFar,
+        tripStyleActivities: tripStyleActivities,
       });
 
-      const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Using the object below, review the question and the user's response to the question. Using the context of the first question and response, you will then be returning the destination the user specified, a question incorporating that destination, as well as 9 short potential responses to be used as chips intended to gather more specific details about the characteristics of the vacation the user would like to take, in terms of travel style and trip priorities.
+      const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Review the object below which contains the user's trip information so far, and you will then return an object that will be used as a follow-up question to gather more information.
     
-    The user provided their trip basics: destination/dates, departure location, travel companions, and initial plans. Here is the user's trip information:
+The user will be asked: "What aspects of travel do you prioritize spending on?"
+
+Review their trip information and generate relevant spending category chips:
 
     ${requestString}
 
@@ -1137,63 +1133,20 @@ router.post(
 - Your ENTIRE response must be a single, valid JSON object
 - Do NOT include any text outside the JSON
 - Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
-- All string values must be properly escaped
-- All arrays must be valid JSON arrays, not strings containing array-like text
 
-DETAILED REQUIREMENTS FOR EACH FIELD:
-
-DESTINATION: 
-- Return a clean, properly capitalized destination name (if user inputs "boston", return "Boston")
-- Summarize complex itineraries into concise, recognizable names
-- Use these patterns for common scenarios:
-    * Multiple cities in same region: "San Francisco & Wine Country" (not "San Francisco, Napa, Sonoma")
-    * Multiple cities in same country: "Italy" or "Northern Italy" (not "Rome, Florence, Venice")
-    * City + surrounding areas: "Tokyo & Surroundings" (not "Tokyo, Kyoto, Osaka")
-    * Island hopping: "Hawaiian Islands" or "Greek Islands" (not listing each island)
-    * Road trip routes: "Pacific Coast Highway" or "Route 66" (if applicable)
-- Keep it under 4 words when possible
-- Use "&" instead of "and" for brevity
-- Prefer well-known regional names over lists of cities
-
-QUESTION: 
-- Return a concise question that incorporates the destination naturally
-- Use this base format: "What's the trip vibe you're going for [preposition] {destination}? (Select all that apply)"
-- Choose the correct preposition based on destination type:
-    * Cities/Towns: "in" → "What's the trip vibe you're going for in Paris? (Select all that apply)"
-    * Countries/Regions: "in" → "What's the trip vibe you're going for in Italy? (Select all that apply)"
-    * Routes/Highways: "along" → "What's the trip vibe you're going for along Route 66? (Select all that apply)"
-    * Island chains: "in the" → "What's the trip vibe you're going for in the Hawaiian Islands? (Select all that apply)"
-    * Mountain ranges/Parks: "in" → "What's the trip vibe you're going for in Yellowstone? (Select all that apply)"
-    * Coasts/Shorelines: "along the" → "What's the trip vibe you're going for along the Pacific Coast? (Select all that apply)"
-- Keep "Select all that apply" consistent (with capital S)
-- Ensure the question flows naturally when read aloud
+DETAILED REQUIREMENTS:
 
 RESPONSE CHIPS:
-- Provide 9 short potential answers to the question above, which will be used as chips for the user to select
-- The chips should focus on TRIP STYLE & ACTIVITIES, combining what users want to DO and the PACE they prefer
-- The chips should include binary pairs. So if one chip mentions "Adventure & Outdoors," there should be another that represents an opposite for that destination (such as "Poolside Relaxing")
-- Avoid budget/spending topics (that's covered in a separate question)
-- Customize the 9 chips based on their destination and travel details
-- If they mention specific interests or activities, include relevant chips
-- Ensure chips are relevant to their destination type (beach, city, mountains, etc.)
-- The chips should not be more than 4 words
+- Provide 11 spending category chips for the question "What aspects of travel do you prioritize spending on?"
+- Customize based on their destination and travel style preferences
+- Cover major expense categories relevant to their trip type
+- Keep chips to 4 words maximum
 
-CHIP REQUIREMENTS:
-- Always include: "Relaxed & Leisurely" and "Packed & Active"
-- Include 2-3 other binary pairs relevant to the destination
-- Fill remaining slots with destination-specific options
-- Total of 9 chips
-
-EXAMPLES OF GOOD BINARY PAIRS:
-- "Relaxed & Leisurely" vs "Packed & Active"
-- "Tourist Hotspots" vs "Hidden Gems"
-- "Structured Plans" vs "Spontaneous Exploration"
-- "Social & Nightlife" vs "Quiet & Intimate"
+EXAMPLES OF GOOD CHIPS:
+- "Food & Restaurants", "Accommodations", "Activities & Tours", "Shopping & Souvenirs", "Nightlife & Entertainment"
 
     Return ONLY this JSON structure:
     {
-      "question": "string",
-      "destination": "string",
       "response_chips": ["chip1," "chip2", "chip3"]
     }
 
