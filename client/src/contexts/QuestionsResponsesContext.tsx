@@ -34,30 +34,30 @@ export function QuestionsResponsesProvider({
   // Testing this data structure to store "questions" (the keys) and user responses as values
   // Will have to give a bit of context on keys (questions) to the APIs in the call instructions
   // Questions are no longer centrally stored here, but rather in the step components (as several are multi-part)
-  const [knownDestinationData, setKnownDestinationData] = useState({
-    tripBasics: {
-      destination: "",
-      departingFrom: "",
-      otherTravelers: "",
-      plansSoFar: "",
-    },
-    budget: {
-      range: "",
-      priorities: [],
-    },
-    tripStyle: {
-      activities: [],
-      pace: "",
-    },
-    advanced: {
-      dietaryRestrictions: "",
-      placesToAvoid: "",
-      accommodationPreferences: "",
-      transporationPreferences: "",
-      accessibilityNeeds: "",
-      exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
-    },
-  });
+  // const [knownDestinationData, setKnownDestinationData] = useState({
+  //   tripBasics: {
+  //     destination: "",
+  //     departingFrom: "",
+  //     otherTravelers: "",
+  //     plansSoFar: "",
+  //   },
+  //   budget: {
+  //     range: "",
+  //     priorities: [],
+  //   },
+  //   tripStyle: {
+  //     activities: [],
+  //     pace: "",
+  //   },
+  //   advanced: {
+  //     dietaryRestrictions: "",
+  //     placesToAvoid: "",
+  //     accommodationPreferences: "",
+  //     transporationPreferences: "",
+  //     accessibilityNeeds: "",
+  //     exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
+  //   },
+  // });
 
   const [userResponses, setUserResponses] = useState({
     response1: "",
