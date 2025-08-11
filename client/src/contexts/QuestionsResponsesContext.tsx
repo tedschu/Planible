@@ -3,6 +3,7 @@ import {
   UserResponses,
   QuestionPromptsUnknown,
   QuestionPromptsKnown,
+  KnownDestinationDataTypes,
 } from "../types/types";
 
 type QuestionsResponsesContextType = {
@@ -18,6 +19,10 @@ type QuestionsResponsesContextType = {
   >;
   currentStep: number;
   setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
+  knownDestinationData: KnownDestinationDataTypes;
+  setKnownDestinationData: React.Dispatch<
+    React.SetStateAction<KnownDestinationDataTypes>
+  >;
 };
 
 const QuestionsResponsesContext = createContext<
@@ -34,31 +39,24 @@ export function QuestionsResponsesProvider({
   // Testing this data structure to store "questions" (the keys) and user responses as values
   // Will have to give a bit of context on keys (questions) to the APIs in the call instructions
   // Questions are no longer centrally stored here, but rather in the step components (as several are multi-part)
-  const [knownDestinationData, setKnownDestinationData] = useState({
-    tripBasics: {
+  const [knownDestinationData, setKnownDestinationData] =
+    useState<KnownDestinationDataTypes>({
       destination: "",
       departingFrom: "",
       datesTraveling: "",
       otherTravelers: "",
       plansSoFar: "",
-    },
-    budget: {
-      range: "",
-      priorities: [],
-    },
-    tripStyle: {
-      activities: [],
-      pace: "",
-    },
-    advanced: {
+      budgetRange: "",
+      budgetPriorities: [],
+      tripStyleActivities: [],
+      tripStylePace: "",
       dietaryRestrictions: "",
       placesToAvoid: "",
       accommodationPreferences: "",
-      transporationPreferences: "",
+      transportationPreferences: "",
       accessibilityNeeds: "",
       exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
-    },
-  });
+    });
 
   const [userResponses, setUserResponses] = useState({
     response1: "",
@@ -125,6 +123,8 @@ export function QuestionsResponsesProvider({
     setQuestionPromptsUnknown,
     currentStep,
     setCurrentStep,
+    knownDestinationData,
+    setKnownDestinationData,
   };
 
   return (
@@ -138,7 +138,9 @@ export function QuestionsResponsesProvider({
 export function useQuestionsResponses() {
   const context = useContext(QuestionsResponsesContext);
   if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error(
+      "userQuestionsResponses must be used with a QuestionsResponsesProvider"
+    );
   }
   return context;
 }

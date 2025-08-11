@@ -11,20 +11,22 @@ function Step1() {
     userResponses,
     setUserResponses,
     questionPromptsKnown,
+    knownDestinationData,
+    setKnownDestinationData,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
   // const [showTipBox, setShowTipBox] = useState(true);
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const tempObj = { ...userResponses };
-    tempObj[event.target.name as keyof typeof userResponses] =
-      event.target.value;
-    setUserResponses(tempObj);
+    const { name, value } = event.target;
+    const key = name as keyof typeof knownDestinationData;
+    const tempObj = { ...knownDestinationData, [key]: value };
+    setKnownDestinationData(tempObj);
   };
 
   function handleClick() {
-    if (containsBadWords(userResponses.response1)) {
+    if (containsBadWords(knownDestinationData.plansSoFar)) {
       setShowBadWordsAlert(true);
       setTimeout(() => {
         setShowBadWordsAlert(false);
@@ -42,7 +44,7 @@ function Step1() {
     }
   };
 
-  // console.log(currentStep);
+  console.log(knownDestinationData);
 
   return (
     <>
@@ -55,18 +57,20 @@ function Step1() {
             <div className="multiFormInputContent even">
               <h3>Where are you going?</h3>
               <textarea
-                name=""
-                id=""
+                name="destination"
+                value={knownDestinationData.destination}
                 className="textAreaSmall"
                 autoFocus
                 placeholder="Kauai and Maui, HI"
+                onChange={setFormValues}
               ></textarea>
             </div>
             <div className="multiFormInputContent even">
               <h3>Leaving from:</h3>
               <textarea
-                name=""
-                id=""
+                name="departingFrom"
+                value={knownDestinationData.departingFrom}
+                onChange={setFormValues}
                 className="textAreaSmall"
                 placeholder="Cincinnati"
               ></textarea>
@@ -76,8 +80,9 @@ function Step1() {
             <div className="multiFormInputContent short">
               <h3>Dates / date ranges:</h3>
               <textarea
-                name=""
-                id=""
+                name="datesTraveling"
+                value={knownDestinationData.datesTraveling}
+                onChange={setFormValues}
                 className="textAreaSmall"
                 placeholder="Last week of August"
               ></textarea>
@@ -85,8 +90,9 @@ function Step1() {
             <div className="multiFormInputContent long">
               <h3>Who are you traveling with?</h3>
               <textarea
-                name=""
-                id=""
+                name="otherTravelers"
+                value={knownDestinationData.otherTravelers}
+                onChange={setFormValues}
                 className="textAreaSmall"
                 placeholder="My partner, Ella, and our kids Jon (8) and Oscar (5)"
               ></textarea>
@@ -99,8 +105,8 @@ function Step1() {
             <textarea
               placeholder="We really want to drive up the road to Hana in Maui, and also check out the volcano. The kids love to snorkel. We don't have a lot planned in Kaui yet."
               rows={3}
-              value={userResponses.response1}
-              name="response1"
+              value={knownDestinationData.plansSoFar}
+              name="plansSoFar"
               onChange={setFormValues}
               onKeyDown={handleKeyDown}
               className="textAreaBig"

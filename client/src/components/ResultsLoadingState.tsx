@@ -12,6 +12,7 @@ import thailand from "../assets/images/destinations/thailand.png";
 import { useNavigate } from "react-router-dom";
 import LinearProgress from "@mui/material/LinearProgress";
 import Box from "@mui/material/Box";
+import { useAppContext } from "../contexts/AppContext";
 
 type ResultsLoadingStateProps = {
   showAPIErrorMessage: boolean;
@@ -33,6 +34,8 @@ function ResultsLoadingState({
     olympic,
     thailand,
   ];
+
+  const { plan } = useAppContext();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // TODO: RE-WRITE TO SIMPLIFY AND ENSURE THAT IMAGES ARE NOT CUT OFF
@@ -48,8 +51,15 @@ function ResultsLoadingState({
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate("/");
     setShowAPIErrorMessage(false);
+
+    // Either send to last step of known or uknonwn path
+
+    if (plan?.plan_type === "DESTINATION_KNOWN") {
+      navigate("/build-plan");
+    } else if (plan?.plan_type === "DESTINATION_UNKNOWN") {
+      navigate("/find-destination");
+    }
   };
 
   const [progress, setProgress] = useState(0);
@@ -158,13 +168,13 @@ function ResultsLoadingState({
         )}
         {showAPIErrorMessage && (
           <>
-            <h2>Well, this is embarassing.</h2>
+            <h2>Sorry. This is embarassing.</h2>
             <p>
               Our systems are overloaded and we're currently unable to get your
-              travel recommendations. Please try again soon.{" "}
+              travel recommendations. Please try and submit again.{" "}
             </p>
             <button type="button" onClick={() => handleClick()}>
-              Home
+              Try again
             </button>
           </>
         )}

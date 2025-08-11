@@ -108,6 +108,7 @@ function ResultsDestinationUnknown() {
           return;
         } else {
           setIsGeminiLoading(false);
+          setShowAPIErrorMessage(true);
           throw new Error("failed to get the recommendation");
         }
       }
