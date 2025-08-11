@@ -423,6 +423,13 @@ button {
   background-color: #c5defa;
 }
 
+.budgetSliderContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px 0;
+}
+
 /* Legacy form styling */
 
 .userForm {

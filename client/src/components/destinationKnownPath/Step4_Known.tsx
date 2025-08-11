@@ -3,6 +3,7 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
+import RangeSlider from "../RangeSlider";
 
 function Step4() {
   const {
@@ -43,21 +44,13 @@ function Step4() {
   return (
     <>
       <div className="stepContainer">
-        <div className="questionImageGridContainer">
-          <div></div>
-          <h3>{questionPromptsKnown?.question4}</h3>
-          <div></div>
-        </div>
-        <form className="userForm" action="">
-          <textarea
-            autoFocus
-            placeholder="I'm really excited about the Highline Trail - that's a must-see. I'd love to find other great hiking spots in the park."
-            rows={3}
-            value={userResponses.response4}
-            name="response4"
-            onChange={setFormValues}
-            onKeyDown={handleKeyDown}
-          />
+        <div className="multiFormContainer">
+          <h3>Do you have an estimated budget range for the trip?</h3>
+
+          <div className="budgetSliderContainer">
+            <RangeSlider />
+          </div>
+
           <div className="buttonContainer">
             <button
               type="button"
@@ -77,8 +70,8 @@ function Step4() {
             )}
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
-        </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+          <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+        </div>
       </div>
     </>
   );

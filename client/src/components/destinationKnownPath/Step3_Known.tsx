@@ -72,8 +72,6 @@ function Step3() {
     }
   };
 
-  console.log(knownDestinationData);
-
   return (
     <>
       <div className="stepContainer">
