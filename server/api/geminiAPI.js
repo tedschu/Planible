@@ -995,17 +995,26 @@ CRITICAL INSTRUCTIONS:
 router.post("/generate-multi-select-question-gemini", async (req, res) => {
   try {
     // Previous question / answer
-    const { question1, response1 } = req.body;
+    const {
+      destination,
+      departingFrom,
+      datesTraveling,
+      otherTravelers,
+      plansSoFar,
+    } = req.body;
 
     // stringify the data to pass to the AAPI
     const requestString = JSON.stringify({
-      question1: question1,
-      response1: response1,
+      destination: destination,
+      departingFrom: departingFrom,
+      datesTraveling: datesTraveling,
+      otherTravelers: otherTravelers,
+      plansSoFar: plansSoFar,
     });
 
     const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Using the object below, review the question and the user's response to the question. Using the context of the first question and response, you will then be returning a follow-up question as well as 9 short potential responses to be used as chips intended to gather more specific details about the characteristics of the vacation the user would like to take, in terms of travel style and trip priorities.
     
-    Here is the user object with the question and repsonse: 
+    The user provided their trip basics: destination/dates, departure location, travel companions, and initial plans. Here is the user's trip information:
 
     ${requestString}
 

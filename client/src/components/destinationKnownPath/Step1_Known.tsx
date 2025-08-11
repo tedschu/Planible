@@ -3,6 +3,8 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
+import { text } from "motion/react-client";
+import CircularColor from "../CircularColor";
 
 function Step1() {
   const {
@@ -14,7 +16,8 @@ function Step1() {
     knownDestinationData,
     setKnownDestinationData,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
+  const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =
+    useAppContext();
 
   // const [showTipBox, setShowTipBox] = useState(true);
 
@@ -32,7 +35,14 @@ function Step1() {
         setShowBadWordsAlert(false);
       }, 3000);
     } else {
-      setCurrentStep(2);
+      // TODO:
+      // SET ISLOADING STATE TO TRUE
+      // MAKE CALL TO GEMINI ROUTE TO GET CHIPS
+      // SET ISLOADING STATE TO FALSE
+      setIsLoading(true);
+      getQuestionTwoChips();
+      // TURNED OFF FOR TESTING - ADD BACK:
+      // setCurrentStep(2);
     }
   }
 
@@ -44,7 +54,45 @@ function Step1() {
     }
   };
 
+  const getQuestionTwoChips = async () => {
+    try {
+      const response = await fetch(
+        "/api/geminiAPI/generate-multi-select-question-gemini",
+        {
+          method: "POST",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            destination: knownDestinationData.destination,
+            departingFrom: knownDestinationData.departingFrom,
+            datesTraveling: knownDestinationData.datesTraveling,
+            otherTravelers: knownDestinationData.otherTravelers,
+            plansSoFar: knownDestinationData.plansSoFar,
+          }),
+        }
+      );
+
+      console.log("Here's the Gemini response: ", response);
+
+      // if (!response.ok) {
+      // }
+
+      const textData = await response.json();
+
+      if (textData.response_chips) {
+        setKnownDestinationData((prev) => ({
+          ...prev,
+          tripStyleActivities: textData.response_chips,
+        }));
+        setIsLoading(false);
+        setCurrentStep(2);
+      }
+    } catch (error) {}
+  };
+
   console.log(knownDestinationData);
+  console.log(isLoading);
 
   return (
     <>
@@ -114,7 +162,7 @@ function Step1() {
           </div>
 
           <div className="buttonContainer">
-            {!showBadWordsAlert && (
+            {!showBadWordsAlert && !isLoading && (
               <button
                 type="button"
                 className="next"
@@ -124,6 +172,7 @@ function Step1() {
               </button>
             )}
             {showBadWordsAlert && <BadWordsAlert />}
+            {isLoading && <CircularColor />}
           </div>
 
           <QuestionProgressBar currentStep={currentStep} totalSteps={8} />

@@ -11,6 +11,8 @@ function Step2() {
     userResponses,
     setUserResponses,
     questionPromptsKnown,
+    knownDestinationData,
+    setKnownDestinationData,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
@@ -44,7 +46,11 @@ function Step2() {
     <>
       <div className="stepContainer">
         <div className="questionImageGridContainer">
-          <div></div> <h3>{questionPromptsKnown?.question2}</h3>
+          <div></div>{" "}
+          <h3>
+            What is the trip vibe you're going for?{" "}
+            {knownDestinationData.tripStyleActivities}
+          </h3>
           <div></div>
         </div>
         <form className="userForm" action="">
