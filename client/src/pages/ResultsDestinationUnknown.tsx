@@ -7,7 +7,7 @@ import Results_Full_Unknown from "../components/destinationUnknownPath/results/R
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
-import { useInRouterContext, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 // ENUM for appState to manage the four states for this page
 type AppState = "LOADING" | "SUCCESS" | "ERROR" | "FULL_RESULTS" | "REFRESH";
