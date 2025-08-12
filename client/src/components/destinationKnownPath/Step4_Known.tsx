@@ -73,7 +73,7 @@ function Step4() {
             )}
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
-          <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
         </div>
       </div>
     </>

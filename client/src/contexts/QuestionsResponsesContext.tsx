@@ -107,7 +107,7 @@ export function QuestionsResponsesProvider({
       accommodationPreferences: [],
       transportationPreferences: [],
       accessibilityNeeds: false,
-      exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
+      exploreSurroundingAreas: false, // staying mostly in your destination or exploring other areas, day trips, etc.?
     });
 
   // Stores API-generated chips for Known path (user selects from these)

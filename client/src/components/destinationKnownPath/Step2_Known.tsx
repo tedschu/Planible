@@ -181,7 +181,7 @@ function Step2() {
             {showBadWordsAlert && <BadWordsAlert />}
             {isLoading && <CircularColor />}
           </div>
-          <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
         </div>
       </div>
     </>

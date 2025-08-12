@@ -3,19 +3,32 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
+import { useAuth } from "../../contexts/AuthContext";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import FormAlert from "../FormAlert";
+import RegisterWithPlan from "../RegisterWithPlan";
 
 function Step5() {
+  const { isLoggedIn } = useAuth();
+
   const {
     currentStep,
     setCurrentStep,
     userResponses,
-    setUserResponses,
-    questionPromptsKnown,
+
     knownDestinationData,
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
+  const [showFormAlert, setShowFormAlert] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+  const navigate = useNavigate();
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const { name, value } = event.target;
@@ -25,28 +38,52 @@ function Step5() {
   };
 
   function handleClick() {
-    if (containsBadWords(userResponses.response5)) {
+    if (containsBadWords(userResponses.response8)) {
       setShowBadWordsAlert(true);
       setTimeout(() => {
         setShowBadWordsAlert(false);
       }, 3000);
-    } else {
-      setCurrentStep(6);
+      return;
+    }
+
+    if (!hasValidResponses()) {
+      setShowFormAlert(true);
+      setTimeout(() => {
+        setShowFormAlert(false);
+      }, 3000);
+      return;
+    }
+
+    if (!isLoggedIn) {
+      openModal();
+    } else if (isLoggedIn) {
+      navigate("/your-plan");
     }
   }
 
-  // Handle Enter key to trigger Next step
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault(); // Prevents new line
-      handleClick(); // Calls the same function as the Next step button
+  const hasValidResponses = () => {
+    // Check first name, and then loop through userResponses object to ensure all keys have values (e.g. not "")
+    for (let i = 1; i <= 8; i++) {
+      if (userResponses[`response${i}` as keyof typeof userResponses] === "")
+        return false;
     }
+    return true;
   };
 
+  // // Handle Enter key to trigger Next step
+  // const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  //   if (event.key === "Enter" && !event.shiftKey) {
+  //     event.preventDefault(); // Prevents new line
+  //     handleClick(); // Calls the same function as the Next step button
+  //   }
+  // };
+
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, checked } = event.target;
+
     setKnownDestinationData((prev) => ({
       ...prev,
-      accessibilityNeeds: event.target.checked,
+      [name]: checked,
     }));
   };
 
@@ -115,20 +152,30 @@ function Step5() {
 
   return (
     <>
-      <div className="stepContainer" style={{ marginTop: "70px" }}>
+      <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
         <div
           className="multiFormContainer"
           // onKeyDown={handleKeyDown}
           tabIndex={0}
+          style={{ margin: "30px 0" }}
         >
           <p style={{ color: "white", fontSize: "16px" }}>
-            Last question (optional, but recommended):
+            Last question (
+            <span style={{ textDecoration: "underline", color: "white" }}>
+              optional
+            </span>
+            , but recommended):
           </p>
           <h3 style={{ margin: "5px 0", color: "var(--brand-gold)" }}>
             Customize your trip further?
           </h3>
 
-          <div className="advancedSelectionCategoryContainer">
+          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+
+          <div
+            className="advancedSelectionCategoryContainer"
+            style={{ marginTop: "40px" }}
+          >
             <h3
               style={{
                 position: "absolute",
@@ -248,26 +295,94 @@ function Step5() {
             </div>
           </div>
 
-          <div className="buttonContainer">
+          <div className="advancedSelectionCategoryContainer">
+            <h3
+              style={{
+                position: "absolute",
+                top: "-8px",
+                left: "8px",
+                margin: "0",
+                fontSize: "13px",
+                fontWeight: "bold",
+                color: "var(--brand-gold)",
+              }}
+            >
+              EXPERIENCE FILTERS
+            </h3>
+            <div className="multiFormInputBlock">
+              <div className="multiFormInputContent long">
+                <h3>Any places you'd prefer to skip?</h3>
+                <p
+                  style={{
+                    margin: "0 0 10px 0",
+                    fontSize: "12px",
+                    color: "lightgray",
+                  }}
+                >
+                  Museums you've already seen, towns visited, etc.
+                </p>
+                <textarea
+                  name="placesToAvoid"
+                  value={knownDestinationData.placesToAvoid}
+                  className="textAreaSmall"
+                  placeholder="I've been to Navy Pier and Willis Tower a bunch of times."
+                  onChange={setFormValues}
+                  autoFocus
+                ></textarea>
+              </div>
+              <div className="multiFormInputContent short">
+                <h3>Expand destination?</h3>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "5px",
+                    height: "58px",
+                    border: "1px solid rgb(211, 211, 211, 0.4)",
+                    borderRadius: "10px",
+                  }}
+                >
+                  <input
+                    style={{ margin: "0 3px 0 10px" }}
+                    type="checkbox"
+                    name="exploreSurroundingAreas"
+                    checked={knownDestinationData.exploreSurroundingAreas}
+                    onChange={handleCheckboxChange}
+                  />
+                  <p style={{ textAlign: "left" }}>
+                    Add surrounding areas & day trips
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="buttonContainer">
+          <button
+            type="button"
+            className="back"
+            onClick={() => setCurrentStep(4)}
+          >
+            Go back
+          </button>
+          {!showBadWordsAlert && (
             <button
               type="button"
-              className="back"
-              onClick={() => setCurrentStep(4)}
+              className="next"
+              onClick={() => handleClick()}
             >
-              Go back
+              Show me the results!
             </button>
-            {!showBadWordsAlert && (
-              <button
-                type="button"
-                className="next"
-                onClick={() => handleClick()}
-              >
-                Next step
-              </button>
-            )}
-            {showBadWordsAlert && <BadWordsAlert />}
-          </div>
-          <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+          )}
+          {showBadWordsAlert && <BadWordsAlert />}
+          {showFormAlert && <FormAlert />}
+          {isModalOpen && (
+            <RegisterWithPlan
+              setIsModalOpen={setIsModalOpen}
+              planType="DESTINATION_KNOWN"
+            />
+          )}
         </div>
       </div>
     </>
