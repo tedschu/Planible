@@ -713,53 +713,32 @@ Your response must be parseable by JSON.parse() with no modifications.`;
 // "Known" path (e.g. user knows destination already) call to get recommendations
 router.post("/recommendation-known-gemini", async (req, res) => {
   try {
-    // get passed info from body, put it into message and system prompt arrays, call on caller function, return results
-    const {
-      question1,
-      response1,
-      question2,
-      response2,
-      question3,
-      response3,
-      question4,
-      response4,
-      question5,
-      response5,
-      question6,
-      response6,
-      question7,
-      response7,
-      question8,
-      response8,
-      firstName,
-    } = req.body;
-
     // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
     const responseString = JSON.stringify({
-      question1: question1,
-      response1: response1,
-      question2: question2,
-      response2: response2,
-      question3: question3,
-      response3: response3,
-      question4: question4,
-      response4: response4,
-      question5: question5,
-      response5: response5,
-      question6: question6,
-      response6: response6,
-      question7: question7,
-      response7: response7,
-      question8: question8,
-      response8: response8,
-      firstName: firstName,
+      destination: req.body.destination,
+      departingFrom: req.body.departingFrom,
+      datesTraveling: req.body.datesTraveling,
+      otherTravelers: req.body.otherTravelers,
+      plansSoFar: req.body.plansSoFar,
+      budgetRange: req.body.budgetRange,
+      budgetPriorities: req.body.budgetPriorities,
+      tripStyleActivities: req.body.tripStyleActivities,
+      dietaryRestrictions: req.body.dietaryRestrictions,
+      placesToAvoid: req.body.placesToAvoid,
+      accommodationPreferences: req.body.accommodationPreferences,
+      transportationPreferences: req.body.transportationPreferences,
+      accessibilityNeeds: req.body.accessibilityNeeds,
+      exploreSurroundingAreas: req.body.exploreSurroundingAreas,
+      firstName: req.body.firstName,
     });
+
+    console.log(responseString);
 
     const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning vacation recommendations that you think would be the best fit for them based on their responses in the format specified below. Only return the JSON object requested below, nothing else. 
 
 Make sure that your recommendations follow the parameters of the user's responses. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
 
-Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
+Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${responseString.firstName}.
 
 Here is the user object with the questions and responses:
 

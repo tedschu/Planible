@@ -551,6 +551,7 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  position: relative;
   /* background: linear-gradient(
     to bottom,
     #1a252b 0%,
@@ -1076,6 +1077,23 @@ button {
   left: 0;
   width: 100%;
   min-height: 100%;
+
+  background-image: url("../src/assets/images/starry-background_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: scroll; /* This allows it to scroll with content */
+  z-index: -1;
+  transform: scale(1);
+  transition: transform 0.5s ease-out;
+}
+
+.backgroundImageFixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  min-height: calc(100vh + 70px);
 
   background-image: url("../src/assets/images/starry-background_small.webp");
   background-size: cover;

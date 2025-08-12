@@ -22,6 +22,7 @@ function Step5() {
     knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
+  // @ts-ignore
   const [showFormAlert, setShowFormAlert] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -46,29 +47,12 @@ function Step5() {
       return;
     }
 
-    if (!hasValidResponses()) {
-      setShowFormAlert(true);
-      setTimeout(() => {
-        setShowFormAlert(false);
-      }, 3000);
-      return;
-    }
-
     if (!isLoggedIn) {
       openModal();
     } else if (isLoggedIn) {
       navigate("/your-plan");
     }
   }
-
-  const hasValidResponses = () => {
-    // Check first name, and then loop through userResponses object to ensure all keys have values (e.g. not "")
-    for (let i = 1; i <= 8; i++) {
-      if (userResponses[`response${i}` as keyof typeof userResponses] === "")
-        return false;
-    }
-    return true;
-  };
 
   // // Handle Enter key to trigger Next step
   // const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {

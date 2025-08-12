@@ -14,7 +14,7 @@ type AppState = "LOADING" | "SUCCESS" | "ERROR" | "FULL_RESULTS" | "REFRESH";
 
 function ResultsDestinationKnown() {
   const { userInfo } = useAuth();
-  const { userResponses, questionPromptsKnown } = useQuestionsResponses();
+  const { knownDestinationData } = useQuestionsResponses();
   const { plan, setPlan } = useAppContext();
 
   // Single state to rule them all
@@ -27,19 +27,20 @@ function ResultsDestinationKnown() {
 
   const navigate = useNavigate();
 
+  console.log(knownDestinationData);
+
   // On page load, validate responses and start API call
   useEffect(() => {
     if (appState !== "LOADING") return;
 
     const hasValidResponses = () => {
-      for (let i = 1; i <= 8; i++) {
-        if (
-          userResponses[`response${i}` as keyof typeof userResponses] === ""
-        ) {
-          return false;
-        }
-      }
-      return true;
+      if (
+        knownDestinationData.destination === "" ||
+        knownDestinationData.departingFrom === "" ||
+        knownDestinationData.plansSoFar === ""
+      ) {
+        return false;
+      } else return true;
     };
 
     if (hasValidResponses()) {
@@ -67,22 +68,7 @@ function ResultsDestinationKnown() {
             "Content-type": "application/json",
           },
           body: JSON.stringify({
-            question1: questionPromptsKnown?.question1,
-            response1: userResponses.response1,
-            question2: questionPromptsKnown?.question2,
-            response2: userResponses.response2,
-            question3: questionPromptsKnown?.question3,
-            response3: userResponses.response3,
-            question4: questionPromptsKnown?.question4,
-            response4: userResponses.response4,
-            question5: questionPromptsKnown?.question5,
-            response5: userResponses.response5,
-            question6: questionPromptsKnown?.question6,
-            response6: userResponses.response6,
-            question7: questionPromptsKnown?.question7,
-            response7: userResponses.response7,
-            question8: questionPromptsKnown?.question8,
-            response8: userResponses.response8,
+            ...knownDestinationData,
             firstName: userInfo?.firstName,
           }),
         }
@@ -272,22 +258,7 @@ function ResultsDestinationKnown() {
         plan_data: textData,
         plan_type: "DESTINATION_KNOWN",
         form_data: {
-          question1: questionPromptsKnown?.question1,
-          response1: userResponses.response1,
-          question2: questionPromptsKnown?.question2,
-          response2: userResponses.response2,
-          question3: questionPromptsKnown?.question3,
-          response3: userResponses.response3,
-          question4: questionPromptsKnown?.question4,
-          response4: userResponses.response4,
-          question5: questionPromptsKnown?.question5,
-          response5: userResponses.response5,
-          question6: questionPromptsKnown?.question6,
-          response6: userResponses.response6,
-          question7: questionPromptsKnown?.question7,
-          response7: userResponses.response7,
-          question8: questionPromptsKnown?.question8,
-          response8: userResponses.response8,
+          ...knownDestinationData,
           firstName: userInfo?.firstName,
         },
       }),
@@ -373,7 +344,7 @@ function ResultsDestinationKnown() {
 
   return (
     <div className="resultPageContainer">
-      <div className="backgroundImage"></div>
+      <div className="backgroundImageFixed"></div>
       <Header
         variant={
           appState === "LOADING" ||
