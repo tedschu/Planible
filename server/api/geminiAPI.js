@@ -68,10 +68,10 @@ async function callGeminiAPI(contents, systemInstruction) {
     }
 
     console.log("This is result in the Gemini caller: ", result);
-    console.log(
-      "This is result.candidates[0].content.parts:",
-      result.candidates[0].content.parts
-    );
+    // console.log(
+    //   "This is result.candidates[0].content.parts:",
+    //   result.candidates[0].content.parts
+    // );
 
     const rawText = result.candidates[0].content.parts[0].text;
 
