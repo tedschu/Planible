@@ -12,6 +12,9 @@ function Step4() {
     userResponses,
     setUserResponses,
     questionPromptsKnown,
+    knownDestinationData,
+    setKnownDestinationData,
+    knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
@@ -34,7 +37,7 @@ function Step4() {
   }
 
   // Handle Enter key to trigger Next step
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<Element>) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault(); // Prevents new line
       handleClick(); // Calls the same function as the Next step button
@@ -48,7 +51,7 @@ function Step4() {
           <h3>Do you have an estimated budget range for the trip?</h3>
 
           <div className="budgetSliderContainer">
-            <RangeSlider />
+            <RangeSlider onKeyDown={handleKeyDown} />
           </div>
 
           <div className="buttonContainer">

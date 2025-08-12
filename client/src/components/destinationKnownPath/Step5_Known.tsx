@@ -11,14 +11,17 @@ function Step5() {
     userResponses,
     setUserResponses,
     questionPromptsKnown,
+    knownDestinationData,
+    setKnownDestinationData,
+    knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const tempObj = { ...userResponses };
-    tempObj[event.target.name as keyof typeof userResponses] =
-      event.target.value;
-    setUserResponses(tempObj);
+    const { name, value } = event.target;
+    const key = name as keyof typeof knownDestinationData;
+    const tempObj = { ...knownDestinationData, [key]: value };
+    setKnownDestinationData(tempObj);
   };
 
   function handleClick() {
@@ -40,24 +43,136 @@ function Step5() {
     }
   };
 
+  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setKnownDestinationData((prev) => ({
+      ...prev,
+      accessibilityNeeds: event.target.checked,
+    }));
+  };
+
   return (
     <>
       <div className="stepContainer">
-        <div className="questionImageGridContainer">
-          <div></div>
-          <h3>{questionPromptsKnown?.question5}</h3>
-          <div></div>
-        </div>{" "}
-        <form className="userForm" action="">
-          <textarea
-            autoFocus
-            placeholder="Since we'll be in Boston for a week, it may be interesting to try out a day trip or two."
-            rows={3}
-            value={userResponses.response5}
-            name="response5"
-            onChange={setFormValues}
-            onKeyDown={handleKeyDown}
-          />
+        <div
+          className="multiFormContainer"
+          // onKeyDown={handleKeyDown}
+          tabIndex={0}
+        >
+          <p style={{ color: "white", fontSize: "16px" }}>
+            Last question (optional, but recommended):
+          </p>
+          <h3 style={{ margin: "5px 0", color: "var(--brand-gold)" }}>
+            Customize your trip further?
+          </h3>
+
+          <div className="advancedSelectionCategoryContainer">
+            <h3
+              style={{
+                position: "absolute",
+                top: "-8px",
+                left: "8px",
+                margin: "0",
+                fontSize: "13px",
+                fontWeight: "bold",
+                color: "var(--brand-gold)",
+              }}
+            >
+              REQUIREMENTS
+            </h3>
+            <div className="multiFormInputBlock">
+              <div className="multiFormInputContent even">
+                <h3>Dietary restrictions:</h3>
+                <textarea
+                  name="dietaryRestrictions"
+                  value={knownDestinationData.dietaryRestrictions}
+                  className="textAreaSmall"
+                  placeholder="My daughter is vegetarian."
+                  onChange={setFormValues}
+                  autoFocus
+                ></textarea>
+              </div>
+              <div className="multiFormInputContent even">
+                <h3>Accessibility:</h3>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "5px",
+                    height: "58px",
+                    border: "1px solid rgb(211, 211, 211, 0.4)",
+                    borderRadius: "10px",
+                  }}
+                >
+                  <input
+                    style={{ margin: "0 3px 0 10px" }}
+                    type="checkbox"
+                    name="accessibilityNeeds"
+                    checked={knownDestinationData.accessibilityNeeds}
+                    onChange={handleCheckboxChange}
+                  />
+                  <p style={{ textAlign: "left" }}>
+                    I need accessibility-friendly recommendations
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="advancedSelectionCategoryContainer">
+            <h3
+              style={{
+                position: "absolute",
+                top: "-8px",
+                left: "8px",
+                margin: "0",
+                fontSize: "13px",
+                fontWeight: "bold",
+                color: "var(--brand-gold)",
+              }}
+            >
+              TRAVEL PREFERENCES
+            </h3>
+            <div className="multiFormInputBlock">
+              <div className="multiFormInputContent even">
+                <h3>Accommodations you prefer:</h3>
+                <textarea
+                  name="dietaryRestrictions"
+                  value={knownDestinationData.dietaryRestrictions}
+                  className="textAreaSmall"
+                  placeholder="My daughter is vegetarian."
+                  onChange={setFormValues}
+                  autoFocus
+                ></textarea>
+              </div>
+              <div className="multiFormInputContent even">
+                <h3>Accessibility:</h3>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "5px",
+                    height: "58px",
+                    border: "1px solid rgb(211, 211, 211, 0.4)",
+                    borderRadius: "10px",
+                  }}
+                >
+                  <input
+                    style={{ margin: "0 3px 0 10px" }}
+                    type="checkbox"
+                    name="accessibilityNeeds"
+                    checked={knownDestinationData.accessibilityNeeds}
+                    onChange={handleCheckboxChange}
+                  />
+                  <p style={{ textAlign: "left" }}>
+                    I need accessibility-friendly recommendations
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="buttonContainer">
             <button
               type="button"
@@ -77,8 +192,8 @@ function Step5() {
             )}
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
-        </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+          <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+        </div>
       </div>
     </>
   );

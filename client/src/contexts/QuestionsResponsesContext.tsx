@@ -76,7 +76,7 @@ export function QuestionsResponsesProvider({
       datesTraveling: "",
       otherTravelers: "",
       plansSoFar: "",
-      budgetRange: "",
+      budgetRange: [1000, 5000],
       budgetPriorities: [],
       tripStyleActivities: [],
       tripStylePace: "",
@@ -84,7 +84,7 @@ export function QuestionsResponsesProvider({
       placesToAvoid: "",
       accommodationPreferences: "",
       transportationPreferences: "",
-      accessibilityNeeds: "",
+      accessibilityNeeds: false,
       exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
     });
 

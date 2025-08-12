@@ -65,7 +65,7 @@ function Step3() {
   };
 
   // Handle Enter key to trigger Next step
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault(); // Prevents new line
       handleClick(); // Calls the same function as the Next step button
@@ -75,7 +75,11 @@ function Step3() {
   return (
     <>
       <div className="stepContainer">
-        <div className="multiFormContainer">
+        <div
+          className="multiFormContainer"
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
+        >
           <h3>What aspects of travel do you prioritize spending on?</h3>
 
           <div className="chipsContainer">

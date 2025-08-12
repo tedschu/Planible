@@ -315,7 +315,6 @@ button {
 
 .multiFormContainer h3 {
   color: white;
-
   margin: 15px 0 5px 0;
 }
 
@@ -374,7 +373,7 @@ button {
 
 .even {
   width: 40%;
-  min-width: 250px;
+  min-width: 245px;
 }
 
 .long {
@@ -427,7 +426,31 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 5px 0;
+  margin: 5px 0 10px 0;
+}
+
+.budgetSliderWidth {
+  width: 300px;
+  padding: 10px;
+}
+
+.advancedSelectionCategoryContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+  max-width: 750px;
+  border: 1px dashed rgb(212, 178, 79, 0.4);
+  border-radius: 8px;
+  position: relative;
+  margin: 18px 0;
+  background: rgba(45, 64, 73, 0.5);
+  padding: 5px 0;
+}
+
+.advancedSelectionCategoryContainer p {
+  color: white;
 }
 
 /* Legacy form styling */
@@ -2466,5 +2489,9 @@ p {
 
   .multiFormContainer {
     margin-top: 0px;
+  }
+
+  .budgetSliderWidth {
+    width: 500px;
   }
 }

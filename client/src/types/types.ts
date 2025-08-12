@@ -164,7 +164,7 @@ export type KnownDestinationDataTypes = {
   datesTraveling: string;
   otherTravelers: string;
   plansSoFar: string;
-  budgetRange: string;
+  budgetRange: number[];
   budgetPriorities: string[];
   tripStyleActivities: string[];
   tripStylePace: string;
@@ -172,7 +172,7 @@ export type KnownDestinationDataTypes = {
   placesToAvoid?: string;
   accommodationPreferences?: string;
   transportationPreferences?: string;
-  accessibilityNeeds?: string;
+  accessibilityNeeds?: boolean;
   exploreSurroundingAreas?: string;
 };
 
