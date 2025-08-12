@@ -11,6 +11,9 @@ function Step3() {
     userResponses,
     setUserResponses,
     questionPromptsKnown,
+    knownDestinationData,
+    setKnownDestinationData,
+    knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
@@ -32,8 +35,37 @@ function Step3() {
     }
   }
 
+  const handleChipClick = (chip: string) => {
+    // If chip exists in state, Add chip name / value to knownDestinationData.tripStyleActivities array
+    // Otherwise, remove from array
+
+    setKnownDestinationData((prev) => {
+      const currentSelections = prev.budgetPriorities;
+
+      if (currentSelections.includes(chip)) {
+        return {
+          ...prev,
+          budgetPriorities: currentSelections.filter((item) => item !== chip),
+        };
+      } else {
+        return {
+          ...prev,
+          budgetPriorities: [...currentSelections, chip],
+        };
+      }
+    });
+  };
+
+  const isChipSelected = (chip: string) => {
+    // return true or false
+
+    if (knownDestinationData.budgetPriorities.includes(chip)) {
+      return true;
+    } else return false;
+  };
+
   // Handle Enter key to trigger Next step
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault(); // Prevents new line
       handleClick(); // Calls the same function as the Next step button
@@ -43,21 +75,34 @@ function Step3() {
   return (
     <>
       <div className="stepContainer">
-        <div className="questionImageGridContainer">
-          <div></div>
-          <h3>{questionPromptsKnown?.question3}</h3>
-          <div></div>
-        </div>
-        <form className="userForm" action="">
-          <textarea
-            autoFocus
-            placeholder="I'm traveling with my friend Hannah and her daughter, Kim, who is 9."
-            rows={3}
-            value={userResponses.response3}
-            name="response3"
-            onChange={setFormValues}
-            onKeyDown={handleKeyDown}
-          />
+        <div
+          className="multiFormContainer"
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
+        >
+          <h3>What aspects of travel do you prioritize spending on?</h3>
+
+          <div className="chipsContainer">
+            {knownDestinationDynamicQuestions?.budgetPrioritiesChips?.map(
+              (chip, index) => {
+                return (
+                  <>
+                    <div
+                      className={
+                        isChipSelected(chip)
+                          ? "chip selected"
+                          : "chip notSelected"
+                      }
+                      onClick={() => handleChipClick(chip)}
+                      key={index}
+                    >
+                      {chip}
+                    </div>
+                  </>
+                );
+              }
+            )}
+          </div>
           <div className="buttonContainer">
             <button
               type="button"
@@ -77,8 +122,8 @@ function Step3() {
             )}
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
-        </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={8} />
+          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+        </div>
       </div>
     </>
   );

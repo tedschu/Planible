@@ -156,3 +156,32 @@ export type RevisedPlan = {
 
 // Union type for API responses that could be either "known" or "unknown"
 export type PlanResponse = PlanKnown | Plan;
+
+// UPDATED KNOWN DESTINATION CONTEXT OBJECT TYPES (FOR STORING USER RESPONSES)
+export type KnownDestinationDataTypes = {
+  destination: string;
+  departingFrom: string;
+  datesTraveling: string;
+  otherTravelers: string;
+  plansSoFar: string;
+  budgetRange: number[];
+  budgetPriorities: string[];
+  tripStyleActivities: string[];
+  tripStylePace: string;
+  dietaryRestrictions?: string;
+  placesToAvoid?: string;
+  accommodationPreferences?: string[];
+  transportationPreferences?: string[];
+  accessibilityNeeds?: boolean;
+  exploreSurroundingAreas?: boolean;
+};
+
+// Used to store the API-generated chips that the user selects from, and stores in KnownDestinationDataTyeps
+export type KnownDestinationDynamicQuestionTypes = {
+  tripStyleActivitiesChips: string[];
+  budgetPrioritiesChips: string[];
+  destination: string;
+  tripStyleQuestion: string;
+  accommodationPreferencesChips: string[];
+  transportationPreferencesChips: string[];
+};

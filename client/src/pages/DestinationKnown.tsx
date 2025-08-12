@@ -47,6 +47,7 @@ function DestinationKnown() {
   return (
     <>
       <div className={"pageContainer"} data-question={currentStep}>
+        <div className="backgroundImage"></div>
         <Header variant="header-fixed" />
         {/* <img
           className="moon"
@@ -55,7 +56,6 @@ function DestinationKnown() {
           style={{ top: "60px", right: `${moonShift}` }}
         /> */}
 
-        <div className="backgroundImage"></div>
         {/* <JourneyProgress currentStep={currentStep} totalSteps={8} /> */}
 
         {/* <img src={dandelion_corner_2} className="dandelion_corner" alt="" />

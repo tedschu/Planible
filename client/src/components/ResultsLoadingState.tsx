@@ -12,6 +12,7 @@ import thailand from "../assets/images/destinations/thailand.png";
 // import { useNavigate } from "react-router-dom";
 import LinearProgress from "@mui/material/LinearProgress";
 import Box from "@mui/material/Box";
+import { useAppContext } from "../contexts/AppContext";
 
 function ResultsLoadingState() {
   const images = [
@@ -25,6 +26,8 @@ function ResultsLoadingState() {
     olympic,
     thailand,
   ];
+
+  const { plan } = useAppContext();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // TODO: RE-WRITE TO SIMPLIFY AND ENSURE THAT IMAGES ARE NOT CUT OFF

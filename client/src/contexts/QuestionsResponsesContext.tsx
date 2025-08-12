@@ -3,6 +3,8 @@ import {
   UserResponses,
   QuestionPromptsUnknown,
   QuestionPromptsKnown,
+  KnownDestinationDataTypes,
+  KnownDestinationDynamicQuestionTypes,
 } from "../types/types";
 
 type QuestionsResponsesContextType = {
@@ -18,6 +20,14 @@ type QuestionsResponsesContextType = {
   >;
   currentStep: number;
   setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
+  knownDestinationData: KnownDestinationDataTypes;
+  setKnownDestinationData: React.Dispatch<
+    React.SetStateAction<KnownDestinationDataTypes>
+  >;
+  knownDestinationDynamicQuestions: KnownDestinationDynamicQuestionTypes;
+  setKnownDestinationDynamicQuestions: React.Dispatch<
+    React.SetStateAction<KnownDestinationDynamicQuestionTypes>
+  >;
 };
 
 const QuestionsResponsesContext = createContext<
@@ -28,36 +38,92 @@ type QuestionsResponsesProviderProps = {
   children: ReactNode;
 };
 
+const defaultTripStyleActivities = [
+  "Relaxed & Leisurely",
+  "Packed & Active",
+  "Cultural Immersion",
+  "Light Sightseeing",
+  "Foodie Focus",
+  "Activity Focus",
+  "Tourist Hotspots",
+  "Hidden Gems",
+  "Planned Itinerary",
+  "Go With the Flow", // <-- The missing binary opposite!
+];
+
+const defaultSpendPriorities = [
+  "Luxury Accommodations",
+  "Amazing Restaurants",
+  "Shopping & Souvenirs",
+  "Unique Activities",
+  "Rental Cars / Transportation",
+  "Tours & Guides",
+  "Nightlife & Entertainment",
+  "Spa & Wellness",
+  "Flights",
+  "Cultural Experiences",
+  "Adventure Activities",
+];
+
+const defaultAccommodationPreferences = [
+  "Hotel",
+  "Resort",
+  "Vacation home",
+  "Vacation apartment/condo",
+  "Boutique/B&B",
+  "Hostel",
+  "Camping",
+  "Unique stays",
+];
+
+const defaultTransportationPreferences = [
+  "Walking",
+  "Public transit",
+  "Rideshare/taxi",
+  "Rental car",
+  "Biking",
+  "Scooter/motorcycle",
+  "Tours/shuttles",
+  "Boat/ferry",
+];
+
 export function QuestionsResponsesProvider({
   children,
 }: QuestionsResponsesProviderProps) {
-  // Testing this data structure to store "questions" (the keys) and user responses as values
-  // Will have to give a bit of context on keys (questions) to the APIs in the call instructions
-  // Questions are no longer centrally stored here, but rather in the step components (as several are multi-part)
-  // const [knownDestinationData, setKnownDestinationData] = useState({
-  //   tripBasics: {
-  //     destination: "",
-  //     departingFrom: "",
-  //     otherTravelers: "",
-  //     plansSoFar: "",
-  //   },
-  //   budget: {
-  //     range: "",
-  //     priorities: [],
-  //   },
-  //   tripStyle: {
-  //     activities: [],
-  //     pace: "",
-  //   },
-  //   advanced: {
-  //     dietaryRestrictions: "",
-  //     placesToAvoid: "",
-  //     accommodationPreferences: "",
-  //     transporationPreferences: "",
-  //     accessibilityNeeds: "",
-  //     exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
-  //   },
-  // });
+  // Stores user responses to Known path questions
+  const [knownDestinationData, setKnownDestinationData] =
+    useState<KnownDestinationDataTypes>({
+      destination: "",
+      departingFrom: "",
+      datesTraveling: "",
+      otherTravelers: "",
+      plansSoFar: "",
+      budgetRange: [1000, 5000],
+      budgetPriorities: [],
+      tripStyleActivities: [],
+      tripStylePace: "",
+      dietaryRestrictions: "",
+      placesToAvoid: "",
+      accommodationPreferences: [],
+      transportationPreferences: [],
+      accessibilityNeeds: false,
+      exploreSurroundingAreas: false, // staying mostly in your destination or exploring other areas, day trips, etc.?
+    });
+
+  // Stores API-generated chips for Known path (user selects from these)
+  // User selections from these are stored in knownDestinationData context
+  const [
+    knownDestinationDynamicQuestions,
+    setKnownDestinationDynamicQuestions,
+  ] = useState<KnownDestinationDynamicQuestionTypes>({
+    tripStyleActivitiesChips: defaultTripStyleActivities,
+    destination: "",
+    tripStyleQuestion:
+      "What's the trip vibe you're going for? (select all that apply)",
+    budgetPrioritiesChips: defaultSpendPriorities,
+    accommodationPreferencesChips: defaultAccommodationPreferences,
+    transportationPreferencesChips: defaultTransportationPreferences,
+  });
 
   const [userResponses, setUserResponses] = useState({
     response1: "",
@@ -124,6 +190,10 @@ export function QuestionsResponsesProvider({
     setQuestionPromptsUnknown,
     currentStep,
     setCurrentStep,
+    knownDestinationData,
+    setKnownDestinationData,
+    knownDestinationDynamicQuestions,
+    setKnownDestinationDynamicQuestions,
   };
 
   return (
@@ -137,7 +207,9 @@ export function QuestionsResponsesProvider({
 export function useQuestionsResponses() {
   const context = useContext(QuestionsResponsesContext);
   if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error(
+      "userQuestionsResponses must be used with a QuestionsResponsesProvider"
+    );
   }
   return context;
 }
