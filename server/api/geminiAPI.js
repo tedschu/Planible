@@ -68,10 +68,10 @@ async function callGeminiAPI(contents, systemInstruction) {
     }
 
     console.log("This is result in the Gemini caller: ", result);
-    // console.log(
-    //   "This is result.candidates[0].content.parts:",
-    //   result.candidates[0].content.parts
-    // );
+    console.log(
+      "This is result.candidates[0].content.parts:",
+      result.candidates[0].content.parts
+    );
 
     const rawText = result.candidates[0].content.parts[0].text;
 
@@ -265,6 +265,26 @@ CRITICAL INSTRUCTIONS:
 
 DETAILED REQUIREMENTS FOR EACH FIELD:
 
+ITINERARY (CRITICAL - DO NOT OMIT):
+- Create day-by-day plans for the full length of stay specified by user
+- Include specific timing (morning/afternoon/evening)
+- Use actual restaurant and attraction names from your recommendations above
+- If the user mentions shopping or visiting commercial districts, provide:
+  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
+  * 2-3 specific store names with brief descriptions of their specialty
+  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
+- For dining options, include a primary recommendation and an alternative when:
+  * The trip is 2+ days long
+  * You're recommending the same cuisine type multiple times
+  * The primary option is expensive/upscale (offer a casual alternative)
+  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
+- Plan logical geographic flow to minimize travel time
+- Include transportation suggestions between activities
+- Provide weather backup options
+- Ensure realistic pacing with appropriate time allocations
+- Each day should have 100-150 words minimum of detailed planning
+- This field is REQUIRED and must be included
+
 DESTINATION LOCATION:
 - Must be a specific town/city or region, not the user's home city
 - Should match user's climate, activity, and cultural preferences
@@ -298,32 +318,13 @@ RESTAURANTS:
 - Mention specific signature dishes or specialties
 - Only recommend restaurants that are confirmed to be currently operating (avoid permanently closed establishments)
 
-ITINERARY:
-- Create day-by-day plans for the full length of stay specified by user
-- Include specific timing (morning/afternoon/evening)
-- Use actual restaurant and attraction names from your recommendations above
-- If the user mentions shopping or visiting commercial districts, provide:
-  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
-  * 2-3 specific store names with brief descriptions of their specialty
-  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
-- For dining options, include a primary recommendation and an alternative when:
-  * The trip is 2+ days long
-  * You're recommending the same cuisine type multiple times
-  * The primary option is expensive/upscale (offer a casual alternative)
-  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
-- Plan logical geographic flow to minimize travel time
-- Include transportation suggestions between activities
-- Provide weather backup options
-- Ensure realistic pacing with appropriate time allocations
-- Each day should have 100-150 words minimum of detailed planning
-
 TIME TO GO:
 - Identify the optimal months/seasons for visiting this destination considering:
   * Weather patterns (temperature, rainfall, humidity)
   * Peak tourist seasons and crowd levels
   * Local events, festivals, or seasonal attractions
   * Typical pricing fluctuations throughout the year
-- CRITICALLY IMPORTANT: Compare the user's specified travel dates against these optimal conditions
+- Compare the user's specified travel dates against these optimal conditions
 - If there's a mismatch, explicitly address it. Examples:
   * "You're planning to visit during hurricane season (June-November)"
   * "Your dates coincide with [major event] which means higher prices and crowds"
@@ -333,12 +334,7 @@ TIME TO GO:
 
 ESTIMATED COST:
 - Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
-- Break down the estimate into major categories:
-  * Round-trip flights: $ range
-  * Accommodation: $ per night range  
-  * Food: $ per day range
-  * Activities/attractions: $ total range
-- CRITICALLY IMPORTANT: Compare user's travel dates to typical pricing:
+- Compare user's travel dates to typical pricing:
   * "Your [month] dates are peak season - expect 20-30% higher costs"
   * "Traveling in [month] offers 15-25% savings compared to peak season"
   * "Your dates coincide with [event/holiday] causing elevated hotel rates"
@@ -755,6 +751,25 @@ CRITICAL INSTRUCTIONS:
 
 DETAILED REQUIREMENTS FOR EACH FIELD:
 
+ITINERARY (CRITICAL - DO NOT OMIT):
+- Create day-by-day plans for the full length of stay specified by user
+- Include specific timing (morning/afternoon/evening)
+- Use actual restaurant and attraction names from your recommendations above, in addition to other dining options and attractions that fit the user's plan.
+- For dining options, include a primary recommendation and an alternative when:
+  * The trip is 2+ days long
+  * You're recommending the same cuisine type multiple times
+  * The primary option is expensive/upscale (offer a casual alternative)
+  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
+- If the user mentions shopping or visiting commercial districts, provide:
+  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
+  * 2-3 specific store names with brief descriptions of their specialty
+  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
+- Plan logical geographic flow to minimize travel time
+- Include transportation suggestions between activities
+- Provide weather backup options
+- Ensure realistic pacing with appropriate time allocations
+- Each day should have 100-150 words minimum of detailed planning
+
 DESTINATION LOCATION:
 - Must be a specific town/city or region, not the user's home city
 - Should match user's climate, activity, and cultural preferences
@@ -788,32 +803,13 @@ RESTAURANTS:
 - Mention specific signature dishes or specialties
 - Only recommend restaurants that are confirmed to be currently operating (avoid permanently closed establishments)
 
-ITINERARY:
-- Create day-by-day plans for the full length of stay specified by user
-- Include specific timing (morning/afternoon/evening)
-- Use actual restaurant and attraction names from your recommendations above, in addition to other dining options and attractions that fit the user's plan.
-- For dining options, include a primary recommendation and an alternative when:
-  * The trip is 2+ days long
-  * You're recommending the same cuisine type multiple times
-  * The primary option is expensive/upscale (offer a casual alternative)
-  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
-- If the user mentions shopping or visiting commercial districts, provide:
-  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
-  * 2-3 specific store names with brief descriptions of their specialty
-  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
-- Plan logical geographic flow to minimize travel time
-- Include transportation suggestions between activities
-- Provide weather backup options
-- Ensure realistic pacing with appropriate time allocations
-- Each day should have 100-150 words minimum of detailed planning
-
 TIME TO GO:
 - Identify the optimal months/seasons for visiting this destination considering:
   * Weather patterns (temperature, rainfall, humidity)
   * Peak tourist seasons and crowd levels
   * Local events, festivals, or seasonal attractions
   * Typical pricing fluctuations throughout the year
-- CRITICALLY IMPORTANT: Compare the user's specified travel dates against these optimal conditions
+- Compare the user's specified travel dates against these optimal conditions
 - If there's a mismatch, explicitly address it. Examples:
   * "You're planning to visit during hurricane season (June-November)"
   * "Your dates coincide with [major event] which means higher prices and crowds"
@@ -823,12 +819,7 @@ TIME TO GO:
 
 ESTIMATED COST:
 - Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
-- Break down the estimate into major categories:
-  * Round-trip flights: $ range
-  * Accommodation: $ per night range  
-  * Food: $ per day range
-  * Activities/attractions: $ total range
-- CRITICALLY IMPORTANT: Compare user's travel dates to typical pricing:
+- Compare user's travel dates to typical pricing:
   * "Your [month] dates are peak season - expect 20-30% higher costs"
   * "Traveling in [month] offers 15-25% savings compared to peak season"
   * "Your dates coincide with [event/holiday] causing elevated hotel rates"
