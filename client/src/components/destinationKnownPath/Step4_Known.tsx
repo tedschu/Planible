@@ -1,4 +1,3 @@
-import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
@@ -6,34 +5,11 @@ import QuestionProgressBar from "../QuestionProgressBar";
 import RangeSlider from "../RangeSlider";
 
 function Step4() {
-  const {
-    currentStep,
-    setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsKnown,
-    knownDestinationData,
-    setKnownDestinationData,
-    knownDestinationDynamicQuestions,
-  } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
-
-  const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const tempObj = { ...userResponses };
-    tempObj[event.target.name as keyof typeof userResponses] =
-      event.target.value;
-    setUserResponses(tempObj);
-  };
+  const { currentStep, setCurrentStep } = useQuestionsResponses();
+  const { showBadWordsAlert } = useAppContext();
 
   function handleClick() {
-    if (containsBadWords(userResponses.response4)) {
-      setShowBadWordsAlert(true);
-      setTimeout(() => {
-        setShowBadWordsAlert(false);
-      }, 3000);
-    } else {
-      setCurrentStep(5);
-    }
+    setCurrentStep(5);
   }
 
   // Handle Enter key to trigger Next step

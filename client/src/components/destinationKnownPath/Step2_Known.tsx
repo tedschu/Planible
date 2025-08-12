@@ -1,26 +1,21 @@
-import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
-import { useState } from "react";
-import { Preview } from "@mui/icons-material";
+
 import CircularColor from "../CircularColor";
 
 function Step2() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsKnown,
+
     knownDestinationData,
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
     setKnownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =
-    useAppContext();
+  const { showBadWordsAlert, isLoading, setIsLoading } = useAppContext();
   // For the chips:
 
   // const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -31,14 +26,6 @@ function Step2() {
   // };
 
   function handleClick() {
-    if (containsBadWords(userResponses.response2)) {
-      setShowBadWordsAlert(true);
-      setTimeout(() => {
-        setShowBadWordsAlert(false);
-      }, 3000);
-      return;
-    }
-
     setIsLoading(true);
     getQuestionThreeChips();
     // setCurrentStep(3);

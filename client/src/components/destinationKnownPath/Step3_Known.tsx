@@ -1,4 +1,3 @@
-import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
@@ -8,31 +7,15 @@ function Step3() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsKnown,
+
     knownDestinationData,
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
-
-  const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const tempObj = { ...userResponses };
-    tempObj[event.target.name as keyof typeof userResponses] =
-      event.target.value;
-    setUserResponses(tempObj);
-  };
+  const { showBadWordsAlert } = useAppContext();
 
   function handleClick() {
-    if (containsBadWords(userResponses.response3)) {
-      setShowBadWordsAlert(true);
-      setTimeout(() => {
-        setShowBadWordsAlert(false);
-      }, 3000);
-    } else {
-      setCurrentStep(4);
-    }
+    setCurrentStep(4);
   }
 
   const handleChipClick = (chip: string) => {

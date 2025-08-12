@@ -3,7 +3,6 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
-import { text } from "motion/react-client";
 import CircularColor from "../CircularColor";
 import { useState } from "react";
 
@@ -11,9 +10,6 @@ function Step1() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsKnown,
     knownDestinationData,
     setKnownDestinationData,
     setKnownDestinationDynamicQuestions,
