@@ -14,6 +14,26 @@ const groundingTool = {
   googleSearch: {},
 };
 
+// Function to remove citations ("[37]") from the response, if found
+function cleanGeminiCitations(jsonString) {
+  return (
+    jsonString
+      // Remove single citations like [1], [12], [39]
+      .replace(/\s*\[[0-9]+\]\s*/g, " ")
+      // Remove multiple citations like [1, 2, 3] or [12, 25, 31, 32]
+      .replace(/\s*\[[0-9]+(?:,\s*[0-9]+)*\]\s*/g, " ")
+      // Remove any citations at the end of sentences
+      .replace(/\.\s*\[[0-9]+(?:,\s*[0-9]+)*\]/g, ".")
+      // Clean up multiple spaces
+      .replace(/\s+/g, " ")
+      // Remove trailing commas before closing braces/brackets
+      .replace(/,(\s*[}\]])/g, "$1")
+      // Clean up any orphaned spaces around punctuation
+      .replace(/\s+([,.!?])/g, "$1")
+      .trim()
+  );
+}
+
 async function callGeminiAPI(contents, systemInstruction) {
   try {
     const result = await ai.models.generateContent({
@@ -28,7 +48,7 @@ async function callGeminiAPI(contents, systemInstruction) {
         //   properties: properties,
         //   propertyOrdering: ["destination"],
         // },
-        maxOutputTokens: 16384, // Longer 10-12 day plans use ~7K tokens
+        maxOutputTokens: 30000, // Longer 10-12 day plans use ~7K tokens
         tools: [groundingTool],
       },
     });
@@ -57,6 +77,7 @@ async function callGeminiAPI(contents, systemInstruction) {
 
     console.log("THis is rawText in the Gemini caller: ", rawText);
 
+    // Attempts to find and remove the markdown "fences" from the response (will cause it to break)
     let jsonString;
     const jsonMatch = rawText.match(/```json\n([\s\S]*?)\n```/);
 
@@ -72,15 +93,22 @@ async function callGeminiAPI(contents, systemInstruction) {
       jsonString = rawText;
     }
 
+    // Attempt to remove citations before parsing the response
+    const cleanedJsonString = cleanGeminiCitations(jsonString);
+    console.log("Citations cleaned from JSON string...");
+
     // Attempt to parse the resulting string (either extracted or raw)
     try {
-      const parsedJson = JSON.parse(jsonString);
+      const parsedJson = JSON.parse(cleanedJsonString);
       console.log("Successfully parsed JSON from Gemini response.");
       return parsedJson; // Return the parsed JavaScript object
     } catch (parseError) {
       console.error("Failed to parse JSON string:", parseError.message);
       // Log the string that caused the parsing error for debugging
-      console.error("String that failed to parse:", jsonString);
+      console.error(
+        "Cleaned string that failed to parse:",
+        cleanedJsonString.substring(0, 1000) + "..."
+      );
       throw new Error(
         "Gemini response was not valid JSON after attempted extraction."
       );
@@ -340,14 +368,6 @@ WHAT TO PACK:
   * Planned activities and attractions mentioned in the itinerary
   * Local dress codes and cultural expectations
   * Practical items specific to this destination's challenges
-- Include 4-6 categories:
-  * Clothing: Weather-appropriate items, including specific garments for local customs/activities
-  * Footwear: Specific shoe types for walking conditions, activities, and cultural sites
-  * Electronics/Tech: Adapters, chargers, and destination-specific tech needs
-  * Health/Comfort: Climate-specific items (sunscreen, insect repellent, altitude sickness meds, etc.)
-  * Documents/Money: Required IDs, visa info, payment methods
-  * Destination-specific essentials: Unique items for this location's conditions or activities
-- Be specific about quantities and brands when relevant
 - Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
 - Account for planned activities that require special gear or clothing
 - EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
@@ -613,14 +633,6 @@ WHAT TO PACK:
   * Planned activities and attractions mentioned in the itinerary
   * Local dress codes and cultural expectations
   * Practical items specific to this destination's challenges
-- Include 4-6 categories:
-  * Clothing: Weather-appropriate items, including specific garments for local customs/activities
-  * Footwear: Specific shoe types for walking conditions, activities, and cultural sites
-  * Electronics/Tech: Adapters, chargers, and destination-specific tech needs
-  * Health/Comfort: Climate-specific items (sunscreen, insect repellent, altitude sickness meds, etc.)
-  * Documents/Money: Required IDs, visa info, payment methods
-  * Destination-specific essentials: Unique items for this location's conditions or activities
-- Be specific about quantities and brands when relevant
 - Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
 - Account for planned activities that require special gear or clothing
 - EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
@@ -867,14 +879,6 @@ WHAT TO PACK:
   * Planned activities and attractions mentioned in the itinerary
   * Local dress codes and cultural expectations
   * Practical items specific to this destination's challenges
-- Include 4-6 categories:
-  * Clothing: Weather-appropriate items, including specific garments for local customs/activities
-  * Footwear: Specific shoe types for walking conditions, activities, and cultural sites
-  * Electronics/Tech: Adapters, chargers, and destination-specific tech needs
-  * Health/Comfort: Climate-specific items (sunscreen, insect repellent, altitude sickness meds, etc.)
-  * Documents/Money: Required IDs, visa info, payment methods
-  * Destination-specific essentials: Unique items for this location's conditions or activities
-- Be specific about quantities and brands when relevant
 - Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
 - Account for planned activities that require special gear or clothing
 - EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
