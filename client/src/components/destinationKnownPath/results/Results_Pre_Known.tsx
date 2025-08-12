@@ -197,7 +197,7 @@ function Results_Pre_Known({
             style={{ marginBottom: "0" }}
           >
             <h2>Your itinerary:</h2>
-            {plan.plan_data.destination.itinerary.map((day, index) => {
+            {plan?.plan_data?.destination?.itinerary?.map((day, index) => {
               return (
                 <>
                   {/* TERNARY TO ONLY SHOW VISIBLE CONTENT FOR FIRST DAY */}
