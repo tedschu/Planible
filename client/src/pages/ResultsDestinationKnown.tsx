@@ -7,56 +7,58 @@ import Results_Full_Known from "../components/destinationKnownPath/results/Resul
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
+import { useNavigate } from "react-router-dom";
+
+// Define clear app states
+type AppState = "LOADING" | "SUCCESS" | "ERROR" | "FULL_RESULTS" | "REFRESH";
 
 function ResultsDestinationKnown() {
   const { userInfo } = useAuth();
   const { userResponses, questionPromptsKnown } = useQuestionsResponses();
-  const { plan, setPlan, showAPIErrorMessage, setShowAPIErrorMessage } =
-    useAppContext();
+  const { plan, setPlan } = useAppContext();
 
-  // State tracking whether first API call is complete
-  const [hasResponse, setHasResponse] = useState(false);
-
-  const [showFullResults, setShowFullResults] = useState(false);
-  const [isGeminiLoading, setIsGeminiLoading] = useState(false);
-
-  // Stores planID from the DB route response, to pass to Results_Full component (enables sharing functionality)
+  // Single state to rule them all
+  const [appState, setAppState] = useState<AppState>("LOADING");
+  const [error, setError] = useState<string>("");
   const [planId, setPlanId] = useState<number>();
 
-  // useRef is appropriate for this since it doesn't require a re-render
-  // and is just counting api calls.
   const apiRetriesRef = useRef(0);
+  const maxRetries = 3;
 
-  // On page load, calls getTripResults() IF all userResponse fields are populated
+  const navigate = useNavigate();
+
+  // On page load, validate responses and start API call
   useEffect(() => {
-    if (hasResponse) return;
+    if (appState !== "LOADING") return;
 
     const hasValidResponses = () => {
-      // Check first name, and then loop through userResponses object to ensure all keys have values (e.g. not "")
       for (let i = 1; i <= 8; i++) {
-        if (userResponses[`response${i}` as keyof typeof userResponses] === "")
+        if (
+          userResponses[`response${i}` as keyof typeof userResponses] === ""
+        ) {
           return false;
+        }
       }
       return true;
     };
 
-    if (hasValidResponses() === true) {
+    if (hasValidResponses()) {
       getTripResults();
+    } else {
+      setError(
+        "Your session has expired. Please go back and create another plan to generate travel recommendations."
+      );
+      setAppState("REFRESH");
     }
   }, []);
 
-  // Gets trip recommendation for first destination, and then call to server to complete
-  // image and second_destination calls (to save load time + ensure calls complete even if user navs away)
   const getTripResults = async () => {
-    if (isGeminiLoading) return;
-
-    setIsGeminiLoading(true);
-
     try {
-      // Calls Gemini API, passing questions and user responses (and user's first name)
-      // Returns primary and secondary recommendation objects
-      // The original anthropic call:
-      // const response = await fetch("/api/anthropicAPI/recommendation-known", {
+      setAppState("LOADING");
+      setError("");
+
+      console.log("Starting API call for:", userInfo.firstName);
+
       const response = await fetch(
         "/api/geminiAPI/recommendation-known-gemini",
         {
@@ -86,100 +88,104 @@ function ResultsDestinationKnown() {
         }
       );
 
-      console.log("Here's the Gemini response: ", response);
-
       if (!response.ok) {
-        const textResponse = await response.text();
-        console.error("server response:", textResponse);
-
-        // Retries the Gemini API every 3 seconds (for 3 tries) if there's a
-        // 529 error, meaning the API is currently overloaded
-        if (response.status == 529 || response.status == 500) {
-          console.log("Error: Gemini API is overloaded");
-          setTimeout(retryGeminiAPIOnError, 4000);
-          return;
+        // Handle retryable errors
+        if (response.status === 529 || response.status === 500) {
+          if (apiRetriesRef.current < maxRetries) {
+            console.log(
+              `API overloaded, retrying... (${
+                apiRetriesRef.current + 1
+              }/${maxRetries})`
+            );
+            apiRetriesRef.current += 1;
+            setTimeout(getTripResults, 4000);
+            return;
+          } else {
+            throw new Error(
+              "Service temporarily unavailable. Please try again later."
+            );
+          }
         } else {
-          setIsGeminiLoading(false);
-          throw new Error("failed to get the recommendation");
+          const errorText = await response.text();
+          console.error("API Error:", errorText);
+          throw new Error("Failed to get recommendation. Please try again.");
         }
       }
 
       const textData = await response.json();
-      console.log("Here is textData from Antrhopic call:", textData);
+      console.log("API Response:", textData);
 
-      if (textData) {
-        try {
-          if (textData.destination) {
-            setPlan({
-              plan_data: textData,
-              plan_type: "DESTINATION_KNOWN",
-              photos_first_destination: [],
-              photos_second_destination: [],
-              was_modified_first_destination: false, // added
-            });
-            setHasResponse(true);
+      // Validate response structure
+      if (!textData?.destination) {
+        throw new Error("Invalid response from recommendation service");
+      }
 
-            const planData = await postPlanAndFormData(textData);
+      // Success! Update plan and move to success state
+      setPlan({
+        plan_data: textData,
+        plan_type: "DESTINATION_KNOWN",
+        photos_first_destination: [],
+        photos_second_destination: [],
+        was_modified_first_destination: false,
+      });
 
-            // TODO: CONDITIONAL TO CHECK FOR CACHED IMAGE AVAIALBILITY
-            // IF CACHED IMAGE, POINT TO THAT FUNCTION
-            // IF NOT, CALL GETFIRSTIMAGE()
-            if (planData) {
-              getFirstImage(planData?.planId, planData?.userId, textData);
-              console.log(
-                "here is what's being passed to getFirstImage: ",
-                planData.planId,
-                planData.userId,
-                textData,
-                textData.destination
-              );
-            }
+      // Save plan to database
+      const planData = await postPlanAndFormData(textData);
+      if (planData) {
+        setPlanId(planData.planId);
 
-            // // CALL ROUTE TO COMPLETE SERVER-SIDE DESTINATION / IMAGE CALLS (POST)
-            // fetch("/api/process-remaining-calls", {
-            //   method: "POST",
-            //   keepalive: true,
-            //   headers: {
-            //     "Content-type": "application/json",
-            //     Authorization: `Bearer ${storedToken}`,
-            //   },
-            //   body: JSON.stringify({
-            //     planId: planData?.planId,
-            //     userId: planData?.userId,
-            //     userResponses: userResponses,
-            //     questionPromptsUnknown: questionPromptsUnknown,
-            //     firstDestination: textData.destination.location,
-            //     firstName: userInfo?.firstName,
-            //   }),
-            // });
-          } else {
-            console.log("Invalid response structure", textData);
-            throw new Error("invalid recommendation data structure from API");
-          }
-        } catch (error) {
-          console.error("error processing API response:", error);
-          throw new Error("Failing to process recommenadtion data");
-        } finally {
-          setIsGeminiLoading(false);
-        }
+        // Start background processes
+        startBackgroundProcesses(planData, textData);
+
+        setAppState("SUCCESS");
       } else {
-        setIsGeminiLoading(false);
-        throw new Error("Empty response from API");
+        throw new Error("Failed to save plan");
       }
     } catch (error) {
-      console.error(error);
+      console.error("Error in getTripResults:", error);
+      setError(
+        error instanceof Error ? error.message : "An unexpected error occurred"
+      );
+      setAppState("ERROR");
     }
   };
 
-  // Calls OpenAI API, passing location and overview info from Gemini response, userId, planId
-  // Returns a postcard-style image for the location
+  const startBackgroundProcesses = async (planData: any, textData: any) => {
+    try {
+      // Get first image (check for cached image availability here if needed)
+      getFirstImage(planData.planId, planData.userId, textData);
+
+      /*
+      fetch("/api/process-remaining-calls", {
+        method: "POST",
+        credentials: "include",
+        keepalive: true,
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          planId: planData.planId,
+          userId: planData.userId,
+          userResponses: userResponses,
+          questionPromptsKnown: questionPromptsKnown,
+          firstDestination: textData.destination.location,
+          firstName: userInfo?.firstName,
+        }),
+      });
+      */
+    } catch (error) {
+      console.error("Background process error:", error);
+      // Don't fail the main flow for background processes
+    }
+  };
+
   const getFirstImage = async (
     planId: number,
     userId: number,
     destinationData: any
   ) => {
     try {
-      const images = await fetch("/api/gptAPI/image", {
+      const response = await fetch("/api/gptAPI/image", {
         method: "POST",
         headers: {
           "Content-type": "application/json",
@@ -192,14 +198,10 @@ function ResultsDestinationKnown() {
         }),
       });
 
-      console.log("Here is images (raw response):", images);
+      const imgData = await response.json();
 
-      const imgData = await images.json();
-
-      console.log("HEre is imgData:", imgData);
-
-      // PUT the image G cloud image URL into the plan object in DB
       if (imgData.success && imgData.imageUrl) {
+        // Update database
         const postImage = await fetch("/api/plans/update-first-image", {
           method: "PUT",
           credentials: "include",
@@ -216,13 +218,7 @@ function ResultsDestinationKnown() {
           throw new Error(`HTTP error status: ${postImage.status}`);
         }
 
-        const postImageData = await postImage.json();
-
-        console.log(
-          "Here is the data for image 1 from the put route:",
-          postImageData
-        );
-
+        // Update local state
         setPlan((prev) => {
           if (!prev) return prev;
           return {
@@ -234,10 +230,10 @@ function ResultsDestinationKnown() {
           };
         });
 
+        // Cache image
         const trimmedDestination = normalizeDestination(
           destinationData.destination.location
         );
-
         const postImageToCache = await fetch("/api/plans/post-cached-image", {
           method: "POST",
           credentials: "include",
@@ -257,77 +253,55 @@ function ResultsDestinationKnown() {
         }
 
         const postImageToCacheData = await postImageToCache.json();
-
-        console.log(postImageToCacheData);
+        console.log("Image cached:", postImageToCacheData);
       }
     } catch (error) {
-      console.error("Error getting the first image:", error);
-    }
-  };
-
-  // Calls Gemini API up to 3 times via getTripResults() if there is a 529 error
-  // from Gemini response.
-  const retryGeminiAPIOnError = () => {
-    let maxRetries = 3;
-
-    console.log("Gemini API error...retrying...");
-
-    if (apiRetriesRef.current < maxRetries) {
-      getTripResults();
-      apiRetriesRef.current += 1;
-    } else {
-      setIsGeminiLoading(false);
-      setShowAPIErrorMessage(true);
+      console.error("Error getting first image:", error);
+      // Don't fail main flow for image issues
     }
   };
 
   const postPlanAndFormData = async (textData: Plan) => {
-    try {
-      const response = await fetch("/api/users/plan", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-type": "application/json",
+    const response = await fetch("/api/users/plan", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-type": "application/json",
+      },
+      body: JSON.stringify({
+        plan_data: textData,
+        plan_type: "DESTINATION_KNOWN",
+        form_data: {
+          question1: questionPromptsKnown?.question1,
+          response1: userResponses.response1,
+          question2: questionPromptsKnown?.question2,
+          response2: userResponses.response2,
+          question3: questionPromptsKnown?.question3,
+          response3: userResponses.response3,
+          question4: questionPromptsKnown?.question4,
+          response4: userResponses.response4,
+          question5: questionPromptsKnown?.question5,
+          response5: userResponses.response5,
+          question6: questionPromptsKnown?.question6,
+          response6: userResponses.response6,
+          question7: questionPromptsKnown?.question7,
+          response7: userResponses.response7,
+          question8: questionPromptsKnown?.question8,
+          response8: userResponses.response8,
+          firstName: userInfo?.firstName,
         },
-        body: JSON.stringify({
-          plan_data: textData,
-          plan_type: "DESTINATION_KNOWN",
-          form_data: {
-            question1: questionPromptsKnown?.question1,
-            response1: userResponses.response1,
-            question2: questionPromptsKnown?.question2,
-            response2: userResponses.response2,
-            question3: questionPromptsKnown?.question3,
-            response3: userResponses.response3,
-            question4: questionPromptsKnown?.question4,
-            response4: userResponses.response4,
-            question5: questionPromptsKnown?.question5,
-            response5: userResponses.response5,
-            question6: questionPromptsKnown?.question6,
-            response6: userResponses.response6,
-            question7: questionPromptsKnown?.question7,
-            response7: userResponses.response7,
-            question8: questionPromptsKnown?.question8,
-            response8: userResponses.response8,
-            firstName: userInfo?.firstName,
-          },
-        }),
-      });
+      }),
+    });
 
-      const data = await response.json();
-
-      const plan = {
-        planId: parseInt(data.plan.id),
-        userId: parseInt(data.plan.user_id),
-      };
-
-      setPlanId(plan.planId);
-      console.log("Here is data:", data);
-
-      return plan;
-    } catch (error) {
-      console.error("Error posting the plan data:", error);
+    if (!response.ok) {
+      throw new Error("Failed to save plan to database");
     }
+
+    const data = await response.json();
+    return {
+      planId: parseInt(data.plan.id),
+      userId: parseInt(data.plan.user_id),
+    };
   };
 
   function normalizeDestination(destination: string) {
@@ -338,44 +312,79 @@ function ResultsDestinationKnown() {
       .trim();
   }
 
-  return (
-    <>
-      <div className="resultPageContainer">
-        <div className="backgroundImage"></div>
-        {hasResponse ? (
-          <Header variant="header-relative" />
-        ) : (
-          <Header variant="header-fixed" />
-        )}
-        {/* <img className="moon scrollout" src={moon} alt="" /> */}
+  const handleRetry = () => {
+    apiRetriesRef.current = 0;
+    setError("");
+    setAppState("LOADING");
+    getTripResults();
+  };
 
-        {/* Loading state component, including progress bar and image carousel */}
-        {hasResponse === false && (
-          <ResultsLoadingState
-            showAPIErrorMessage={showAPIErrorMessage}
-            setShowAPIErrorMessage={setShowAPIErrorMessage}
+  const handleShowFullResults = () => {
+    setAppState("FULL_RESULTS");
+  };
+
+  // Render based on single state
+  const renderContent = () => {
+    switch (appState) {
+      case "LOADING":
+        return <ResultsLoadingState />;
+
+      case "ERROR":
+        return (
+          <div className="error-container">
+            <h2>Something went wrong</h2>
+            <p>{error}</p>
+            <button onClick={handleRetry} className="button login">
+              Try Again
+            </button>
+          </div>
+        );
+
+      case "REFRESH":
+        return (
+          <div className="error-container">
+            <p>{error}</p>
+            <button onClick={() => navigate("/path")} className="button login">
+              Try Again
+            </button>
+          </div>
+        );
+
+      case "SUCCESS":
+        return plan ? (
+          <Results_Pre_Known
+            plan={plan as any}
+            setShowFullResults={handleShowFullResults}
+            hasResponse={true}
           />
-        )}
+        ) : null;
 
-        {/* Partial (unpaid) results content */}
-        {hasResponse && plan && !showFullResults && (
-          <>
-            <Results_Pre_Known
-              plan={plan as any}
-              setShowFullResults={setShowFullResults}
-              hasResponse={hasResponse}
-            />
-          </>
-        )}
+      case "FULL_RESULTS":
+        return plan ? (
+          <Results_Full_Known plan={plan as any} planID={planId ?? 0} />
+        ) : null;
 
-        {/* Full (paid) results content */}
-        {hasResponse && plan && showFullResults && (
-          <>
-            <Results_Full_Known plan={plan as any} planID={planId ?? 0} />
-          </>
-        )}
-      </div>
-    </>
+      default:
+        return <ResultsLoadingState />;
+    }
+  };
+
+  console.log(appState);
+
+  return (
+    <div className="resultPageContainer">
+      <div className="backgroundImage"></div>
+      <Header
+        variant={
+          appState === "LOADING" ||
+          appState === "REFRESH" ||
+          appState === "ERROR"
+            ? "header-fixed"
+            : "header-relative"
+        }
+      />
+      {renderContent()}
+    </div>
   );
 }
 

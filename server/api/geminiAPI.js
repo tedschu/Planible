@@ -232,6 +232,8 @@ CRITICAL INSTRUCTIONS:
 - Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
 - All string values must be properly escaped
 - All arrays must be valid JSON arrays, not strings containing array-like text
+- CRITICALLY IMPORTANT: Do NOT include any citation numbers, reference markers, or bracketed numbers like [1], [12], [39] anywhere in your response
+
 
 DETAILED REQUIREMENTS FOR EACH FIELD:
 
@@ -503,6 +505,8 @@ CRITICAL INSTRUCTIONS:
 - All arrays must be valid JSON arrays, not strings containing array-like text
 - ALL recommendations (restaurants, hotels, attractions) must be located in or near the destination you choose ONLY
 - Do NOT include any recommendations from ${firstDestination} or any other location
+- CRITICALLY IMPORTANT: Do NOT include any citation numbers, reference markers, or bracketed numbers like [1], [12], [39] anywhere in your response
+
 
 DETAILED REQUIREMENTS FOR EACH FIELD:
 
@@ -755,6 +759,8 @@ CRITICAL INSTRUCTIONS:
 - Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
 - All string values must be properly escaped
 - All arrays must be valid JSON arrays, not strings containing array-like text
+- CRITICALLY IMPORTANT: Do NOT include any citation numbers, reference markers, or bracketed numbers like [1], [12], [39] anywhere in your response
+
 
 DETAILED REQUIREMENTS FOR EACH FIELD:
 
@@ -928,7 +934,7 @@ Return ONLY this JSON structure:
         }
       }
     ]
-  },
+  }
 }
 
 FORMATTING REQUIREMENTS:
@@ -936,6 +942,7 @@ FORMATTING REQUIREMENTS:
 - Use specific names for all recommendations
 - Ensure costs align with stated budget
 - Single-line strings only (no line breaks)
+
 
 Your response must be parseable by JSON.parse() with no modifications.`;
 

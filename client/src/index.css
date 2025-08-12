@@ -610,6 +610,10 @@ button {
   padding-left: 5px;
 }
 
+.error-container * {
+  color: white;
+}
+
 /* 
 .lineDivider {
   border-right: 1px solid var(--brand-slate);
