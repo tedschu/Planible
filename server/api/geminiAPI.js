@@ -73,9 +73,13 @@ async function callGeminiAPI(contents, systemInstruction) {
       result.candidates[0].content.parts
     );
 
-    const rawText = result.candidates[0].content.parts[0].text;
+    const rawText = result.candidates[0].content.parts
+      .map((part) => part.text)
+      .join("");
 
-    console.log("THis is rawText in the Gemini caller: ", rawText);
+    console.log("This is rawText in the Gemini caller: ", rawText);
+    console.log("Total parts:", result.candidates[0].content.parts.length);
+    console.log("Total text length:", rawText.length);
 
     // Attempts to find and remove the markdown "fences" from the response (will cause it to break)
     let jsonString;
