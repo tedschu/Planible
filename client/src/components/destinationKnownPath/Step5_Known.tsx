@@ -50,9 +50,72 @@ function Step5() {
     }));
   };
 
+  const handleChipClickAccommodation = (chip: string) => {
+    // If chip exists in state, Add chip name / value to knownDestinationData.tripStyleActivities array
+    // Otherwise, remove from array
+
+    setKnownDestinationData((prev) => {
+      const currentSelections = prev.accommodationPreferences ?? [];
+
+      if (currentSelections.includes(chip)) {
+        return {
+          ...prev,
+          accommodationPreferences: currentSelections.filter(
+            (item) => item !== chip
+          ),
+        };
+      } else {
+        return {
+          ...prev,
+          accommodationPreferences: [...currentSelections, chip],
+        };
+      }
+    });
+  };
+
+  const isChipSelectedAccommodation = (chip: string) => {
+    // return true or false
+    if ((knownDestinationData.accommodationPreferences ?? []).includes(chip)) {
+      return true;
+    } else return false;
+  };
+
+  const handleChipClickTransport = (chip: string) => {
+    // If chip exists in state, Add chip name / value to knownDestinationData.tripStyleActivities array
+    // Otherwise, remove from array
+
+    setKnownDestinationData((prev) => {
+      const currentSelections = prev.transportationPreferences ?? [];
+
+      if (currentSelections.includes(chip)) {
+        return {
+          ...prev,
+          transportationPreferences: currentSelections.filter(
+            (item) => item !== chip
+          ),
+        };
+      } else {
+        return {
+          ...prev,
+          transportationPreferences: [...currentSelections, chip],
+        };
+      }
+    });
+  };
+
+  const isChipSelectedTransport = (chip: string) => {
+    // return true or false
+
+    if ((knownDestinationData.transportationPreferences ?? []).includes(chip)) {
+      return true;
+    } else return false;
+  };
+
+  console.log(knownDestinationData);
+
   return (
     <>
-      <div className="stepContainer">
+      <div className="stepContainer" style={{ marginTop: "70px" }}>
         <div
           className="multiFormContainer"
           // onKeyDown={handleKeyDown}
@@ -135,39 +198,51 @@ function Step5() {
             </h3>
             <div className="multiFormInputBlock">
               <div className="multiFormInputContent even">
-                <h3>Accommodations you prefer:</h3>
-                <textarea
-                  name="dietaryRestrictions"
-                  value={knownDestinationData.dietaryRestrictions}
-                  className="textAreaSmall"
-                  placeholder="My daughter is vegetarian."
-                  onChange={setFormValues}
-                  autoFocus
-                ></textarea>
+                <h3>Accommodation types:</h3>
+                <div className="chipsContainer">
+                  {knownDestinationDynamicQuestions?.accommodationPreferencesChips?.map(
+                    (chip, index) => {
+                      return (
+                        <>
+                          <div
+                            className={
+                              isChipSelectedAccommodation(chip)
+                                ? "chip selected"
+                                : "chip notSelected"
+                            }
+                            onClick={() => handleChipClickAccommodation(chip)}
+                            key={index}
+                          >
+                            {chip}
+                          </div>
+                        </>
+                      );
+                    }
+                  )}
+                </div>
               </div>
               <div className="multiFormInputContent even">
-                <h3>Accessibility:</h3>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: "5px",
-                    height: "58px",
-                    border: "1px solid rgb(211, 211, 211, 0.4)",
-                    borderRadius: "10px",
-                  }}
-                >
-                  <input
-                    style={{ margin: "0 3px 0 10px" }}
-                    type="checkbox"
-                    name="accessibilityNeeds"
-                    checked={knownDestinationData.accessibilityNeeds}
-                    onChange={handleCheckboxChange}
-                  />
-                  <p style={{ textAlign: "left" }}>
-                    I need accessibility-friendly recommendations
-                  </p>
+                <h3>Getting around:</h3>
+                <div className="chipsContainer">
+                  {knownDestinationDynamicQuestions?.transportationPreferencesChips?.map(
+                    (chip, index) => {
+                      return (
+                        <>
+                          <div
+                            className={
+                              isChipSelectedTransport(chip)
+                                ? "chip selected"
+                                : "chip notSelected"
+                            }
+                            onClick={() => handleChipClickTransport(chip)}
+                            key={index}
+                          >
+                            {chip}
+                          </div>
+                        </>
+                      );
+                    }
+                  )}
                 </div>
               </div>
             </div>

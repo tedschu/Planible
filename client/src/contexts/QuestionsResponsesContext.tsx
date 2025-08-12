@@ -65,6 +65,28 @@ const defaultSpendPriorities = [
   "Adventure Activities",
 ];
 
+const defaultAccommodationPreferences = [
+  "Hotel",
+  "Resort",
+  "Vacation home",
+  "Vacation apartment/condo",
+  "Boutique/B&B",
+  "Hostel",
+  "Camping",
+  "Unique stays",
+];
+
+const defaultTransportationPreferences = [
+  "Walking",
+  "Public transit",
+  "Rideshare/taxi",
+  "Rental car",
+  "Biking",
+  "Scooter/motorcycle",
+  "Tours/shuttles",
+  "Boat/ferry",
+];
+
 export function QuestionsResponsesProvider({
   children,
 }: QuestionsResponsesProviderProps) {
@@ -82,8 +104,8 @@ export function QuestionsResponsesProvider({
       tripStylePace: "",
       dietaryRestrictions: "",
       placesToAvoid: "",
-      accommodationPreferences: "",
-      transportationPreferences: "",
+      accommodationPreferences: [],
+      transportationPreferences: [],
       accessibilityNeeds: false,
       exploreSurroundingAreas: "", // staying mostly in your destination or exploring other areas, day trips, etc.?
     });
@@ -99,6 +121,8 @@ export function QuestionsResponsesProvider({
     tripStyleQuestion:
       "What's the trip vibe you're going for? (select all that apply)",
     budgetPrioritiesChips: defaultSpendPriorities,
+    accommodationPreferencesChips: defaultAccommodationPreferences,
+    transportationPreferencesChips: defaultTransportationPreferences,
   });
 
   const [userResponses, setUserResponses] = useState({

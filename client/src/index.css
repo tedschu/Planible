@@ -409,6 +409,7 @@ button {
 .chip {
   padding: 5px;
   border-radius: 8px;
+  font-size: 15px;
 }
 
 .notSelected {
@@ -446,7 +447,7 @@ button {
   position: relative;
   margin: 18px 0;
   background: rgba(45, 64, 73, 0.5);
-  padding: 5px 0;
+  padding: 10px 0;
 }
 
 .advancedSelectionCategoryContainer p {

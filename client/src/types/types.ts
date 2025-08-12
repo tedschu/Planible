@@ -170,8 +170,8 @@ export type KnownDestinationDataTypes = {
   tripStylePace: string;
   dietaryRestrictions?: string;
   placesToAvoid?: string;
-  accommodationPreferences?: string;
-  transportationPreferences?: string;
+  accommodationPreferences?: string[];
+  transportationPreferences?: string[];
   accessibilityNeeds?: boolean;
   exploreSurroundingAreas?: string;
 };
@@ -182,4 +182,6 @@ export type KnownDestinationDynamicQuestionTypes = {
   budgetPrioritiesChips: string[];
   destination: string;
   tripStyleQuestion: string;
+  accommodationPreferencesChips: string[];
+  transportationPreferencesChips: string[];
 };
