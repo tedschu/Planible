@@ -67,19 +67,8 @@ function DestinationUnknown() {
   return (
     <>
       <div className={"pageContainer"} data-question={currentStep}>
-        <Header variant="header-fixed" />
-        {/* <img
-          className="moon"
-          src={moon}
-          alt=""
-          style={{ top: "60px", right: `${moonShift}` }}
-        /> */}
-
         <div className="backgroundImage"></div>
-        {/* <JourneyProgress currentStep={currentStep} totalSteps={10} /> */}
-
-        {/* <img src={dandelion_corner_2} className="dandelion_corner" alt="" />
-        <DandelionSeedsCSS /> */}
+        <Header variant="header-fixed" />
 
         {/* Maps through steps array and outputs the component that matches the currentStep state */}
         {steps.map((ComponentStep, index) => {
@@ -98,19 +87,7 @@ function DestinationUnknown() {
                     alignItems: "center",
                   }}
                 >
-                  <ComponentStep
-                    key={stepNumber}
-                    // currentStep={currentStep}
-                    // setCurrentStep={setCurrentStep}
-                    // userResponses={userResponses}
-                    // setUserResponses={setUserResponses}
-                    // questionPromptsUnknown={questionPromptsUnknown}
-                    // setQuestionPromptsUnknown={setQuestionPromptsUnknown}
-                    // plan={plan}
-                    // setPlan={setPlan}
-                    // showBadWordsAlert={showBadWordsAlert}
-                    // setShowBadWordsAlert={setShowBadWordsAlert}
-                  />
+                  <ComponentStep key={stepNumber} />
                 </motion.div>
               </AnimatePresence>
             )

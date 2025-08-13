@@ -185,3 +185,28 @@ export type KnownDestinationDynamicQuestionTypes = {
   accommodationPreferencesChips: string[];
   transportationPreferencesChips: string[];
 };
+
+// UPDATED UNKNOWN DESTINATION CONTEXT OBJECT TYPES (FOR STORING USER RESPONSES)
+export type UnknownDestinationDataTypes = {
+  travelMotivation: string;
+  travelTimeline: string; // When are you looking to travel, and for about how long?
+  otherTravelers: string;
+  departingFrom: string;
+  destinationPreferences: string[]; // climate / environment chips
+  experiencePreferences: string[]; // Activity / experience chips
+  budgetRange?: number[];
+  maxTravelDistance?: number; // Max distance willing to travel
+  dietaryRestrictions?: string;
+  accessibilityNeeds?: boolean;
+  placesToAvoid?: string;
+  budgetPriorities?: string[];
+};
+
+// Used to store the API-generated chips that the user selects from, and stores in UnknownDestinationDataTyeps
+export type UnknownDestinationDynamicQuestionTypes = {
+  destinationPreferencesChips: string[];
+  experiencePreferencesChips: string[];
+  experiencePreferenceQuestion: string;
+  destinationPreferenceQuestion: string;
+  budgetPrioritiesChips: string[];
+};

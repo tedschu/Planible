@@ -43,13 +43,17 @@ function Step1() {
   return (
     <>
       <div className="stepContainer">
-        <div className="questionImageGridContainer">
-          {/* <img src={beach} alt="" /> */}
-          <div></div>
-
-          <h3>{questionPromptsUnknown?.question1}</h3>
-
-          <div></div>
+        <div className="multiFormContainer">
+          <h3
+            style={{ width: "90%", maxWidth: "700px", margin: "15px 0 15px 0" }}
+          >
+            What's drawing you to travel right now?{" "}
+            <span style={{ color: "white", fontWeight: "normal" }}>
+              Are you looking to celebrate something special, escape from
+              routine, or is there a particular experience that's been calling
+              to you?
+            </span>
+          </h3>
         </div>
         <form className="userForm" action="">
           <textarea
