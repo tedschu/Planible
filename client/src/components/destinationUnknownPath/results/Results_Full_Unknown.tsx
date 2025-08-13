@@ -1,5 +1,5 @@
 import { Plan, Destination, PlanKey } from "../../../types/types";
-import ShareIcon from "@mui/icons-material/Share";
+import PeopleIcon from "@mui/icons-material/People";
 import ModeEditIcon from "@mui/icons-material/ModeEdit";
 import { useAppContext } from "../../../contexts/AppContext";
 import SharePlan from "../../SharePlan";
@@ -161,7 +161,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     )
                   }
                 >
-                  <ShareIcon sx={{ fontSize: "extra large" }} />
+                  <PeopleIcon sx={{ fontSize: "extra large" }} />
                 </button>
                 {plan.was_modified_first_destination === false && (
                   <button
@@ -371,7 +371,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                         )
                       }
                     >
-                      <ShareIcon sx={{ fontSize: "extra large" }} />
+                      <PeopleIcon sx={{ fontSize: "extra large" }} />
                     </button>
                     {plan.was_modified_first_destination === false && (
                       <button

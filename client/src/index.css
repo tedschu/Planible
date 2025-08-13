@@ -628,14 +628,14 @@ button {
 .resultsFullContentContainer > h1 {
   text-align: center;
   font-size: 36px;
-  padding: 0 5px;
+  padding: 10px 0 0 0;
   color: var(--brand-slate);
   margin: 0 0 10px 0;
 }
 
 .resultsFullDescription {
   font-size: 16px;
-  margin: 0;
+  margin: 10px 0;
 }
 
 .planContentBlock {
@@ -962,9 +962,17 @@ button {
 }
 
 .icons {
-  background-color: transparent;
+  background-color: var(--ocean-blue);
   transition: transform 0.2s ease;
   padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* border: 1px solid var(--back-sky-blue); */
+  box-shadow: 2px 2px 3px lightgray;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
 }
 
 .icons:hover {
@@ -972,7 +980,8 @@ button {
 }
 
 .icons * {
-  color: var(--ocean-blue) !important;
+  /* color: var(--ocean-blue) !important; */
+  color: white;
 }
 
 /* ******* HOME PAGE STYLING ******* */
