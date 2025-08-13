@@ -61,6 +61,11 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     }
   }, []);
 
+  console.log("Here is showShareButton: ", showShareButton);
+  console.log("Here is userInfo.id: ", userInfo.id);
+  console.log("here is plan.user_id:", plan.user_id);
+  console.log("here is plan:", plan);
+
   return (
     <>
       {/* **** EARLY TESTER SURVEY LINK - DELETE PRIOR TO FULL DEPLOY */}

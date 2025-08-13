@@ -140,19 +140,20 @@ function ResultsDestinationUnknown() {
         throw new Error("Invalid response from recommendation service");
       }
 
-      // API call is successful, so store results into state:
-      setPlan({
-        plan_data: textData,
-        plan_type: "DESTINATION_UNKNOWN",
-        photos_first_destination: [],
-        photos_second_destination: [],
-      });
-
       // Save plan to database
       const planData = await postPlanAndFormData(textData);
 
       if (planData) {
         setPlanId(planData.planId);
+
+        // API call is successful, so store results into state:
+        setPlan({
+          plan_data: textData,
+          plan_type: "DESTINATION_UNKNOWN",
+          photos_first_destination: [],
+          photos_second_destination: [],
+          user_id: planData.userId,
+        });
 
         // Start background processes
         startBackgroundProcesses(planData, textData);

@@ -106,19 +106,20 @@ function ResultsDestinationKnown() {
         throw new Error("Invalid response from recommendation service");
       }
 
-      // Success! Update plan and move to success state
-      setPlan({
-        plan_data: textData,
-        plan_type: "DESTINATION_KNOWN",
-        photos_first_destination: [],
-        photos_second_destination: [],
-        was_modified_first_destination: false,
-      });
-
       // Save plan to database
       const planData = await postPlanAndFormData(textData);
       if (planData) {
         setPlanId(planData.planId);
+
+        // Success! Update plan and move to success state
+        setPlan({
+          plan_data: textData,
+          plan_type: "DESTINATION_KNOWN",
+          photos_first_destination: [],
+          photos_second_destination: [],
+          was_modified_first_destination: false,
+          user_id: planData.userId,
+        });
 
         // Start background processes
         startBackgroundProcesses(planData, textData);
