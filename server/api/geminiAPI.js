@@ -744,35 +744,79 @@ Here is the user object with the questions and responses:
 
 ${responseString}
 
-CRITICAL INSTRUCTIONS:
-- Your ENTIRE response must be a single, valid JSON object
-- Do NOT include any text outside the JSON
-- Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
-- All string values must be properly escaped
-- All arrays must be valid JSON arrays, not strings containing array-like text
-- CRITICALLY IMPORTANT: Do NOT include any citation numbers, reference markers, or bracketed numbers like [1], [12], [39] anywhere in your response
+=== RESPONSE FORMAT REQUIREMENTS ===
 
+Your response must be a single, valid JSON object with this EXACT structure:
+
+{
+  "destination": {
+    "location": "string",
+    "overview": "string",
+    "places_to_stay": [
+      {
+        "name": "string",
+        "type": "string", 
+        "location": "string",
+        "why_recommended": "string",
+        "price_range": "string"
+      }
+    ],
+    "things_to_do": [
+      {
+        "destination_name": "string",
+        "description": "string"
+      }
+    ],
+    "restaurants": [
+      {
+        "restaurant_name": "string",
+        "restaurant_type": "string",
+        "description": "string"
+      }
+    ],
+    "time_to_go": "string",
+    "length_of_stay": "string",
+    "estimated_cost": "string", 
+    "helpful_tips": "string",
+    "what_to_pack": "string",
+    "itinerary": [
+      {
+        "day_num": 1,
+        "summary": "string",
+        "morning": {
+          "time": "9AM - 12PM",
+          "activities": "string",
+          "dining": "string"
+        },
+        "afternoon": {
+          "time": "12PM - 5PM", 
+          "activities": "string",
+          "dining": "string"
+        },
+        "evening": {
+          "time": "5PM - 9PM",
+          "activities": "string", 
+          "dining": "string"
+        }
+      }
+    ]
+  }
+}
+
+FORMATTING RULES:
+- Your ENTIRE response must be this single JSON object only
+- Do NOT include markdown backticks like \`\`\`json
+- Do NOT include any text outside the JSON
+- Do NOT include citation numbers like [1], [12], [39] anywhere
+- All string values must be properly escaped
+- Single-line strings only (no line breaks)
+- Include 3-4 places to stay, 7-9 activities, 5 restaurants
+- Create itinerary for full length of stay specified by user
+
+
+=== CONTENT REQUIREMENTS ===
 
 DETAILED REQUIREMENTS FOR EACH FIELD:
-
-ITINERARY (CRITICAL - DO NOT OMIT):
-- Create day-by-day plans for the full length of stay specified by user
-- Include specific timing (morning/afternoon/evening)
-- Use actual restaurant and attraction names from your recommendations above, in addition to other dining options and attractions that fit the user's plan.
-- For dining options, include a primary recommendation and an alternative when:
-  * The trip is 2+ days long
-  * You're recommending the same cuisine type multiple times
-  * The primary option is expensive/upscale (offer a casual alternative)
-  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
-- If the user mentions shopping or visiting commercial districts, provide:
-  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
-  * 2-3 specific store names with brief descriptions of their specialty
-  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
-- Plan logical geographic flow to minimize travel time
-- Include transportation suggestions between activities
-- Provide weather backup options
-- Ensure realistic pacing with appropriate time allocations
-- Each day should have 100-150 words minimum of detailed planning
 
 DESTINATION LOCATION:
 - Must be a specific town/city or region, not the user's home city
@@ -857,72 +901,32 @@ WHAT TO PACK:
 - Account for planned activities that require special gear or clothing
 - EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
 
-
-Return ONLY this JSON structure:
-
-{
-  "destination": {
-    "location": "string",
-    "overview": "string",
-    "places_to_stay": [
-      {
-        "name": "string",
-        "type": "string",
-        "location": "string",
-        "why_recommended": "string",
-        "price_range": "string"
-      }
-    ],
-    "things_to_do": [
-      {
-        "destination_name": "string",
-        "description": "string"
-      }
-    ],
-    "restaurants": [
-      {
-        "restaurant_name": "name of restaurant",
-        "restaurant_type": "type of cuisine",
-        "description": "overview of the restaurant and why it fits the user"
-      }
-    ],
-    "time_to_go": "Best months/seasons to visit based on user preferences",
-    "length_of_stay": "Length of stay based on user input",
-    "estimated_cost": "Cost range with brief explanation",
-    "helpful_tips": "Key insights for travel to this destination",
-    "what_to_pack": "Important items to pack for this destination",
-    "itinerary": [
-      {
-        "day_num": 1,
-        "summary": "Brief summary of the day's destinations",
-        "morning": {
-          "time": "9AM - 12PM",
-          "activities": "Detailed morning activities",
-          "dining": "Breakfast or brunch recommendations."
-        },
-        "afternoon": {
-          "time": "12PM - 5PM",
-          "activities": "Detailed afternoon activities",
-          "dining": "Lunch recommendations"
-        },
-        "evening": {
-          "time": "5PM - 9PM",
-          "activities": "Evening plans",
-          "dining": "Dinner suggestions"
-        }
-      }
-    ]
-  }
-}
-
-FORMATTING REQUIREMENTS:
-- Include 3-4 places to stay, 7-9 activities, 5 restaurants
-- Use specific names for all recommendations
-- Ensure costs align with stated budget
-- Single-line strings only (no line breaks)
+ITINERARY:
+- Create day-by-day plans for the full length of stay specified by user
+- Include specific timing (morning/afternoon/evening)
+- Use actual restaurant and attraction names from your recommendations above, in addition to other dining options and attractions that fit the user's plan.
+- For dining options, include a primary recommendation and an alternative when:
+  * The trip is 2+ days long
+  * You're recommending the same cuisine type multiple times
+  * The primary option is expensive/upscale (offer a casual alternative)
+  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
+- If the user mentions shopping or visiting commercial districts, provide:
+  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
+  * 2-3 specific store names with brief descriptions of their specialty
+  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
+- Plan logical geographic flow to minimize travel time
+- Include transportation suggestions between activities
+- Provide weather backup options
+- Ensure realistic pacing with appropriate time allocations
+- Each day should have 100-150 words minimum of detailed planning
 
 
-Your response must be parseable by JSON.parse() with no modifications.`;
+Before responding, verify:
+1. Response is single JSON object with only "destination" at top level
+2. All fields including "itinerary" are inside "destination" object  
+3. No citation numbers or markdown formatting included
+4. Structure matches the example exactly
+5. Your response must be parseable by JSON.parse() with no modifications.`;
 
     const systemInstruction =
       "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
