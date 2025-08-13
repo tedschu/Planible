@@ -35,6 +35,14 @@ function Step1() {
       return;
     }
 
+    if (containsBadWords(knownDestinationData.destination)) {
+      setShowBadWordsAlert(true);
+      setTimeout(() => {
+        setShowBadWordsAlert(false);
+      }, 3000);
+      return;
+    }
+
     if (
       knownDestinationData.destination === "" ||
       knownDestinationData.departingFrom === "" ||

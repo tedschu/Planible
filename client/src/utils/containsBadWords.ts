@@ -53,6 +53,7 @@ const badWords = [
   "flange",
   "goddamn",
   "god damn",
+  "hades",
   "hell",
   "homo",
   "jagoff",
