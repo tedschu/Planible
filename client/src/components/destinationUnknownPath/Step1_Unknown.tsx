@@ -3,6 +3,7 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
+import { useState } from "react";
 
 function Step1() {
   const {
@@ -12,6 +13,8 @@ function Step1() {
     setUnknownDestinationData,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
+
+  const [answerQuestionsAlert, setAnswerQuestionsAlert] = useState("");
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const { name, value } = event.target;
@@ -26,9 +29,18 @@ function Step1() {
       setTimeout(() => {
         setShowBadWordsAlert(false);
       }, 3000);
-    } else {
-      setCurrentStep(2);
+      return;
     }
+
+    if (unknownDestinationData.travelMotivation === "") {
+      setAnswerQuestionsAlert("Please answer the question (it really helps!)");
+      setTimeout(() => {
+        setAnswerQuestionsAlert("");
+      }, 3000);
+      return;
+    }
+
+    setCurrentStep(2);
   }
 
   // Handle Enter key to trigger Next step
@@ -65,7 +77,7 @@ function Step1() {
             onKeyDown={handleKeyDown}
           />
           <div className="buttonContainer">
-            {!showBadWordsAlert && (
+            {!showBadWordsAlert && answerQuestionsAlert === "" && (
               <button
                 type="button"
                 className="next"
@@ -75,9 +87,21 @@ function Step1() {
               </button>
             )}
             {showBadWordsAlert && <BadWordsAlert />}
+            {answerQuestionsAlert !== "" && (
+              <div
+                style={{
+                  backgroundColor: "red",
+                  color: "white",
+                  padding: "5px",
+                  borderRadius: "8px",
+                }}
+              >
+                {answerQuestionsAlert}
+              </div>
+            )}
           </div>
         </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={6} />
+        <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
       </div>
     </>
   );
