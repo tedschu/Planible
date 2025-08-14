@@ -312,7 +312,6 @@ function Step5() {
                   className="textAreaSmall"
                   placeholder="I've been to Navy Pier and Willis Tower a bunch of times."
                   onChange={setFormValues}
-                  autoFocus
                 ></textarea>
               </div>
               <div className="multiFormInputContent short">

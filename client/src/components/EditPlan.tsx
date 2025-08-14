@@ -252,6 +252,7 @@ function EditPlan() {
                 borderRadius: "6px",
                 padding: "5px",
                 border: "1px solid var(--action-coral)",
+                fontSize: "18px",
               }}
             />
             {!isGeminiLoading && (

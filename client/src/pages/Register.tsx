@@ -94,8 +94,8 @@ function Register() {
     <>
       <div className="registerPageContainer">
         <Header variant="header-fixed" />
-        <div className="backgroundImage"></div>
-        <div className="registerModalContentContainer">
+        {/* <div className="backgroundImage"></div> */}
+        <div className="registerContentContainer">
           <h1>Create a Dandylion.ai account to view and create plans!</h1>
           <p>[Continue with Google]</p>
           <p>OR</p>

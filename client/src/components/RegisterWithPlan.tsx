@@ -234,6 +234,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
               <form action="" className="registerForm" onSubmit={submitLogin}>
                 <label htmlFor="email">Email:</label>
                 <input
+                  className="loginInput"
                   type="text"
                   placeholder="name@example.com"
                   name="email"
@@ -242,6 +243,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
                 />
                 <label htmlFor="password">Password:</label>
                 <input
+                  className="loginInput"
                   type="password"
                   //   placeholder="example: Count Woofula"
                   name="password"
