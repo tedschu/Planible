@@ -3,6 +3,7 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
+import CircularColor from "../CircularColor";
 
 function Step3() {
   const {
@@ -11,74 +12,160 @@ function Step3() {
     userResponses,
     setUserResponses,
     questionPromptsUnknown,
+    unknownDestinationData,
+    setUnknownDestinationData,
+    unknownDestinationDynamicQuestions,
+    setUnknownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
-
-  const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const tempObj = { ...userResponses };
-    tempObj[event.target.name as keyof typeof userResponses] =
-      event.target.value;
-    setUserResponses(tempObj);
-  };
+  const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =
+    useAppContext();
 
   function handleClick() {
-    if (containsBadWords(userResponses.response3)) {
-      setShowBadWordsAlert(true);
-      setTimeout(() => {
-        setShowBadWordsAlert(false);
-      }, 3000);
-    } else {
-      setCurrentStep(4);
-    }
+    setIsLoading(true);
+    getQuestionFourChips();
   }
 
+  const handleChipClick = (chip: string) => {
+    // If chip exists in state, Add chip name / value to knownDestinationData.tripStyleActivities array
+    // Otherwise, remove from array
+
+    setUnknownDestinationData((prev) => {
+      const currentSelections = prev.destinationPreferences;
+
+      if (currentSelections.includes(chip)) {
+        return {
+          ...prev,
+          destinationPreferences: currentSelections.filter(
+            (item) => item !== chip
+          ),
+        };
+      } else {
+        return {
+          ...prev,
+          destinationPreferences: [...currentSelections, chip],
+        };
+      }
+    });
+  };
+
+  const isChipSelected = (chip: string) => {
+    // return true or false
+
+    if (unknownDestinationData.destinationPreferences.includes(chip)) {
+      return true;
+    } else return false;
+  };
+
   // Handle Enter key to trigger Next step
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault(); // Prevents new line
       handleClick(); // Calls the same function as the Next step button
     }
   };
 
+  const getQuestionFourChips = async () => {
+    try {
+      const response = await fetch(
+        "/api/geminiAPI/generate-multi-select-experience-chips-gemini",
+        {
+          method: "POST",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            travelMotivation: unknownDestinationData.travelMotivation,
+            departingFrom: unknownDestinationData.departingFrom,
+            datesTraveling: unknownDestinationData.travelTimeline,
+            otherTravelers: unknownDestinationData.otherTravelers,
+            destinationPreferences:
+              unknownDestinationData.destinationPreferences,
+          }),
+        }
+      );
+
+      console.log("Here's the Gemini response: ", response);
+
+      if (!response.ok) {
+        console.warn(`API call failed with status: ${response.status}`);
+        setIsLoading(false);
+        setCurrentStep(4);
+        return;
+      }
+
+      const textData = await response.json();
+
+      if (textData.response_chips) {
+        setUnknownDestinationDynamicQuestions((prev) => ({
+          ...prev,
+          experiencePreferencesChips: textData.response_chips,
+        }));
+      }
+
+      setIsLoading(false);
+      setCurrentStep(4);
+    } catch (error) {
+      setIsLoading(false);
+      setCurrentStep(4);
+      console.error(error);
+    }
+  };
+
   return (
     <>
       <div className="stepContainer">
-        <div className="questionImageGridContainer">
-          <div></div>
-          <h3>{questionPromptsUnknown?.question3}</h3>
-          <div></div>
-        </div>
-        <form className="userForm" action="">
-          <textarea
-            autoFocus
-            placeholder="Ideally late summer or early fall, and I'd like to go for maybe 6-8 days."
-            rows={3}
-            value={userResponses.response3}
-            name="response3"
-            onChange={setFormValues}
-            onKeyDown={handleKeyDown}
-          />
-          <div className="buttonContainer">
-            <button
-              type="button"
-              className="back"
-              onClick={() => setCurrentStep(2)}
-            >
-              Go back
-            </button>
-            {!showBadWordsAlert && (
-              <button
-                type="button"
-                className="next"
-                onClick={() => handleClick()}
-              >
-                Next step
-              </button>
+        <div
+          className="multiFormContainer"
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
+        >
+          <h3>What aspects of travel do you prioritize spending on?</h3>
+
+          <div className="chipsContainer">
+            {unknownDestinationDynamicQuestions?.destinationPreferencesChips?.map(
+              (chip, index) => {
+                return (
+                  <>
+                    <div
+                      className={
+                        isChipSelected(chip)
+                          ? "chip selected"
+                          : "chip notSelected"
+                      }
+                      onClick={() => handleChipClick(chip)}
+                      key={index}
+                    >
+                      {chip}
+                    </div>
+                  </>
+                );
+              }
             )}
-            {showBadWordsAlert && <BadWordsAlert />}
           </div>
-        </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={10} />
+          <div className="buttonContainer">
+            {!isLoading && (
+              <>
+                <button
+                  type="button"
+                  className="back"
+                  onClick={() => setCurrentStep(2)}
+                >
+                  Go back
+                </button>
+
+                <button
+                  type="button"
+                  className="next"
+                  onClick={() => handleClick()}
+                >
+                  Next step
+                </button>
+              </>
+            )}
+            {isLoading && <CircularColor />}
+          </div>
+          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+        </div>
       </div>
     </>
   );

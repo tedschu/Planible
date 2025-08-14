@@ -179,6 +179,8 @@ export function QuestionsResponsesProvider({
       accessibilityNeeds: false,
       placesToAvoid: "",
       budgetPriorities: [],
+      accommodationPreferences: [],
+      transportationPreferences: [],
     });
 
   // Stores API-generated chips for Unknown path (user selects from these)
@@ -190,6 +192,8 @@ export function QuestionsResponsesProvider({
     budgetPrioritiesChips: defaultSpendPriorities,
     destinationPreferencesChips: defaultDestinationPreferences,
     experiencePreferencesChips: defaultExperiencesPreferences,
+    accommodationPreferencesChips: defaultAccommodationPreferences,
+    transportationPreferencesChips: defaultTransportationPreferences,
     experiencePreferenceQuestion:
       "What types of experiences are you most excited about?",
     destinationPreferenceQuestion:

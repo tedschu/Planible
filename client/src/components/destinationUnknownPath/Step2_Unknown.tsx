@@ -76,11 +76,10 @@ function Step2() {
             "Content-type": "application/json",
           },
           body: JSON.stringify({
-            destination: knownDestinationData.destination,
-            departingFrom: knownDestinationData.departingFrom,
-            datesTraveling: knownDestinationData.datesTraveling,
-            otherTravelers: knownDestinationData.otherTravelers,
-            plansSoFar: knownDestinationData.plansSoFar,
+            travelMotivation: unknownDestinationData.travelMotivation,
+            departingFrom: unknownDestinationData.departingFrom,
+            datesTraveling: unknownDestinationData.travelTimeline,
+            otherTravelers: unknownDestinationData.otherTravelers,
           }),
         }
       );
@@ -99,9 +98,7 @@ function Step2() {
       if (textData.response_chips) {
         setUnknownDestinationDynamicQuestions((prev) => ({
           ...prev,
-          tripStyleActivitiesChips: textData.response_chips,
-          destination: textData.destination || "",
-          ...(textData.question && { tripStyleQuestion: textData.question }),
+          destinationPreferencesChips: textData.response_chips,
         }));
       }
 
@@ -167,6 +164,7 @@ function Step2() {
                 onChange={setFormValues}
                 className="textAreaSmall"
                 placeholder="New York City"
+                onKeyDown={handleKeyDown}
               ></textarea>
             </div>
           </div>
@@ -175,13 +173,22 @@ function Step2() {
             {!showBadWordsAlert &&
               !isLoading &&
               answerQuestionsAlert === "" && (
-                <button
-                  type="button"
-                  className="next"
-                  onClick={() => handleClick()}
-                >
-                  Next step
-                </button>
+                <>
+                  <button
+                    type="button"
+                    className="back"
+                    onClick={() => setCurrentStep(1)}
+                  >
+                    Go back
+                  </button>
+                  <button
+                    type="button"
+                    className="next"
+                    onClick={() => handleClick()}
+                  >
+                    Next step
+                  </button>
+                </>
               )}
             {showBadWordsAlert && <BadWordsAlert />}
             {isLoading && <CircularColor />}

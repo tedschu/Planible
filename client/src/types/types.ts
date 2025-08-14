@@ -201,13 +201,17 @@ export type UnknownDestinationDataTypes = {
   accessibilityNeeds?: boolean;
   placesToAvoid?: string;
   budgetPriorities?: string[];
+  accommodationPreferences?: string[];
+  transportationPreferences?: string[];
 };
 
 // Used to store the API-generated chips that the user selects from, and stores in UnknownDestinationDataTyeps
 export type UnknownDestinationDynamicQuestionTypes = {
   destinationPreferencesChips: string[];
   experiencePreferencesChips: string[];
+  accommodationPreferencesChips: string[];
   experiencePreferenceQuestion: string;
   destinationPreferenceQuestion: string;
   budgetPrioritiesChips: string[];
+  transportationPreferencesChips: string[];
 };
