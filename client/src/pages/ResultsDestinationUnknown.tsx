@@ -14,7 +14,7 @@ type AppState = "LOADING" | "SUCCESS" | "ERROR" | "FULL_RESULTS" | "REFRESH";
 
 function ResultsDestinationUnknown() {
   const { userInfo } = useAuth();
-  const { userResponses, questionPromptsUnknown } = useQuestionsResponses();
+  const { unknownDestinationData } = useQuestionsResponses();
   const { plan, setPlan } = useAppContext();
 
   // State tracking whether first API call is complete
@@ -40,12 +40,13 @@ function ResultsDestinationUnknown() {
     if (appState !== "LOADING") return;
 
     const hasValidResponses = () => {
-      // Check first name, and then loop through userResponses object to ensure all keys have values (e.g. not "")
-      for (let i = 1; i <= 10; i++) {
-        if (userResponses[`response${i}` as keyof typeof userResponses] === "")
-          return false;
-      }
-      return true;
+      if (
+        unknownDestinationData.travelMotivation === "" ||
+        unknownDestinationData.departingFrom === "" ||
+        unknownDestinationData.travelTimeline === ""
+      ) {
+        return false;
+      } else return true;
     };
 
     if (hasValidResponses() === true) {
@@ -81,26 +82,7 @@ function ResultsDestinationUnknown() {
             "Content-type": "application/json",
           },
           body: JSON.stringify({
-            question1: questionPromptsUnknown?.question1,
-            response1: userResponses.response1,
-            question2: questionPromptsUnknown?.question2,
-            response2: userResponses.response2,
-            question3: questionPromptsUnknown?.question3,
-            response3: userResponses.response3,
-            question4: questionPromptsUnknown?.question4,
-            response4: userResponses.response4,
-            question5: questionPromptsUnknown?.question5,
-            response5: userResponses.response5,
-            question6: questionPromptsUnknown?.question6,
-            response6: userResponses.response6,
-            question7: questionPromptsUnknown?.question7,
-            response7: userResponses.response7,
-            question8: questionPromptsUnknown?.question8,
-            response8: userResponses.response8,
-            question9: questionPromptsUnknown?.question9,
-            response9: userResponses.response9,
-            question10: questionPromptsUnknown?.question10,
-            response10: userResponses.response10,
+            ...unknownDestinationData,
             firstName: userInfo?.firstName,
           }),
         }
@@ -152,6 +134,7 @@ function ResultsDestinationUnknown() {
           plan_type: "DESTINATION_UNKNOWN",
           photos_first_destination: [],
           photos_second_destination: [],
+          was_modified_first_destination: false,
           user_id: planData.userId,
         });
 
@@ -171,7 +154,6 @@ function ResultsDestinationUnknown() {
     }
   };
 
-  // TODO: UPDATE TO MOVE FIRSTIMAGE CALL INTO THIS:
   const startBackgroundProcesses = async (planData: any, textData: any) => {
     try {
       // Get first image
@@ -188,8 +170,7 @@ function ResultsDestinationUnknown() {
         body: JSON.stringify({
           planId: planData.planId,
           userId: planData.userId,
-          userResponses: userResponses,
-          questionPromptsUnknown: questionPromptsUnknown,
+          tripData: unknownDestinationData,
           firstDestination: textData.destination.location,
           firstName: userInfo?.firstName,
         }),
@@ -300,26 +281,7 @@ function ResultsDestinationUnknown() {
           plan_data: textData,
           plan_type: "DESTINATION_UNKNOWN",
           form_data: {
-            question1: questionPromptsUnknown?.question1,
-            response1: userResponses.response1,
-            question2: questionPromptsUnknown?.question2,
-            response2: userResponses.response2,
-            question3: questionPromptsUnknown?.question3,
-            response3: userResponses.response3,
-            question4: questionPromptsUnknown?.question4,
-            response4: userResponses.response4,
-            question5: questionPromptsUnknown?.question5,
-            response5: userResponses.response5,
-            question6: questionPromptsUnknown?.question6,
-            response6: userResponses.response6,
-            question7: questionPromptsUnknown?.question7,
-            response7: userResponses.response7,
-            question8: questionPromptsUnknown?.question8,
-            response8: userResponses.response8,
-            question9: questionPromptsUnknown?.question9,
-            response9: userResponses.response9,
-            question10: questionPromptsUnknown?.question10,
-            response10: userResponses.response10,
+            ...unknownDestinationData,
             firstName: userInfo?.firstName,
           },
         }),

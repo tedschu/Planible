@@ -197,56 +197,29 @@ async function callGeminiAPIFlashLite(contents, systemInstruction) {
 
 router.post("/recommendation-unknown-first-gemini", async (req, res) => {
   try {
-    const {
-      question1,
-      response1,
-      question2,
-      response2,
-      question3,
-      response3,
-      question4,
-      response4,
-      question5,
-      response5,
-      question6,
-      response6,
-      question7,
-      response7,
-      question8,
-      response8,
-      question9,
-      response9,
-      question10,
-      response10,
-      firstName,
-    } = req.body;
+    const { firstName } = req.body;
 
-    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
     const responseString = JSON.stringify({
-      question1: question1,
-      response1: response1,
-      question2: question2,
-      response2: response2,
-      question3: question3,
-      response3: response3,
-      question4: question4,
-      response4: response4,
-      question5: question5,
-      response5: response5,
-      question6: question6,
-      response6: response6,
-      question7: question7,
-      response7: response7,
-      question8: question8,
-      response8: response8,
-      question9: question9,
-      response9: response9,
-      question10: question10,
-      response10: response10,
-      firstName: firstName,
+      accessibilityNeeds: req.body.accessibilityNeeds,
+      accommodationPreferences: req.body.accommodationPreferences,
+      budgetPriorities: req.body.budgetPriorities,
+      budgetRange: req.body.budgetRange,
+      departingFrom: req.body.departingFrom,
+      destinationPreferences: req.body.destinationPreferences,
+      dietaryRestrictions: req.body.dietaryRestrictions,
+      experiencePreferences: req.body.experiencePreferences,
+      maxTravelDistance: req.body.maxTravelDistance,
+      otherTravelers: req.body.otherTravelers,
+      placesToAvoid: req.body.placesToAvoid,
+      transportationPreferences: req.body.transportationPreferences,
+      travelLengthDays: req.body.travelLengthDays,
+      travelMotivation: req.body.travelMotivation,
+      travelTimeline: req.body.travelTimeline,
+      firstName: req.body.firstName,
     });
 
-    console.log("HEre is firstName inside the Gemini route:", firstName);
+    console.log("Here is responseString:", responseString);
+    console.log("here is firstName: ", firstName);
 
     const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning recommendations on a vacation destination that you think would be the best fit for them based on their responses in the format specified below ("destination"). Only return the JSON object requested below, nothing else. Do not ask for confirmation - provide the complete JSON response immediately.
 
@@ -454,54 +427,25 @@ Before responding, verify:
 // Call to get second set of recommendations (server-side)
 router.post("/recommendation-unknown-second-gemini", async (req, res) => {
   try {
-    // get passed info from body, put it into message and system prompt arrays, call on caller function, return results
-    const {
-      question1,
-      response1,
-      question2,
-      response2,
-      question3,
-      response3,
-      question4,
-      response4,
-      question5,
-      response5,
-      question6,
-      response6,
-      question7,
-      response7,
-      question8,
-      response8,
-      question9,
-      response9,
-      question10,
-      response10,
-      firstName,
-      firstDestination,
-    } = req.body;
+    const { firstName, firstDestination } = req.body;
 
     // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
     const responseString = JSON.stringify({
-      question1: question1,
-      response1: response1,
-      question2: question2,
-      response2: response2,
-      question3: question3,
-      response3: response3,
-      question4: question4,
-      response4: response4,
-      question5: question5,
-      response5: response5,
-      question6: question6,
-      response6: response6,
-      question7: question7,
-      response7: response7,
-      question8: question8,
-      response8: response8,
-      question9: question9,
-      response9: response9,
-      question10: question10,
-      response10: response10,
+      accessibilityNeeds: req.body.accessibilityNeeds,
+      accommodationPreferences: req.body.accommodationPreferences,
+      budgetPriorities: req.body.budgetPriorities,
+      budgetRange: req.body.budgetRange,
+      departingFrom: req.body.departingFrom,
+      destinationPreferences: req.body.destinationPreferences,
+      dietaryRestrictions: req.body.dietaryRestrictions,
+      experiencePreferences: req.body.experiencePreferences,
+      maxTravelDistance: req.body.maxTravelDistance,
+      otherTravelers: req.body.otherTravelers,
+      placesToAvoid: req.body.placesToAvoid,
+      transportationPreferences: req.body.transportationPreferences,
+      travelLengthDays: req.body.travelLengthDays,
+      travelMotivation: req.body.travelMotivation,
+      travelTimeline: req.body.travelTimeline,
       firstName: firstName,
       firstDestination: firstDestination,
     });
@@ -715,6 +659,8 @@ Before responding, verify:
 // "Known" path (e.g. user knows destination already) call to get recommendations
 router.post("/recommendation-known-gemini", async (req, res) => {
   try {
+    const { firstName } = req.body;
+
     // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
     const responseString = JSON.stringify({
       destination: req.body.destination,
@@ -740,7 +686,7 @@ router.post("/recommendation-known-gemini", async (req, res) => {
 
 Make sure that your recommendations follow the parameters of the user's responses. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
 
-Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${responseString.firstName}.
+Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
 
 Here is the user object with the questions and responses:
 

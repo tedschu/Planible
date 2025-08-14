@@ -240,7 +240,6 @@ function Step5() {
                   className="textAreaSmall"
                   placeholder="8 hours drive, or 300 miles..."
                   onChange={setFormValues}
-                  autoFocus
                 ></textarea>
               </div>
             </div>
@@ -344,7 +343,6 @@ function Step5() {
                   className="textAreaSmall"
                   placeholder="I've been to Navy Pier and Willis Tower a bunch of times."
                   onChange={setFormValues}
-                  autoFocus
                 ></textarea>
               </div>
             </div>
