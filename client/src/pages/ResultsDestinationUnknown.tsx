@@ -372,7 +372,7 @@ function ResultsDestinationUnknown() {
   return (
     <>
       <div className="resultPageContainer">
-        <div className="backgroundImage"></div>
+        <div className="backgroundImageFixed"></div>
         <Header
           variant={
             appState === "LOADING" ||

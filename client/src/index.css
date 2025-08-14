@@ -957,6 +957,7 @@ button {
   padding: 10px;
   z-index: 2;
   border: 5px solid var(--brand-gold);
+  margin-top: 40px;
 }
 
 .iconsContainer {
