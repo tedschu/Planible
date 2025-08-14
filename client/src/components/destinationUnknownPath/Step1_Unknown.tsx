@@ -11,18 +11,22 @@ function Step1() {
     userResponses,
     setUserResponses,
     questionPromptsUnknown,
+    unknownDestinationData,
+    setUnknownDestinationData,
+    unknownDestinationDynamicQuestions,
+    setUnknownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const tempObj = { ...userResponses };
-    tempObj[event.target.name as keyof typeof userResponses] =
-      event.target.value;
-    setUserResponses(tempObj);
+    const { name, value } = event.target;
+    const key = name as keyof typeof unknownDestinationData;
+    const tempObj = { ...unknownDestinationData, [key]: value };
+    setUnknownDestinationData(tempObj);
   };
 
   function handleClick() {
-    if (containsBadWords(userResponses.response1)) {
+    if (containsBadWords(unknownDestinationData.travelMotivation)) {
       setShowBadWordsAlert(true);
       setTimeout(() => {
         setShowBadWordsAlert(false);
@@ -60,8 +64,8 @@ function Step1() {
             autoFocus
             placeholder="We're celebrating our anniversary and want to go somewhere that we've never been before."
             rows={3}
-            value={userResponses.response1}
-            name="response1"
+            value={unknownDestinationData.travelMotivation}
+            name="travelMotivation"
             onChange={setFormValues}
             onKeyDown={handleKeyDown}
           />
@@ -78,7 +82,7 @@ function Step1() {
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
         </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={10} />
+        <QuestionProgressBar currentStep={currentStep} totalSteps={6} />
       </div>
     </>
   );

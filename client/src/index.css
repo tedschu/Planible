@@ -454,6 +454,17 @@ button {
   color: white;
 }
 
+.timelineSliderWidth {
+  width: 250px;
+}
+
+.timelineSliderContainer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 60px;
+}
+
 /* Legacy form styling */
 
 .userForm {

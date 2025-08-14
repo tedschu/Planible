@@ -189,7 +189,8 @@ export type KnownDestinationDynamicQuestionTypes = {
 // UPDATED UNKNOWN DESTINATION CONTEXT OBJECT TYPES (FOR STORING USER RESPONSES)
 export type UnknownDestinationDataTypes = {
   travelMotivation: string;
-  travelTimeline: string; // When are you looking to travel, and for about how long?
+  travelTimeline: string; // When are you looking to travel??
+  travelLengthDays: number;
   otherTravelers: string;
   departingFrom: string;
   destinationPreferences: string[]; // climate / environment chips

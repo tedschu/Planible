@@ -30,6 +30,14 @@ type QuestionsResponsesContextType = {
   setKnownDestinationDynamicQuestions: React.Dispatch<
     React.SetStateAction<KnownDestinationDynamicQuestionTypes>
   >;
+  unknownDestinationData: UnknownDestinationDataTypes;
+  setUnknownDestinationData: React.Dispatch<
+    React.SetStateAction<UnknownDestinationDataTypes>
+  >;
+  unknownDestinationDynamicQuestions: UnknownDestinationDynamicQuestionTypes;
+  setUnknownDestinationDynamicQuestions: React.Dispatch<
+    React.SetStateAction<UnknownDestinationDynamicQuestionTypes>
+  >;
 };
 
 const QuestionsResponsesContext = createContext<
@@ -160,6 +168,7 @@ export function QuestionsResponsesProvider({
     useState<UnknownDestinationDataTypes>({
       travelMotivation: "",
       travelTimeline: "", // When are you looking to travel, and for about how long?
+      travelLengthDays: 5, // slider
       otherTravelers: "",
       departingFrom: "",
       destinationPreferences: [], // climate / environment chips
