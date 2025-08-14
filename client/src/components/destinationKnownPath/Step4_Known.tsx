@@ -2,7 +2,7 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
-import RangeSlider from "../RangeSlider";
+import RangeSlider from "../sliders/RangeSlider";
 
 function Step4() {
   const { currentStep, setCurrentStep } = useQuestionsResponses();

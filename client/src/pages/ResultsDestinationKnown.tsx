@@ -332,6 +332,8 @@ function ResultsDestinationKnown() {
         ) : null;
 
       case "FULL_RESULTS":
+        // TODO: NAVIGATE INSTEAD TO PLANDETAIL COMPONENT? LOOK AT HOW 'ME' PAGE SETS PARAMS
+        // WOULD LAND USERS ON A URL SPECIFIC TO THE PLAN (IDEAL)
         return plan ? (
           <Results_Full_Known plan={plan as any} planID={planId ?? 0} />
         ) : null;

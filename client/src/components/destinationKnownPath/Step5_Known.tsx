@@ -39,12 +39,14 @@ function Step5() {
   };
 
   function handleClick() {
-    if (containsBadWords(userResponses.response8)) {
-      setShowBadWordsAlert(true);
-      setTimeout(() => {
-        setShowBadWordsAlert(false);
-      }, 3000);
-      return;
+    if (knownDestinationData.placesToAvoid) {
+      if (containsBadWords(knownDestinationData.placesToAvoid)) {
+        setShowBadWordsAlert(true);
+        setTimeout(() => {
+          setShowBadWordsAlert(false);
+        }, 3000);
+        return;
+      }
     }
 
     if (!isLoggedIn) {

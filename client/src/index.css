@@ -435,6 +435,10 @@ button {
   padding: 10px;
 }
 
+.budgetSliderUnknownWidth {
+  width: 100%;
+}
+
 .advancedSelectionCategoryContainer {
   display: flex;
   flex-direction: column;
@@ -452,6 +456,17 @@ button {
 
 .advancedSelectionCategoryContainer p {
   color: white;
+}
+
+.timelineSliderWidth {
+  width: 250px;
+}
+
+.timelineSliderContainer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 60px;
 }
 
 /* Legacy form styling */

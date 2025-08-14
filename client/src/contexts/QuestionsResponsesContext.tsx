@@ -5,6 +5,8 @@ import {
   QuestionPromptsKnown,
   KnownDestinationDataTypes,
   KnownDestinationDynamicQuestionTypes,
+  UnknownDestinationDataTypes,
+  UnknownDestinationDynamicQuestionTypes,
 } from "../types/types";
 
 type QuestionsResponsesContextType = {
@@ -27,6 +29,14 @@ type QuestionsResponsesContextType = {
   knownDestinationDynamicQuestions: KnownDestinationDynamicQuestionTypes;
   setKnownDestinationDynamicQuestions: React.Dispatch<
     React.SetStateAction<KnownDestinationDynamicQuestionTypes>
+  >;
+  unknownDestinationData: UnknownDestinationDataTypes;
+  setUnknownDestinationData: React.Dispatch<
+    React.SetStateAction<UnknownDestinationDataTypes>
+  >;
+  unknownDestinationDynamicQuestions: UnknownDestinationDynamicQuestionTypes;
+  setUnknownDestinationDynamicQuestions: React.Dispatch<
+    React.SetStateAction<UnknownDestinationDynamicQuestionTypes>
   >;
 };
 
@@ -87,9 +97,36 @@ const defaultTransportationPreferences = [
   "Boat/ferry",
 ];
 
+const defaultDestinationPreferences = [
+  "Warm & Tropical",
+  "Cool & Temperate",
+  "Beach & Coastal",
+  "Mountains & Nature",
+  "Urban & City Life",
+  "Rural & Countryside",
+  "Popular Destinations",
+  "Hidden Gems",
+  "Modern & Developed",
+  "Traditional & Authentic",
+];
+
+const defaultExperiencesPreferences = [
+  "Relaxing & Leisurely",
+  "Active & Adventurous",
+  "Cultural Immersion",
+  "Scenic & Natural",
+  "Nightlife & Social",
+  "Quiet & Intimate",
+  "Culinary Adventures",
+  "Simple Dining",
+  "Historical & Educational",
+  "Pure Recreation",
+];
+
 export function QuestionsResponsesProvider({
   children,
 }: QuestionsResponsesProviderProps) {
+  // ===== KNOWN PATH ======
   // Stores user responses to Known path questions
   const [knownDestinationData, setKnownDestinationData] =
     useState<KnownDestinationDataTypes>({
@@ -123,6 +160,44 @@ export function QuestionsResponsesProvider({
     budgetPrioritiesChips: defaultSpendPriorities,
     accommodationPreferencesChips: defaultAccommodationPreferences,
     transportationPreferencesChips: defaultTransportationPreferences,
+  });
+
+  // ===== UNKNOWN PATH =====
+  // stores responses to Unknown path questions
+  const [unknownDestinationData, setUnknownDestinationData] =
+    useState<UnknownDestinationDataTypes>({
+      travelMotivation: "",
+      travelTimeline: "", // When are you looking to travel, and for about how long?
+      travelLengthDays: 5, // slider
+      otherTravelers: "",
+      departingFrom: "",
+      destinationPreferences: [], // climate / environment chips
+      experiencePreferences: [], // Activity / experience chips
+      budgetRange: [1000, 3000],
+      maxTravelDistance: undefined, // Max distance willing to travel
+      dietaryRestrictions: "",
+      accessibilityNeeds: false,
+      placesToAvoid: "",
+      budgetPriorities: [],
+      accommodationPreferences: [],
+      transportationPreferences: [],
+    });
+
+  // Stores API-generated chips for Unknown path (user selects from these)
+  // User selections from these are stored in unknownDestinationData context
+  const [
+    unknownDestinationDynamicQuestions,
+    setUnknownDestinationDynamicQuestions,
+  ] = useState<UnknownDestinationDynamicQuestionTypes>({
+    budgetPrioritiesChips: defaultSpendPriorities,
+    destinationPreferencesChips: defaultDestinationPreferences,
+    experiencePreferencesChips: defaultExperiencesPreferences,
+    accommodationPreferencesChips: defaultAccommodationPreferences,
+    transportationPreferencesChips: defaultTransportationPreferences,
+    experiencePreferenceQuestion:
+      "What types of experiences are you most excited about?",
+    destinationPreferenceQuestion:
+      "What kind of destination & climate appeals to you?",
   });
 
   const [userResponses, setUserResponses] = useState({
@@ -194,6 +269,10 @@ export function QuestionsResponsesProvider({
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
     setKnownDestinationDynamicQuestions,
+    unknownDestinationData,
+    setUnknownDestinationData,
+    unknownDestinationDynamicQuestions,
+    setUnknownDestinationDynamicQuestions,
   };
 
   return (

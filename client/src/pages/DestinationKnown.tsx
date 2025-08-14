@@ -49,17 +49,6 @@ function DestinationKnown() {
       <div className={"pageContainer"} data-question={currentStep}>
         <div className="backgroundImage"></div>
         <Header variant="header-fixed" />
-        {/* <img
-          className="moon"
-          src={moon}
-          alt=""
-          style={{ top: "60px", right: `${moonShift}` }}
-        /> */}
-
-        {/* <JourneyProgress currentStep={currentStep} totalSteps={8} /> */}
-
-        {/* <img src={dandelion_corner_2} className="dandelion_corner" alt="" />
-        <DandelionSeedsCSS /> */}
 
         {/* Maps through steps array and outputs the component that matches the currentStep state */}
         {steps.map((ComponentStep, index) => {

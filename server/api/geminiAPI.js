@@ -1079,7 +1079,7 @@ EXAMPLES OF GOOD BINARY PAIRS:
     {
       "question": "string",
       "destination": "string",
-      "response_chips": ["chip1," "chip2", "chip3"]
+      "response_chips": ["chip1", "chip2", "chip3"]
     }
 
 FORMATTING REQUIREMENTS:
@@ -1147,8 +1147,187 @@ EXAMPLES OF GOOD CHIPS:
 
     Return ONLY this JSON structure:
     {
-      "response_chips": ["chip1," "chip2", "chip3"]
+      "response_chips": ["chip1", "chip2", "chip3"]
     }
+
+FORMATTING REQUIREMENTS:
+- Single-line strings only (no line breaks)
+
+Your response must be parseable by JSON.parse() with no modifications.`;
+
+      const systemInstruction =
+        "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+      // NOTE THAT THIS CALLS THE SECOND CALLER FUNCTION TO HIT THE FLASH-LITE MODEL (FASTEST)
+      const response = await callGeminiAPIFlashLite(
+        contents,
+        systemInstruction
+      );
+
+      console.log(response);
+      res.json(response);
+    } catch (error) {
+      console.error("Error returning data:", error);
+      res.status(500).json({
+        error: "Failed to retrieve a response",
+        response: error.response,
+      });
+    }
+  }
+);
+
+// ===== CHIPS / QUESTION GENERATION FOR "UNKNOWN" PATH =====
+
+// Route to return a dynamically-generated multi-select DESTINATION & CLIMATE TYPE question for user form
+router.post(
+  "/generate-multi-select-destination-chips-gemini",
+  async (req, res) => {
+    try {
+      // Previous question / answer
+      const {
+        travelMotivation,
+        departingFrom,
+        datesTraveling,
+        otherTravelers,
+      } = req.body;
+
+      // stringify the data to pass to the AAPI
+      const requestString = JSON.stringify({
+        travelMotivation: travelMotivation,
+        departingFrom: departingFrom,
+        datesTraveling: datesTraveling,
+        otherTravelers: otherTravelers,
+      });
+
+      const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Review the object below which contains the user's trip information so far, and you will then return 9 short responses that will be used as chips for the question: "What kind of destination environment appeals to you?
+      
+    
+    The user provided their trip basics: their motivation for traveling, departure location, date ranges for their travel, and travel companions. Here is the user's trip information:
+
+    ${requestString}
+
+    Return ONLY this JSON structure:
+    {
+      "response_chips": ["chip1", "chip2", "chip3"]
+    }
+
+    CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON object
+- Do NOT include any text outside the JSON
+- Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
+- All string values must be properly escaped
+- All arrays must be valid JSON arrays, not strings containing array-like text
+
+DETAILED REQUIREMENTS FOR EACH FIELD:
+
+RESPONSE CHIPS:
+- Provide 10 short potential answers (aim for 4-5 binary pairs plus 1 additional relevant chip)
+- The chips should focus on THE DESTINATION CLIMATE & ENVIRONMENT PREFERENCES, which are intended to better refine the type of destination they want to visit.
+- The chips should include binary pairs. So if one chip mentions "Warm & Tropical," there should be another that represents an opposite for that destination (such as "Cool & Temperate")
+- Avoid budget/spending topics (that's covered in a separate question)
+- Customize the 9 chips based on their destination and travel details
+- If the user mentioned information that is pertinent to the type of destination they'd like in their responses, use this information to generate the chips. 
+- If user information is too vague to customize, use these proven categories: Climate (warm vs cool), Setting (urban vs rural), Popularity (popular vs hidden), Development (modern vs traditional), Geography (beach vs mountains)
+- The chips should not be more than 4 words
+
+EXAMPLES OF GOOD BINARY PAIRS:
+- "Warm & Tropical" vs. "Cool & Temperate"
+- "Urban & City Life vs. "Rural & Countryside"
+- "Popular Destinations" vs. "Hidden Gems"
+- "Modern & Developed" vs "Traditional & Authentic"
+
+FORMATTING REQUIREMENTS:
+- Single-line strings only (no line breaks)
+
+Your response must be parseable by JSON.parse() with no modifications.`;
+
+      const systemInstruction =
+        "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+      // NOTE THAT THIS CALLS THE SECOND CALLER FUNCTION TO HIT THE FLASH-LITE MODEL (FASTEST)
+      const response = await callGeminiAPIFlashLite(
+        contents,
+        systemInstruction
+      );
+
+      console.log(response);
+      res.json(response);
+    } catch (error) {
+      console.error("Error returning data:", error);
+      res.status(500).json({
+        error: "Failed to retrieve a response",
+        response: error.response,
+      });
+    }
+  }
+);
+
+// Route to return a dynamically-generated multi-select EXPERICNES & ACTIVITIES question for user form
+router.post(
+  "/generate-multi-select-experience-chips-gemini",
+  async (req, res) => {
+    try {
+      // Previous question / answer
+      const {
+        travelMotivation,
+        departingFrom,
+        datesTraveling,
+        otherTravelers,
+        destinationPreferences,
+      } = req.body;
+
+      // stringify the data to pass to the AAPI
+      const requestString = JSON.stringify({
+        travelMotivation: travelMotivation,
+        departingFrom: departingFrom,
+        datesTraveling: datesTraveling,
+        otherTravelers: otherTravelers,
+        destinationPreferences: destinationPreferences,
+      });
+
+      const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Review the object below which contains the user's trip information so far, and you will then return 9 short responses that will be used as chips for the question: "What kind of experiences or activities are you most excited about?"
+      
+    
+    The user provided their trip basics: their motivation for traveling, departure location, date ranges for their travel, travel companions, and the types of destination / climate they're looking for. Here is the user's trip information:
+
+    ${requestString}
+
+    Return ONLY this JSON structure:
+    {
+      "response_chips": ["chip1", "chip2", "chip3"]
+    }
+
+    CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON object
+- Do NOT include any text outside the JSON
+- Do NOT use markdown backticks or wrap the response in markdown fences like \`\`\`json 
+- All string values must be properly escaped
+- All arrays must be valid JSON arrays, not strings containing array-like text
+
+DETAILED REQUIREMENTS FOR EACH FIELD:
+
+RESPONSE CHIPS:
+- Provide 9 short potential answers (aim for 4-5 binary pairs plus 1 additional relevant chip)
+- The chips should focus on EXPERIENCE AND ACTIVITY PREFERENCES, which are intended to better understand the types of experiences they're looking to have while on vacation.
+- The chips should include binary pairs. So if one chip mentions "Relaxing & Leisurely," there should be another that represents an opposite for that destination (such as "Active & Adventurous")
+- Avoid budget/spending topics (that's covered in a separate question)
+- Customize the 9 chips based on their destination and travel details
+- If the user mentioned information that is pertinent to the type of experiences they'd like in their responses, use this information to generate the chips. 
+- If user information is too vague to customize, use these proven categories: 
+    * Pace (Relaxed vs Active)
+    * Focus (Cultural vs Natural) 
+    * Social Style (Nightlife vs Quiet)
+    * Food Priority (Culinary vs Simple)
+    * Purpose (Educational vs Recreation)
+- The chips should not be more than 4 words
+
+EXAMPLES OF GOOD BINARY PAIRS:
+- "Relaxed & Leisurely" vs "Active & Adventurous"
+- "Cultural Immersion" vs "Scenic & Natural"
+- "Nightlife & Social" vs "Quiet & Intimate"
+- "Culinary Adventures" vs "Simple Dining"
+- "Historical & Educational" vs "Pure Recreation"
+
 
 FORMATTING REQUIREMENTS:
 - Single-line strings only (no line breaks)

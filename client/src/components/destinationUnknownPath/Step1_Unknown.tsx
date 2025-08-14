@@ -8,21 +8,20 @@ function Step1() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsUnknown,
+    unknownDestinationData,
+    setUnknownDestinationData,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const tempObj = { ...userResponses };
-    tempObj[event.target.name as keyof typeof userResponses] =
-      event.target.value;
-    setUserResponses(tempObj);
+    const { name, value } = event.target;
+    const key = name as keyof typeof unknownDestinationData;
+    const tempObj = { ...unknownDestinationData, [key]: value };
+    setUnknownDestinationData(tempObj);
   };
 
   function handleClick() {
-    if (containsBadWords(userResponses.response1)) {
+    if (containsBadWords(unknownDestinationData.travelMotivation)) {
       setShowBadWordsAlert(true);
       setTimeout(() => {
         setShowBadWordsAlert(false);
@@ -43,21 +42,25 @@ function Step1() {
   return (
     <>
       <div className="stepContainer">
-        <div className="questionImageGridContainer">
-          {/* <img src={beach} alt="" /> */}
-          <div></div>
-
-          <h3>{questionPromptsUnknown?.question1}</h3>
-
-          <div></div>
+        <div className="multiFormContainer">
+          <h3
+            style={{ width: "90%", maxWidth: "700px", margin: "15px 0 15px 0" }}
+          >
+            What's drawing you to travel right now?{" "}
+            <span style={{ color: "white", fontWeight: "normal" }}>
+              Are you looking to celebrate something special, escape from
+              routine, or is there a particular experience that's been calling
+              to you?
+            </span>
+          </h3>
         </div>
         <form className="userForm" action="">
           <textarea
             autoFocus
             placeholder="We're celebrating our anniversary and want to go somewhere that we've never been before."
             rows={3}
-            value={userResponses.response1}
-            name="response1"
+            value={unknownDestinationData.travelMotivation}
+            name="travelMotivation"
             onChange={setFormValues}
             onKeyDown={handleKeyDown}
           />
@@ -74,7 +77,7 @@ function Step1() {
             {showBadWordsAlert && <BadWordsAlert />}
           </div>
         </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={10} />
+        <QuestionProgressBar currentStep={currentStep} totalSteps={6} />
       </div>
     </>
   );
