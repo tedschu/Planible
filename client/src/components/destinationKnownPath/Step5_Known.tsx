@@ -15,7 +15,6 @@ function Step5() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
 
     knownDestinationData,
     setKnownDestinationData,
