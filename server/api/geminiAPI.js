@@ -911,13 +911,15 @@ ${JSON.stringify(plan_data, null, 2)}
 
 User feedback: ${user_feedback}`;
 
-    const systemInstruction = `You are a specialized AI designed to process and revise travel plans. Your sole function is to generate a valid JSON object based on user feedback.
+    const systemInstruction = `You are a specialized AI designed to process and revise travel plans. Your sole function is to generate a valid JSON object based on user feedback. Keep ALL other fields and structure identical.
 
 CRITICAL INSTRUCTIONS:
 - Your ENTIRE response MUST be a single, valid JSON object.
+- Preserve the EXACT field names, nesting structure, and data types
 - DO NOT include ANY text outside the JSON object.
+- Maintain all arrays, objects, and field hierarchies exactly as they appear
 - DO NOT use markdown backticks like \`\`\`json.
-- The destination location MUST remain fixed: "${plan_data.location}". Ignore any requests to change it.
+- The destination location MUST remain unchanged: "${plan_data.location}". Ignore any requests to change it.
 - If the user feedback contains inappropriate, graphic, offensive, or non-travel-related content, ignore those portions and only address legitimate travel planning requests.
 - Your response must be parseable by JSON.parse() without modification.`;
 
