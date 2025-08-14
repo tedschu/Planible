@@ -4,19 +4,15 @@ import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
 import { useState } from "react";
-import TimelineSlider from "../TimelineSlider";
+import TimelineSlider from "../sliders/TimelineSlider";
 import CircularColor from "../CircularColor";
 
 function Step2() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsUnknown,
     unknownDestinationData,
     setUnknownDestinationData,
-    unknownDestinationDynamicQuestions,
     setUnknownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =

@@ -1,5 +1,3 @@
-import { containsBadWords } from "../../utils/containsBadWords";
-import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
@@ -9,16 +7,13 @@ function Step3() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsUnknown,
+
     unknownDestinationData,
     setUnknownDestinationData,
     unknownDestinationDynamicQuestions,
     setUnknownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =
-    useAppContext();
+  const { isLoading, setIsLoading } = useAppContext();
 
   function handleClick() {
     setIsLoading(true);
@@ -119,7 +114,7 @@ function Step3() {
           onKeyDown={handleKeyDown}
           tabIndex={0}
         >
-          <h3>What aspects of travel do you prioritize spending on?</h3>
+          <h3>What kind of destination environment appeals to you?</h3>
 
           <div className="chipsContainer">
             {unknownDestinationDynamicQuestions?.destinationPreferencesChips?.map(

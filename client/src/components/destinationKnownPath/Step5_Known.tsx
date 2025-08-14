@@ -48,6 +48,7 @@ function Step5() {
         return;
       }
     }
+
     if (!isLoggedIn) {
       openModal();
     } else if (isLoggedIn) {

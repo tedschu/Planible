@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FormAlert from "../FormAlert";
 import RegisterWithPlan from "../RegisterWithPlan";
+import RangeSliderUnknown from "../sliders/RangeSliderUnknown";
 
 function Step5() {
   const { isLoggedIn } = useAuth();
@@ -15,7 +16,6 @@ function Step5() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
     unknownDestinationData,
     setUnknownDestinationData,
     unknownDestinationDynamicQuestions,
@@ -137,6 +137,8 @@ function Step5() {
     } else return false;
   };
 
+  console.log(unknownDestinationData);
+
   return (
     <>
       <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
@@ -146,15 +148,8 @@ function Step5() {
           tabIndex={0}
           style={{ margin: "30px 0" }}
         >
-          <p style={{ color: "white", fontSize: "16px" }}>
-            Last question (
-            <span style={{ textDecoration: "underline", color: "white" }}>
-              optional
-            </span>
-            , but recommended):
-          </p>
           <h3 style={{ margin: "5px 0", color: "var(--brand-gold)" }}>
-            Customize your trip further?
+            [optional] Customize your trip further?
           </h3>
 
           <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
@@ -233,12 +228,20 @@ function Step5() {
             <div className="multiFormInputBlock">
               <div className="multiFormInputContent even">
                 <h3>Budget Range:</h3>
-                <div className="chipsContainer">{/* ADD BUDGET SLIDER */}</div>
+                <div className="chipsContainer">
+                  <RangeSliderUnknown />
+                </div>
               </div>
               <div className="multiFormInputContent even">
-                <h3>Time / distance restrictions?</h3>
-
-                {/* add text box with default examples */}
+                <h3>Find a place that's no farther than:</h3>
+                <textarea
+                  name="maxTravelDistance"
+                  value={unknownDestinationData.maxTravelDistance}
+                  className="textAreaSmall"
+                  placeholder="8 hours drive, or 300 miles..."
+                  onChange={setFormValues}
+                  autoFocus
+                ></textarea>
               </div>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import * as React from "react";
 import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
-import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
+import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 
 export default function TimelineSlider() {
   const { unknownDestinationData, setUnknownDestinationData } =

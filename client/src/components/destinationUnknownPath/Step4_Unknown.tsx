@@ -1,5 +1,3 @@
-import { containsBadWords } from "../../utils/containsBadWords";
-import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../QuestionProgressBar";
@@ -9,16 +7,11 @@ function Step4() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsUnknown,
     unknownDestinationData,
     setUnknownDestinationData,
     unknownDestinationDynamicQuestions,
-    setUnknownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =
-    useAppContext();
+  const { isLoading } = useAppContext();
 
   function handleClick() {
     setCurrentStep(5);

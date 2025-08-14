@@ -8,13 +8,8 @@ function Step1() {
   const {
     currentStep,
     setCurrentStep,
-    userResponses,
-    setUserResponses,
-    questionPromptsUnknown,
     unknownDestinationData,
     setUnknownDestinationData,
-    unknownDestinationDynamicQuestions,
-    setUnknownDestinationDynamicQuestions,
   } = useQuestionsResponses();
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 

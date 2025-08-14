@@ -1,7 +1,6 @@
 import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
-import Typography from "@mui/material/Typography";
-import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
+import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import React from "react";
 
 // Custom value formatter for currency
@@ -29,8 +28,8 @@ type RangeSliderProps = {
   onKeyDown?: (event: React.KeyboardEvent) => void;
 };
 
-export default function BudgetSlider({ onKeyDown }: RangeSliderProps) {
-  const { knownDestinationData, setKnownDestinationData } =
+export default function RangeSliderUnknown({ onKeyDown }: RangeSliderProps) {
+  const { unknownDestinationData, setUnknownDestinationData } =
     useQuestionsResponses();
   // const [value, setValue] = React.useState<number[]>([1000, 5000]);
 
@@ -38,7 +37,7 @@ export default function BudgetSlider({ onKeyDown }: RangeSliderProps) {
   const handleChange = (event: Event, newValue: number | number[]) => {
     // setValue(newValue as number[]);
 
-    setKnownDestinationData((prev) => ({
+    setUnknownDestinationData((prev) => ({
       ...prev,
       budgetRange: newValue as number[],
     }));
@@ -50,14 +49,14 @@ export default function BudgetSlider({ onKeyDown }: RangeSliderProps) {
   };
 
   return (
-    <Box className="budgetSliderWidth" onKeyDown={onKeyDown}>
-      <Typography variant="h6" gutterBottom>
+    <Box className="budgetSliderUnknownWidth" onKeyDown={onKeyDown}>
+      {/* <Typography variant="h6" gutterBottom>
         Budget Range
-      </Typography>
+      </Typography> */}
       <Box sx={{ mx: 2 }}>
         <Slider
           getAriaLabel={() => "Budget range"}
-          value={knownDestinationData.budgetRange}
+          value={unknownDestinationData.budgetRange}
           onChange={handleChange}
           valueLabelDisplay="auto"
           valueLabelFormat={valueLabelFormat}
