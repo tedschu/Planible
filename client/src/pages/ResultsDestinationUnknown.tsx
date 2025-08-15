@@ -158,7 +158,17 @@ function ResultsDestinationUnknown() {
   const startBackgroundProcesses = async (planData: any, textData: any) => {
     try {
       // Get first image
-      getFirstImage(planData.planId, planData.userId, textData);
+      const hasCachedImage = await checkForCachedImage(
+        planData.planId,
+        textData.destination.location,
+        "photos_first_destination"
+      );
+
+      // Only call getFirstImage (OpenAI API call) IF there is no cached image matching destination
+      if (!hasCachedImage) {
+        console.log("No cached image found. Calling getFirstImage...");
+        getFirstImage(planData.planId, planData.userId, textData);
+      }
 
       // Start server-side processing
       fetch("/api/process-remaining-calls", {
@@ -179,6 +189,48 @@ function ResultsDestinationUnknown() {
     } catch (error) {
       console.error("Background process error:", error);
       // Don't fail the main flow for background processes
+    }
+  };
+
+  // Looks for cached image based on destination name.
+  // If found, adds to plan and saves to state (skipping getFirstImage OpenAI call)
+  const checkForCachedImage = async (
+    planId: any,
+    destination: string,
+    photos_param: string
+  ) => {
+    try {
+      console.log(
+        "Looking for cached image. This is planID, destination, and photos_param:",
+        planId,
+        photos_param
+      );
+
+      const destinationNormalized = normalizeDestination(destination ?? "");
+
+      const response = await fetch("/api/plans/check-cached-image", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          destination: destinationNormalized,
+          plan_id: planId,
+          photos_param: photos_param,
+        }),
+      });
+
+      if (!response.ok) {
+        return false;
+      }
+
+      const hasCachedImage = await response.json();
+      console.log("hasCachedImage is returning:", hasCachedImage);
+      return hasCachedImage;
+    } catch (error) {
+      console.error("Error finding cached image: ", error);
+      return false;
     }
   };
 

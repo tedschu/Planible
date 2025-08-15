@@ -101,88 +101,103 @@ router.post("/", async (req, res) => {
 
       await postPlan(textData, req, planId);
 
-      const images = await fetch(
-        `${process.env.BASE_URL}/api/gptAPI/image_second`,
-        {
-          method: "POST",
-          headers: {
-            "Content-type": "application/json",
-          },
-          body: JSON.stringify({
-            location: textData.location,
-            overview: textData.overview,
-            userId: userId,
-            planId: planId,
-          }),
-        }
+      // Checks whether there is a cached image for the given destination
+      const hasCachedImage = await checkForCachedImage(
+        planId,
+        textData.location,
+        "photos_second_destination"
       );
 
-      if (!images.ok) {
-        throw new Error(`Image generation failed: ${images.status}`);
-      }
-
-      const imgData = await images.json();
-      console.log("Here is imgData for second image:", imgData);
-
-      if (imgData.success && imgData.imageUrl) {
-        const postImage = await fetch(
-          `${process.env.BASE_URL}/api/plans/update-second-image`,
-          {
-            method: "PUT",
-            headers: {
-              "Content-type": "application/json",
-              Cookie: req.get("Cookie"),
-            },
-            body: JSON.stringify({
-              planId: planId,
-              imageUrl: imgData.imageUrl,
-            }),
-          }
-        );
-
-        if (!postImage.ok) {
-          throw new Error(`Failed to update image in DB: ${postImage.status}`);
-        }
-
-        const postImageData = await postImage.json();
-        console.log(
-          "Here is the data for image 2 from the put route:",
-          postImageData
-        );
-
-        const trimmedDestination = normalizeDestination(textData.location);
-
-        const postImageToCache = await fetch(
-          `${process.env.BASE_URL}/api/plans/post-cached-image`,
+      // Only call getFirstImage (OpenAI API call) IF there is no cached image matching destination
+      if (!hasCachedImage) {
+        // ====== START OF GEN IMAGES PATH
+        console.log("No cached image found. Calling for second image...");
+        const images = await fetch(
+          `${process.env.BASE_URL}/api/gptAPI/image_second`,
           {
             method: "POST",
             headers: {
               "Content-type": "application/json",
-              Cookie: req.get("Cookie"),
             },
             body: JSON.stringify({
-              destination_key: trimmedDestination,
-              image_url: imgData.imageUrl,
-              user_id: userId,
-              plan_id: planId,
+              location: textData.location,
+              overview: textData.overview,
+              userId: userId,
+              planId: planId,
             }),
           }
         );
 
-        if (!postImageToCache.ok) {
-          throw new Error(`HTTP error status: ${postImageToCache.status}`);
+        if (!images.ok) {
+          throw new Error(`Image generation failed: ${images.status}`);
         }
 
-        const postImageToCacheData = await postImageToCache.json();
+        const imgData = await images.json();
+        console.log("Here is imgData for second image:", imgData);
 
-        console.log(postImageToCacheData);
+        if (imgData.success && imgData.imageUrl) {
+          const postImage = await fetch(
+            `${process.env.BASE_URL}/api/plans/update-second-image`,
+            {
+              method: "PUT",
+              headers: {
+                "Content-type": "application/json",
+                Cookie: req.get("Cookie"),
+              },
+              body: JSON.stringify({
+                planId: planId,
+                imageUrl: imgData.imageUrl,
+              }),
+            }
+          );
 
-        return postImageData;
-      } else {
-        throw new Error(
-          "Image generation was not successful or no imageUrl returned"
-        );
+          if (!postImage.ok) {
+            throw new Error(
+              `Failed to update image in DB: ${postImage.status}`
+            );
+          }
+
+          const postImageData = await postImage.json();
+          console.log(
+            "Here is the data for image 2 from the put route:",
+            postImageData
+          );
+
+          const trimmedDestination = normalizeDestination(textData.location);
+
+          const postImageToCache = await fetch(
+            `${process.env.BASE_URL}/api/plans/post-cached-image`,
+            {
+              method: "POST",
+              headers: {
+                "Content-type": "application/json",
+                Cookie: req.get("Cookie"),
+              },
+              body: JSON.stringify({
+                destination_key: trimmedDestination,
+                image_url: imgData.imageUrl,
+                user_id: userId,
+                plan_id: planId,
+              }),
+            }
+          );
+
+          if (!postImageToCache.ok) {
+            throw new Error(`HTTP error status: ${postImageToCache.status}`);
+          }
+
+          const postImageToCacheData = await postImageToCache.json();
+
+          console.log(postImageToCacheData);
+
+          return postImageData;
+        } else {
+          throw new Error(
+            "Image generation was not successful or no imageUrl returned"
+          );
+        }
       }
+      // ====== END OF GEN IMAGE PATH
     } catch (error) {
       console.error("Error in getSecondTripResults:", error);
       throw error;
@@ -196,6 +211,48 @@ router.post("/", async (req, res) => {
       .replace(/_+/g, "_")
       .trim();
   }
+
+  // Looks for cached image based on destination name.
+  // If found, adds to plan and saves to state (skipping getFirstImage OpenAI call)
+  const checkForCachedImage = async (planId, destination, photos_param) => {
+    try {
+      console.log(
+        "Looking for cached image. This is planID, destination, and photos_param:",
+        planId,
+        photos_param
+      );
+
+      const destinationNormalized = normalizeDestination(destination ?? "");
+
+      const response = await fetch(
+        `${process.env.BASE_URL}/api/plans/check-cached-image`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Cookie: req.get("Cookie"),
+          },
+
+          body: JSON.stringify({
+            destination: destinationNormalized,
+            plan_id: planId,
+            photos_param: photos_param,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        return false;
+      }
+
+      const hasCachedImage = await response.json();
+      console.log("hasCachedImage is returning:", hasCachedImage);
+      return hasCachedImage;
+    } catch (error) {
+      console.error("Error finding cached image: ", error);
+      return false;
+    }
+  };
 
   // Main execution
   try {
