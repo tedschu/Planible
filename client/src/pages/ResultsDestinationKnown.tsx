@@ -142,6 +142,7 @@ function ResultsDestinationKnown() {
     try {
       const hasCachedImage = await checkForCachedImage(
         planData.planId,
+        textData.destination,
         "photos_first_destination"
       );
 
@@ -177,17 +178,19 @@ function ResultsDestinationKnown() {
 
   // Looks for cached image based on destination name.
   // If found, adds to plan and saves to state (skipping getFirstImage OpenAI call)
-  const checkForCachedImage = async (planId: any, photos_param: string) => {
+  const checkForCachedImage = async (
+    planId: any,
+    destination: string,
+    photos_param: string
+  ) => {
     try {
       console.log(
-        "Looking for cached image. This is planID and photos_param:",
+        "Looking for cached image. This is planID, destination, and photos_param:",
         planId,
         photos_param
       );
 
-      const destination = normalizeDestination(
-        plan?.plan_data?.destination?.location ?? ""
-      );
+      const destinationNormalized = normalizeDestination(destination ?? "");
 
       const response = await fetch("/api/plans/check-cached-image", {
         method: "PUT",
@@ -196,7 +199,7 @@ function ResultsDestinationKnown() {
         },
         credentials: "include",
         body: JSON.stringify({
-          destination: destination,
+          destination: destinationNormalized,
           plan_id: planId,
           photos_param: photos_param,
         }),
