@@ -130,4 +130,63 @@ router.post("/post-cached-image", verifyToken, async (req, res) => {
 
 // TODO: CREATE PUT ROUTE TO UPDATE / INCREMENT WHEN A CACHED IMAGE IS USED
 
+// Checks whether a cached image is available for a given destination
+router.put("/check-cached-image", verifyToken, async (req, res) => {
+  try {
+    //Normalized destination ("city_state")
+    const { destination, plan_id, photos_param } = req.body;
+
+    if (!destination) {
+      return res.status(400).json({ error: "Missing destination field" });
+    }
+
+    const findMatch = await prisma.destinationImageCache.findUnique({
+      where: {
+        destination_key: destination,
+      },
+      select: {
+        image_url: true,
+        id: true,
+        used_in_plan_ids: true,
+      },
+    });
+
+    // if findMatch is TRUE, it means there was a match
+    // Also checking to ensure the plan_id wasn't already added in "used_in_plan_ids"
+    if (findMatch && !findMatch.used_in_plan_ids.includes(plan_id)) {
+      // Adds plan_id to the image row, and increments used_in_plans_count
+      await prisma.destinationImageCache.update({
+        where: {
+          id: findMatch.id,
+        },
+        data: {
+          used_in_plan_ids: { push: plan_id },
+          used_in_plans_count: {
+            increment: 1,
+          },
+        },
+      });
+
+      await prisma.plan.update({
+        where: {
+          id: plan_id,
+        },
+        data: {
+          [photos_param]: { push: findMatch.image_url },
+        },
+      });
+
+      return res.json(true);
+    } else return res.json(false);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Failed to cache image" });
+  }
+});
+
+// Check "destination" for match in cache table
+// If match, (1) add to planId array, (2) add imgURL to new plan's image object in Plan table. RETURN TRUE
+// If no match, RETURN FALSE
+// This then dictates whether getFirstImage is called
+
 export default router;
