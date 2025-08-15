@@ -1,18 +1,22 @@
 import { PlanKnown } from "../../../types/types";
+import { useNavigate } from "react-router-dom";
 
 type ResultsProps = {
   plan: PlanKnown;
   hasResponse: boolean;
-  setShowFullResults: React.Dispatch<React.SetStateAction<boolean>>;
+  // setShowFullResults: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 function Results_Pre_Known({
   plan,
   hasResponse,
-  setShowFullResults,
-}: ResultsProps) {
+}: // setShowFullResults,
+ResultsProps) {
+  const navigate = useNavigate();
+
   const tempFullResults = () => {
-    setShowFullResults(true);
+    // setShowFullResults(true);
+    navigate(`/plans/${plan.plan_id}`);
   };
 
   return (

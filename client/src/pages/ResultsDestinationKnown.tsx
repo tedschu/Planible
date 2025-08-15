@@ -3,7 +3,7 @@ import { Plan } from "../types/types";
 import Header from "../components/Header";
 import ResultsLoadingState from "../components/ResultsLoadingState";
 import Results_Pre_Known from "../components/destinationKnownPath/results/Results_Pre_Known";
-import Results_Full_Known from "../components/destinationKnownPath/results/Results_Full_Known";
+// import Results_Full_Known from "../components/destinationKnownPath/results/Results_Full_Known";
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
@@ -20,7 +20,7 @@ function ResultsDestinationKnown() {
   // Single state to rule them all
   const [appState, setAppState] = useState<AppState>("LOADING");
   const [error, setError] = useState<string>("");
-  const [planId, setPlanId] = useState<number>();
+  // const [planId, setPlanId] = useState<number>();
 
   const apiRetriesRef = useRef(0);
   const maxRetries = 3;
@@ -109,7 +109,7 @@ function ResultsDestinationKnown() {
       // Save plan to database
       const planData = await postPlanAndFormData(textData);
       if (planData) {
-        setPlanId(planData.planId);
+        // setPlanId(planData.planId);
 
         // Success! Update plan and move to success state
         setPlan({
@@ -119,6 +119,7 @@ function ResultsDestinationKnown() {
           photos_second_destination: [],
           was_modified_first_destination: false,
           user_id: planData.userId,
+          plan_id: planData.planId,
         });
 
         // Start background processes
@@ -291,9 +292,9 @@ function ResultsDestinationKnown() {
     getTripResults();
   };
 
-  const handleShowFullResults = () => {
-    setAppState("FULL_RESULTS");
-  };
+  // const handleShowFullResults = () => {
+  //   setAppState("FULL_RESULTS");
+  // };
 
   // Render based on single state
   const renderContent = () => {
@@ -326,17 +327,17 @@ function ResultsDestinationKnown() {
         return plan ? (
           <Results_Pre_Known
             plan={plan as any}
-            setShowFullResults={handleShowFullResults}
+            // setShowFullResults={handleShowFullResults}
             hasResponse={true}
           />
         ) : null;
 
-      case "FULL_RESULTS":
-        // TODO: NAVIGATE INSTEAD TO PLANDETAIL COMPONENT? LOOK AT HOW 'ME' PAGE SETS PARAMS
-        // WOULD LAND USERS ON A URL SPECIFIC TO THE PLAN (IDEAL)
-        return plan ? (
-          <Results_Full_Known plan={plan as any} planID={planId ?? 0} />
-        ) : null;
+      // case "FULL_RESULTS":
+      //   // TODO: NAVIGATE INSTEAD TO PLANDETAIL COMPONENT? LOOK AT HOW 'ME' PAGE SETS PARAMS
+      //   // WOULD LAND USERS ON A URL SPECIFIC TO THE PLAN (IDEAL)
+      //   return plan ? (
+      //     <Results_Full_Known plan={plan as any} planID={planId ?? 0} />
+      //   ) : null;
 
       default:
         return <ResultsLoadingState />;

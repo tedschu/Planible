@@ -85,6 +85,7 @@ export type Plan = {
   user_id?: number;
   was_modified_first_destination?: boolean;
   was_modified_second_destination?: boolean;
+  plan_id?: number;
 };
 
 export type Itinerary = {
@@ -117,6 +118,7 @@ export type PlanKnown = {
   user_id?: number;
   was_modified_first_destination?: boolean;
   was_modified_second_destination?: boolean;
+  plan_id?: number;
 };
 
 export type DestinationKnown = {

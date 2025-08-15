@@ -3,7 +3,7 @@ import { Plan } from "../types/types";
 import Header from "../components/Header";
 import ResultsLoadingState from "../components/ResultsLoadingState";
 import Results_Pre_Unknown from "../components/destinationUnknownPath/results/Results_Pre_Unknown";
-import Results_Full_Unknown from "../components/destinationUnknownPath/results/Results_Full_Unknown";
+// import Results_Full_Unknown from "../components/destinationUnknownPath/results/Results_Full_Unknown";
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
@@ -26,7 +26,7 @@ function ResultsDestinationUnknown() {
   const [error, setError] = useState<string>("");
 
   // Stores planID from the DB route response, to pass to Results_Full component (enables sharing functionality)
-  const [planId, setPlanId] = useState<number>();
+  // const [planId, setPlanId] = useState<number>();
 
   // useRef is appropriate for this since it doesn't require a re-render
   // and is just counting api calls.
@@ -126,7 +126,7 @@ function ResultsDestinationUnknown() {
       const planData = await postPlanAndFormData(textData);
 
       if (planData) {
-        setPlanId(planData.planId);
+        // setPlanId(planData.planId);
 
         // API call is successful, so store results into state:
         setPlan({
@@ -136,6 +136,7 @@ function ResultsDestinationUnknown() {
           photos_second_destination: [],
           was_modified_first_destination: false,
           user_id: planData.userId,
+          plan_id: planData.planId,
         });
 
         // Start background processes
@@ -317,9 +318,9 @@ function ResultsDestinationUnknown() {
     getTripResults();
   };
 
-  const handleShowFullResults = () => {
-    setAppState("FULL_RESULTS");
-  };
+  // const handleShowFullResults = () => {
+  //   setAppState("FULL_RESULTS");
+  // };
 
   // Render based on single state
   const renderContent = () => {
@@ -352,15 +353,15 @@ function ResultsDestinationUnknown() {
         return plan ? (
           <Results_Pre_Unknown
             plan={plan}
-            setShowFullResults={handleShowFullResults}
+            // setShowFullResults={handleShowFullResults}
             hasResponse={true}
           />
         ) : null;
 
-      case "FULL_RESULTS":
-        return plan ? (
-          <Results_Full_Unknown plan={plan} planID={planId ?? 0} />
-        ) : null;
+      // case "FULL_RESULTS":
+      //   return plan ? (
+      //     <Results_Full_Unknown plan={plan} planID={planId ?? 0} />
+      //   ) : null;
 
       default:
         return <ResultsLoadingState />;

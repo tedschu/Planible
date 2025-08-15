@@ -1,19 +1,23 @@
 import { Plan } from "../../../types/types";
 import spain from "../../../assets/images/destinations/spain_no_title.png";
+import { useNavigate } from "react-router-dom";
 
 type ResultsProps = {
   plan: Plan;
   hasResponse: boolean;
-  setShowFullResults: React.Dispatch<React.SetStateAction<boolean>>;
+  // setShowFullResults: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 function Results_Pre_Unknown({
   plan,
   hasResponse,
-  setShowFullResults,
-}: ResultsProps) {
+}: // setShowFullResults,
+ResultsProps) {
+  const navigate = useNavigate();
+
   const tempFullResults = () => {
-    setShowFullResults(true);
+    // setShowFullResults(true);
+    navigate(`/plans/${plan.plan_id}`);
   };
 
   return (
