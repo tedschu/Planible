@@ -27,11 +27,12 @@ function ResultsDestinationKnown() {
 
   const navigate = useNavigate();
 
-  console.log(knownDestinationData);
-
   // On page load, validate responses and start API call
   useEffect(() => {
     if (appState !== "LOADING") return;
+
+    console.log("This is knownDestinationData:", knownDestinationData);
+    console.log("This is appState:", appState);
 
     const hasValidResponses = () => {
       if (
@@ -44,11 +45,14 @@ function ResultsDestinationKnown() {
     };
 
     if (hasValidResponses()) {
+      console.log("This is hasValidresponses:", hasValidResponses);
       getTripResults();
     } else {
+      console.log("This is hasValidresponses in 'else':", hasValidResponses);
       setError(
         "Your session has expired. Please go back and create another plan to generate travel recommendations."
       );
+      console.log("setting appState to refresh");
       setAppState("REFRESH");
     }
   }, []);

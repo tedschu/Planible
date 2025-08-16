@@ -1,7 +1,7 @@
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
-import QuestionProgressBar from "../QuestionProgressBar";
-import CircularColor from "../CircularColor";
+import QuestionProgressBar from "../progress/QuestionProgressBar";
+import CircularColor from "../progress/CircularColor";
 
 function Step3() {
   const {

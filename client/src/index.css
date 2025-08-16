@@ -414,8 +414,8 @@ button {
 }
 
 .notSelected {
-  border: 1px solid rgb(188, 188, 188, 0.7);
-  color: rgb(188, 188, 188, 0.7);
+  border: 1px solid rgb(188, 188, 188, 0.5);
+  color: rgb(188, 188, 188, 0.85);
 }
 
 .selected {

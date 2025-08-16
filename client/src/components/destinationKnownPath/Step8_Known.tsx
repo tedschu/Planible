@@ -7,7 +7,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import FormAlert from "../FormAlert";
-import QuestionProgressBar from "../QuestionProgressBar";
+import QuestionProgressBar from "../progress/QuestionProgressBar";
 
 function Step8() {
   const { isLoggedIn } = useAuth();

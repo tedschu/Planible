@@ -2,8 +2,8 @@ import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
-import QuestionProgressBar from "../QuestionProgressBar";
-import CircularColor from "../CircularColor";
+import QuestionProgressBar from "../progress/QuestionProgressBar";
+import CircularColor from "../progress/CircularColor";
 import { useState } from "react";
 
 function Step1() {
@@ -123,6 +123,8 @@ function Step1() {
     <>
       <div className="stepContainer">
         <form className="multiFormContainer" action="">
+          {/* <CircularWithValueLabel totalQuestions={5} /> */}
+
           <h3 className="formHeader" style={{ color: "var(--brand-gold)" }}>
             Tell us about your trip so far:
           </h3>

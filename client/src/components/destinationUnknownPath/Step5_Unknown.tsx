@@ -2,7 +2,7 @@ import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
-import QuestionProgressBar from "../QuestionProgressBar";
+import QuestionProgressBar from "../progress/QuestionProgressBar";
 import { useAuth } from "../../contexts/AuthContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";

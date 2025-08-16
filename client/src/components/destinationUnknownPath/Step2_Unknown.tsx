@@ -2,10 +2,10 @@ import { containsBadWords } from "../../utils/containsBadWords";
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
-import QuestionProgressBar from "../QuestionProgressBar";
+import QuestionProgressBar from "../progress/QuestionProgressBar";
 import { useState } from "react";
 import TimelineSlider from "../sliders/TimelineSlider";
-import CircularColor from "../CircularColor";
+import CircularColor from "../progress/CircularColor";
 
 function Step2() {
   const {

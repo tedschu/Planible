@@ -1,7 +1,7 @@
 import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
-import QuestionProgressBar from "../QuestionProgressBar";
+import QuestionProgressBar from "../progress/QuestionProgressBar";
 import RangeSlider from "../sliders/RangeSlider";
 
 function Step4() {
