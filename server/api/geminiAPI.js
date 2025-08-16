@@ -939,7 +939,7 @@ CRITICAL INSTRUCTIONS:
   }
 });
 
-// Route to return a dynamically-generated multi-select ACTIVITIES question for user form
+// Route to return a dynamically-generated multi-select ACTIVITIES question for user form (KNOWN)
 router.post("/generate-multi-select-question-gemini", async (req, res) => {
   try {
     // Previous question / answer
@@ -1169,10 +1169,11 @@ router.post(
 DETAILED REQUIREMENTS FOR EACH FIELD:
 
 RESPONSE CHIPS:
-- Provide 10 short potential answers (aim for 4-5 binary pairs plus 1 additional relevant chip)
-- The chips should focus on THE DESTINATION CLIMATE & ENVIRONMENT PREFERENCES, which are intended to better refine the type of destination they want to visit.
+- Provide 8-10 short potential answers (aim for 4-5 binary pairs plus 1 additional relevant chip)
+- The chips should focus on the DESTINATION CLIMATE & ENVIRONMENT PREFERENCES of the PLACE they want to go to, which are intended to better refine the type of destination they want to visit.
 - The chips should include binary pairs. So if one chip mentions "Warm & Tropical," there should be another that represents an opposite for that destination (such as "Cool & Temperate")
 - Avoid budget/spending topics (that's covered in a separate question)
+- Avoid activities-based topics as this is covered in a separate question
 - Customize the 9 chips based on their destination and travel details
 - If the user mentioned information that is pertinent to the type of destination they'd like in their responses, use this information to generate the chips. 
 - If user information is too vague to customize, use these proven categories: Climate (warm vs cool), Setting (urban vs rural), Popularity (popular vs hidden), Development (modern vs traditional), Geography (beach vs mountains)
@@ -1180,8 +1181,8 @@ RESPONSE CHIPS:
 
 EXAMPLES OF GOOD BINARY PAIRS:
 - "Warm & Tropical" vs. "Cool & Temperate"
-- "Urban & City Life vs. "Rural & Countryside"
-- "Popular Destinations" vs. "Hidden Gems"
+- "Urban & City Life vs. "Rural & Countryside" 
+- "Popular Destinations" vs. "Hidden Gems" 
 - "Modern & Developed" vs "Traditional & Authentic"
 
 FORMATTING REQUIREMENTS:
@@ -1257,10 +1258,8 @@ DETAILED REQUIREMENTS FOR EACH FIELD:
 RESPONSE CHIPS:
 - Provide 9 short potential answers (aim for 4-5 binary pairs plus 1 additional relevant chip)
 - The chips should focus on EXPERIENCE AND ACTIVITY PREFERENCES, which are intended to better understand the types of experiences they're looking to have while on vacation.
-- The chips should include binary pairs. So if one chip mentions "Relaxing & Leisurely," there should be another that represents an opposite for that destination (such as "Active & Adventurous")
+- Customize the chips based on their destination and travel details
 - Avoid budget/spending topics (that's covered in a separate question)
-- Customize the 9 chips based on their destination and travel details
-- If the user mentioned information that is pertinent to the type of experiences they'd like in their responses, use this information to generate the chips. 
 - If user information is too vague to customize, use these proven categories: 
     * Pace (Relaxed vs Active)
     * Focus (Cultural vs Natural) 
@@ -1268,14 +1267,6 @@ RESPONSE CHIPS:
     * Food Priority (Culinary vs Simple)
     * Purpose (Educational vs Recreation)
 - The chips should not be more than 4 words
-
-EXAMPLES OF GOOD BINARY PAIRS:
-- "Relaxed & Leisurely" vs "Active & Adventurous"
-- "Cultural Immersion" vs "Scenic & Natural"
-- "Nightlife & Social" vs "Quiet & Intimate"
-- "Culinary Adventures" vs "Simple Dining"
-- "Historical & Educational" vs "Pure Recreation"
-
 
 FORMATTING REQUIREMENTS:
 - Single-line strings only (no line breaks)
