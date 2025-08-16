@@ -157,6 +157,15 @@ function ResultsDestinationUnknown() {
 
   const startBackgroundProcesses = async (planData: any, textData: any) => {
     try {
+      console.log("=== Starting background processes ===");
+      console.log("planData:", planData);
+      console.log("textData:", textData);
+      console.log("textData.destination:", textData.destination);
+      console.log(
+        "textData.destination.location:",
+        textData.destination?.location
+      );
+
       // Get first image
       const hasCachedImage = await checkForCachedImage(
         planData.planId,
@@ -164,6 +173,7 @@ function ResultsDestinationUnknown() {
         "photos_first_destination"
       );
 
+      console.log("Here is hasCachedImage:", hasCachedImage);
       // Only call getFirstImage (OpenAI API call) IF there is no cached image matching destination
       if (!hasCachedImage) {
         console.log("No cached image found. Calling getFirstImage...");
