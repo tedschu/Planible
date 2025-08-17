@@ -39,6 +39,9 @@ function ResultsDestinationUnknown() {
   useEffect(() => {
     if (appState !== "LOADING") return;
 
+    console.log("Here is appState:", appState);
+    console.log("Here is unknownDestinationData:", unknownDestinationData);
+
     const hasValidResponses = () => {
       if (
         unknownDestinationData.travelMotivation === "" ||
@@ -52,6 +55,7 @@ function ResultsDestinationUnknown() {
     if (hasValidResponses() === true) {
       getTripResults();
     } else {
+      console.log("hasValidRespones is false...");
       setError(
         "Your session has expired. Please go back and create another plan to generate travel recommendations."
       );

@@ -48,12 +48,13 @@ function ResultsDestinationKnown() {
       console.log("This is hasValidresponses:", hasValidResponses);
       getTripResults();
     } else {
-      console.log("This is hasValidresponses in 'else':", hasValidResponses);
+      console.log("hasValidResponses was false....");
       setError(
         "Your session has expired. Please go back and create another plan to generate travel recommendations."
       );
-      console.log("setting appState to refresh");
-      setAppState("REFRESH");
+      setAppState("ERROR");
+      // console.log("setting appState to refresh");
+      // setAppState("REFRESH");
     }
   }, []);
 
