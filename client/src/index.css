@@ -963,14 +963,18 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 75%;
-  max-width: 750px;
-  background-color: var(--back-cream);
+  width: 80%;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 10px;
   padding: 10px;
   z-index: 2;
-  border: 5px solid var(--brand-gold);
-  margin-top: 40px;
+  border: 0.5px dashed var(--brand-gold);
+  margin-top: 70px;
+}
+
+.resultLoadingContainer * {
+  color: white;
 }
 
 .iconsContainer {

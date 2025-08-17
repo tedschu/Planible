@@ -90,7 +90,7 @@ function ResultsLoadingState() {
 
         <h1
           style={{
-            color: "var(--action-coral)",
+            // color: "var(--action-coral)",
             margin: "0",
             textAlign: "center",
             fontSize: "18px",

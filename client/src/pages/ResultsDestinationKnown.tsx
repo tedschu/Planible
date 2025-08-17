@@ -140,7 +140,7 @@ function ResultsDestinationKnown() {
     try {
       const hasCachedImage = await checkForCachedImage(
         planData.planId,
-        textData.destination,
+        textData.destination.location,
         "photos_first_destination"
       );
 
@@ -185,10 +185,11 @@ function ResultsDestinationKnown() {
       console.log(
         "Looking for cached image. This is planID, destination, and photos_param:",
         planId,
+        destination,
         photos_param
       );
 
-      const destinationNormalized = normalizeDestination(destination ?? "");
+      const destinationNormalized = normalizeDestination(destination);
 
       const response = await fetch("/api/plans/check-cached-image", {
         method: "PUT",
@@ -327,6 +328,10 @@ function ResultsDestinationKnown() {
   };
 
   function normalizeDestination(destination: string) {
+    console.log(
+      "Inside normalizeDestination...here's destination:",
+      destination
+    );
     return destination
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "_")
