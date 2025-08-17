@@ -8,7 +8,6 @@ import Results_Pre_Known from "../components/destinationKnownPath/results/Result
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
-import { useNavigate } from "react-router-dom";
 
 function ResultsDestinationKnown() {
   const { userInfo } = useAuth();
@@ -20,8 +19,6 @@ function ResultsDestinationKnown() {
 
   const apiRetriesRef = useRef(0);
   const maxRetries = 3;
-
-  const navigate = useNavigate();
 
   // On page load, validate responses and start API call
   useEffect(() => {

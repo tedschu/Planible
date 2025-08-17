@@ -7,7 +7,6 @@ import Results_Pre_Unknown from "../components/destinationUnknownPath/results/Re
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
-import { useNavigate } from "react-router-dom";
 import RedirectState from "../components/RedirectState";
 
 function ResultsDestinationUnknown() {
@@ -29,8 +28,6 @@ function ResultsDestinationUnknown() {
   // and is just counting api calls.
   const apiRetriesRef = useRef(0);
   const maxRetries = 3;
-
-  const navigate = useNavigate();
 
   // On page load, calls getTripResults() IF all userResponse fields are populated
   useEffect(() => {

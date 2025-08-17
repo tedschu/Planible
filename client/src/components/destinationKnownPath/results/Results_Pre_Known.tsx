@@ -1,6 +1,5 @@
 import { PlanKnown } from "../../../types/types";
 import { useNavigate } from "react-router-dom";
-import { useAppContext } from "../../../contexts/AppContext";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -13,7 +12,6 @@ function Results_Pre_Known({
   hasResponse,
 }: // setShowFullResults,
 ResultsProps) {
-  const { setAppState } = useAppContext();
   const navigate = useNavigate();
 
   const tempFullResults = () => {

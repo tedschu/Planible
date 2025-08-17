@@ -1,7 +1,6 @@
 import { Plan } from "../../../types/types";
 import spain from "../../../assets/images/destinations/spain_no_title.png";
 import { useNavigate } from "react-router-dom";
-import { useAppContext } from "../../../contexts/AppContext";
 
 type ResultsProps = {
   plan: Plan;
@@ -14,8 +13,6 @@ function Results_Pre_Unknown({
   hasResponse,
 }: // setShowFullResults,
 ResultsProps) {
-  const { setAppState } = useAppContext();
-
   const navigate = useNavigate();
 
   const tempFullResults = () => {
