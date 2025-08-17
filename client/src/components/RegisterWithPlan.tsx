@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { UserInfo, PlanType } from "../types/types";
 import { useAuth } from "../contexts/AuthContext";
 import CancelIcon from "@mui/icons-material/Cancel";
+import { useAppContext } from "../contexts/AppContext";
 
 type RegisterWithPlanProps = {
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -12,6 +13,7 @@ type RegisterWithPlanProps = {
 function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
   // Will always show as a modal, whereas login will be a page accessed from hamburger menu
   const { userInfo, setUserInfo, setIsLoggedIn } = useAuth();
+  const { setAppState } = useAppContext();
 
   const [registerError, setRegisterError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -71,6 +73,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
           ...prev,
           id: data.id,
         }));
+        setAppState("LOADING");
         setIsModalOpen(false);
 
         if (planType === "DESTINATION_UNKNOWN") {
@@ -126,6 +129,8 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
           firstName: data.firstName,
           id: data.id,
         }));
+        setAppState("LOADING");
+
         setLoginFailed(false);
         setErrorMessage("");
         if (planType === "DESTINATION_UNKNOWN") {
