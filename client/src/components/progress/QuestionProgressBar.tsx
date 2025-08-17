@@ -10,7 +10,7 @@ function QuestionProgressBar({ currentStep, totalSteps }: ProgressBarTypes) {
     <>
       <div
         className="progressBarContainer"
-        style={{ width: "45%", margin: "25px 0 0 0" }}
+        style={{ width: "55%", maxWidth: "350px", margin: "20px 0 0 0" }}
       >
         <h2 style={{ color: "var(--brand-gold)", margin: "2px" }}>
           {progressPercent}

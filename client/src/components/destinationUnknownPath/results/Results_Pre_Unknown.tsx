@@ -49,7 +49,8 @@ ResultsProps) {
               </li>
 
               <h3>
-                Get your complete {plan?.plan_data.destination.location} guide
+                Get your complete guide for{" "}
+                {plan?.plan_data.destination.location} AND a second destination
                 for $9!
               </h3>
 
