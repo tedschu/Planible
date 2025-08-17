@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Plan } from "../types/types";
 import Header from "../components/Header";
+import RedirectState from "../components/RedirectState";
 import ResultsLoadingState from "../components/ResultsLoadingState";
 import Results_Pre_Known from "../components/destinationKnownPath/results/Results_Pre_Known";
 // import Results_Full_Known from "../components/destinationKnownPath/results/Results_Full_Known";
@@ -9,16 +10,11 @@ import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
 import { useNavigate } from "react-router-dom";
 
-// Define clear app states
-type AppState = "LOADING" | "SUCCESS" | "ERROR" | "FULL_RESULTS" | "REFRESH";
-
 function ResultsDestinationKnown() {
   const { userInfo } = useAuth();
   const { knownDestinationData } = useQuestionsResponses();
-  const { plan, setPlan } = useAppContext();
+  const { plan, setPlan, appState, setAppState } = useAppContext();
 
-  // Single state to rule them all
-  const [appState, setAppState] = useState<AppState>("LOADING");
   const [error, setError] = useState<string>("");
   // const [planId, setPlanId] = useState<number>();
 
@@ -369,15 +365,8 @@ function ResultsDestinationKnown() {
           </div>
         );
 
-      case "REFRESH":
-        return (
-          <div className="error-container">
-            <p>{error}</p>
-            <button onClick={() => navigate("/path")} className="button login">
-              Try Again
-            </button>
-          </div>
-        );
+      case "REDIRECT":
+        return <RedirectState />;
 
       case "SUCCESS":
         return plan ? (
@@ -408,7 +397,7 @@ function ResultsDestinationKnown() {
       <Header
         variant={
           appState === "LOADING" ||
-          appState === "REFRESH" ||
+          appState === "REDIRECT" ||
           appState === "ERROR"
             ? "header-fixed"
             : "header-relative"

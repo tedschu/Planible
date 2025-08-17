@@ -20,7 +20,8 @@ function Step5() {
     setUnknownDestinationData,
     unknownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
+  const { showBadWordsAlert, setShowBadWordsAlert, setAppState } =
+    useAppContext();
   // @ts-ignore
   const [showFormAlert, setShowFormAlert] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -51,6 +52,7 @@ function Step5() {
     if (!isLoggedIn) {
       openModal();
     } else if (isLoggedIn) {
+      setAppState("LOADING");
       navigate("/your-destination-plan");
     }
   }

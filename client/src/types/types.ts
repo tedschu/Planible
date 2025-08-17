@@ -217,3 +217,10 @@ export type UnknownDestinationDynamicQuestionTypes = {
   budgetPrioritiesChips: string[];
   transportationPreferencesChips: string[];
 };
+
+export type AppState =
+  | "LOADING"
+  | "SUCCESS"
+  | "ERROR"
+  | "FULL_RESULTS"
+  | "REDIRECT";

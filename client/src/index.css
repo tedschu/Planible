@@ -782,6 +782,19 @@ button {
   padding-left: 5px;
 }
 
+.error-container {
+  width: 90%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgb(247, 244, 239, 0.2);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
 .error-container * {
   color: white;
 }

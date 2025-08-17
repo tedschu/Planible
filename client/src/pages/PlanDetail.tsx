@@ -8,7 +8,7 @@ import { useAdminAuth } from "../contexts/AdminAuthContext";
 
 function PlanDetail() {
   const { plan_id } = useParams();
-  const { plan, setPlan } = useAppContext();
+  const { plan, setPlan, setAppState } = useAppContext();
   const [planError, setPlanError] = useState(false);
   const { isAdminLoggedIn } = useAdminAuth();
 
@@ -17,6 +17,7 @@ function PlanDetail() {
   const planId = parseInt(plan_id || "0");
 
   useEffect(() => {
+    setAppState("REDIRECT");
     checkPlanIds();
   }, [plan_id]);
 

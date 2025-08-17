@@ -8,21 +8,18 @@ import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
 import { useNavigate } from "react-router-dom";
-
-// ENUM for appState to manage the four states for this page
-type AppState = "LOADING" | "SUCCESS" | "ERROR" | "FULL_RESULTS" | "REFRESH";
+import RedirectState from "../components/RedirectState";
 
 function ResultsDestinationUnknown() {
   const { userInfo } = useAuth();
   const { unknownDestinationData } = useQuestionsResponses();
-  const { plan, setPlan } = useAppContext();
+  const { plan, setPlan, appState, setAppState } = useAppContext();
 
   // State tracking whether first API call is complete
   // const [hasResponse, setHasResponse] = useState(false);
 
   // const [showFullResults, setShowFullResults] = useState(false);
   // const [isGeminiLoading, setIsGeminiLoading] = useState(false);
-  const [appState, setAppState] = useState<AppState>("LOADING");
   const [error, setError] = useState<string>("");
 
   // Stores planID from the DB route response, to pass to Results_Full component (enables sharing functionality)
@@ -405,15 +402,8 @@ function ResultsDestinationUnknown() {
           </div>
         );
 
-      case "REFRESH":
-        return (
-          <div className="error-container">
-            <p>{error}</p>
-            <button onClick={() => navigate("/path")} className="button login">
-              Try Again
-            </button>
-          </div>
-        );
+      case "REDIRECT":
+        return <RedirectState />;
 
       case "SUCCESS":
         return plan ? (
@@ -444,7 +434,7 @@ function ResultsDestinationUnknown() {
           variant={
             appState === "LOADING" ||
             appState === "ERROR" ||
-            appState === "REFRESH"
+            appState === "REDIRECT"
               ? "header-fixed"
               : "header-relative"
           }

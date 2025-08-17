@@ -105,7 +105,7 @@ function ResultsLoadingState() {
           style={{
             position: "relative",
             width: "90%",
-            maxWidth: "400px",
+            maxWidth: "350px",
             aspectRatio: "3/4",
             overflow: "hidden",
             margin: "20px auto",

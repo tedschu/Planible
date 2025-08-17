@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
-import { Plan, PlanShareData, RevisedPlan } from "../types/types";
+import { Plan, PlanShareData, RevisedPlan, AppState } from "../types/types";
 
 type AppContextType = {
   plan: Plan | null;
@@ -22,6 +22,8 @@ type AppContextType = {
   setRevisedPlan: React.Dispatch<React.SetStateAction<RevisedPlan | null>>;
   isLoading: boolean;
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  appState: AppState;
+  setAppState: React.Dispatch<React.SetStateAction<AppState>>;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -55,6 +57,8 @@ export function AppProvider({ children }: AppProviderProps) {
   const [shouldRefreshPlans, setShouldRefreshPlans] = useState(false);
   // loading state (ex. for api calls in question flow)
   const [isLoading, setIsLoading] = useState(false);
+  // Governs load state of the Results page (known, unknown)
+  const [appState, setAppState] = useState<AppState>("REDIRECT");
 
   const value = {
     plan,
@@ -77,6 +81,8 @@ export function AppProvider({ children }: AppProviderProps) {
     setRevisedPlan,
     isLoading,
     setIsLoading,
+    appState,
+    setAppState,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
