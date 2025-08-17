@@ -370,7 +370,7 @@ function Step5() {
           {isModalOpen && (
             <RegisterWithPlan
               setIsModalOpen={setIsModalOpen}
-              planType="DESTINATION_KNOWN"
+              planType="DESTINATION_UNKNOWN"
             />
           )}
         </div>
