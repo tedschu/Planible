@@ -118,9 +118,10 @@ function Login() {
         <div className="backgroundImage"></div>
         <Header variant="header-fixed" />
         <div className="loginContentContainer">
-          <p>[Continue with Google]</p>
-          <p>OR</p>
           <form action="" className="loginForm" onSubmit={submit}>
+            <h3 style={{ textAlign: "center" }}>
+              Sign in to your Dandylion.ai account
+            </h3>
             <input
               className="loginInput"
               type="text"

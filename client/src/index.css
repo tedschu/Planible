@@ -2398,8 +2398,8 @@ p {
   align-items: center;
   width: 85%;
   min-height: fit-content;
+  background: rgba(45, 64, 73, 0.5);
   border: 1px solid var(--brand-slate);
-  background: var(--back-cream);
   border-radius: 12px;
   padding: 10px;
   box-sizing: border-box;
@@ -2411,7 +2411,7 @@ p {
 }
 
 .registerContentContainer * {
-  color: var(--brand-slate);
+  color: white;
   text-align: center;
 }
 

@@ -97,8 +97,7 @@ function Register() {
         {/* <div className="backgroundImage"></div> */}
         <div className="registerContentContainer">
           <h1>Create a Dandylion.ai account to view and create plans!</h1>
-          <p>[Continue with Google]</p>
-          <p>OR</p>
+
           {/* Conditionally render register form as default. */}
           {/* If user clicks "already have an account," render login form instead */}
 
@@ -144,7 +143,7 @@ function Register() {
             Already have an account?{" "}
             <span
               onClick={() => navigate("/login")}
-              style={{ cursor: "pointer" }}
+              style={{ cursor: "pointer", textDecoration: "underline" }}
             >
               Sign in
             </span>
