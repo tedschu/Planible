@@ -1018,6 +1018,14 @@ button {
   color: white;
 }
 
+.mapIcon {
+  width: 15px;
+}
+
+.mapIcon:hover {
+  fill: var(--ocean-blue);
+}
+
 /* ******* HOME PAGE STYLING ******* */
 
 .homeContainer {

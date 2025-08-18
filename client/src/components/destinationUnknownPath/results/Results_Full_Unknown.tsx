@@ -8,6 +8,8 @@ import { CircularProgress } from "@mui/material";
 import { Link } from "react-router-dom";
 import EditPlan from "../../EditPlan";
 import { useAuth } from "../../../contexts/AuthContext";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { IconButton } from "@mui/material";
 
 type ResultsProps = {
   plan: Plan;
@@ -201,7 +203,25 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     <li key={`${place.name} - ${index}`}>
                       <span style={{ fontWeight: "bold" }}>{place.name}</span>{" "}
                       in {place.location}: {place.why_recommended}{" "}
-                      {place.price_range}.
+                      {place.price_range}.{" "}
+                      {place.google_maps_link && (
+                        <IconButton
+                          component="a"
+                          href={place.google_maps_link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${place.name} on Google Maps`}
+                          size="small"
+                          sx={{
+                            padding: "0px",
+                          }}
+                        >
+                          <OpenInNewIcon
+                            className="mapIcon"
+                            sx={{ fill: "gray", fontSize: "medium" }}
+                          />
+                        </IconButton>
+                      )}
                     </li>
                   </>
                 );
@@ -218,7 +238,25 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     <span style={{ fontWeight: "bold" }}>
                       {place.restaurant_name}
                     </span>{" "}
-                    ({place.restaurant_type}): {place.description}
+                    ({place.restaurant_type}): {place.description}{" "}
+                    {place.google_maps_link && (
+                      <IconButton
+                        component="a"
+                        href={place.google_maps_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${place.restaurant_name} on Google Maps`}
+                        size="small"
+                        sx={{
+                          padding: "0px",
+                        }}
+                      >
+                        <OpenInNewIcon
+                          className="mapIcon"
+                          sx={{ fill: "gray", fontSize: "medium" }}
+                        />
+                      </IconButton>
+                    )}
                   </li>
                 </>
               );
@@ -235,7 +273,25 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                       <span style={{ fontWeight: "bold" }}>
                         {destination.destination_name}
                       </span>
-                      : {destination.description}
+                      : {destination.description}{" "}
+                      {destination.google_maps_link && (
+                        <IconButton
+                          component="a"
+                          href={destination.google_maps_link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${destination.destination_name} on Google Maps`}
+                          size="small"
+                          sx={{
+                            padding: "0px",
+                          }}
+                        >
+                          <OpenInNewIcon
+                            className="mapIcon"
+                            sx={{ fill: "gray", fontSize: "medium" }}
+                          />
+                        </IconButton>
+                      )}
                     </li>
                   </>
                 );
@@ -412,7 +468,25 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                             {place.name}
                           </span>{" "}
                           in {place.location}: {place.why_recommended}.{" "}
-                          {place.price_range}.
+                          {place.price_range}.{" "}
+                          {place.google_maps_link && (
+                            <IconButton
+                              component="a"
+                              href={place.google_maps_link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`View ${place.name} on Google Maps`}
+                              size="small"
+                              sx={{
+                                padding: "0px",
+                              }}
+                            >
+                              <OpenInNewIcon
+                                className="mapIcon"
+                                sx={{ fill: "gray", fontSize: "medium" }}
+                              />
+                            </IconButton>
+                          )}
                         </li>
                       </>
                     );
@@ -429,7 +503,25 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                           <span style={{ fontWeight: "bold" }}>
                             {place.restaurant_name}
                           </span>{" "}
-                          ({place.restaurant_type}): {place.description}
+                          ({place.restaurant_type}): {place.description}{" "}
+                          {place.google_maps_link && (
+                            <IconButton
+                              component="a"
+                              href={place.google_maps_link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`View ${place.restaurant_name} on Google Maps`}
+                              size="small"
+                              sx={{
+                                padding: "0px",
+                              }}
+                            >
+                              <OpenInNewIcon
+                                className="mapIcon"
+                                sx={{ fill: "gray", fontSize: "medium" }}
+                              />
+                            </IconButton>
+                          )}
                         </li>
                       </>
                     );
@@ -447,7 +539,25 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                           <span style={{ fontWeight: "bold" }}>
                             {destination.destination_name}
                           </span>
-                          : {destination.description}
+                          : {destination.description}{" "}
+                          {destination.google_maps_link && (
+                            <IconButton
+                              component="a"
+                              href={destination.google_maps_link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`View ${destination.destination_name} on Google Maps`}
+                              size="small"
+                              sx={{
+                                padding: "0px",
+                              }}
+                            >
+                              <OpenInNewIcon
+                                className="mapIcon"
+                                sx={{ fill: "gray", fontSize: "medium" }}
+                              />
+                            </IconButton>
+                          )}
                         </li>
                       </>
                     );

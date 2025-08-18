@@ -245,20 +245,23 @@ Your response must be a single, valid JSON object with this EXACT structure:
         "type": "string",
         "location": "string", 
         "why_recommended": "string",
-        "price_range": "string"
+        "price_range": "string",
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
       }
     ],
     "things_to_do": [
       {
         "destination_name": "string",
-        "description": "string"
+        "description": "string",
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
       }
     ],
     "restaurants": [
       {
         "restaurant_name": "name of restaurant",
         "restaurant_type": "type of cuisine",
-        "description": "overview of the restaurant and why it fits the user"
+        "description": "overview of the restaurant and why it fits the user",
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
       }
     ],
     "time_to_go": "Best months/seasons to visit based on user preferences",
@@ -290,6 +293,8 @@ FORMATTING RULES:
 - Single-line strings only (no line breaks)
 - Include 3-4 places to stay, 7-9 activities, 5 restaurants
 - Create itinerary for full length of stay specified by user
+- For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.) 
+
 
 
 === CONTENT REQUIREMENTS ===
@@ -464,7 +469,7 @@ ${responseString}
 
 === RESPONSE FORMAT REQUIREMENTS ===
 
-Your response must be a single, valid JSON object with this EXACT structure:
+Your response must be a single, valid JSON object with this EXACT structure.
 
 {
   "location": "string",
@@ -475,20 +480,23 @@ Your response must be a single, valid JSON object with this EXACT structure:
       "type": "string",
       "location": "string", 
       "why_recommended": "string",
-      "price_range": "string"
+      "price_range": "string",
+      "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
     }
   ],
   "things_to_do": [
     {
       "destination_name": "string",
-      "description": "string"
+      "description": "string",
+      "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
     }
   ],
   "restaurants": [
     {
       "restaurant_name": "name of restaurant",
       "restaurant_type": "type of cuisine",
-      "description": "overview of the restaurant and why it fits the user"
+      "description": "overview of the restaurant and why it fits the user",
+      "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
     }
   ],
   "time_to_go": "Best months/seasons to visit based on user preferences",
@@ -518,7 +526,7 @@ FORMATTING RULES:
 - Include 3-4 places to stay, 7-9 activities, 5 restaurants
 - Create itinerary for full length of stay specified by user
 - Do NOT include any recommendations from ${firstDestination} or any other location
-
+- For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.) 
 
 === CONTENT REQUIREMENTS ===
 
@@ -694,7 +702,7 @@ ${responseString}
 
 === RESPONSE FORMAT REQUIREMENTS ===
 
-Your response must be a single, valid JSON object with this EXACT structure:
+Your response must be a single, valid JSON object with this EXACT structure. 
 
 {
   "destination": {
@@ -706,20 +714,23 @@ Your response must be a single, valid JSON object with this EXACT structure:
         "type": "string", 
         "location": "string",
         "why_recommended": "string",
-        "price_range": "string"
+        "price_range": "string",
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
       }
     ],
     "things_to_do": [
       {
         "destination_name": "string",
-        "description": "string"
+        "description": "string",
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
       }
     ],
     "restaurants": [
       {
         "restaurant_name": "string",
         "restaurant_type": "string",
-        "description": "string"
+        "description": "string",
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
       }
     ],
     "time_to_go": "string",
@@ -760,6 +771,7 @@ FORMATTING RULES:
 - Single-line strings only (no line breaks)
 - Include 3-4 places to stay, 7-9 activities, 5 restaurants
 - Create itinerary for full length of stay specified by user
+- For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.) 
 
 
 === CONTENT REQUIREMENTS ===

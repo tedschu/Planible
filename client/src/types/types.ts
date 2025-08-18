@@ -45,6 +45,7 @@ export type QuestionPromptsKnown = {
 export type Attraction = {
   destination_name: string;
   description: string;
+  google_maps_link?: string;
 };
 
 export type PlaceToStay = {
@@ -53,12 +54,14 @@ export type PlaceToStay = {
   price_range?: string;
   location?: string;
   type?: string;
+  google_maps_link?: string;
 };
 
 export type Restaurants = {
   description: string;
   restaurant_name: string;
   restaurant_type: string;
+  google_maps_link?: string;
 };
 
 export type Destination = {
