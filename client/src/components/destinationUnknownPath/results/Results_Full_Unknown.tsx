@@ -218,7 +218,10 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                         >
                           <OpenInNewIcon
                             className="mapIcon"
-                            sx={{ fill: "gray", fontSize: "medium" }}
+                            sx={{
+                              fill: "var(--ocean-blue)",
+                              fontSize: "medium",
+                            }}
                           />
                         </IconButton>
                       )}
@@ -253,7 +256,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                       >
                         <OpenInNewIcon
                           className="mapIcon"
-                          sx={{ fill: "gray", fontSize: "medium" }}
+                          sx={{ fill: "var(--ocean-blue)", fontSize: "medium" }}
                         />
                       </IconButton>
                     )}
@@ -288,7 +291,10 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                         >
                           <OpenInNewIcon
                             className="mapIcon"
-                            sx={{ fill: "gray", fontSize: "medium" }}
+                            sx={{
+                              fill: "var(--ocean-blue)",
+                              fontSize: "medium",
+                            }}
                           />
                         </IconButton>
                       )}
@@ -483,7 +489,10 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                             >
                               <OpenInNewIcon
                                 className="mapIcon"
-                                sx={{ fill: "gray", fontSize: "medium" }}
+                                sx={{
+                                  fill: "var(--ocean-blue)",
+                                  fontSize: "medium",
+                                }}
                               />
                             </IconButton>
                           )}
@@ -518,7 +527,10 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                             >
                               <OpenInNewIcon
                                 className="mapIcon"
-                                sx={{ fill: "gray", fontSize: "medium" }}
+                                sx={{
+                                  fill: "var(--ocean-blue)",
+                                  fontSize: "medium",
+                                }}
                               />
                             </IconButton>
                           )}
@@ -554,7 +566,10 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                             >
                               <OpenInNewIcon
                                 className="mapIcon"
-                                sx={{ fill: "gray", fontSize: "medium" }}
+                                sx={{
+                                  fill: "var(--ocean-blue)",
+                                  fontSize: "medium",
+                                }}
                               />
                             </IconButton>
                           )}
