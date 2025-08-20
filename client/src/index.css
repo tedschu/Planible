@@ -2174,12 +2174,18 @@ p {
 /* Generic container classes (e.g. for admins) */
 
 .genPageContainer {
-  width: 100%;
+  min-width: 100vh;
   min-height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-image: url("../src/assets/images/starry-background_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* This allows it to scroll with content */
 }
 
 .genContentContainer {

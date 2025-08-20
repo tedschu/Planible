@@ -26,12 +26,14 @@ function AdminPlans() {
   const [adminPlanData, setAdminPlanData] = useState({
     planCount: null,
   });
+  const [searchValue, setSearchValue] = useState("");
+  const [selectorValue, setSelectorValue] = useState("plan_id");
+  const [errorMessage, setErrorMessage] = useState("");
   const {
     // isShareModalOpen,
     // setIsShareModalOpen,
     // setPlanShareData,
     // setPlan,
-    revisedPlan,
     setRevisedPlan,
     isAdminEditModalOpen,
     setIsAdminEditModalOpen,
@@ -63,7 +65,7 @@ function AdminPlans() {
 
   const getAllPlans = async () => {
     try {
-      const response = await fetch("/admin/plans/all-plans", {
+      const response = await fetch("/admin/plans/most-recent-plans", {
         method: "GET",
         credentials: "include",
         headers: {
@@ -82,19 +84,141 @@ function AdminPlans() {
     } catch (error) {}
   };
 
-  console.log(revisedPlan);
+  const getPlanById = async () => {
+    try {
+      const response = await fetch(
+        `/admin/plans/plan-search-id/${searchValue}`,
+        {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        setErrorMessage("Plan ID not found");
+        setTimeout(() => {
+          setErrorMessage("");
+        }, 3000);
+        return;
+      }
+
+      const data = await response.json();
+
+      setUserPlans(data);
+
+      console.log(data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getPlanByEmail = async () => {
+    try {
+      const response = await fetch(
+        `/admin/plans/plan-search-email/${searchValue}`,
+        {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        setErrorMessage("Email not found");
+        setTimeout(() => {
+          setErrorMessage("");
+        }, 3000);
+        return;
+      }
+
+      const data = await response.json();
+
+      setUserPlans(data.plansFormattedDates);
+
+      console.log(data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  interface HandleSearchEvent extends React.FormEvent<HTMLFormElement> {}
+
+  //
+  const handleSearch = (event: HandleSearchEvent): void => {
+    event.preventDefault();
+
+    if (searchValue === "") {
+      getAllPlans();
+      return;
+    }
+
+    if (selectorValue === "plan_id") {
+      getPlanById();
+    } else if (selectorValue === "user_email") {
+      getPlanByEmail();
+    }
+  };
+
+  interface HandleInputEvent extends React.ChangeEvent<HTMLInputElement> {}
+
+  const handleInput = (event: HandleInputEvent): void => {
+    setSearchValue(event.target.value);
+  };
+
+  console.log(selectorValue);
 
   return (
     <>
       <div className="genPageContainer">
         {isAdminEditModalOpen && <AdminEditPlan />}
 
-        <div className="backgroundImage"></div>
+        {/* <div className="backgroundImage"></div> */}
         <div className="genContentContainerWide">
           <h1>{adminPlanData.planCount} plans created so far</h1>
 
-          <textarea name="" id=""></textarea>
+          <form
+            className="searchContainer"
+            style={{ display: "flex", gap: "10px" }}
+            onSubmit={handleSearch}
+          >
+            <input
+              type="text"
+              placeholder="search..."
+              value={searchValue}
+              onChange={handleInput}
+            />
 
+            <select
+              name="searchSelector"
+              id="searchSelector"
+              value={selectorValue}
+              onChange={(e) => setSelectorValue(e.target.value)}
+            >
+              <option value="plan_id">Plan ID</option>
+              <option value="user_email">User email</option>
+            </select>
+
+            <button type="submit">Search</button>
+          </form>
+
+          {errorMessage !== "" && (
+            <div
+              style={{
+                backgroundColor: "red",
+                padding: "5px",
+                borderRadius: "8px",
+                margin: "5px 0",
+                fontSize: "12px",
+              }}
+            >
+              {errorMessage}
+            </div>
+          )}
           {userPlans.map((plan, index) => {
             return (
               <div className="myAccountPlanContainer" key={index}>
