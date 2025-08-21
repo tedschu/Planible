@@ -904,6 +904,113 @@ Before responding, verify:
   }
 });
 
+// "Unknown" path comparison of two plans
+router.post("/unknown-plan-comparison", async (req, res) => {
+  try {
+    const { firstDestination, secondDestination, userResponses } = req.body;
+
+    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+    const responseString = JSON.stringify({
+      firstDestination: firstDestination,
+      secondDestination: secondDestination,
+      userResponses: userResponses,
+    });
+
+    console.log(responseString);
+
+    const contents = `Using the two destination objects below (firstDestination, secondDestination), which both represent a vacation destination, respond with a detailed comparison of the two destinations according to the format specified below. Use the "userResponses" object as well to understand the user's preferences and location.
+
+    Each field should be approached as a comparison criteria. For example, in cost, you are comparing the cost estimates of "firstDestination" and "secondDestination," noting if one is likely to be more expensive, and if it aligns better with the budget.
+
+${responseString}
+
+=== RESPONSE FORMAT REQUIREMENTS ===
+
+Your response must be a single, valid JSON object with this EXACT structure. 
+
+{
+  "cost": {
+    "firstDestination": "string",
+    "secondDestination": "string
+    }
+  "travel_distance": {
+    "firstDestination": "string",
+    "secondDestination": "string"
+    }
+  "experience_highlights": "string",
+  "travel_timing": "string",
+  "budget_highlights": "string",
+  "cultural_and_language_highlights": "string",
+  "other_tips": "string"
+}
+
+FORMATTING RULES:
+- Your ENTIRE response must be this single JSON object only
+- Do NOT include markdown backticks like \`\`\`json
+- Do NOT include any text outside the JSON
+- Do NOT include citation numbers like [1], [12], [39] anywhere
+- All string values must be properly escaped
+- Single-line strings only (no line breaks)
+
+
+=== CONTENT REQUIREMENTS ===
+
+DETAILED REQUIREMENTS FOR EACH FIELD:
+
+COST:
+- Using the cost estimates from each destination object (firstDestination, secondDestination), respond with the cost estimate for each destination.
+- Highlight if either destination has a more favorable currency conversion from the user's home country. Disregard if this is not applicable.
+- Respond with this format: 
+    * "firstDestination": "$5,500 - $7,000 for 10 days."
+
+TRAVEL DISTANCE:
+- Write a very succinct comparison of generalized travel distances (in miles / kilometers) and estimated travel times (in hours) from the user's home location to each destination, comparing between firstDestination and secondDestination.
+- Use the most likely form of transportation from the user's home location to each destination, unless the user has specified their method of transportation in userResponse (for example, flying or driving)
+- Respond with this format:
+  * "firstDestination": "Flight of ~2,000 miles (8 hours in total)."
+
+EXPERIENCE HIGHLIGHTS:
+- Reviewing the user's responses (specifically "experiencePreferences" and "travelMotivation") and the two travel destinations, respond with a brief 1-2 sentence comparison focusing on the distinctions between the two destinations, and which of the two destinations may be most suitable for those experience prerferences.
+- For example, if the user notes that they want to visit a coral reef, but also mentions wanting michelin-star restaurants, you may note that a more urban destination near a reef is preferable for this preference than another that is more remote.
+
+BUDGET HIGHLIGHTS: 
+- Reviewing the budgetPriorities and budgetRange portions of the user's responses, analyze and compare the two destination locations to determine if either may be a more suitable fit for the user. 
+
+TRAVEL TIMING: 
+- Analyze and compare the two destination locations and respond (1-2 sentences) with highlights regarding best time to visit that may be noteworthy, including weather considerations and key events that may be occurring at that time
+- If the timing considerations are very similar for both destinations, respond very briefly stating that
+
+CULTURAL AND LANGUAGE HIGHLIGHTS
+- Compare the two destinations in terms of language barriers, cultural norms, and social considerations that travelers should know
+- For instance, if one destination requires more conservative dress codes, has different tipping customs, or has significant language barriers vs. the other
+- If both locations are within the user's home country, and there are no notable cultural or language differences, feel free to very briefly just respond with a message stating that
+
+OTHER TIPS:
+- Any remaining practical differences between the destinations not covered above
+- Examples: visa requirements, safety considerations, seasonal availability of key activities, transportation within the destination, etc.
+
+
+Before responding, verify:  
+1. No citation numbers or markdown formatting included
+2. Structure matches the example exactly
+3. Your response must be parseable by JSON.parse() with no modifications.`;
+
+    const systemInstruction =
+      "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+    const response = await callGeminiAPIFlashLite(contents, systemInstruction);
+
+    console.log(response);
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
 // **** BELOW ARE THE ROUTES FOR USER-REVISED PLANS (e.g. user wants to revise based on their preferences)
 
 // User-revised plan_data for all "known" and "unknown" plans (the prompt specifies the format)

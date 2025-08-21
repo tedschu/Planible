@@ -114,7 +114,7 @@ function Home() {
                 }}
               >
                 Get a day-by-day itinerary built around your interests, budget,
-                and travel style for just $9.
+                and travel style.
               </h2>
             </div>
 
