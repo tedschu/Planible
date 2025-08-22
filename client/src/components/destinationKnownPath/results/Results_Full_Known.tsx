@@ -12,6 +12,8 @@ import { downloadSinglePlanAsPDF } from "../../../utils/downloadSinglePlanasPDF"
 
 import { IconButton } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import PlanPDFDownload from "../../PlanPDFDownload";
+import { PDFDownloadLink } from "@react-pdf/renderer";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -131,18 +133,16 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 )}
               </>
             )}
-            <button
-              type="button"
-              className="icons"
-              onClick={() =>
-                downloadSinglePlanAsPDF(
-                  plan.plan_data.destination.location,
-                  "destination"
-                )
-              }
+
+            {/* PDF download  */}
+            <PDFDownloadLink
+              document={<PlanPDFDownload plan={plan} />}
+              fileName="test-travel-plan.pdf"
             >
-              <DownloadIcon sx={{ fontSize: "extra large" }} />
-            </button>
+              <button type="button" className="icons">
+                <DownloadIcon sx={{ fontSize: "extra large" }} />
+              </button>
+            </PDFDownloadLink>
           </div>
 
           <p className="resultsFullDescription">
@@ -393,6 +393,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 )}
               </>
             )}
+
             <button
               type="button"
               className="icons"
