@@ -4,6 +4,7 @@
     "@google-cloud/storage": "^7.16.0",
     "@google/genai": "^1.11.0",
     "@prisma/client": "^6.8.2",
+    "@react-pdf/renderer": "^4.3.0",
     "@sendgrid/mail": "^8.1.5",
     "bcrypt": "^6.0.0",
     "body-parser": "^2.2.0",
@@ -20,6 +21,7 @@
     "openai": "^4.96.2",
     "path": "^0.12.7",
     "prisma": "^6.8.2",
+    "react": "^19.1.1",
     "react-router-dom": "^7.6.0",
     "unsplash-js": "^7.0.19"
   },

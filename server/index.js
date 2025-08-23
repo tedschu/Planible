@@ -24,6 +24,7 @@ import remainingCallRoutes from "./api/process-remaining-calls.js";
 import emailRoutes from "./api/emails.js";
 import adminAuthRoutes from "./admin/adminAuth.js";
 import adminPlanRoutes from "./admin/adminPlans.js";
+import pdfRoutes from "./api/pdf.js";
 
 // import { PrismaClient } from "./generated/prisma/client.ts";
 import pkg from "@prisma/client";
@@ -66,6 +67,7 @@ app.use("/api/process-remaining-calls", remainingCallRoutes);
 app.use("/api/emails", emailRoutes);
 app.use("/admin/auth", adminAuthRoutes);
 app.use("/admin/plans", adminPlanRoutes);
+app.use("/api/pdf", pdfRoutes);
 
 app.use(express.static(path.join(__dirname, "../client/dist")));
 // app.use("*", express.static(path.join(__dirname, "../client/dist")));

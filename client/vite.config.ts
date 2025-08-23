@@ -12,4 +12,7 @@ export default defineConfig({
       "/admin/plans": "http://localhost:8080/",
     },
   },
+  define: {
+    global: "globalThis",
+  },
 });

@@ -12,8 +12,6 @@ import { downloadSinglePlanAsPDF } from "../../../utils/downloadSinglePlanasPDF"
 
 import { IconButton } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import PlanPDFDownload from "../../PlanPDFDownload";
-import { PDFDownloadLink } from "@react-pdf/renderer";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -31,6 +29,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   } = useAppContext();
   const { userInfo } = useAuth();
   const [showShareButton, setShowShareButton] = useState(true);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
     // Update planID state value
@@ -70,6 +69,42 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   console.log("Here is userInfo.id: ", userInfo.id);
   console.log("here is plan.user_id:", plan.user_id);
   console.log("here is plan:", plan);
+
+  const downloadPDF = async () => {
+    try {
+      setIsDownloading(true);
+
+      const response = await fetch("/api/pdf/generate-pdf-known", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ plan: plan }),
+      });
+
+      if (!response.ok) {
+        throw new Error("PDF generation failed");
+      }
+
+      // Create download
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "dandylion-travel-plan.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("PDF download failed:", error);
+      // You might want to show a user-friendly error message
+      alert("Failed to generate PDF. Please try again.");
+    } finally {
+      setIsDownloading(false);
+    }
+  };
 
   return (
     <>
@@ -134,15 +169,14 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
               </>
             )}
 
-            {/* PDF download  */}
-            <PDFDownloadLink
-              document={<PlanPDFDownload plan={plan} />}
-              fileName="test-travel-plan.pdf"
+            <button
+              type="button"
+              onClick={downloadPDF}
+              className="icons"
+              disabled={isDownloading}
             >
-              <button type="button" className="icons">
-                <DownloadIcon sx={{ fontSize: "extra large" }} />
-              </button>
-            </PDFDownloadLink>
+              <DownloadIcon sx={{ fontSize: "extra large" }} />
+            </button>
           </div>
 
           <p className="resultsFullDescription">
@@ -159,34 +193,32 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
             {plan?.plan_data?.destination?.places_to_stay?.map(
               (place, index) => {
                 return (
-                  <>
-                    <li key={`${place.name} - ${index}`}>
-                      <span style={{ fontWeight: "bold" }}>{place.name}</span>{" "}
-                      in {place.location} : {place.why_recommended}{" "}
-                      {place.price_range}.{" "}
-                      {place.google_maps_link && (
-                        <IconButton
-                          component="a"
-                          href={place.google_maps_link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`View ${place.name} on Google Maps`}
-                          size="small"
+                  <li key={`${place.name} - ${index}`}>
+                    <span style={{ fontWeight: "bold" }}>{place.name}</span> in{" "}
+                    {place.location} : {place.why_recommended}{" "}
+                    {place.price_range}.{" "}
+                    {place.google_maps_link && (
+                      <IconButton
+                        component="a"
+                        href={place.google_maps_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${place.name} on Google Maps`}
+                        size="small"
+                        sx={{
+                          padding: "0px",
+                        }}
+                      >
+                        <OpenInNewIcon
+                          className="mapIcon"
                           sx={{
-                            padding: "0px",
+                            fill: "var(--ocean-blue)",
+                            fontSize: "medium",
                           }}
-                        >
-                          <OpenInNewIcon
-                            className="mapIcon"
-                            sx={{
-                              fill: "var(--ocean-blue)",
-                              fontSize: "medium",
-                            }}
-                          />
-                        </IconButton>
-                      )}
-                    </li>
-                  </>
+                        />
+                      </IconButton>
+                    )}
+                  </li>
                 );
               }
             )}
@@ -197,32 +229,30 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
             {plan?.plan_data?.destination?.restaurants?.map((place, index) => {
               return (
-                <>
-                  <li key={`${place.restaurant_name} - ${index}`}>
-                    <span style={{ fontWeight: "bold" }}>
-                      {place.restaurant_name}
-                    </span>{" "}
-                    ({place.restaurant_type}): {place.description}{" "}
-                    {place.google_maps_link && (
-                      <IconButton
-                        component="a"
-                        href={place.google_maps_link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${place.restaurant_name} on Google Maps`}
-                        size="small"
-                        sx={{
-                          padding: "0px",
-                        }}
-                      >
-                        <OpenInNewIcon
-                          className="mapIcon"
-                          sx={{ fill: "var(--ocean-blue)", fontSize: "medium" }}
-                        />
-                      </IconButton>
-                    )}
-                  </li>
-                </>
+                <li key={`${place.restaurant_name} - ${index}`}>
+                  <span style={{ fontWeight: "bold" }}>
+                    {place.restaurant_name}
+                  </span>{" "}
+                  ({place.restaurant_type}): {place.description}{" "}
+                  {place.google_maps_link && (
+                    <IconButton
+                      component="a"
+                      href={place.google_maps_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${place.restaurant_name} on Google Maps`}
+                      size="small"
+                      sx={{
+                        padding: "0px",
+                      }}
+                    >
+                      <OpenInNewIcon
+                        className="mapIcon"
+                        sx={{ fill: "var(--ocean-blue)", fontSize: "medium" }}
+                      />
+                    </IconButton>
+                  )}
+                </li>
               );
             })}
           </div>
@@ -232,38 +262,36 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
             {plan?.plan_data?.destination?.things_to_do?.map(
               (destination, index) => {
                 return (
-                  <>
-                    <li
-                      key={`${destination.destination_name} - ${index}`}
-                      // style={index > 2 ? { filter: "blur(4px)" } : {}} // BLUR OUT
-                    >
-                      <span style={{ fontWeight: "bold" }}>
-                        {destination.destination_name}
-                      </span>
-                      : {destination.description}{" "}
-                      {destination.google_maps_link && (
-                        <IconButton
-                          component="a"
-                          href={destination.google_maps_link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`View ${destination.destination_name} on Google Maps`}
-                          size="small"
+                  <li
+                    key={`${destination.destination_name} - ${index}`}
+                    // style={index > 2 ? { filter: "blur(4px)" } : {}} // BLUR OUT
+                  >
+                    <span style={{ fontWeight: "bold" }}>
+                      {destination.destination_name}
+                    </span>
+                    : {destination.description}{" "}
+                    {destination.google_maps_link && (
+                      <IconButton
+                        component="a"
+                        href={destination.google_maps_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${destination.destination_name} on Google Maps`}
+                        size="small"
+                        sx={{
+                          padding: "0px",
+                        }}
+                      >
+                        <OpenInNewIcon
+                          className="mapIcon"
                           sx={{
-                            padding: "0px",
+                            fill: "var(--ocean-blue)",
+                            fontSize: "medium",
                           }}
-                        >
-                          <OpenInNewIcon
-                            className="mapIcon"
-                            sx={{
-                              fill: "var(--ocean-blue)",
-                              fontSize: "medium",
-                            }}
-                          />
-                        </IconButton>
-                      )}
-                    </li>
-                  </>
+                        />
+                      </IconButton>
+                    )}
+                  </li>
                 );
               }
             )}
@@ -306,61 +334,57 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
             <h2>Your itinerary:</h2>
             {plan?.plan_data?.destination?.itinerary?.map((day, index) => {
               return (
-                <>
-                  <div className="itineraryDayContainer" key={index}>
-                    <div className="itineraryDayHeader">
-                      <h3
-                        style={{
-                          margin: "10px 0 5px 0",
-                          color: "var(--ocean-blue)",
-                          fontSize: "22px",
-                        }}
-                      >{`Day ${day.day_num}: ${day.summary}`}</h3>
+                <div className="itineraryDayContainer" key={index}>
+                  <div className="itineraryDayHeader">
+                    <h3
+                      style={{
+                        margin: "10px 0 5px 0",
+                        color: "var(--ocean-blue)",
+                        fontSize: "22px",
+                      }}
+                    >{`Day ${day.day_num}: ${day.summary}`}</h3>
+                  </div>
+                  <div className="itineraryDayListContainer">
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Morning</h4>
+                        <p>{day.morning?.time || "N/A"}</p>
+                      </div>
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>
+                          {" "}
+                          Activities: {day.morning?.activities || "None"}
+                        </li>
+                        <li>Dining: {day.morning?.dining || "None"}</li>
+                      </div>
                     </div>
-                    <div className="itineraryDayListContainer">
-                      <div className="itineraryDayListItemContainer">
-                        <div className="itineraryListItemTime">
-                          <h4 className="resultsItineraryH4">Morning</h4>
-                          <p>{day.morning?.time || "N/A"}</p>
-                        </div>
-                        <div className="lineDivider"></div>
-                        <div className="itineraryListItemContent">
-                          <li>
-                            {" "}
-                            Activities: {day.morning?.activities || "None"}
-                          </li>
-                          <li>Dining: {day.morning?.dining || "None"}</li>
-                        </div>
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Afternoon</h4>
+                        <p>{day.afternoon?.time || "N/A"}</p>
                       </div>
-                      <div className="itineraryDayListItemContainer">
-                        <div className="itineraryListItemTime">
-                          <h4 className="resultsItineraryH4">Afternoon</h4>
-                          <p>{day.afternoon?.time || "N/A"}</p>
-                        </div>
-                        <div className="lineDivider"></div>
-                        <div className="itineraryListItemContent">
-                          <li>
-                            Activities: {day.afternoon?.activities || "None"}
-                          </li>
-                          <li>Dining: {day.afternoon?.dining || "None"}</li>
-                        </div>
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>
+                          Activities: {day.afternoon?.activities || "None"}
+                        </li>
+                        <li>Dining: {day.afternoon?.dining || "None"}</li>
                       </div>
-                      <div className="itineraryDayListItemContainer">
-                        <div className="itineraryListItemTime">
-                          <h4 className="resultsItineraryH4">Evening</h4>
-                          <p>{day.evening?.time || "N/A"}</p>
-                        </div>
-                        <div className="lineDivider"></div>
-                        <div className="itineraryListItemContent">
-                          <li>
-                            Activities: {day.evening?.activities || "None"}
-                          </li>
-                          <li>Dining: {day.evening?.dining || "None"}</li>
-                        </div>
+                    </div>
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Evening</h4>
+                        <p>{day.evening?.time || "N/A"}</p>
+                      </div>
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>Activities: {day.evening?.activities || "None"}</li>
+                        <li>Dining: {day.evening?.dining || "None"}</li>
                       </div>
                     </div>
                   </div>
-                </>
+                </div>
               );
             })}
           </div>
