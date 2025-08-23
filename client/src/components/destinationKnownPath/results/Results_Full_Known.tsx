@@ -168,14 +168,22 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
               </>
             )}
 
-            <button
-              type="button"
-              onClick={downloadPDF}
-              className="icons"
-              disabled={isDownloading}
-            >
-              <DownloadIcon sx={{ fontSize: "extra large" }} />
-            </button>
+            {isDownloading ? (
+              <button type="button" className="icons" disabled={isDownloading}>
+                <DownloadIcon
+                  sx={{ fontSize: "extra large", opacity: "0.3" }}
+                />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={downloadPDF}
+                className="icons"
+                disabled={isDownloading}
+              >
+                <DownloadIcon sx={{ fontSize: "extra large" }} />
+              </button>
+            )}
           </div>
 
           <p className="resultsFullDescription">
@@ -417,14 +425,22 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
               </>
             )}
 
-            <button
-              type="button"
-              onClick={downloadPDF}
-              className="icons"
-              disabled={isDownloading}
-            >
-              <DownloadIcon sx={{ fontSize: "extra large" }} />
-            </button>
+            {isDownloading ? (
+              <button type="button" className="icons" disabled={isDownloading}>
+                <DownloadIcon
+                  sx={{ fontSize: "extra large", opacity: "0.3" }}
+                />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={downloadPDF}
+                className="icons"
+                disabled={isDownloading}
+              >
+                <DownloadIcon sx={{ fontSize: "extra large" }} />
+              </button>
+            )}
           </div>
         </div>
       </div>
