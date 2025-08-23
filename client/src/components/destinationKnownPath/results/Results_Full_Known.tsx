@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import EditPlan from "../../EditPlan";
 import DownloadIcon from "@mui/icons-material/Download";
-import { downloadSinglePlanAsPDF } from "../../../utils/downloadSinglePlanasPDF";
 
 import { IconButton } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
@@ -420,13 +419,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
             <button
               type="button"
+              onClick={downloadPDF}
               className="icons"
-              onClick={() =>
-                downloadSinglePlanAsPDF(
-                  plan.plan_data.destination.location,
-                  "destination"
-                )
-              }
+              disabled={isDownloading}
             >
               <DownloadIcon sx={{ fontSize: "extra large" }} />
             </button>
