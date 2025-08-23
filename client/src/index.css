@@ -718,6 +718,7 @@ button {
   margin: 5px 0 5px 0;
   justify-content: center;
   align-items: center;
+  width: 100%;
 }
 
 .resultsItineraryContainer li {
@@ -2097,7 +2098,7 @@ p {
   position: relative;
   background: rgba(45, 64, 73, 0.5);
   border: 1px solid var(--brand-slate);
-  margin: 30px 0 0 0;
+  margin: 60px 0 0 0;
 }
 
 .loginContentContainer * {

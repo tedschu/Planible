@@ -24,6 +24,8 @@ function cleanGeminiCitations(jsonString) {
       .replace(/\s*\[[0-9]+(?:,\s*[0-9]+)*\]\s*/g, " ")
       // Remove any citations at the end of sentences
       .replace(/\.\s*\[[0-9]+(?:,\s*[0-9]+)*\]/g, ".")
+      // Remove URLs in parentheses
+      .replace(/\s*\(https?:\/\/[^)]+\)/g, "")
       // Clean up multiple spaces
       .replace(/\s+/g, " ")
       // Remove trailing commas before closing braces/brackets
@@ -289,6 +291,7 @@ FORMATTING RULES:
 - Do NOT include markdown backticks like \`\`\`json
 - Do NOT include any text outside the JSON
 - Do NOT include citation numbers like [1], [12], [39] anywhere
+- Do NOT include URLs in any of the ITINERARY responses. Only add URLs in the "google_maps_link" fields.
 - All string values must be properly escaped
 - Single-line strings only (no line breaks)
 - Include 3-4 places to stay, 7-9 activities, 5 restaurants
@@ -402,6 +405,7 @@ ITINERARY:
 - Provide weather backup options
 - Ensure realistic pacing with appropriate time allocations
 - Each day should have 100-150 words minimum of detailed planning
+- Do not include URLs in any of the fields for the itineraries
 - This field is REQUIRED and must be included
 
 
@@ -525,6 +529,7 @@ FORMATTING RULES:
 - Single-line strings only (no line breaks)
 - Include 3-4 places to stay, 7-9 activities, 5 restaurants
 - Create itinerary for full length of stay specified by user
+- Do NOT include URLs in any of the ITINERARY responses. Only add URLs in the "google_maps_link" fields.
 - Do NOT include any recommendations from ${firstDestination} or any other location
 - For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.) 
 
@@ -637,6 +642,7 @@ ITINERARY:
 - Include transportation suggestions between activities
 - Provide weather backup options
 - Ensure realistic pacing with appropriate time allocations
+- Do not include URLs in any of the itinerary responses.
 - Each day should have 100-150 words minimum of detailed planning
 
 
@@ -771,6 +777,7 @@ FORMATTING RULES:
 - Single-line strings only (no line breaks)
 - Include 3-4 places to stay, 7-9 activities, 5 restaurants
 - Create itinerary for full length of stay specified by user
+- Do NOT include URLs in any of the ITINERARY responses. Only add URLs in the "google_maps_link" fields.
 - For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.) 
 
 
@@ -879,6 +886,7 @@ ITINERARY:
 - Provide weather backup options
 - Ensure realistic pacing with appropriate time allocations
 - Each day should have 100-150 words minimum of detailed planning
+- Do not include URLs in any of the itinerary responses.
 
 
 Before responding, verify:
