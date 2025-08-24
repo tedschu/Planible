@@ -148,15 +148,15 @@ const PlanPDFDownloadKnown = ({ plan }) => {
           { style: styles.subHeader },
           "Where to stay:"
         ),
-        ...(plan.plan_data.destination.places_to_stay?.map((place, index) =>
+        ...(plan?.plan_data?.destination?.places_to_stay?.map((place, index) =>
           React.createElement(
             Text,
             { key: index, style: styles.listContent },
-            `• ${place.name} in ${place.location}: ${place.why_recommended} ${place.price_range}`,
+            `• ${place?.name} in ${place?.location}: ${place?.why_recommended} ${place?.price_range}`,
             place.google_maps_link &&
               React.createElement(
                 Link,
-                { src: place.google_maps_link, style: styles.mapLink },
+                { src: place?.google_maps_link, style: styles.mapLink },
                 " (map)"
               )
           )
@@ -176,15 +176,15 @@ const PlanPDFDownloadKnown = ({ plan }) => {
           { style: styles.subHeader },
           "Places to eat:"
         ),
-        ...(plan.plan_data.destination.restaurants?.map((place, index) =>
+        ...(plan?.plan_data?.destination?.restaurants?.map((place, index) =>
           React.createElement(
             Text,
             { key: index, style: styles.listContent },
-            `• ${place.restaurant_name}(${place.restaurant_type}): ${place.description} `,
-            place.google_maps_link &&
+            `• ${place?.restaurant_name}(${place?.restaurant_type}): ${place?.description} `,
+            place?.google_maps_link &&
               React.createElement(
                 Link,
-                { src: place.google_maps_link, style: styles.mapLink },
+                { src: place?.google_maps_link, style: styles.mapLink },
                 " (map)"
               )
           )
@@ -204,15 +204,15 @@ const PlanPDFDownloadKnown = ({ plan }) => {
           { style: styles.subHeader },
           "Things to do while you're there:"
         ),
-        ...(plan.plan_data.destination.things_to_do?.map((place, index) =>
+        ...(plan?.plan_data?.destination?.things_to_do?.map((place, index) =>
           React.createElement(
             Text,
             { key: index, style: styles.listContent },
-            `• ${place.destination_name}: ${place.description}`,
-            place.google_maps_link &&
+            `• ${place?.destination_name}: ${place?.description}`,
+            place?.google_maps_link &&
               React.createElement(
                 Link,
-                { src: place.google_maps_link, style: styles.mapLink },
+                { src: place?.google_maps_link, style: styles.mapLink },
                 " (map)"
               )
           )
@@ -262,29 +262,29 @@ const PlanPDFDownloadKnown = ({ plan }) => {
           { style: styles.subTitleItinerary },
           "Your itinerary:"
         ),
-        ...(plan.plan_data.destination.itinerary?.map((day, index) =>
+        ...(plan?.plan_data?.destination?.itinerary?.map((day, index) =>
           React.createElement(
             View,
             { key: `${day.day_num} - ${index}` },
             React.createElement(
               Text,
               { style: styles.subHeaderItinerary },
-              `Day ${day.day_num}: ${day.summary}`
+              `Day ${day?.day_num}: ${day?.summary}`
             ),
             React.createElement(
               Text,
               { style: styles.listContent },
-              `• Morning: ${day.morning.activities} ${day.morning.dining}`
+              `• Morning: ${day?.morning?.activities} ${day?.morning?.dining}`
             ),
             React.createElement(
               Text,
               { style: styles.listContent },
-              `• Afternoon: ${day.afternoon.activities} ${day.afternoon.dining}`
+              `• Afternoon: ${day?.afternoon?.activities} ${day?.afternoon?.dining}`
             ),
             React.createElement(
               Text,
               { style: styles.listContent },
-              `• Evening: ${day.evening.activities} ${day.evening.dining}`
+              `• Evening: ${day?.evening?.activities} ${day?.evening?.dining}`
             )
           )
         ) || [])

@@ -149,11 +149,11 @@ const PlanPDFDownloadUnknown = ({ plan_data, imgURL }) => {
           React.createElement(
             Text,
             { key: index, style: styles.listContent },
-            `• ${place.name} in ${place.location}: ${place.why_recommended} ${place.price_range}`,
-            place.google_maps_link &&
+            `• ${place?.name} in ${place?.location}: ${place?.why_recommended} ${place?.price_range}`,
+            place?.google_maps_link &&
               React.createElement(
                 Link,
-                { src: place.google_maps_link, style: styles.mapLink },
+                { src: place?.google_maps_link, style: styles.mapLink },
                 " (map)"
               )
           )
@@ -177,11 +177,11 @@ const PlanPDFDownloadUnknown = ({ plan_data, imgURL }) => {
           React.createElement(
             Text,
             { key: index, style: styles.listContent },
-            `• ${place.restaurant_name}(${place.restaurant_type}): ${place.description} `,
-            place.google_maps_link &&
+            `• ${place?.restaurant_name}(${place?.restaurant_type}): ${place?.description} `,
+            place?.google_maps_link &&
               React.createElement(
                 Link,
-                { src: place.google_maps_link, style: styles.mapLink },
+                { src: place?.google_maps_link, style: styles.mapLink },
                 " (map)"
               )
           )
@@ -205,11 +205,11 @@ const PlanPDFDownloadUnknown = ({ plan_data, imgURL }) => {
           React.createElement(
             Text,
             { key: index, style: styles.listContent },
-            `• ${place.destination_name}: ${place.description}`,
-            place.google_maps_link &&
+            `• ${place?.destination_name}: ${place?.description}`,
+            place?.google_maps_link &&
               React.createElement(
                 Link,
-                { src: place.google_maps_link, style: styles.mapLink },
+                { src: place?.google_maps_link, style: styles.mapLink },
                 " (map)"
               )
           )
@@ -266,22 +266,22 @@ const PlanPDFDownloadUnknown = ({ plan_data, imgURL }) => {
             React.createElement(
               Text,
               { style: styles.subHeaderItinerary },
-              `Day ${day.day_num}: ${day.summary}`
+              `Day ${day?.day_num}: ${day?.summary}`
             ),
             React.createElement(
               Text,
               { style: styles.listContent },
-              `• Morning: ${day.morning}`
+              `• Morning: ${day?.morning}`
             ),
             React.createElement(
               Text,
               { style: styles.listContent },
-              `• Afternoon: ${day.afternoon}`
+              `• Afternoon: ${day?.afternoon}`
             ),
             React.createElement(
               Text,
               { style: styles.listContent },
-              `• Evening: ${day.evening}`
+              `• Evening: ${day?.evening}`
             )
           )
         ) || [])
