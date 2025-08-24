@@ -34,11 +34,14 @@ router.post("/generate-pdf-known", verifyToken, async (req, res) => {
 
 router.post("/generate-pdf-unknown", verifyToken, async (req, res) => {
   try {
-    const { plan_data } = req.body;
+    const { plan_data, imgURL } = req.body;
     console.log("This is plan_data inside the route:", plan_data);
 
     const pdfBuffer = await renderToBuffer(
-      React.createElement(PlanPDFDownloadUnknown, { plan_data: plan_data })
+      React.createElement(PlanPDFDownloadUnknown, {
+        plan_data: plan_data,
+        imgURL: imgURL,
+      })
     );
 
     res.setHeader("Content-Type", "application/pdf");

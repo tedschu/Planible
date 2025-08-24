@@ -60,8 +60,12 @@ const styles = StyleSheet.create({
   paragraph: {
     fontSize: 11,
   },
-  image: {
+  logo: {
     width: 80,
+    alignSelf: "center",
+  },
+  image: {
+    width: 250,
     alignSelf: "center",
   },
   subHeader: {
@@ -101,9 +105,8 @@ const styles = StyleSheet.create({
   },
 });
 
-const PlanPDFDownloadUnknown = ({ plan_data }) => {
-  console.log("Here is plan_data in PanPDF:", plan_data);
-  console.log("Here is plan_data.overview", plan_data.overview);
+const PlanPDFDownloadUnknown = ({ plan_data, imgURL }) => {
+  console.log("Here is imgURL:", imgURL);
   return React.createElement(
     Document,
     null,
@@ -112,7 +115,7 @@ const PlanPDFDownloadUnknown = ({ plan_data }) => {
       Page,
       { size: "A4", style: styles.page },
       React.createElement(Image, {
-        style: styles.image,
+        style: styles.logo,
         src: "./assets/logo_dark_font_small.png",
       }),
       React.createElement(
@@ -129,6 +132,10 @@ const PlanPDFDownloadUnknown = ({ plan_data }) => {
           plan_data?.overview
         )
       ),
+      React.createElement(Image, {
+        style: styles.image,
+        src: imgURL,
+      }),
       // WHERE TO STAY
       React.createElement(
         View,
@@ -151,8 +158,13 @@ const PlanPDFDownloadUnknown = ({ plan_data }) => {
               )
           )
         ) || [])
-      ),
-      // PLACES TO EAT
+      )
+    ),
+
+    // PAGE 2: PLACES TO EAT
+    React.createElement(
+      Page,
+      { size: "A4", style: styles.page },
       React.createElement(
         View,
         { style: styles.section },
@@ -177,7 +189,7 @@ const PlanPDFDownloadUnknown = ({ plan_data }) => {
       )
     ),
 
-    // PAGE 2: THINGS TO DO
+    // PAGE 3: THINGS TO DO
     React.createElement(
       Page,
       { size: "A4", style: styles.page },
@@ -205,7 +217,7 @@ const PlanPDFDownloadUnknown = ({ plan_data }) => {
       )
     ),
 
-    // PAGE 3: TRIP INFO
+    // PAGE 4: TRIP INFO
     React.createElement(
       Page,
       { size: "A4", style: styles.page },
@@ -235,7 +247,7 @@ const PlanPDFDownloadUnknown = ({ plan_data }) => {
       )
     ),
 
-    // PAGE 4: ITINERARY
+    // PAGE 5: ITINERARY
     React.createElement(
       Page,
       { size: "A4", style: styles.page },

@@ -115,7 +115,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     };
   }, []);
 
-  const downloadPDF = async (plan_data: Destination) => {
+  const downloadPDF = async (plan_data: Destination, imgURL: string) => {
     try {
       setIsDownloading(true);
 
@@ -127,7 +127,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ plan_data: plan_data }),
+        body: JSON.stringify({ plan_data: plan_data, imgURL: imgURL }),
       });
 
       if (!response.ok) {
@@ -232,7 +232,12 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
             ) : (
               <button
                 type="button"
-                onClick={() => downloadPDF(plan.plan_data.destination)}
+                onClick={() =>
+                  downloadPDF(
+                    plan.plan_data.destination,
+                    plan.photos_first_destination[0]
+                  )
+                }
                 className="icons"
                 disabled={isDownloading}
               >
@@ -517,7 +522,10 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                   <button
                     type="button"
                     onClick={() =>
-                      downloadPDF(plan.plan_data.second_destination)
+                      downloadPDF(
+                        plan.plan_data.second_destination,
+                        plan.photos_second_destination[0]
+                      )
                     }
                     className="icons"
                     disabled={isDownloading}

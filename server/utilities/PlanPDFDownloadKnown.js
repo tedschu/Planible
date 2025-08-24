@@ -60,8 +60,12 @@ const styles = StyleSheet.create({
   paragraph: {
     fontSize: 11,
   },
-  image: {
+  logo: {
     width: 80,
+    alignSelf: "center",
+  },
+  image: {
+    width: 250,
     alignSelf: "center",
   },
   subHeader: {
@@ -110,7 +114,7 @@ const PlanPDFDownloadKnown = ({ plan }) => {
       Page,
       { size: "A4", style: styles.page },
       React.createElement(Image, {
-        style: styles.image,
+        style: styles.logo,
         src: "./assets/logo_dark_font_small.png",
       }),
       React.createElement(
@@ -131,6 +135,10 @@ const PlanPDFDownloadKnown = ({ plan }) => {
           plan?.plan_data?.destination?.overview
         )
       ),
+      React.createElement(Image, {
+        style: styles.image,
+        src: plan?.photos_first_destination[0],
+      }),
       // WHERE TO STAY
       React.createElement(
         View,
@@ -153,8 +161,13 @@ const PlanPDFDownloadKnown = ({ plan }) => {
               )
           )
         ) || [])
-      ),
-      // PLACES TO EAT
+      )
+    ),
+
+    // PAGE 2: PLACES TO EAT
+    React.createElement(
+      Page,
+      { size: "A4", style: styles.page },
       React.createElement(
         View,
         { style: styles.section },
@@ -179,7 +192,7 @@ const PlanPDFDownloadKnown = ({ plan }) => {
       )
     ),
 
-    // PAGE 2: THINGS TO DO
+    // PAGE 3: THINGS TO DO
     React.createElement(
       Page,
       { size: "A4", style: styles.page },
@@ -207,7 +220,7 @@ const PlanPDFDownloadKnown = ({ plan }) => {
       )
     ),
 
-    // PAGE 3: TRIP INFO
+    // PAGE 4: TRIP INFO
     React.createElement(
       Page,
       { size: "A4", style: styles.page },
@@ -237,7 +250,7 @@ const PlanPDFDownloadKnown = ({ plan }) => {
       )
     ),
 
-    // PAGE 4: ITINERARY
+    // PAGE 5: ITINERARY
     React.createElement(
       Page,
       { size: "A4", style: styles.page },
