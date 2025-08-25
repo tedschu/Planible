@@ -77,6 +77,9 @@ router.patch("/plan-add-second-destination", verifyToken, async (req, res) => {
         plan_data: updatedResultData,
         was_modified_second_destination: false,
       },
+      include: {
+        userResponse: true,
+      },
     });
 
     res.json(updatedPlan);
@@ -191,7 +194,7 @@ router.get("/my-plans", verifyToken, async (req, res) => {
       },
     });
 
-    console.log("Here is allPlans from 'me' route: ", allPlans);
+    // console.log("Here is allPlans from 'me' route: ", allPlans);
 
     const plansFormattedDates = allPlans.map((plan) => ({
       plan_type: plan.plan_type,
@@ -206,7 +209,7 @@ router.get("/my-plans", verifyToken, async (req, res) => {
     res.status(200).send({
       plansFormattedDates,
     });
-    console.log(allPlans);
+    // console.log(allPlans);
   } catch (error) {
     console.log(error);
     res.sendStatus(500);

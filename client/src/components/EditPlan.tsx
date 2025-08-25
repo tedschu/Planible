@@ -217,8 +217,8 @@ function EditPlan() {
                 A few things to keep in mind:
               </p>
               <li>
-                You can edit your plan once. If you'd like additional edits, you
-                can create a new plan.{" "}
+                You can edit your plan once. If you'd like additional edits,
+                please create a new plan.{" "}
               </li>
               <li>
                 You can't change your destination (ex. "I don't want to go to
@@ -232,7 +232,7 @@ function EditPlan() {
                 .
               </li>
               <li>
-                Dandylion (for the moment) doesn't plan for specific events (ex.
+                Dandylion (at this time) does not plan for specific events (ex.
                 "Find me the concert at the Auditorium on June 13th."). If this
                 is a feature you'd like to see, let us know:
                 feedback@dandylion.ai.

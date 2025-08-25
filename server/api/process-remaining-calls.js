@@ -5,39 +5,6 @@ const router = express.Router();
 // Counter for Gemini API call retries
 let apiRetries = 0;
 
-const postPlan = async (textData, req, planId) => {
-  try {
-    console.log("here is planId:", planId);
-    const response = await fetch(
-      `${process.env.BASE_URL}/api/users/plan-add-second-destination`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-type": "application/json",
-          Cookie: req.get("Cookie"),
-        },
-        body: JSON.stringify({
-          second_destination: textData,
-          plan_id: planId,
-        }),
-      }
-    );
-
-    console.log("DEBUG - response status:", response.status);
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const data = await response.json();
-    console.log("Here is data from the postPlan response", data);
-    return data;
-  } catch (error) {
-    console.error("Error posting the plan data:", error);
-    throw error;
-  }
-};
-
 router.post("/", async (req, res) => {
   const { planId, userId, tripData, firstDestination, firstName } = req.body;
 
@@ -99,7 +66,12 @@ router.post("/", async (req, res) => {
       // Reset retry counter on success
       apiRetries = 0;
 
-      await postPlan(textData, req, planId);
+      // postPlanResults contains first/second destination, userResponse objects (passes to plan comparison function)
+      const postPlanResults = await postPlan(textData, req, planId);
+      console.log(
+        "(IMPORTANT) This is postPlanResults, to pass to the comparison function: ",
+        postPlanResults
+      );
 
       // Checks whether there is a cached image for the given destination
       const hasCachedImage = await checkForCachedImage(
@@ -189,15 +161,18 @@ router.post("/", async (req, res) => {
           const postImageToCacheData = await postImageToCache.json();
 
           console.log(postImageToCacheData);
-
-          return postImageData;
         } else {
           throw new Error(
             "Image generation was not successful or no imageUrl returned"
           );
         }
+      } else {
+        console.log("Cached image found and added to plan");
       }
       // ====== END OF GEN IMAGE PATH
+
+      // Calls route to create the plan comparison object
+      await buildPlanComparison(postPlanResults, planId);
     } catch (error) {
       console.error("Error in getSecondTripResults:", error);
       throw error;
@@ -211,6 +186,91 @@ router.post("/", async (req, res) => {
       .replace(/_+/g, "_")
       .trim();
   }
+
+  // API function to generate a comparison of the two plans
+  const buildPlanComparison = async (plan, planId) => {
+    try {
+      console.log("Starting buildPlanComparison...");
+      console.log("Here is plan inside buildPlanComparison: ", plan);
+
+      if (!plan) return;
+
+      const response = await fetch(
+        `${process.env.BASE_URL}/api/geminiAPI/unknown-plan-comparison`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            firstDestination: plan.plan_data.destination,
+            secondDestination: plan.plan_data.second_destination,
+            userResponses: plan.userResponse[0].user_question_response_data,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const comparisonData = await response.json();
+
+      console.log(
+        "Here is comparisonData in buildPlanComparison: ",
+        comparisonData
+      );
+
+      await postComparisonData(comparisonData, planId);
+
+      return comparisonData;
+    } catch (error) {
+      console.error("Error in buildPlanComparison:", error);
+      throw error; // Re-throw so calling function can handle it
+    }
+  };
+
+  // Posts comparisonData (of two plans) to DB / Plan table
+  const postComparisonData = async (comparisonData, planId) => {
+    try {
+      console.log(
+        "Calling postComparisonData. Here is what's passed: ",
+        comparisonData,
+        planId
+      );
+
+      const response = await fetch(
+        `${process.env.BASE_URL}/api/plans/add-comparison-data`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-type": "application/json",
+            Cookie: req.get("Cookie"),
+          },
+          body: JSON.stringify({
+            comparisonData: comparisonData,
+            planId: planId,
+          }),
+        }
+      );
+
+      console.log(
+        "DEBUG postComparisonData - response status:",
+        response.status
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("postComparisonData response:", data);
+      return data;
+    } catch (error) {
+      console.error("Error posting the comparison data:", error);
+      throw error;
+    }
+  };
 
   // Looks for cached image based on destination name.
   // If found, adds to plan and saves to state (skipping getFirstImage OpenAI call)
@@ -245,12 +305,47 @@ router.post("/", async (req, res) => {
         return false;
       }
 
+      // This returns a boolean (TRUE if has a cached, FALSE if not)
       const hasCachedImage = await response.json();
+
       console.log("hasCachedImage is returning:", hasCachedImage);
       return hasCachedImage;
     } catch (error) {
       console.error("Error finding cached image: ", error);
       return false;
+    }
+  };
+
+  const postPlan = async (textData, req, planId) => {
+    try {
+      console.log("here is planId:", planId);
+      const response = await fetch(
+        `${process.env.BASE_URL}/api/users/plan-add-second-destination`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-type": "application/json",
+            Cookie: req.get("Cookie"),
+          },
+          body: JSON.stringify({
+            second_destination: textData,
+            plan_id: planId,
+          }),
+        }
+      );
+
+      console.log("DEBUG - response status:", response.status);
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      // console.log("Here is data from the postPlan response", data);
+      return data;
+    } catch (error) {
+      console.error("Error posting the plan data:", error);
+      throw error;
     }
   };
 

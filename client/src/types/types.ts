@@ -89,6 +89,27 @@ export type Plan = {
   was_modified_first_destination?: boolean;
   was_modified_second_destination?: boolean;
   plan_id?: number;
+  comparison_data_unknown: ComparisonData;
+};
+
+export type ComparisonData = {
+  cost: ComparisonCost;
+  travel_distance: TravelDistance;
+  other_tips: string;
+  travel_timing: string;
+  cultural_highlights: string;
+  experience_highlights: string;
+  budget_highlights: string;
+};
+
+export type ComparisonCost = {
+  firstDestination: string;
+  secondDestination: string;
+};
+
+export type TravelDistance = {
+  firstDestination: string;
+  secondDestination: string;
 };
 
 export type Itinerary = {

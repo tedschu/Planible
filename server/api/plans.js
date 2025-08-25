@@ -42,10 +42,11 @@ router.get("/:plan_id", verifyToken, async (req, res) => {
         user_id: true,
         was_modified_first_destination: true,
         was_modified_second_destination: true,
+        comparison_data_unknown: true,
       },
     });
 
-    console.log("Database query completed, plan found:", !!plan);
+    // console.log("Database query completed, plan found:", !!plan);
 
     res.status(200).send({ plan });
   } catch (error) {
@@ -181,6 +182,43 @@ router.put("/check-cached-image", verifyToken, async (req, res) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: "Failed to cache image" });
+  }
+});
+
+// Updates "comparison_data_unknown" column with json object comparison data for Unknown path plans
+router.patch("/add-comparison-data", verifyToken, async (req, res) => {
+  try {
+    const { comparisonData, planId } = req.body;
+    console.log(
+      "Here is comparisonData and planID in add-comparison-data:",
+      comparisonData,
+      planId
+    );
+
+    if (!comparisonData || !planId) {
+      return res.status(400).json({
+        error: "Missing required data fields in plans / add-comparison-data",
+      });
+    }
+
+    const updatedPlan = await prisma.plan.update({
+      where: {
+        id: planId,
+      },
+      data: {
+        comparison_data_unknown: comparisonData,
+      },
+    });
+
+    return res.status(200).json({
+      message: "Comparison data added to DB",
+      success: true,
+    });
+  } catch (error) {
+    console.error(error);
+    return res
+      .status(500)
+      .json({ error: "Failed to add comparison data to DB" });
   }
 });
 

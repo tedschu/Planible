@@ -916,21 +916,23 @@ Before responding, verify:
 router.post("/unknown-plan-comparison", async (req, res) => {
   try {
     const { firstDestination, secondDestination, userResponses } = req.body;
+    console.log(
+      "Here is the data from inside unknown-plan-comparison Gemini route: ",
+      firstDestination,
+      secondDestination,
+      userResponses
+    );
 
-    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
-    const responseString = JSON.stringify({
-      firstDestination: firstDestination,
-      secondDestination: secondDestination,
-      userResponses: userResponses,
-    });
-
-    console.log(responseString);
-
-    const contents = `Using the two destination objects below (firstDestination, secondDestination), which both represent a vacation destination, respond with a detailed comparison of the two destinations according to the format specified below. Use the "userResponses" object as well to understand the user's preferences and location.
+    const contents = `Using the first two objects below (firstDestination, secondDestination), which both represent a vacation destination, respond with a detailed comparison of the two destinations according to the format specified below. The third object (userResponses) contains the user's responses that helped to determine these destinations - use these as well to understand the user's preferences and location.
 
     Each field should be approached as a comparison criteria. For example, in cost, you are comparing the cost estimates of "firstDestination" and "secondDestination," noting if one is likely to be more expensive, and if it aligns better with the budget.
 
-${responseString}
+firstDestination: ${JSON.stringify(firstDestination, null, 2)}
+
+secondDestination: ${JSON.stringify(secondDestination, null, 2)}
+
+userResponses: ${JSON.stringify(userResponses, null, 2)}
+
 
 === RESPONSE FORMAT REQUIREMENTS ===
 
@@ -939,12 +941,12 @@ Your response must be a single, valid JSON object with this EXACT structure.
 {
   "cost": {
     "firstDestination": "string",
-    "secondDestination": "string
-    }
+    "secondDestination": "string"
+  },
   "travel_distance": {
     "firstDestination": "string",
     "secondDestination": "string"
-    }
+  },
   "experience_highlights": "string",
   "travel_timing": "string",
   "budget_highlights": "string",

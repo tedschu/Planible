@@ -450,8 +450,90 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
         </div>
       </div>
 
-      {/* Second destination */}
+      {/* PLAN COMPARISON BOX */}
+      {plan.comparison_data_unknown && (
+        <div className="comparisonContentContainer">
+          <h2
+            className="comparisonTitle"
+            style={{ fontSize: "18px", textAlign: "center" }}
+          >
+            Destination comparison
+          </h2>
+          <div className="comparisonContentRow" style={{ margin: "0" }}>
+            <div className="comparisonContentBoxTitle"></div>
+            <div
+              className="comparisonContentDestinationContainer"
+              // style={{
+              //   background: "rgb(212, 178, 79, 0.3)",
+              //   borderRadius: "10px 10px 0 0",
+              // }}
+            >
+              <div className="comparisonContentBoxDestination titleBox">
+                {plan?.plan_data?.destination?.location}
+              </div>
+              <div className="comparisonContentBoxDestination titleBox">
+                {plan?.plan_data?.second_destination?.location}
+              </div>
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle"></div>
+            {/* <div
+              className="comparisonDivider"
+              style={{ borderBottom: "1px solid white", width: "100%" }}
+            ></div> */}
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Cost:</div>
+            <div className="comparisonContentDestinationContainer">
+              <div className="comparisonContentBoxDestination">
+                {plan?.comparison_data_unknown?.cost?.firstDestination}
+              </div>
+              <div className="comparisonContentBoxDestination">
+                {" "}
+                {plan?.comparison_data_unknown?.cost?.secondDestination}
+              </div>
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Distance:</div>
+            <div className="comparisonContentDestinationContainer">
+              <div className="comparisonContentBoxDestination">
+                {
+                  plan?.comparison_data_unknown?.travel_distance
+                    ?.firstDestination
+                }
+              </div>
+              <div className="comparisonContentBoxDestination">
+                {
+                  plan?.comparison_data_unknown?.travel_distance
+                    ?.secondDestination
+                }
+              </div>
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Timing:</div>
+            <div className="comparisonContentDestinationWide">
+              {plan?.comparison_data_unknown?.travel_timing}
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Budget fit:</div>
+            <div className="comparisonContentDestinationWide">
+              {plan?.comparison_data_unknown?.budget_highlights}
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Other:</div>
+            <div className="comparisonContentDestinationWide">
+              {plan?.comparison_data_unknown?.other_tips}
+            </div>
+          </div>
+        </div>
+      )}
 
+      {/* Second destination */}
       {isSecondPlanLoading && (
         <>
           <div className="secondDestinationLoading">
