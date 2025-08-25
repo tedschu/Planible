@@ -89,7 +89,7 @@ export type Plan = {
   was_modified_first_destination?: boolean;
   was_modified_second_destination?: boolean;
   plan_id?: number;
-  comparison_data_unknown: ComparisonData;
+  comparison_data_unknown?: ComparisonData;
 };
 
 export type ComparisonData = {
