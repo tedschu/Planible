@@ -203,8 +203,18 @@ router.post("/", async (req, res) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            firstDestination: plan.plan_data.destination,
-            secondDestination: plan.plan_data.second_destination,
+            firstDestination: {
+              location: plan.plan_data.destination.location,
+              overview: plan.plan_data.destination.overview,
+              time_to_go: plan.plan_data.destination.time_to_go,
+              estimated_cost: plan.plan_data.destination.estimated_cost,
+            },
+            secondDestination: {
+              location: plan.plan_data.second_destination.location,
+              overview: plan.plan_data.second_destination.overview,
+              time_to_go: plan.plan_data.second_destination.time_to_go,
+              estimated_cost: plan.plan_data.second_destination.estimated_cost,
+            },
             userResponses: plan.userResponse[0].user_question_response_data,
           }),
         }

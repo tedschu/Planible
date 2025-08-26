@@ -868,7 +868,7 @@ button {
   border: 5px solid var(--brand-gold);
   margin: 30px 0 20px 0;
   box-sizing: border-box;
-  padding: 35px 4px 15px 4px;
+  padding: 35px 10px 15px 10px;
   position: relative;
   /* box-shadow: 2px 2px 8px rgb(112, 112, 112); */
 }
@@ -889,7 +889,7 @@ button {
 .comparisonContentRow {
   display: flex;
   flex-direction: column;
-  width: 95%;
+  width: 100%;
   margin: 0 0 15px 0;
   justify-content: center;
   align-items: center;
@@ -932,9 +932,9 @@ button {
   padding: 4px 0;
   font-family: "Pacifico";
   /* border: 1px dashed var(--ocean-blue); */
-  border-bottom: 1px solid var(--brand-gold);
+  /* border: 1px solid rgb(74, 144, 226, 0.7); */
   /* background: rgb(212, 178, 79, 0.2); */
-  background: rgb(74, 144, 226, 0.5);
+  background: rgb(74, 144, 226, 0.4);
   /* color: var(--ocean-blue); */
 }
 

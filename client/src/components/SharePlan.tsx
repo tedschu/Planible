@@ -85,23 +85,26 @@ function SharePlan() {
 
       if (response.ok) {
         // Only send emails if the first request succeeded
-        const emailResponse = await fetch("/api/emails/send-plan-invites", {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-          body: JSON.stringify({
-            emails: sharedEmails,
-            planData: {
-              planID: planShareData.planID,
-              destination: planShareData.destination,
+        const emailResponse = await fetch(
+          "/api/emails/send-plan-invites-resend",
+          {
+            method: "POST",
+            credentials: "include",
+            headers: {
+              "Content-type": "application/json",
             },
-            senderName: userInfo.firstName,
-            senderEmail: userInfo.email,
-            imageUrl: planShareData.imageUrl,
-          }),
-        });
+            body: JSON.stringify({
+              emails: sharedEmails,
+              planData: {
+                planID: planShareData.planID,
+                destination: planShareData.destination,
+              },
+              senderName: userInfo.firstName,
+              senderEmail: userInfo.email,
+              imageUrl: planShareData.imageUrl,
+            }),
+          }
+        );
 
         const emailData = await emailResponse.json();
 

@@ -203,7 +203,7 @@ router.post("/forgot-password", async (req, res) => {
 const sendResetEmail = async (resetToken, email) => {
   try {
     const sendResetEmailResponse = await fetch(
-      `${process.env.BASE_URL}/api/emails/send-password-reset`,
+      `${process.env.BASE_URL}/api/emails/send-password-reset-resend`,
       {
         method: "POST",
         headers: {
