@@ -2290,6 +2290,7 @@ p {
   font-weight: normal;
   font-size: 18px;
   color: var(--brand-gold);
+  margin: 15px 0 8px 0;
 }
 
 .privacyTermsContentContainer h3 {
