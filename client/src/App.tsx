@@ -24,6 +24,7 @@ import AdminLogin from "./admin/AdminLogin";
 import AdminPlans from "./admin/AdminPlans";
 import AdminProtectedRoutes from "./components/AdminProtectedRoutes";
 import { AdminAuthProvider } from "./contexts/AdminAuthContext";
+import OptOut from "./pages/Opt-out";
 
 // Component that handles user data fetching
 function AppContent() {
@@ -70,6 +71,12 @@ function AppContent() {
 
   useEffect(() => {
     getUserData();
+
+    const hasOptedOut = document.cookie.includes("analytics_optout=true");
+    if (!hasOptedOut) {
+      // ADD GA IMPLEMENTATION SCRIPT HERE.
+      // E.G. IF A USER HAS OPTED OUT, DO NOT PLACE GA COOKIE
+    }
   }, []);
 
   // Show loading spinner while checking authentication
@@ -93,6 +100,7 @@ function AppContent() {
       <Route path="/feedback" element={<Feedback />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
+      <Route path="/opt-out" element={<OptOut />} />
 
       {/* Protected routes, e.g. must be logged in */}
       <Route

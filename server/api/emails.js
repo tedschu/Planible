@@ -157,7 +157,7 @@ router.post("/send-password-reset-resend", async (req, res) => {
     <head>
       <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     </head>
-    <body style="font-family: 'Parkinsans', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <body style="font-family: 'Parkinsans', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; text-align: center">
       <div style="text-align: center; margin-bottom: 30px;">
         <h1 style="color: #113a67; margin: 0; font-weight: 700;">dandylion.ai</h1>
       </div>

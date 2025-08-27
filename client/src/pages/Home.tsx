@@ -6,6 +6,7 @@ import FanOutImages from "../components/FanOutImages";
 import ScrollRevealSteps from "../components/ScrollRevealSteps";
 import Footer from "../components/Footer";
 import logo_light from "../assets/logo_white_font_small.png";
+import CookiePopup from "../components/CookiePopup";
 // import logo_dark from "../assets/logo_dark_font_small.png";
 
 function Home() {
@@ -13,12 +14,24 @@ function Home() {
 
   const { isLoggedIn, setUserInfo } = useAuth();
   const [showAlert] = useState(false);
+  const [showCookieBanner, setShowCookieBanner] = useState(false);
 
   const navigate = useNavigate();
 
   useEffect(() => {
-    getUserData();
-  }, [isLoggedIn]);
+    if (isLoggedIn) {
+      getUserData();
+    }
+
+    // Check if user has already seen banner or opted out
+    const hasSeenBanner = document.cookie.includes("cookie_banner_seen=true");
+    const hasOptedOut = document.cookie.includes("analytics_optout=true");
+
+    // Show banner only if they haven't seen it AND haven't opted out
+    if (!hasSeenBanner && !hasOptedOut) {
+      setShowCookieBanner(true);
+    }
+  }, []);
 
   const getUserData = async () => {
     try {
@@ -57,6 +70,8 @@ function Home() {
       heroImage.style.transform = `scale(${zoomFactor})`;
     }
   });
+
+  console.log(showCookieBanner);
 
   return (
     <>
@@ -179,6 +194,10 @@ function Home() {
               Ready to get started?
             </button>
           </div>
+          {/* todo: add conditional render for cookieBanner */}
+          {showCookieBanner && (
+            <CookiePopup setShowCookieBanner={setShowCookieBanner} />
+          )}
           <Footer />
         </div>
       </div>

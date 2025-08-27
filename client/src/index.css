@@ -2239,31 +2239,171 @@ p {
 
 .privacyTermsContainer {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background-image: url("../src/assets/images/starry-background_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* This allows it to scroll with content */
+}
 
+.privacyTermsContentContainer {
+  width: 95%;
+  max-width: 900px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center;
+  align-items: center; */
+  padding: 5px;
+  box-sizing: border-box;
+  position: relative;
+  background: rgba(45, 64, 73, 0.5);
+  /* border: 1px solid var(--brand-slate); */
+  margin: 40px 0 20px 0;
+}
+
+.privacyTermsContentContainer * {
+  color: white;
+  text-align: left;
+}
+
+.privacyTermsContentContainer p {
+  margin-bottom: 15px;
+}
+
+.privacyTermsContentContainer ul {
+  list-style-position: inside;
+  margin: 0 0 15px 0;
+}
+
+.privacyTermsContentContainer li {
+  padding-left: 0;
+  text-indent: -1.5em;
+}
+
+.privacyTermsContentContainer h2 {
+  font-weight: normal;
+  font-size: 18px;
+  color: var(--brand-gold);
+}
+
+.privacyTermsContentContainer h3 {
+  font-weight: normal;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.privacyHeader {
+  color: var(--brand-gold);
+}
+
+.privacyTermsTableContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.privacyTermsTableContainer * {
+  font-size: 11px;
+}
+
+.privacyTermsTableRow {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.pttitle {
+  flex: 0 0 95px;
+}
+
+.ptmid {
+  flex: 1;
+}
+
+.ptright {
+  flex: 0 0 60px;
+}
+
+.optOutContainer {
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-image: url("../src/assets/images/starry-background_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* This allows it to scroll with content */
 }
 
-.privacyTermsContentContainer {
-  width: 90%;
-  max-width: 350px;
+.optOutContentContainer {
+  width: 95%;
+  max-width: 500px;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 25px;
+  padding: 20px;
   box-sizing: border-box;
   position: relative;
   background: rgba(45, 64, 73, 0.5);
-  border: 1px solid var(--brand-slate);
+  margin: 30px 0 20px 0;
 }
 
-.privacyTermsContentContainer * {
+.optOutContentContainer * {
   color: white;
+}
+
+.cookieBannerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 300px;
+  background: rgba(45, 64, 73, 0.5);
+  background-color: white;
+  border-radius: 8px;
+  padding: 10px 15px 5px 15px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  bottom: 15px;
+  z-index: 1000;
+}
+
+.cookieBannerContainer * {
+  text-align: center;
+  color: var(--brand-slate-light);
+}
+
+.cookiesButtonContainer {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.cancelIcon {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.cookieButton {
+  width: 100px;
+  color: white;
+  background-color: green;
 }
 
 /* Generic container classes (e.g. for admins) */
@@ -2693,6 +2833,10 @@ p {
 
   .comparisonContentBoxTitle {
     text-align: left;
+  }
+
+  .privacyTermsContentContainer {
+    padding: 15px;
   }
 }
 

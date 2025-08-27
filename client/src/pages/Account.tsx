@@ -15,6 +15,7 @@ function Account() {
     numOfPlans: 0,
   });
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [hasOptedOut, setHasOptedOut] = useState(false);
 
   // TODO: CREATE POP-UP FOR DELETE ACCOUNT / "ARE YOU SURE?"
 
@@ -26,6 +27,7 @@ function Account() {
 
   useEffect(() => {
     getUserStats();
+    setHasOptedOut(document.cookie.includes("analytics_optout=true"));
   }, []);
 
   const getUserStats = async () => {
@@ -288,6 +290,20 @@ function Account() {
           Delete account
         </button>
         {userMessage && <p>{userMessage}</p>}
+        <p>
+          Analytics tracking:{" "}
+          {hasOptedOut ? (
+            <span style={{ color: "red" }}>Disabled</span>
+          ) : (
+            <span style={{ color: "lightgreen" }}>Enabled</span>
+          )}
+          {!hasOptedOut && (
+            <>
+              {" "}
+              - <a href="/opt-out">Opt out</a>
+            </>
+          )}
+        </p>
       </div>
       {isDeleteModalOpen && (
         <DeleteAccountModal setIsDeleteModalOpen={setIsDeleteModalOpen} />

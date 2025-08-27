@@ -24,6 +24,8 @@ type AppContextType = {
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
   appState: AppState;
   setAppState: React.Dispatch<React.SetStateAction<AppState>>;
+  optedOut: boolean;
+  setOptedOut: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -59,6 +61,8 @@ export function AppProvider({ children }: AppProviderProps) {
   const [isLoading, setIsLoading] = useState(false);
   // Governs load state of the Results page (known, unknown)
   const [appState, setAppState] = useState<AppState>("REDIRECT");
+  // For opt-out of cookies
+  const [optedOut, setOptedOut] = useState(false);
 
   const value = {
     plan,
@@ -83,6 +87,8 @@ export function AppProvider({ children }: AppProviderProps) {
     setIsLoading,
     appState,
     setAppState,
+    optedOut,
+    setOptedOut,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
