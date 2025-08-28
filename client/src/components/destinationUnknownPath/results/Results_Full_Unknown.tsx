@@ -595,8 +595,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                         onClick={() =>
                           openEditModal(
                             planID,
-                            plan.plan_data.destination,
-                            "destination"
+                            plan.plan_data.second_destination,
+                            "second_destination"
                           )
                         }
                       >
