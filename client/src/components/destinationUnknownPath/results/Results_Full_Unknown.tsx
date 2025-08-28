@@ -82,9 +82,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   // useEffect to trigger re-render when second_destination data is updated in Plan state
   useEffect(() => {
     // if second_destination already is populated, return (do nothing else)
-    if (plan?.photos_second_destination) {
+    if (plan?.photos_second_destination.length > 0) {
       console.log(
-        "Second destination image already exists. No polling is needed..."
+        "Second destination image already exists in array. No polling is needed..."
       );
       setIsSecondPlanLoading(false);
       return;
