@@ -48,9 +48,17 @@ ResultsProps) {
                 money
               </li>
 
-              <h3>
+              <h3 style={{ color: "var(--ocean-blue)" }}>
                 Get your complete guide for{" "}
-                {plan?.plan_data.destination.location} AND a second destination
+                {plan?.plan_data.destination.location}{" "}
+                <span
+                  style={{
+                    textDecoration: "underline",
+                    color: "var(--ocean-blue)",
+                  }}
+                >
+                  and a second destination
+                </span>{" "}
                 for $9!
               </h3>
 
@@ -359,6 +367,102 @@ ResultsProps) {
           </div>
         </div>
       </div>
+
+      {/* PLAN COMPARISON BOX */}
+
+      {plan?.comparison_data_unknown && (
+        <div className="comparisonContentContainer">
+          <h2
+            className="comparisonTitle"
+            style={{ fontSize: "18px", textAlign: "center" }}
+          >
+            Destination comparison
+          </h2>
+          <div className="comparisonContentRow" style={{ margin: "0" }}>
+            <div className="comparisonContentBoxTitle"></div>
+            <div
+              className="comparisonContentDestinationContainer"
+              // style={{
+              //   background: "rgb(212, 178, 79, 0.3)",
+              //   borderRadius: "10px 10px 0 0",
+              // }}
+            >
+              <div className="comparisonContentBoxDestination titleBox">
+                {plan?.plan_data?.destination?.location}
+              </div>
+              <div className="comparisonContentBoxDestination titleBox textBlur">
+                Second Place, Country
+              </div>
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle"></div>
+            {/* <div
+              className="comparisonDivider"
+              style={{ borderBottom: "1px solid white", width: "100%" }}
+            ></div> */}
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Cost:</div>
+            <div className="comparisonContentDestinationContainer">
+              <div className="comparisonContentBoxDestination">
+                {plan?.comparison_data_unknown?.cost?.firstDestination}
+              </div>
+              <div className="comparisonContentBoxDestination textBlur">
+                {" "}
+                $1,200 to $1,5000
+              </div>
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Distance:</div>
+            <div className="comparisonContentDestinationContainer">
+              <div className="comparisonContentBoxDestination">
+                {
+                  plan?.comparison_data_unknown?.travel_distance
+                    ?.firstDestination
+                }
+              </div>
+              <div className="comparisonContentBoxDestination textBlur">
+                Flight of ~1,750 miles (approx. 4 hours flight time).
+              </div>
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Timing:</div>
+            <div className="comparisonContentDestinationWide textBlur">
+              This is placeholder text: Both San Diego and Huntington Beach are
+              ideal for sunny and warm weather during your 'next weekend' travel
+              dates (late August/early September). August is peak season for
+              both, meaning warmer ocean temperatures and clear skies, but also
+              larger crowds and higher prices.
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Budget fit:</div>
+            <div className="comparisonContentDestinationWide textBlur">
+              This is placeholder text: Both destinations fall within your
+              $1,000-$3,000 budget for 3 days for two people, with Huntington
+              Beach being slightly more budget-friendly. San Diego's costs can
+              lean higher, especially for accommodation and dining, but can be
+              managed with careful choices, while Huntington Beach offers a more
+              comfortable fit within your budget range.
+            </div>
+          </div>
+          <div className="comparisonContentRow">
+            <div className="comparisonContentBoxTitle">Other:</div>
+            <div className="comparisonContentDestinationWide textBlur">
+              This is placeholder text: San Diego offers a wider variety of
+              neighborhoods to explore, from the lively beach scene of Pacific
+              Beach to the historic Gaslamp Quarter, and suggests using
+              rideshares extensively for getting around. Huntington Beach, while
+              more focused on its surf culture, also recommends rideshares or
+              bikes for local transit, and highlights the popularity and
+              potential difficulty of securing beach fire pits.
+            </div>
+          </div>
+        </div>
+      )}
 
       <div
         className="resultContentContainer fade"

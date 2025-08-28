@@ -345,7 +345,6 @@ TIME TO GO:
   * Typical pricing fluctuations throughout the year
 - Compare the user's specified travel dates against these optimal conditions
 - If there's a mismatch, explicitly address it. Examples:
-  * "You're planning to visit during hurricane season (June-November)"
   * "Your dates coincide with [major event] which means higher prices and crowds"
   * "Visiting in [month] means you'll experience [specific weather conditions]"
 - Provide specific month recommendations, not just seasons
