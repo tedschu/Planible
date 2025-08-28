@@ -139,8 +139,6 @@ function Step5() {
     } else return false;
   };
 
-  console.log(unknownDestinationData);
-
   return (
     <>
       <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
@@ -151,7 +149,7 @@ function Step5() {
           style={{ margin: "30px 0" }}
         >
           <h3 style={{ margin: "5px 0", color: "var(--brand-gold)" }}>
-            [optional] Customize your trip further?
+            [optional] Add special requirements & preferences
           </h3>
 
           <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
@@ -345,6 +343,46 @@ function Step5() {
                   className="textAreaSmall"
                   placeholder="I've been to Navy Pier and Willis Tower a bunch of times."
                   onChange={setFormValues}
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div className="advancedSelectionCategoryContainer">
+            <h3
+              style={{
+                position: "absolute",
+                top: "-8px",
+                left: "8px",
+                margin: "0",
+                fontSize: "13px",
+                fontWeight: "bold",
+                color: "var(--brand-gold)",
+              }}
+            >
+              LOYALTY PROGRAMS
+            </h3>
+            <div className="multiFormInputBlock">
+              <div className="multiFormInputContent even">
+                <h3>Preferred hotel brands:</h3>
+                <textarea
+                  name="preferredHotelBrands"
+                  value={unknownDestinationData.preferredHotelBrands}
+                  className="textAreaSmall"
+                  placeholder="e.g. Marriott, Hilton, Hyatt"
+                  onChange={setFormValues}
+                  autoFocus
+                ></textarea>
+              </div>
+              <div className="multiFormInputContent even">
+                <h3>Preferred airlines:</h3>
+                <textarea
+                  name="preferredAirlines"
+                  value={unknownDestinationData.preferredAirlines}
+                  className="textAreaSmall"
+                  placeholder="e.g. Delta, United, Southwest"
+                  onChange={setFormValues}
+                  autoFocus
                 ></textarea>
               </div>
             </div>

@@ -217,6 +217,8 @@ router.post("/recommendation-unknown-first-gemini", async (req, res) => {
       travelLengthDays: req.body.travelLengthDays,
       travelMotivation: req.body.travelMotivation,
       travelTimeline: req.body.travelTimeline,
+      preferredAirlines: req.body.preferredAirlines,
+      preferredHotelBrands: req.body.preferredHotelBrands,
       firstName: req.body.firstName,
     });
 
@@ -225,7 +227,12 @@ router.post("/recommendation-unknown-first-gemini", async (req, res) => {
 
     const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning recommendations on a vacation destination that you think would be the best fit for them based on their responses in the format specified below ("destination"). Only return the JSON object requested below, nothing else. Do not ask for confirmation - provide the complete JSON response immediately.
 
-Make sure that your recommendations follow the parameters of the user's responses. For example, if they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+Make sure that your recommendations follow the parameters of the user's responses. For example:
+* If they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. 
+* If they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+* If they specify preferred airlines, prioritize destinations where those airlines have good route coverage from their departure city
+* For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits
+* If no specific brands are mentioned, focus on highly-rated accommodations within their budget
 
 Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
 
@@ -316,8 +323,8 @@ OVERVIEW:
 PLACES TO STAY:
 - Provide 3-4 specific accommodation recommendations
 - Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
+- If the user specified a preferred hotel brand, try to include at least one matching option from this brand
 - Include specific resort names if they fit budget and get great reviews
-- For remote preferences, focus on home rentals and specific neighborhoods
 - Each entry must include realistic price ranges
 
 THINGS TO DO:

@@ -145,6 +145,7 @@ export function QuestionsResponsesProvider({
       transportationPreferences: [],
       accessibilityNeeds: false,
       exploreSurroundingAreas: false, // staying mostly in your destination or exploring other areas, day trips, etc.?
+      preferredHotelBrands: "",
     });
 
   // Stores API-generated chips for Known path (user selects from these)
@@ -181,6 +182,8 @@ export function QuestionsResponsesProvider({
       budgetPriorities: [],
       accommodationPreferences: [],
       transportationPreferences: [],
+      preferredAirlines: "",
+      preferredHotelBrands: "",
     });
 
   // Stores API-generated chips for Unknown path (user selects from these)

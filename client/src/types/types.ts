@@ -200,6 +200,7 @@ export type KnownDestinationDataTypes = {
   transportationPreferences?: string[];
   accessibilityNeeds?: boolean;
   exploreSurroundingAreas?: boolean;
+  preferredHotelBrands?: string;
 };
 
 // Used to store the API-generated chips that the user selects from, and stores in KnownDestinationDataTyeps
@@ -229,6 +230,8 @@ export type UnknownDestinationDataTypes = {
   budgetPriorities?: string[];
   accommodationPreferences?: string[];
   transportationPreferences?: string[];
+  preferredAirlines?: string;
+  preferredHotelBrands?: string;
 };
 
 // Used to store the API-generated chips that the user selects from, and stores in UnknownDestinationDataTyeps
