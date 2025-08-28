@@ -72,8 +72,12 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
 
   // If the user did not create the plan, do not show the share button
   useEffect(() => {
+    console.log(
+      "Inside useEffect...here is userInfo.id and then plan.user_id:",
+      userInfo.id,
+      plan.user_id
+    );
     if (userInfo.id !== null && userInfo.id !== plan.user_id) {
-      console.log("inside the useeffect...");
       setShowShareButton(userInfo.id === plan.user_id);
     }
   }, [userInfo?.id, plan?.user_id]);
@@ -81,6 +85,10 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   // useEffect to trigger re-render when second_destination data is updated in Plan state
   useEffect(() => {
     // if second_destination already is populated, return (do nothing else)
+    console.log(
+      "Inside second useEffect. Here is plan.plan_data.second_destination.location:",
+      plan.plan_data.second_destination.location
+    );
     if (plan?.plan_data?.second_destination?.location) {
       setIsSecondPlanLoading(false);
       return;
@@ -152,6 +160,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       setIsDownloading(false);
     }
   };
+
+  console.log("This is showShareButton:", showShareButton);
 
   return (
     <>
