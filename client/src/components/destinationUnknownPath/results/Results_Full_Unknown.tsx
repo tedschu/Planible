@@ -74,14 +74,14 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   useEffect(() => {
     if (userInfo.id !== null && userInfo.id !== plan.user_id) {
       console.log("inside the useeffect...");
-      setShowShareButton(false);
+      setShowShareButton(userInfo.id === plan.user_id);
     }
-  }, []);
+  }, [userInfo?.id, plan?.user_id]);
 
   // useEffect to trigger re-render when second_destination data is updated in Plan state
   useEffect(() => {
     // if second_destination already is populated, return (do nothing else)
-    if (plan?.plan_data.second_destination?.location) {
+    if (plan?.plan_data?.second_destination?.location) {
       setIsSecondPlanLoading(false);
       return;
     }
