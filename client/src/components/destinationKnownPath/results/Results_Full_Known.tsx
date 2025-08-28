@@ -59,9 +59,10 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
   // If the user did not create the plan, do not show the share button
   useEffect(() => {
-    if (userInfo.id !== null && userInfo.id !== plan.user_id) {
-      console.log("inside the useeffect...");
-      setShowShareButton(userInfo.id === plan.user_id);
+    // Ensure we have the necessary data before making a comparison
+    if (userInfo?.id && plan?.user_id) {
+      const isOwner = userInfo.id === plan.user_id;
+      setShowShareButton(isOwner);
     }
   }, [userInfo?.id, plan?.user_id]);
 

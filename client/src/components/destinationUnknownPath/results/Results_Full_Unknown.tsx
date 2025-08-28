@@ -72,30 +72,28 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
 
   // If the user did not create the plan, do not show the share button
   useEffect(() => {
-    console.log(
-      "Inside useEffect...here is userInfo.id and then plan.user_id:",
-      userInfo.id,
-      plan.user_id
-    );
-    if (userInfo.id !== null && userInfo.id !== plan.user_id) {
-      setShowShareButton(userInfo.id === plan.user_id);
+    // Ensure we have the necessary data before making a comparison
+    if (userInfo?.id && plan?.user_id) {
+      const isOwner = userInfo.id === plan.user_id;
+      setShowShareButton(isOwner);
     }
   }, [userInfo?.id, plan?.user_id]);
 
   // useEffect to trigger re-render when second_destination data is updated in Plan state
   useEffect(() => {
     // if second_destination already is populated, return (do nothing else)
-    console.log(
-      "Inside second useEffect. Here is plan.plan_data.second_destination.location:",
-      plan.plan_data.second_destination.location
-    );
-    if (plan?.plan_data?.second_destination?.location) {
+    if (plan?.photos_second_destination) {
+      console.log(
+        "Second destination image already exists. No polling is needed..."
+      );
       setIsSecondPlanLoading(false);
       return;
     }
 
+    // If it hits here, second_dest doesn't exist, so we start "polling" or re-calling...
     const interval = setInterval(async () => {
       try {
+        console.log("Polling for plan data...");
         const response = await fetch(`/api/plans/${planID}`, {
           method: "GET",
           credentials: "include",
@@ -110,10 +108,14 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
           setPlan(data.plan);
           setIsSecondPlanLoading(false);
         }
-      } catch (error) {}
+      } catch (error) {
+        console.error("Error fetching plan data during polling:", error);
+      }
     }, 20000);
 
+    // Stop polling after 2 minutes
     const timeout = setTimeout(() => {
+      console.log("polling timeout / 2 minutes");
       clearInterval(interval);
     }, 120000);
 
@@ -121,7 +123,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, []);
+  }, [plan, planID, setPlan]);
 
   const downloadPDF = async (plan_data: Destination, imgURL: string) => {
     try {
