@@ -145,15 +145,8 @@ function Step5() {
           tabIndex={0}
           style={{ margin: "30px 0" }}
         >
-          <p style={{ color: "white", fontSize: "16px" }}>
-            Last question (
-            <span style={{ textDecoration: "underline", color: "white" }}>
-              optional
-            </span>
-            , but recommended):
-          </p>
           <h3 style={{ margin: "5px 0", color: "var(--brand-gold)" }}>
-            Customize your trip further?
+            [optional] Add special requirements & preferences
           </h3>
 
           <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
@@ -339,6 +332,35 @@ function Step5() {
                     Add surrounding areas & day trips
                   </p>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="advancedSelectionCategoryContainer">
+            <h3
+              style={{
+                position: "absolute",
+                top: "-8px",
+                left: "8px",
+                margin: "0",
+                fontSize: "13px",
+                fontWeight: "bold",
+                color: "var(--brand-gold)",
+              }}
+            >
+              LOYALTY PROGRAMS
+            </h3>
+            <div className="multiFormInputBlock">
+              <div className="multiFormInputContent long">
+                <h3>Preferred hotel brands:</h3>
+                <textarea
+                  name="preferredHotelBrands"
+                  value={knownDestinationData.preferredHotelBrands}
+                  className="textAreaSmall"
+                  placeholder="e.g. Marriott, Hilton, Hyatt"
+                  onChange={setFormValues}
+                  autoFocus
+                ></textarea>
               </div>
             </div>
           </div>

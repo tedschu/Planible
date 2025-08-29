@@ -231,7 +231,7 @@ Make sure that your recommendations follow the parameters of the user's response
 * If they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. 
 * If they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
 * If they specify preferred airlines, prioritize destinations where those airlines have good route coverage from their departure city
-* For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits
+* For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits. If there are multiple brands in the destination, focus on properties that are a best fit based on their budget and preferences.
 * If no specific brands are mentioned, focus on highly-rated accommodations within their budget
 
 Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
@@ -294,7 +294,7 @@ Your response must be a single, valid JSON object with this EXACT structure:
 }
 
 FORMATTING RULES:
-- Your ENTIRE response must be this single JSON object only
+- Your ENTIRE response must be this single JSON object only. NO introductory sentences, NO explanations, ONLY the JSON object.
 - Do NOT include markdown backticks like \`\`\`json
 - Do NOT include any text outside the JSON
 - Do NOT include citation numbers like [1], [12], [39] anywhere
@@ -461,19 +461,26 @@ router.post("/recommendation-unknown-second-gemini", async (req, res) => {
       travelLengthDays: req.body.travelLengthDays,
       travelMotivation: req.body.travelMotivation,
       travelTimeline: req.body.travelTimeline,
+      preferredAirlines: req.body.preferredAirlines,
+      preferredHotelBrands: req.body.preferredHotelBrands,
       firstName: firstName,
       firstDestination: firstDestination,
     });
 
     const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning recommendations on a vacation destination that you think would be the best fit for them based on their responses in the format specified below ("destination"). 
 
-            This destination recommendation must be COMPLETELY SEPARATE AND UNRELATED to ${firstDestination}. Do not reference any attractions, restaurants, or accommodations from ${firstDestination}. This is an entirely different vacation option. 
+    This destination recommendation must be COMPLETELY SEPARATE AND UNRELATED to ${firstDestination}. Do not reference any attractions, restaurants, or accommodations from ${firstDestination}. This is an entirely different vacation option. 
 
-            Make sure that your recommendations follow the parameters of the user's responses. For example, if they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+    Make sure that your recommendations follow the parameters of the user's responses. For example:
+    * If they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. 
+    * If they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+    * If they specify preferred airlines, prioritize destinations where those airlines have good route coverage from their departure city
+    * For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits. If there are multiple brands in the destination, focus on properties that are a best fit based on their budget and preferences.
+    * If no specific brands are mentioned, focus on highly-rated accommodations within their budget
 
-Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
+    Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
 
-Here is the user object with the questions and responses:
+    Here is the user object with the questions and responses:
 
 ${responseString}
 
@@ -527,7 +534,7 @@ Your response must be a single, valid JSON object with this EXACT structure.
 
 
 FORMATTING RULES:
-- Your ENTIRE response must be this single JSON object only
+- Your ENTIRE response must be this single JSON object only. NO introductory sentences, NO explanations, ONLY the JSON object.
 - Do NOT include markdown backticks like \`\`\`json
 - Do NOT include any text outside the JSON
 - Do NOT include citation numbers like [1], [12], [39] anywhere
@@ -555,8 +562,8 @@ OVERVIEW:
 PLACES TO STAY:
 - Provide 3-4 specific accommodation recommendations
 - Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
+- If the user specified a preferred hotel brand, try to include at least one matching option from this brand
 - Include specific resort names if they fit budget and get great reviews
-- For remote preferences, focus on home rentals and specific neighborhoods
 - Each entry must include realistic price ranges
 
 THINGS TO DO:
@@ -697,6 +704,7 @@ router.post("/recommendation-known-gemini", async (req, res) => {
       transportationPreferences: req.body.transportationPreferences,
       accessibilityNeeds: req.body.accessibilityNeeds,
       exploreSurroundingAreas: req.body.exploreSurroundingAreas,
+      preferredHotelBrands: req.body.preferredHotelBrands,
       firstName: req.body.firstName,
     });
 
@@ -704,7 +712,10 @@ router.post("/recommendation-known-gemini", async (req, res) => {
 
     const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning vacation recommendations that you think would be the best fit for them based on their responses in the format specified below. Only return the JSON object requested below, nothing else. 
 
-Make sure that your recommendations follow the parameters of the user's responses. For example, if they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+Make sure that your recommendations follow the parameters of the user's responses. For example:
+* If they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+* For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits. If there are multiple brands in the destination, focus on properties that are a best fit based on their budget and preferences.
+* If no specific brands are mentioned, focus on highly-rated accommodations within their budget
 
 Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
 
@@ -775,7 +786,7 @@ Your response must be a single, valid JSON object with this EXACT structure.
 }
 
 FORMATTING RULES:
-- Your ENTIRE response must be this single JSON object only
+- Your ENTIRE response must be this single JSON object only. NO introductory sentences, NO explanations, ONLY the JSON object.
 - Do NOT include markdown backticks like \`\`\`json
 - Do NOT include any text outside the JSON
 - Do NOT include citation numbers like [1], [12], [39] anywhere
@@ -804,7 +815,7 @@ PLACES TO STAY:
 - Provide 3-4 specific accommodation recommendations
 - Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
 - Include specific resort names if they fit budget and get great reviews
-- For remote preferences, focus on home rentals and specific neighborhoods
+- If the user specified a preferred hotel brand, try to include at least one matching option from this brand
 - Each entry must include realistic price ranges
 
 THINGS TO DO:
