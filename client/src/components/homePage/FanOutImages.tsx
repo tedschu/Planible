@@ -1,7 +1,6 @@
-import tokyo from "../assets/images/destinations/tokyo.png";
-
-import kauai from "../assets/images/destinations/kauai.png";
-import spain from "../assets/images/destinations/spain.png";
+import tokyo from "../../assets/images/destinations/tokyo.png";
+import kauai from "../../assets/images/destinations/kauai.png";
+import spain from "../../assets/images/destinations/spain.png";
 
 import { useEffect, useRef, useState, useCallback } from "react";
 
@@ -87,8 +86,8 @@ const FanOutImages = () => {
 
   const getImageStyle = (index: number) => {
     // Responsive sizing
-    const imageWidth = isMobile ? 180 : 230;
-    const imageHeight = isMobile ? 270 : 350;
+    const imageWidth = isMobile ? 180 : 250;
+    const imageHeight = isMobile ? 270 : 370;
     const spreadDistance = isMobile ? 100 : 150; // Reduced spread on mobile
     const rotationAmount = isMobile ? 8 : 15; // Less rotation on mobile
 

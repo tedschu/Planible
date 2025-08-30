@@ -2,12 +2,14 @@ import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import backgroundVillage from "../assets/images/background-village_small.webp";
-import FanOutImages from "../components/FanOutImages";
-import ScrollRevealSteps from "../components/ScrollRevealSteps";
+import FanOutImages from "../components/homePage/FanOutImages";
+import ScrollRevealSteps from "../components/homePage/ScrollRevealSteps";
 import Footer from "../components/Footer";
 import logo_light from "../assets/logo_white_font_small.png";
 import CookiePopup from "../components/CookiePopup";
 // import logo_dark from "../assets/logo_dark_font_small.png";
+import TravelExploreIcon from "@mui/icons-material/TravelExplore";
+import FeaturesExplainer from "../components/homePage/FeaturesExplainer";
 
 function Home() {
   // const storedToken = localStorage.getItem("token");
@@ -70,8 +72,6 @@ function Home() {
       heroImage.style.transform = `scale(${zoomFactor})`;
     }
   });
-
-  console.log(showCookieBanner);
 
   return (
     <>
@@ -156,31 +156,26 @@ function Home() {
         <div className="homeBottomContainer">
           <div className="homeBottomContentContainer">
             <div className="homeBottomTextContainer">
+              <TravelExploreIcon
+                style={{ fill: "var(--brand-slate-light)", fontSize: "35px" }}
+              />
               <h1>
                 Skip the endless research with a personalized travel plan.
               </h1>
               <p>
-                Most travelers spend 20+ hours planning a single trip. Kind of
-                takes the fun out of it, right? Whether you're stuck choosing a
-                destination or know where you're going but need help with the
-                details, we create a curated plan built around your travel
-                style.
+                Most travelers spend{" "}
+                <span style={{ fontStyle: "italic" }}>20+ hours</span> planning
+                a single trip. Kind of takes the fun out of it, right? Whether
+                you're stuck choosing a destination or know where you're going
+                but need help with the details, we create a curated plan built
+                around your travel style.
               </p>
               <br />
-            </div>
-            <div className="homeBottomBoxContainer">
-              <div className="homeBottomBoxTextContainer">
-                <h3>No matter how you travel, we've got you covered.</h3>
-                <p>
-                  Whether you know where you’re going or are still deciding,
-                  Dandylion creates a detailed plan just for you.
-                </p>
-              </div>
               <FanOutImages />
             </div>
-            <div className="homeBottomHowToContainer">
-              <ScrollRevealSteps />
-            </div>
+            <FeaturesExplainer />
+
+            <ScrollRevealSteps />
 
             {/* <div className="homeBottomExampleContainer">
               <div className="homeBottomExampleContentContainer"></div>

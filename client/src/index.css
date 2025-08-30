@@ -80,7 +80,7 @@
 
   /* Backgrounds */
   --back-sky-blue: #e8eef2;
-  --back-cream: #f7f4ef;
+  --back-cream: #f7f5f4;
   --back-light-sage: #f0f4f1;
 
   /* States */
@@ -1142,6 +1142,10 @@ button {
   margin: 5px;
 }
 
+.homeContainer p {
+  font-size: 16px;
+}
+
 .homeHeaderButton {
   align-self: center;
   justify-self: flex-end;
@@ -1365,16 +1369,16 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px 0 0 0;
+  /* padding: 40px 0 0 0; */
   /* background-color: var(--back-cream); */
 }
 
 .homeBottomTextContainer {
   text-align: center;
   width: 80%;
-  max-width: 1200px;
+  max-width: 1000px;
   text-align: center;
-  margin: 0 0 20px 0;
+  margin: 30px 0 30px 0;
 }
 
 .homeBottomTextContainer * {
@@ -1384,7 +1388,7 @@ button {
 .homeBottomTextContainer > h1 {
   margin: 15px 0 10px 0;
   font-size: 35px;
-  color: var(--brand-slate);
+  color: var(--ocean-blue);
   /* font-family: "Pacifico"; */
 }
 
@@ -1408,23 +1412,23 @@ button {
   width: 100%;
   background-color: var(--brand-slate);
   position: relative;
-  padding: 0 0 15px 0;
+  padding: 4cap 0px;
 }
 
 .homeBottomBoxTextContainer {
   /* text-align: center; */
   /* border: 2px solid var(--brand-slate); */
   width: 90%;
-  padding: 20px 10px;
+  padding: 0px 10px 20px 10px;
   position: relative;
   box-sizing: border-box;
 }
 
 .homeBottomBoxTextContainer h3 {
   text-align: center;
-  color: white;
+  color: var(--ocean-blue);
   margin: 10px 0;
-  font-size: 30px;
+  font-size: 35px;
   font-weight: normal;
 }
 
@@ -1440,14 +1444,36 @@ button {
   justify-content: center;
   align-items: center;
   width: 90%;
-  padding: 10px;
+  padding: 50px 0 10px 0;
 }
 
-.homeBottomHowToContainer h3 {
+.homeBottomHowToContainer > h3 {
   text-align: center;
+  color: var(--ocean-blue);
   margin: 10px 0;
-  font-size: 30px;
+  font-size: 35px;
   font-weight: normal;
+}
+
+.homeChip {
+  text-align: center;
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  font-weight: normal;
+  border: 1px solid var(--brand-slate-light);
+  border-radius: 12px;
+  padding: 10px 20px;
+  color: var(--brand-slate-light);
+  /* background-color: var(--ocean-blue); */
+}
+
+.homeBottomHowToContainer p {
+  text-align: center;
+  color: var(--brand-slate);
+
+  font-size: 16px;
+  font-weight: normal;
+  max-width: 800px;
 }
 
 .homeBottomHowToContentContainer {
@@ -1473,13 +1499,43 @@ button {
   text-align: center;
 }
 
-.homeBottomHowToContentContainer h3 {
+.homeBottomHowToContentContainer > h3 {
   font-size: 20px;
   font-weight: bold;
 }
 
-.homeBottomHowToContentContainer h4 {
+.homeBottomHowToContentContainer > h4 {
   font-size: 16px;
+}
+
+.homeBottomHowToContentContainerNoBack {
+  width: 90%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: flex-start;
+  margin: 30px 0;
+  /* border: 2px solid var(--brand-gold); */
+  box-sizing: border-box;
+  padding: 15px 5px;
+  position: relative;
+  gap: 15px;
+}
+
+.homeBottomStepBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+.homeBottomStepBox > h3 {
+  font-size: 30px;
+  font-weight: normal;
+  margin: 15px 0 10px 0;
+  color: var(--ocean-blue);
 }
 
 .homeBottomHowToBox {
@@ -1631,6 +1687,129 @@ button {
   border-radius: 50%;
   color: white;
   font-weight: bold;
+}
+
+.homeFeaturesContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--brand-slate);
+  width: 100%;
+  padding: 40px 0;
+  /* background-image: url("../src/assets/images/starry-background_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat; */
+  /* background-attachment: fixed; */
+}
+
+.homeFeaturesContainer * {
+  color: white;
+  text-align: center;
+}
+
+.homeFeaturesContainer > h3 {
+  font-size: 35px;
+  color: var(--ocean-blue);
+  font-weight: normal;
+  margin: 25px 0 20px 0;
+  width: 90%;
+}
+
+.homeFeaturesContainer > p {
+  font-size: 16px;
+  max-width: 700px;
+  width: 90%;
+}
+
+.homeChipWhite {
+  text-align: center;
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  font-weight: normal;
+  border: 1px solid var(--back-cream);
+  border-radius: 12px;
+  padding: 10px 20px;
+  color: var(--back-cream);
+  /* background-color: var(--ocean-blue); */
+}
+
+.homeFeaturesBlockContainer {
+  display: flex;
+  flex-direction: row;
+  margin: 20px 0 20px 0;
+  width: 90%;
+  max-width: 700px;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.homeFeaturesImageBlock {
+  border-radius: 15px;
+  max-width: 550px;
+  width: 80%;
+}
+
+.homeFeaturesTextBlock {
+  display: flex;
+  /* flex: 1; */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(92, 115, 125, 0.2);
+  padding: 20px;
+  border-radius: 12px;
+  flex: 1;
+}
+
+.homeFeaturesBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  padding: 5px;
+}
+
+.homeFeaturesTextBlock h3 {
+  color: var(--ocean-blue);
+  font-size: 26px;
+  font-weight: normal;
+  margin: 5px 0 10px 0;
+}
+
+.homeFeaturesImageContainer {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+}
+
+.homeFeaturesImgCompare {
+  max-width: 550px;
+  width: 60%;
+  position: absolute;
+  z-index: 5;
+  bottom: -60px;
+  right: -120px;
+}
+
+.homeFeaturesImgExample {
+  max-width: 450px;
+  width: 50%;
+  position: absolute;
+  z-index: 5;
+  bottom: -70px;
+  left: -150px;
+  border-radius: 30px;
+}
+
+.homeFeaturesSubtitle {
+  color: var(--ocean-blue);
+  font-size: 25px;
+  font-weight: normal;
 }
 
 /* **** PATH SCREEN **** */
@@ -2838,6 +3017,10 @@ p {
 
   .privacyTermsContentContainer {
     padding: 15px;
+  }
+
+  .homeBottomHowToContentContainerNoBack {
+    flex-direction: row;
   }
 }
 

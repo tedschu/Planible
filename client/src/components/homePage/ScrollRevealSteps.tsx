@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import MapIcon from "@mui/icons-material/Map";
 import DirectionsIcon from "@mui/icons-material/Directions";
 import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
-import itineraryExample from "../assets/images/itinerary-example.png";
+import itineraryExample from "../../assets/images/itinerary-example.png";
+import QuestionAnswerIcon from "@mui/icons-material/QuestionAnswer";
+import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 
 const ScrollRevealSteps = () => {
   const [visibleSteps, setVisibleSteps] = useState(new Set());
@@ -54,10 +56,56 @@ const ScrollRevealSteps = () => {
 
   return (
     <div className="homeBottomHowToContainer">
-      <h3>Here's how it works:</h3>
+      <h4 className="homeChip">HOW IT WORKS</h4>
+      <h3>Bring your trip to life in 3 simple steps</h3>
+      <p>
+        Dandylion.ai makes the early stages of travel planning simple and fun.
+        Maybe you have no set plans yet, or on the flip side, are overwhelmed by
+        too many options - if that sounds like you, we can help.
+      </p>
+
+      {/* TESTING NEW FORMAT */}
+      <div
+        className="homeBottomHowToContentContainerNoBack"
+        // @ts-ignore
+        ref={(el) => (stepsRef.current[0] = el)}
+        data-step-index="0"
+        style={getStepStyle(0, visibleSteps.has(0))}
+      >
+        <div className="homeBottomStepBox">
+          <QuestionAnswerIcon
+            style={{ fill: "var(--brand-slate-light)", fontSize: "35px" }}
+          />
+          <h3>Build</h3>
+          <p>
+            Answer a few brief, guided questions to better understand what
+            you're looking for in your trip.
+          </p>
+        </div>
+        <div className="homeBottomStepBox">
+          <AutoFixHighIcon
+            style={{ fill: "var(--brand-slate-light)", fontSize: "35px" }}
+          />
+          <h3>Match</h3>
+          <p>
+            We use tailored AIs to match you with destinations and experiences
+            that fit your style, budget, and timeline.
+          </p>
+        </div>
+        <div className="homeBottomStepBox">
+          <TravelExploreIcon
+            style={{ fill: "var(--brand-slate-light)", fontSize: "35px" }}
+          />
+          <h3>Explore</h3>
+          <p>
+            Get your personalized itinerary with detailed recommendations and
+            must-do experiences, which you can refine & share.
+          </p>
+        </div>
+      </div>
 
       {/* Step 1 */}
-      <div
+      {/* <div
         className="homeBottomHowToContentContainer"
         // @ts-ignore
         ref={(el) => (stepsRef.current[0] = el)}
@@ -104,10 +152,10 @@ const ScrollRevealSteps = () => {
             </p>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Step 2 */}
-      <div
+      {/* <div
         className="homeBottomHowToContentContainer"
         // @ts-ignore
         ref={(el) => (stepsRef.current[1] = el)}
@@ -147,10 +195,10 @@ const ScrollRevealSteps = () => {
             }}
           />
         </div>
-      </div>
+      </div> */}
 
       {/* Step 3 */}
-      <div
+      {/* <div
         className="homeBottomHowToContentContainer"
         // @ts-ignore
         ref={(el) => (stepsRef.current[2] = el)}
@@ -179,7 +227,7 @@ const ScrollRevealSteps = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

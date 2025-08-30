@@ -110,7 +110,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   return (
     <>
       {/* **** EARLY TESTER SURVEY LINK - DELETE PRIOR TO FULL DEPLOY */}
-      <Link
+      {/* <Link
         to={
           "https://docs.google.com/forms/d/e/1FAIpQLSe1BkGol0V4q5MdvmR_iSt1dHKmLi-BRJYgNuEuyjSaduwFAQ/viewform?usp=header"
         }
@@ -132,7 +132,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
         >
           Hey, early testers! Click here to share your feedback.
         </div>
-      </Link>
+      </Link> */}
       <div className="resultContentContainer" id="destination">
         {isShareModalOpen && <SharePlan />}
         {isEditModalOpen && <EditPlan />}
@@ -267,7 +267,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           </div>
 
           <div className="planContentBlock">
-            <h2>Here are some things to do while you're there:</h2>
+            <h2>Things to do while you're there:</h2>
             {plan?.plan_data?.destination?.things_to_do?.map(
               (destination, index) => {
                 return (
