@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
-import MapIcon from "@mui/icons-material/Map";
-import DirectionsIcon from "@mui/icons-material/Directions";
+// import MapIcon from "@mui/icons-material/Map";
+// import DirectionsIcon from "@mui/icons-material/Directions";
 import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
-import itineraryExample from "../../assets/images/itinerary-example.png";
+// import itineraryExample from "../../assets/images/itinerary-example.png";
 import QuestionAnswerIcon from "@mui/icons-material/QuestionAnswer";
 import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 
