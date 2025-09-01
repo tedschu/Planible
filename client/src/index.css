@@ -1149,15 +1149,15 @@ button {
 .homeHeaderButton {
   align-self: center;
   justify-self: flex-end;
-  margin: 0 15px 0 0;
+  margin: 0 8px 0 0;
   /* background-color: var(--action-bronze); */
   background-color: var(--brand-gold);
   /* border: 2px solid var(--brand-gold); */
   color: var(--brand-slate);
 
   transition: background-color 0.3s ease;
-  font-size: 16px;
-  padding: 5px 10px;
+  font-size: 14px;
+  padding: 5px 7px;
 }
 
 .homeHeaderButton:hover {
@@ -1444,13 +1444,13 @@ button {
   justify-content: center;
   align-items: center;
   width: 90%;
-  padding: 50px 0 10px 0;
+  padding: 50px 0 20px 0;
 }
 
 .homeBottomHowToContainer > h3 {
   text-align: center;
   color: var(--ocean-blue);
-  margin: 10px 0;
+  margin: 25px 0 10px 0;
   font-size: 35px;
   font-weight: normal;
 }
@@ -1460,10 +1460,10 @@ button {
   margin: 0 0 10px 0;
   font-size: 16px;
   font-weight: normal;
-  border: 1px solid var(--brand-slate-light);
-  border-radius: 12px;
+  border: 1px solid rgb(74, 95, 107, 0.5);
+  border-radius: 30px;
   padding: 10px 20px;
-  color: var(--brand-slate-light);
+  color: rgb(74, 95, 107, 0.5);
   /* background-color: var(--ocean-blue); */
 }
 
@@ -1728,56 +1728,72 @@ button {
   margin: 0 0 10px 0;
   font-size: 16px;
   font-weight: normal;
-  border: 1px solid var(--back-cream);
-  border-radius: 12px;
+  border: 1px solid rgb(247, 245, 244, 0.4);
+  border-radius: 35px;
   padding: 10px 20px;
-  color: var(--back-cream);
+  color: rgb(247, 245, 244, 0.4);
   /* background-color: var(--ocean-blue); */
 }
 
 .homeFeaturesBlockContainer {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   margin: 20px 0 20px 0;
   width: 90%;
-  max-width: 700px;
+  max-width: 900px;
   justify-content: space-around;
   align-items: flex-start;
-  gap: 25px;
+  gap: 50px;
 }
 
-.homeFeaturesImageBlock {
-  border-radius: 15px;
-  max-width: 550px;
-  width: 80%;
-}
-
-.homeFeaturesTextBlock {
+.homeFeaturesBlock {
   display: flex;
   /* flex: 1; */
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: rgba(92, 115, 125, 0.2);
-  padding: 20px;
-  border-radius: 12px;
+
   flex: 1;
 }
 
-.homeFeaturesBlock {
+.homeFeaturesBlock * {
+  text-align: left;
+}
+
+.homeFeaturesBlockImg {
+  background: rgba(92, 115, 125, 0.7);
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.homeFeaturesBlockIcons {
+  background: rgba(92, 115, 125, 0.7);
+  width: 100%;
+  /* padding: 20px; */
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  flex: 1;
-  padding: 5px;
+
+  max-width: 530px;
 }
 
-.homeFeaturesTextBlock h3 {
+.homeFeaturesBlockRow {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 30px 0;
+}
+
+.homeFeaturesBlock h3 {
   color: var(--ocean-blue);
   font-size: 26px;
   font-weight: normal;
-  margin: 5px 0 10px 0;
+  margin: 15px 0 5px 0;
+  align-self: flex-start;
+}
+
+.homeFeaturesBlock h3,
+.homeFeaturesBlock p {
+  padding: 0 5px;
 }
 
 .homeFeaturesImageContainer {
@@ -1810,6 +1826,47 @@ button {
   color: var(--ocean-blue);
   font-size: 25px;
   font-weight: normal;
+}
+
+.homeTestimonialsContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* background-color: var(--brand-slate); */
+  width: 90%;
+  max-width: 900px;
+  padding: 60px 20px;
+  gap: 25px;
+  /* padding: 40px 0; */
+  /* background-image: url("../src/assets/images/starry-background_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat; */
+  /* background-attachment: fixed; */
+}
+
+.homeTestimonialsTextContainer {
+  display: flex;
+  flex-direction: column;
+  flex: 2;
+  /* padding: 20px 20px 20px 50px; */
+}
+
+.homeTestimonialsTextContainer h3 {
+  text-align: left;
+  color: var(--ocean-blue);
+  font-weight: normal;
+  font-style: italic;
+  margin: 30px 0 15px 0;
+  font-size: 24px;
+}
+
+.homeTestimonialsImageContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
 }
 
 /* **** PATH SCREEN **** */
@@ -3020,6 +3077,14 @@ p {
   }
 
   .homeBottomHowToContentContainerNoBack {
+    flex-direction: row;
+  }
+
+  .homeFeaturesBlockContainer {
+    flex-direction: row;
+  }
+
+  .homeTestimonialsContainer {
     flex-direction: row;
   }
 }

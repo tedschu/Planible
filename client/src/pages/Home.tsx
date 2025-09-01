@@ -10,6 +10,7 @@ import CookiePopup from "../components/CookiePopup";
 // import logo_dark from "../assets/logo_dark_font_small.png";
 import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import FeaturesExplainer from "../components/homePage/FeaturesExplainer";
+import Testimonials from "../components/homePage/Testimonials";
 
 function Home() {
   // const storedToken = localStorage.getItem("token");
@@ -176,6 +177,8 @@ function Home() {
             <FeaturesExplainer />
 
             <ScrollRevealSteps />
+
+            <Testimonials />
 
             {/* <div className="homeBottomExampleContainer">
               <div className="homeBottomExampleContentContainer"></div>

@@ -2,6 +2,10 @@ import itineraryImageTop from "../../assets/images/homePage/itinerary-top.webp";
 import itineraryImageCompare from "../../assets/images/homePage/itinerary-compare.webp";
 import itineraryImageExample from "../../assets/images/homePage/itinerary-example.webp";
 import itineraryImageDining from "../../assets/images/homePage/itinerary-dining.webp";
+import CardTravelIcon from "@mui/icons-material/CardTravel";
+import EventIcon from "@mui/icons-material/Event";
+import TranslateIcon from "@mui/icons-material/Translate";
+import PaidIcon from "@mui/icons-material/Paid";
 
 function FeaturesExplainer() {
   return (
@@ -48,14 +52,28 @@ function FeaturesExplainer() {
         /> */}
       </div>
       <div className="homeFeaturesBlockContainer">
-        <div className="homeFeaturesTextBlock">
+        <div className="homeFeaturesBlock">
+          <div className="homeFeaturesBlockImg">
+            <img
+              src={itineraryImageExample}
+              alt=""
+              style={{ width: "100%", borderRadius: "5px" }}
+            />
+          </div>
           <h3>Itineraries</h3>
           <p>
             Get detailed plans for each day of your trip, coordinated to make
             the best use of your time, with nearby restaurants and attractions.
           </p>
         </div>
-        <div className="homeFeaturesTextBlock">
+        <div className="homeFeaturesBlock">
+          <div className="homeFeaturesBlockImg" style={{ padding: "25px" }}>
+            <img
+              src={itineraryImageDining}
+              alt=""
+              style={{ width: "97%", borderRadius: "10px" }}
+            />
+          </div>
           <h3>Recommendations</h3>
           <p>
             See the restaurants, experiences, accommodations and more that best
@@ -64,18 +82,41 @@ function FeaturesExplainer() {
         </div>
       </div>
       <div className="homeFeaturesBlockContainer">
-        <div className="homeFeaturesTextBlock">
+        <div className="homeFeaturesBlock">
+          <div className="homeFeaturesBlockImg">
+            <img
+              src={itineraryImageCompare}
+              alt=""
+              style={{ width: "100%", borderRadius: "5px" }}
+            />
+          </div>
           <h3>Comparisons</h3>
           <p>
-            Get detailed plans for each day of your trip, coordinated to make
-            the best use of your time, with nearby restaurants and attractions.
+            If you're using Dandylion.ai to help figure out where to go, we show
+            you two destinations, and give you detailed comparisons based on
+            your preferences.
           </p>
         </div>
-        <div className="homeFeaturesTextBlock">
+        <div className="homeFeaturesBlock">
+          <div className="homeFeaturesBlockIcons">
+            <div className="homeFeaturesBlockRow">
+              <CardTravelIcon style={{ fontSize: "82px" }} />
+              <EventIcon style={{ fontSize: "82px" }} />
+            </div>
+            <div className="homeFeaturesBlockRow">
+              <TranslateIcon style={{ fontSize: "82px" }} />
+              <PaidIcon style={{ fontSize: "82px" }} />
+            </div>
+            {/* import CardTravelIcon from "@mui/icons-material/CardTravel";
+import EventIcon from "@mui/icons-material/Event";
+import TranslateIcon from "@mui/icons-material/Translate";
+import PaidIcon from "@mui/icons-material/Paid"; */}
+          </div>
           <h3>Local tips & context</h3>
           <p>
-            See the restaurants, experiences, accommodations and more that best
-            fit you and your preferences, with links to Google Maps.
+            We help you to feel equipped to go to your destination by giving you
+            insights on when to go, what to bring, local norms and customs, and
+            more.
           </p>
         </div>
       </div>
