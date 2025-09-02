@@ -1701,14 +1701,14 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: var(--brand-slate);
+  /* background-color: var(--brand-slate); */
   width: 100%;
   padding: 40px 0;
-  /* background-image: url("../src/assets/images/starry-background_small.webp");
+  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
   background-size: cover;
   background-position: center top;
-  background-repeat: no-repeat; */
-  /* background-attachment: fixed; */
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 .homeFeaturesContainer * {
@@ -1874,6 +1874,51 @@ button {
   justify-content: center;
   align-items: center;
   flex: 1;
+}
+
+.faqRowContainer {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  border: 1px solid var(--brand-slate-light);
+  border-radius: 18px;
+  padding: 15px 20px;
+  box-sizing: border-box;
+  margin: 0 0 20px 0;
+  background-color: var(--brand-slate);
+}
+
+.faqRowContainer * {
+  color: white;
+  font-size: 16px;
+  text-align: left;
+}
+
+.faqQuestionBox {
+  display: flex;
+  flex-direction: row;
+  margin: 0;
+  justify-content: space-between;
+}
+
+.faqAnswerBox {
+  display: flex;
+  flex-direction: column;
+  margin: 20px 0 0 0;
+  padding: 0 5px;
+}
+
+.faqAnswerBox p {
+  margin-bottom: 15px;
+}
+
+.faqAnswerBox ul {
+  margin: 0;
+}
+
+.faqQuestionBox h3 {
+  font-weight: normal;
+  margin: 0;
 }
 
 /* **** PATH SCREEN **** */
@@ -3099,6 +3144,10 @@ p {
 
   .homeTestimonialsContainer {
     flex-direction: row;
+  }
+
+  .faqAnswerBox {
+    padding: 0 30px;
   }
 }
 
