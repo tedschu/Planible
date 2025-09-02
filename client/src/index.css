@@ -1151,10 +1151,11 @@ button {
   justify-self: flex-end;
   margin: 0 8px 0 0;
   /* background-color: var(--action-bronze); */
-  background-color: var(--brand-gold);
-  /* border: 2px solid var(--brand-gold); */
-  color: var(--brand-slate);
-
+  /* background-color: var(--brand-gold);
+  /* color: var(--brand-slate); */
+  border: 1px solid var(--ocean-blue);
+  color: white;
+  background-color: var(--brand-slate-light);
   transition: background-color 0.3s ease;
   font-size: 14px;
   padding: 5px 7px;
@@ -1316,6 +1317,12 @@ button {
   margin-top: 40px;
   min-height: 600px;
   gap: 20px;
+}
+
+.homeHeroContentContainer > h1 {
+  font-size: 45px;
+  margin: 15px 0 0 0;
+  color: white;
 }
 
 .homeHeroWrapper {
@@ -3015,6 +3022,12 @@ p {
   .resultLoadingContainer {
     margin-top: 40px;
   }
+
+  .homeHeroContentContainer > h1 {
+    font-size: 50px;
+    margin: 0px;
+  }
+
   .homeBottomItineraryContent {
     flex-direction: row;
   }

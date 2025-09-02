@@ -17,8 +17,8 @@ function Testimonials() {
           </h4>
           <h3>
             "I struggled for weeks to decide on a trip, until I found this. Now
-            we're going somewhere that I'd never even considered before...and
-            now I have a plan. We're excited to go in a few months!"
+            we're going somewhere that I'd never even considered before...and I
+            have a plan. We're excited to go in a few months!"
           </h3>
           <p style={{ color: "var(--brand-slate)", textAlign: "left" }}>
             James N.

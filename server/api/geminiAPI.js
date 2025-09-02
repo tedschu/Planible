@@ -342,7 +342,7 @@ RESTAURANTS:
 - Include approximate price ranges ($ to $$$$)
 - Note if reservations are typically required
 - Mention specific signature dishes or specialties
-- Only recommend restaurants that are confirmed to be currently operating (avoid permanently closed establishments)
+- CRITICAL: Only recommend restaurants that are confirmed to be currently operating. Verify that the establishment is not permanently closed before recommending it. 
 
 TIME TO GO:
 - Identify the optimal months/seasons for visiting this destination considering:
@@ -581,7 +581,7 @@ RESTAURANTS:
 - Include approximate price ranges ($ to $$$$)
 - Note if reservations are typically required
 - Mention specific signature dishes or specialties
-- Only recommend restaurants that are confirmed to be currently operating (avoid permanently closed establishments)
+- CRITICAL: Only recommend restaurants that are confirmed to be currently operating. Verify that the establishment is not permanently closed before recommending it. 
 
 TIME TO GO:
 - Identify the optimal months/seasons for visiting this destination considering:
@@ -833,7 +833,7 @@ RESTAURANTS:
 - Include approximate price ranges ($ to $$$$)
 - Note if reservations are typically required
 - Mention specific signature dishes or specialties
-- Only recommend restaurants that are confirmed to be currently operating (avoid permanently closed establishments)
+- CRITICAL: Only recommend restaurants that are confirmed to be currently operating. Verify that the establishment is not permanently closed before recommending it. 
 
 TIME TO GO:
 - Identify the optimal months/seasons for visiting this destination considering:

@@ -11,6 +11,7 @@ import CookiePopup from "../components/CookiePopup";
 import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import FeaturesExplainer from "../components/homePage/FeaturesExplainer";
 import Testimonials from "../components/homePage/Testimonials";
+import FAQ from "../components/homePage/FAQ";
 
 function Home() {
   // const storedToken = localStorage.getItem("token");
@@ -111,15 +112,7 @@ function Home() {
               <span className="heroBold"> so you</span>.
             </h2> */}
 
-            <h1
-              style={{
-                fontSize: "50px",
-                margin: "0",
-                color: "white",
-              }}
-            >
-              Discover your next adventure in minutes{" "}
-            </h1>
+            <h1>Discover your next adventure in minutes </h1>
             <div className="homeHeroWrapper">
               <h2
                 style={{
@@ -179,6 +172,8 @@ function Home() {
             <ScrollRevealSteps />
 
             <Testimonials />
+
+            <FAQ />
 
             {/* <div className="homeBottomExampleContainer">
               <div className="homeBottomExampleContentContainer"></div>
