@@ -19,6 +19,7 @@ type UserPlan = {
   user_id: number;
   user_first_name: string;
   user_email: string;
+  modified_count: number;
 };
 
 function AdminPlans() {
@@ -58,6 +59,7 @@ function AdminPlans() {
       plan_type: planType as PlanType, // CHANGE THIS
       plan_key: planKey as PlanKey,
       user_feedback: "",
+      modified_count: prevState?.modified_count ?? 0,
     }));
 
     setIsAdminEditModalOpen(true);
