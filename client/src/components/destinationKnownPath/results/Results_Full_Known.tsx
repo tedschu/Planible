@@ -156,7 +156,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 >
                   <PeopleIcon sx={{ fontSize: "extra large" }} />
                 </button>
-                {plan.was_modified_first_destination === false && (
+                {(plan.modified_first_destination_count ?? 0) < 2 && (
                   <button
                     type="button"
                     className="icons"
@@ -413,7 +413,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 >
                   <PeopleIcon sx={{ fontSize: "extra large" }} />
                 </button>
-                {plan.was_modified_first_destination === false && (
+                {(plan.modified_first_destination_count ?? 0) < 2 && (
                   <button
                     type="button"
                     className="icons"

@@ -40,8 +40,8 @@ router.get("/:plan_id", verifyToken, async (req, res) => {
         photos_first_destination: true,
         photos_second_destination: true,
         user_id: true,
-        was_modified_first_destination: true,
-        was_modified_second_destination: true,
+        modified_first_destination_count: true,
+        modified_second_destination_count: true,
         comparison_data_unknown: true,
       },
     });

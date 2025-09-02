@@ -217,12 +217,12 @@ function EditPlan() {
                 A few things to keep in mind:
               </p>
               <li>
-                You can edit your plan once. If you'd like additional edits,
-                please create a new plan.{" "}
+                You can edit your plan up to two times. If you'd like additional
+                edits, please create a new plan.{" "}
               </li>
               <li>
-                You can't change your destination (ex. "I don't want to go to
-                New Orleans anymore"). To do that,{" "}
+                This isn't intended to change your destination (ex. "I don't
+                want to go to New Orleans anymore"). To do that,{" "}
                 <span
                   style={{ textDecoration: "underline" }}
                   onClick={() => navigate("/path")}

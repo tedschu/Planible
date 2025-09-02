@@ -86,8 +86,8 @@ export type Plan = {
   photos_first_destination: string[];
   photos_second_destination: string[];
   user_id?: number;
-  was_modified_first_destination?: boolean;
-  was_modified_second_destination?: boolean;
+  modified_first_destination_count?: number;
+  modified_second_destination_count?: number;
   plan_id?: number;
   comparison_data_unknown?: ComparisonData;
 };
@@ -140,8 +140,8 @@ export type PlanKnown = {
   photos_first_destination: string[];
   photos_second_destination: string[];
   user_id?: number;
-  was_modified_first_destination?: boolean;
-  was_modified_second_destination?: boolean;
+  modified_first_destination_count?: number;
+  modified_second_destination_count?: number;
   plan_id?: number;
 };
 

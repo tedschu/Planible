@@ -75,7 +75,6 @@ router.patch("/plan-add-second-destination", verifyToken, async (req, res) => {
       },
       data: {
         plan_data: updatedResultData,
-        was_modified_second_destination: false,
       },
       include: {
         userResponse: true,
@@ -117,7 +116,9 @@ router.patch("/plan-update-destination", verifyToken, async (req, res) => {
       },
       data: {
         plan_data: updatedResultData,
-        was_modified_first_destination: true,
+        modified_first_destination_count: {
+          increment: 1,
+        },
       },
     });
 
@@ -157,7 +158,9 @@ router.patch(
         },
         data: {
           plan_data: updatedResultData,
-          was_modified_second_destination: true,
+          modified_second_destination_count: {
+            increment: 1,
+          },
         },
       });
 
