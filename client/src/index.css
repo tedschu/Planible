@@ -1893,6 +1893,7 @@ button {
   display: flex;
   flex-direction: column;
   width: 90%;
+  max-width: 900px;
   /* border: 1px solid var(--brand-slate-light); */
   border-radius: 18px;
   padding: 15px 20px;
