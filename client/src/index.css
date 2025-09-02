@@ -1701,15 +1701,28 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  /* background-color: var(--brand-slate); */
+  background-color: var(--brand-slate);
   width: 100%;
   padding: 40px 0;
-  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
-  background-size: cover;
+  /* background-image: url("../src/assets/images/starry-background-no-village_small.webp");
+  background-size: auto;
   background-position: center top;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-repeat: no-repeat; */
+  /* background-attachment: fixed; */
 }
+
+/* .heroImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  z-index: -1;
+  transform: scale(1);
+  transition: transform 0.5s ease-out;
+} */
 
 .homeFeaturesContainer * {
   color: white;
@@ -1880,12 +1893,12 @@ button {
   display: flex;
   flex-direction: column;
   width: 90%;
-  border: 1px solid var(--brand-slate-light);
+  /* border: 1px solid var(--brand-slate-light); */
   border-radius: 18px;
   padding: 15px 20px;
   box-sizing: border-box;
   margin: 0 0 20px 0;
-  background-color: var(--brand-slate);
+  background-color: var(--brand-slate-light);
 }
 
 .faqRowContainer * {

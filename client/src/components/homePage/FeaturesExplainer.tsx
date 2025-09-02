@@ -34,7 +34,7 @@ function FeaturesExplainer() {
           alt=""
           style={{
             borderRadius: "15px",
-            maxWidth: "650px",
+            maxWidth: "750px",
             width: "90%",
             margin: "30px 0",
           }}
