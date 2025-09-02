@@ -178,6 +178,7 @@ export type RevisedPlan = {
   user_feedback: string;
   plan_type: PlanType;
   plan_key: PlanKey;
+  modified_count: number;
 };
 
 // Union type for API responses that could be either "known" or "unknown"

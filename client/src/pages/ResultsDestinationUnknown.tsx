@@ -132,7 +132,7 @@ function ResultsDestinationUnknown() {
           plan_type: "DESTINATION_UNKNOWN",
           photos_first_destination: [],
           photos_second_destination: [],
-          was_modified_first_destination: false,
+          modified_first_destination_count: 0,
           user_id: planData.userId,
           plan_id: planData.planId,
         });

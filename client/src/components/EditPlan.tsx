@@ -20,6 +20,9 @@ function EditPlan() {
   } = useAppContext();
 
   const [isGeminiLoading, setIsGeminiLoading] = useState(false);
+  const [userAlert, setUserAlert] = useState("");
+  let editsRemaining = 2 - Number(revisedPlan?.modified_count);
+  console.log(editsRemaining);
 
   const navigate = useNavigate();
 
@@ -72,7 +75,17 @@ function EditPlan() {
         }
       );
 
+      if (!response.ok) {
+        setUserAlert("There was an issue. Please try again.");
+        setIsGeminiLoading(false);
+        return;
+      }
+
       const textData = await response.json();
+
+      if (!textData) {
+        throw new Error("Invalid response from API");
+      }
 
       console.log("Here is text response from Gemini: ", textData);
 
@@ -119,6 +132,8 @@ function EditPlan() {
       }
     } catch (error) {
       console.error("error processing API response:", error);
+      setUserAlert("There was an issue. Please try again.");
+      setIsGeminiLoading(false);
     }
   };
 
@@ -189,6 +204,8 @@ function EditPlan() {
     }
   };
 
+  console.log("Here is revisedPlan: ", revisedPlan);
+
   return (
     <>
       <div className="editModalOverlay">
@@ -212,6 +229,12 @@ function EditPlan() {
               Describe what else you'd like to see in your travel plan in a
               sentence or two.
             </p>
+
+            {editsRemaining === 2 ? (
+              <p>You currently have {editsRemaining} edits remaining.</p>
+            ) : (
+              <p>You currently have {editsRemaining} edit remaining</p>
+            )}
             <div className="editModalTextDetails">
               <p style={{ fontWeight: "bold" }}>
                 A few things to keep in mind:
@@ -268,6 +291,7 @@ function EditPlan() {
             )}
           </form>
           {showBadWordsAlert && <BadWordsAlert />}
+          {userAlert !== "" && <div className="editPlanAlert">{userAlert}</div>}
           {isGeminiLoading && (
             <div style={{ margin: "15px 0" }}>
               <CircularProgress />

@@ -56,7 +56,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   const openEditModal = (
     id: number,
     planData: Destination,
-    planKey: string
+    planKey: string,
+    modified_count: number
   ) => {
     setRevisedPlan((prevState) => ({
       ...prevState,
@@ -65,6 +66,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       plan_type: "DESTINATION_UNKNOWN",
       plan_key: planKey as PlanKey,
       user_feedback: "",
+      modified_count: modified_count,
     }));
 
     setIsEditModalOpen(true);
@@ -229,7 +231,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                       openEditModal(
                         planID,
                         plan.plan_data.destination,
-                        "destination"
+                        "destination",
+                        plan.modified_first_destination_count ?? 0
                       )
                     }
                   >
@@ -596,7 +599,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                           openEditModal(
                             planID,
                             plan.plan_data.second_destination,
-                            "second_destination"
+                            "second_destination",
+                            plan.modified_second_destination_count ?? 0
                           )
                         }
                       >

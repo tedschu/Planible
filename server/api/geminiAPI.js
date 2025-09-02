@@ -1065,7 +1065,8 @@ CRITICAL INSTRUCTIONS:
 - DO NOT include ANY text outside the JSON object.
 - Maintain all arrays, objects, and field hierarchies exactly as they appear
 - DO NOT use markdown backticks like \`\`\`json.
-- The destination location MUST remain unchanged: "${plan_data.location}". Ignore any requests to change it.
+- The destination location MUST remain unchanged: "${plan_data.location}". 
+- If the user requests modifications to restaurants, only recommend restaurants that are confirmed to be currently operating. Use current information to verify that the establishment is not permanently closed and check their current hours of operation before recommending it.
 - If the user feedback contains inappropriate, graphic, offensive, or non-travel-related content, ignore those portions and only address legitimate travel planning requests.
 - Your response must be parseable by JSON.parse() without modification.`;
 

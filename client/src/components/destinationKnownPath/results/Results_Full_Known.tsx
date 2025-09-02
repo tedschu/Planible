@@ -44,7 +44,11 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     setIsShareModalOpen(true);
   };
 
-  const openEditModal = (id: number, planData: DestinationKnown) => {
+  const openEditModal = (
+    id: number,
+    planData: DestinationKnown,
+    modified_count: number
+  ) => {
     setRevisedPlan((prevState) => ({
       ...prevState,
       plan_id: id,
@@ -52,6 +56,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       plan_type: "DESTINATION_KNOWN",
       plan_key: "destination",
       user_feedback: "",
+      modified_count: modified_count,
     }));
 
     setIsEditModalOpen(true);
@@ -161,7 +166,11 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                     type="button"
                     className="icons"
                     onClick={() =>
-                      openEditModal(planID, plan.plan_data.destination)
+                      openEditModal(
+                        planID,
+                        plan.plan_data.destination,
+                        plan.modified_first_destination_count ?? 0
+                      )
                     }
                   >
                     <ModeEditIcon sx={{ fontSize: "extra large" }} />
@@ -418,7 +427,11 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                     type="button"
                     className="icons"
                     onClick={() =>
-                      openEditModal(planID, plan.plan_data.destination)
+                      openEditModal(
+                        planID,
+                        plan.plan_data.destination,
+                        plan.modified_first_destination_count ?? 0
+                      )
                     }
                   >
                     <ModeEditIcon sx={{ fontSize: "extra large" }} />
