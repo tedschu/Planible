@@ -82,7 +82,14 @@ function About() {
             />
           </div>
         </div>
-        {/* challenged our assumptions and notions of where we'd want to go... */}
+
+        <hr
+          style={{
+            width: "60%",
+            border: "1px solid lightgray",
+            maxWidth: "500px",
+          }}
+        />
 
         <div className="homeChip" style={{ marginTop: "60px" }}>
           Meet the co-founders
@@ -93,14 +100,14 @@ function About() {
             <img
               src={dandelion}
               alt=""
-              style={{ width: "70%", borderRadius: "12px", maxWidth: "350px" }}
+              style={{ width: "70%", borderRadius: "12px", maxWidth: "320px" }}
             />
             <h2>Ted Schuster</h2>
             <p>
               Ted is an independent software engineer and product leader who
               focuses on the technical side of Dandylion.ai, from conception to
               design to implementation and testing. Most recently, he worked in
-              product strategy at Google, bringing some of their largest
+              product strategy and UX at Google, bringing some of their largest
               products to market.
             </p>
             <p>
@@ -122,7 +129,7 @@ function About() {
             <img
               src={dandelion}
               alt=""
-              style={{ width: "70%", borderRadius: "12px", maxWidth: "350px" }}
+              style={{ width: "70%", borderRadius: "12px", maxWidth: "320px" }}
             />
             <h2>April Lane Schuster</h2>
             <p>
