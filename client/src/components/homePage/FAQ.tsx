@@ -94,13 +94,12 @@ function FAQ() {
         {isOpen[2] && (
           <div className="faqAnswerBox">
             <p>
-              AI is <span style={{ fontStyle: "italic" }}>really good</span> at
-              making sense of a vast amount of information and finding patterns
-              that might otherwise be missed. When you think about deciding
-              where to travel, that's often exactly the problem - the world is
-              vast, there are so many wonderful places to explore, and
-              open-ended searches ("beach vacation all-inclusive") can lead you
-              down paths that seem endless.
+              AI truly excels at sifting through massive amounts of information
+              and finding patterns that might otherwise be missed. When you
+              think about deciding where to travel, that's often exactly the
+              problem - the world is vast, there are so many wonderful places to
+              explore, and open-ended searches ("beach vacation all-inclusive")
+              can lead you down paths that seem endless.
             </p>
             <p>
               Our goal is to help make it easier, and more fun, to find places
