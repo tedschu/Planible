@@ -146,11 +146,9 @@ function FAQ() {
                 hotel locations, etc.), which we do.{" "}
               </li>
               <li>
-                We designed Dandylion.ai to methodically verify that the
-                recommendations we give you are not only incredibly relevant and
-                interesting, but also accurate. Every recommendation includes
-                direct links to verified sources, so you can always verify what
-                we're telling you.
+                Every recommendation includes direct links to verified sources
+                such as Google Maps, so you can always verify what we're telling
+                you.
               </li>
               <li>
                 All of this being said, we're a young company, and we may make
