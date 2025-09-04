@@ -12,6 +12,7 @@ import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import FeaturesExplainer from "../components/homePage/FeaturesExplainer";
 import Testimonials from "../components/homePage/Testimonials";
 import FAQ from "../components/homePage/FAQ";
+// import michigan from "../assets/home_michigan.webp";
 
 function Home() {
   // const storedToken = localStorage.getItem("token");
@@ -80,7 +81,9 @@ function Home() {
       <div className="homeContainer">
         {/* TOP HALF / HERO SECTION */}
         <div className="homeHeroContainer">
+          {/* <img src={michigan} alt="hero" className="heroImage" /> */}
           <img src={backgroundVillage} alt="hero" className="heroImage" />
+
           <div className="homeHeroHeaderContainer">
             <div></div>
             {/* <h1 style={{ fontWeight: "bold", fontSize: "25px" }}>

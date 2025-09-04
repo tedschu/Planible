@@ -26,6 +26,7 @@ import AdminProtectedRoutes from "./components/AdminProtectedRoutes";
 import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 import OptOut from "./pages/Opt-out";
 import About from "./pages/About";
+import PlanDetailExample1 from "./pages/homeExamplePlans/PlanDetailExample1";
 
 // Component that handles user data fetching
 function AppContent() {
@@ -103,6 +104,7 @@ function AppContent() {
       <Route path="/terms" element={<Terms />} />
       <Route path="/opt-out" element={<OptOut />} />
       <Route path="/about" element={<About />} />
+      <Route path="/example-plan-1" element={<PlanDetailExample1 />} />
 
       {/* Protected routes, e.g. must be logged in */}
       <Route

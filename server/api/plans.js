@@ -56,6 +56,49 @@ router.get("/:plan_id", verifyToken, async (req, res) => {
   }
 });
 
+// GET an invididual plan FOR EXAMPLE PLANS / TESTIMONIAL (no middleware)
+router.get("/:plan_id/example", async (req, res) => {
+  try {
+    console.log("hitting plan example route");
+    console.log("req.params.plan_id:", req.params.plan_id);
+
+    const plan_id = parseInt(req.params.plan_id);
+
+    console.log("Parsed plan_id:", plan_id);
+
+    if (isNaN(plan_id)) {
+      console.log("Invalid plan_id");
+      return res.status(400).json({ error: "Invalid plan ID" });
+    }
+
+    console.log("About to query database...");
+
+    const plan = await prisma.plan.findFirst({
+      where: {
+        id: plan_id,
+      },
+      select: {
+        plan_type: true,
+        plan_data: true,
+        photos_first_destination: true,
+        photos_second_destination: true,
+        user_id: true,
+        modified_first_destination_count: true,
+        modified_second_destination_count: true,
+        comparison_data_unknown: true,
+      },
+    });
+
+    // console.log("Database query completed, plan found:", !!plan);
+
+    res.status(200).send({ plan });
+  } catch (error) {
+    console.error("Error in plan route:", error);
+    console.error("Error stack:", error.stack);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 // Updates (PUT) image for first destination in DB
 router.put("/update-first-image", verifyToken, async (req, res) => {
   try {
@@ -128,8 +171,6 @@ router.post("/post-cached-image", verifyToken, async (req, res) => {
     return res.status(500).json({ error: "Failed to cache image" });
   }
 });
-
-// TODO: CREATE PUT ROUTE TO UPDATE / INCREMENT WHEN A CACHED IMAGE IS USED
 
 // Checks whether a cached image is available for a given destination
 router.put("/check-cached-image", verifyToken, async (req, res) => {
