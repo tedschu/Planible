@@ -45,6 +45,11 @@ function PlanDetailExample1() {
         <div className="resultPageContainer">
           <div className="backgroundImageNoVillage"></div>
           <Header variant="relative" />
+          <div style={{ margin: "20px 0" }}>
+            <button className="getStarted" onClick={() => navigate("/path")}>
+              Build your plan
+            </button>
+          </div>
           {plan && plan.plan_type === "DESTINATION_UNKNOWN" && (
             <Results_Full_Unknown plan={plan} planID={planId} />
           )}
