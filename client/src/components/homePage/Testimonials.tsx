@@ -1,5 +1,6 @@
 import itineraryExample from "../../assets/images/homePage/user-itinerary.webp";
 import { Link } from "react-router-dom";
+import caitlin from "../../assets/images/homePage/caitlin.webp";
 
 function Testimonials() {
   return (
@@ -31,16 +32,36 @@ function Testimonials() {
             family. For anyone who wants stress-free travel planning with a
             personal touch, I’d highly recommend it."
           </h3>
-          <p style={{ color: "var(--brand-slate)", textAlign: "left" }}>
-            Caitlin M.
-          </p>
+          <div style={{ width: "100%", display: "flex" }}>
+            <img
+              src={caitlin}
+              style={{
+                width: "60px",
+                borderRadius: "50%",
+                marginRight: "15px",
+                boxShadow: "1px 3px 5px lightgray",
+              }}
+              alt="testimonial_caitlin"
+            />
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+              }}
+            >
+              <p style={{ color: "var(--brand-slate)", textAlign: "left" }}>
+                Caitlin M.
+              </p>
 
-          <Link
-            to={"/example-plan-1"}
-            style={{ color: "var(--ocean-blue)", textAlign: "left" }}
-          >
-            See her plans for Lisbon + New Orleans
-          </Link>
+              <Link
+                to={"/example-plan-1"}
+                style={{ color: "var(--ocean-blue)", textAlign: "left" }}
+              >
+                See her plans for Lisbon + New Orleans
+              </Link>
+            </div>
+          </div>
         </div>
         <div className="homeTestimonialsImageContainer">
           <img

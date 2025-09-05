@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
-import backgroundVillage from "../assets/images/background-village_small.webp";
+// import backgroundVillage from "../assets/images/background-village_small.webp";
 import FanOutImages from "../components/homePage/FanOutImages";
 import ScrollRevealSteps from "../components/homePage/ScrollRevealSteps";
 import Footer from "../components/Footer";
@@ -13,6 +13,8 @@ import FeaturesExplainer from "../components/homePage/FeaturesExplainer";
 import Testimonials from "../components/homePage/Testimonials";
 import FAQ from "../components/homePage/FAQ";
 // import michigan from "../assets/home_michigan.webp";
+// import beachSunset from "../assets/images/homePage/sunset.webp";
+// import hawaii from "../assets/images/homePage/hawaii.webp";
 
 function Home() {
   // const storedToken = localStorage.getItem("token");
@@ -79,17 +81,15 @@ function Home() {
   return (
     <>
       <div className="homeContainer">
-        {/* TOP HALF / HERO SECTION */}
+        {/* Wrapper container for hero banner divs */}
         <div className="homeHeroContainer">
-          {/* <img src={michigan} alt="hero" className="heroImage" /> */}
-          <img src={backgroundVillage} alt="hero" className="heroImage" />
+          {/* <img src={backgroundVillage} alt="hero" className="heroImage" /> */}
+          {/* <img src={hawaii} alt="hero" className="heroImage" /> */}
 
           <div className="homeHeroHeaderContainer">
             <div></div>
-            {/* <h1 style={{ fontWeight: "bold", fontSize: "25px" }}>
-              dandylion.ai
-            </h1> */}
             <img src={logo_light} alt="" />
+
             {isLoggedIn ? (
               <button
                 className="homeHeaderButton"
@@ -108,27 +108,20 @@ function Home() {
           </div>
 
           <div className="homeHeroContentContainer">
-            {/* <h2 className="heroText">
-              Travel planning
-              <br />
-              that is
-              <span className="heroBold"> so you</span>.
-            </h2> */}
-
-            <h1>Discover your next adventure in minutes </h1>
-            <div className="homeHeroWrapper">
-              <h2
-                style={{
-                  fontSize: "25px",
-                  margin: "5px",
-                  color: "white",
-                  fontWeight: "normal",
-                }}
-              >
-                Get a day-by-day itinerary built around your interests, budget,
-                and travel style.
-              </h2>
-            </div>
+            {/* <div className="slantedOverlay"> */}
+            <h1>Stop planning. Start traveling. </h1>
+            <h2
+              style={{
+                fontSize: "25px",
+                margin: "5px",
+                color: "white",
+                fontWeight: "normal",
+                width: "75%",
+              }}
+            >
+              AI-powered itineraries customized to your style, budget, and
+              interests.
+            </h2>
 
             <div className="buttonContainer">
               <div className="formContainer">

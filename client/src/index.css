@@ -1153,9 +1153,9 @@ button {
   /* background-color: var(--action-bronze); */
   /* background-color: var(--brand-gold);
   /* color: var(--brand-slate); */
-  border: 1px solid var(--ocean-blue);
+  /* border: 1px solid var(--ocean-blue); */
   color: white;
-  background-color: var(--brand-slate-light);
+  background-color: var(--ocean-blue);
   transition: background-color 0.3s ease;
   font-size: 14px;
   padding: 5px 7px;
@@ -1202,15 +1202,24 @@ button {
   width: 100%;
   height: 740px;
   overflow: hidden;
-  /* background-image: url("./assets/images/background.jpg"); */
-  /* background-size: cover;
-  background-position: top; */
+  background: url("./assets/images/homePage/hawaii.webp") center/cover;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   /* box-sizing: border-box; */
   position: relative;
+}
+
+.homeHeroContainer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+  z-index: 1;
 }
 
 .heroImage {
@@ -1224,6 +1233,7 @@ button {
   z-index: -1;
   transform: scale(1);
   transition: transform 0.5s ease-out;
+  background: rgb(0, 0, 0, 0.2);
 }
 
 .backgroundImage {
@@ -1300,6 +1310,7 @@ button {
   position: absolute;
   top: 0;
   padding: 15px;
+  z-index: 1000;
 }
 
 .homeHeroHeaderContainer img {
@@ -1313,20 +1324,51 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 80%;
+  width: 100%;
   margin-top: 40px;
-  min-height: 600px;
+  /* min-height: 600px; */
   gap: 20px;
+  z-index: 5;
 }
 
 .homeHeroContentContainer > h1 {
-  font-size: 45px;
+  font-size: 50px;
   margin: 15px 0 0 0;
   color: white;
 }
 
+.slantedOverlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(42, 98, 162, 0.9),
+    rgb(74, 144, 226, 0.7)
+  );
+  clip-path: polygon(0% 0%, 60% 0%, 100% 100%, 0% 100%);
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.slantedOverlay > h1 {
+  font-size: 45px;
+  margin: 15px 0 0 0;
+  color: white;
+  width: 80%;
+}
+
+.slantedOverlay * {
+  text-align: left;
+}
+
 .homeHeroWrapper {
-  background: rgba(45, 64, 73, 0.3);
+  /* background: rgba(45, 64, 73, 0.3); */
   padding: 5px 10px;
   border-radius: 9px;
 }

@@ -26,6 +26,8 @@ function cleanGeminiCitations(jsonString) {
       .replace(/\.\s*\[[0-9]+(?:,\s*[0-9]+)*\]/g, ".")
       // Remove URLs in parentheses
       .replace(/\s*\(https?:\/\/[^)]+\)/g, "")
+      // Remove multiple consecutive asterisks (2 or more)
+      .replace(/\*{2,}/g, "")
       // Clean up multiple spaces
       .replace(/\s+/g, " ")
       // Remove trailing commas before closing braces/brackets
@@ -50,7 +52,7 @@ async function callGeminiAPI(contents, systemInstruction) {
         //   properties: properties,
         //   propertyOrdering: ["destination"],
         // },
-        maxOutputTokens: 30000, // Longer 10-12 day plans use ~7K tokens
+        maxOutputTokens: 30000, // Longer 10-12 day plans use ~7K tokens...
         tools: [groundingTool],
       },
     });
@@ -986,9 +988,12 @@ DETAILED REQUIREMENTS FOR EACH FIELD:
 
 COST:
 - Using the cost estimates from each destination object (firstDestination, secondDestination), respond with the cost estimate for each destination.
-- Highlight if either destination has a more favorable currency conversion from the user's home country. Disregard if this is not applicable.
-- Respond with this format: 
-    * "firstDestination": "$5,500 - $7,000 for 10 days."
+- Do NOT include currency conversion information, budget analysis, or additional context here.
+- Respond ONLY with this EXACT format: 
+    * "firstDestination": "$[amount range] for [X] days"
+    * "secondDestination": "$[amount range] for [X] days"
+- Example: "firstDestination": "$2,500-3,200 for 7 days"
+- Any currency conversion or budget suitability analysis belongs ONLY in the "budget_highlights" section, NOT here.
 
 TRAVEL DISTANCE:
 - Write a very succinct comparison of generalized travel distances (in miles / kilometers) and estimated travel times (in hours) from the user's home location to each destination, comparing between firstDestination and secondDestination.
@@ -1001,7 +1006,10 @@ EXPERIENCE HIGHLIGHTS:
 - For example, if the user notes that they want to visit a coral reef, but also mentions wanting michelin-star restaurants, you may note that a more urban destination near a reef is preferable for this preference than another that is more remote.
 
 BUDGET HIGHLIGHTS: 
-- Reviewing the budgetPriorities and budgetRange portions of the user's responses, analyze and compare the two destination locations to determine if either may be a more suitable fit for the user. 
+- Reviewing the budgetPriorities and budgetRange portions of the user's responses, analyze and compare the two destination locations to determine which is more suitable for the user's budget.
+- Keep response to 2-3 sentences maximum.
+- Include factors like: currency conversion advantages, value for money, alignment with stated budget range, and budget priority preferences.
+- Focus on practical budget comparison, not general destination descriptions.
 
 TRAVEL TIMING: 
 - Analyze and compare the two destination locations and respond (1-2 sentences) with highlights regarding best time to visit that may be noteworthy, including weather considerations and key events that may be occurring at that time
