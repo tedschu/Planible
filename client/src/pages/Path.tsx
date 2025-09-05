@@ -5,7 +5,7 @@ import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAuth } from "../contexts/AuthContext";
 import MapIcon from "@mui/icons-material/Map";
 import DirectionsIcon from "@mui/icons-material/Directions";
-import backgroundVillage from "../assets/images/background-village_small.webp";
+// import backgroundVillage from "../assets/images/background-village_small.webp";
 
 function Path() {
   const { setCurrentStep, setUserResponses } = useQuestionsResponses();
@@ -43,7 +43,7 @@ function Path() {
   return (
     <>
       <div className="pathContainer">
-        <img src={backgroundVillage} alt="" className="heroImage" />
+        {/* <img src={backgroundVillage} alt="" className="heroImage" /> */}
         <Header variant="header-fixed" />
         {isLoggedIn && <Header variant="header-fixed" />}
         <div className="pathContentContainer">

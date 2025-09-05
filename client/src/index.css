@@ -1983,12 +1983,24 @@ button {
   width: 100%;
   min-height: 100vh;
   /* background-color: var(--brand-slate); */
+  background: url("./assets/images/homePage/hawaii.webp") center/cover;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   position: relative;
   overflow: hidden;
+}
+
+.pathContainer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+  z-index: 1;
 }
 
 .pathContentContainer {
@@ -2005,8 +2017,10 @@ button {
   padding: 5px;
   box-sizing: border-box;
   position: relative;
-  min-height: 60vh;
+  /* min-height: 40vh; */
   margin-top: 60px;
+  z-index: 3;
+  padding: 15px 0;
 }
 
 /* .loginContentContainer {
