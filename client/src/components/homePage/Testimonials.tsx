@@ -37,9 +37,14 @@ function Testimonials() {
               src={caitlin}
               style={{
                 width: "60px",
+                height: "60px",
                 borderRadius: "50%",
                 marginRight: "15px",
-                boxShadow: "1px 3px 5px lightgray",
+                boxShadow: "1px 2px 8px lightgray",
+                objectPosition: "center top",
+                objectFit: "cover",
+                padding: "7px",
+                backgroundColor: "white",
               }}
               alt="testimonial_caitlin"
             />
