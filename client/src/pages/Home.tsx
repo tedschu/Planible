@@ -112,7 +112,7 @@ function Home() {
                 fontSize: "25px",
                 margin: "5px",
                 color: "white",
-                fontWeight: "normal",
+                fontWeight: "300",
                 width: "75%",
               }}
             >

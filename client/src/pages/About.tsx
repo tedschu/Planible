@@ -1,5 +1,5 @@
 import Header from "../components/Header";
-import dandelion from "../assets/dandelion.webp";
+import paperAirplane from "../assets/airplane.webp";
 // import ted from "../assets/ted.webp";
 // import april from "../assets/april.webp";
 import Footer from "../components/Footer";
@@ -76,7 +76,7 @@ function About() {
             }}
           >
             <img
-              src={dandelion}
+              src={paperAirplane}
               alt=""
               style={{ width: "80%", maxWidth: "300px" }}
             />
@@ -98,7 +98,7 @@ function About() {
         <div className="aboutUsContainer">
           <div className="aboutUsBio">
             <img
-              src={dandelion}
+              src={paperAirplane}
               alt=""
               style={{ width: "70%", borderRadius: "12px", maxWidth: "320px" }}
             />
@@ -127,7 +127,7 @@ function About() {
           </div>
           <div className="aboutUsBio">
             <img
-              src={dandelion}
+              src={paperAirplane}
               alt=""
               style={{ width: "70%", borderRadius: "12px", maxWidth: "320px" }}
             />

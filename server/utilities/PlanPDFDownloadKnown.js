@@ -10,15 +10,15 @@ import {
   Font,
 } from "@react-pdf/renderer";
 
-// Register Google Fonts
+// Register Fonts
 Font.register({
-  family: "Parkinsans",
-  src: "./fonts/Parkinsans-VariableFont_wght.ttf",
+  family: "Sugo",
+  src: "./fonts/Sugo-Pro-Display-Regular.ttf",
 });
 
 Font.register({
-  family: "Pacifico",
-  src: "./fonts/Pacifico-Regular.ttf",
+  family: "Poppins",
+  src: "./fonts/Poppins-Regular.ttf",
 });
 
 const colors = {
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     backgroundColor: colors.backCream,
     padding: 15,
-    fontFamily: "Parkinsans",
+    fontFamily: "Poppins",
     border: `5px solid ${colors.brandGold}`,
   },
   section: {
@@ -53,9 +53,10 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   title: {
-    fontFamily: "Pacifico",
+    fontFamily: "Sugo",
     fontSize: 24,
     color: colors.textDarkNavy,
+    marginTop: 5,
   },
   paragraph: {
     fontSize: 11,
