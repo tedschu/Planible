@@ -330,14 +330,14 @@ PLACES TO STAY:
 - Each entry must include realistic price ranges
 
 THINGS TO DO:
-- Provide 7-9 specific, named attractions/activities
+- Provide 7-9 specific, named attractions/activities that are operational and not permanently closed
 - Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
 - Don't just list popular tourist spots - choose activities that match their preferences
 - Reference quality and reviews when recommending
 - Each activity needs 2-3 sentences explaining why it fits their preferences
 
 RESTAURANTS:
-- Provide 5 specific restaurant recommendations
+- Provide 5 specific restaurant recommendations that are operational and not permanently closed
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
@@ -569,14 +569,14 @@ PLACES TO STAY:
 - Each entry must include realistic price ranges
 
 THINGS TO DO:
-- Provide 7-9 specific, named attractions/activities
+- Provide 7-9 specific, named attractions/activities that are operational and not permanently closed
 - Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
 - Don't just list popular tourist spots - choose activities that match their preferences
 - Reference quality and reviews when recommending
 - Each activity needs 2-3 sentences explaining why it fits their preferences
 
 RESTAURANTS:
-- Provide 5 specific restaurant recommendations
+- Provide 5 specific restaurant recommendations that are operational and not permanently closed
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
@@ -821,14 +821,14 @@ PLACES TO STAY:
 - Each entry must include realistic price ranges
 
 THINGS TO DO:
-- Provide 7-9 specific, named attractions/activities
+- Provide 7-9 specific, named attractions/activities that are operational and not permanently closed
 - Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
 - Don't just list popular tourist spots - choose activities that match their preferences
 - Reference quality and reviews when recommending
 - Each activity needs 2-3 sentences explaining why it fits their preferences
 
 RESTAURANTS:
-- Provide 5 specific restaurant recommendations
+- Provide 5 specific restaurant recommendations that are operational and not permanently closed
 - Include restaurant names, not just cuisine types
 - Focus on highly-rated establishments that match user's dining preferences
 - Consider any dietary restrictions mentioned
