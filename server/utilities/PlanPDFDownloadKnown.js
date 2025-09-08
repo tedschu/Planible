@@ -116,7 +116,7 @@ const PlanPDFDownloadKnown = ({ plan }) => {
       { size: "A4", style: styles.page },
       React.createElement(Image, {
         style: styles.logo,
-        src: "./assets/logo_dark_font_small.png",
+        src: "./assets/planible_logo.png",
       }),
       React.createElement(
         View,
