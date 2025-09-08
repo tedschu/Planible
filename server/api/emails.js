@@ -27,7 +27,7 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
     // Create the email template
     const emailPromises = emails.map(async (email) => {
       const { data, error } = await resend.emails.send({
-        from: "noreply@dandylion.ai",
+        from: "noreply@planible.co",
         to: email,
         subject: `${senderName} shared a travel plan with you!`,
         html: `
@@ -43,7 +43,7 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
             <body style="margin: 0; padding: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
               <div style="font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
                 <div style="text-align: center; margin-bottom: 30px;">
-                  <h1 style="color: #113a67; margin: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700;">dandylion.ai</h1>
+                  <h1 style="color: #113a67; margin: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700;">Planible</h1>
                 </div>
                 
                 <h2 style="color: #333; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600;">You've been invited to view a travel plan! ✈️</h2>
@@ -87,7 +87,7 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
                   Happy travels! 🌎
                 </p>
                 <p style="color: #666; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
-                  - The Dandylion Team
+                  - The Planible Team
                 </p>
                 
                 <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
@@ -107,7 +107,7 @@ View the plan at: ${
         }/plans/${planData.planID}
 
 Happy travels!
-- The Dandylion Team`,
+- The Planible Team`,
       });
 
       if (error) {
@@ -151,15 +151,15 @@ router.post("/send-password-reset-resend", async (req, res) => {
     // Create the email template
     const { data, error } = await resend.emails.send({
       to: email,
-      from: "noreply@dandylion.ai",
-      subject: "Reset your Dandylion.ai password",
+      from: "noreply@planible.co",
+      subject: "Reset your Planible password",
       html: `<html>
     <head>
       <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     </head>
     <body style="font-family: 'Parkinsans', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; text-align: center">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #113a67; margin: 0; font-weight: 700;">dandylion.ai</h1>
+        <h1 style="color: #113a67; margin: 0; font-weight: 700;">Planible</h1>
       </div>
       <h2>Reset Your Password</h2>
       <p>Click the button below to reset your password:</p>
@@ -210,7 +210,7 @@ router.post("/send-plan-invites", verifyToken, async (req, res) => {
     const emailPromises = emails.map((email) => {
       const msg = {
         to: email,
-        from: "noreply@dandylion.ai", // Your verified sender
+        from: "noreply@planible.co", // Your verified sender
         subject: `${senderName} shared a travel plan with you!`,
         html: `
           <html>
@@ -225,7 +225,7 @@ router.post("/send-plan-invites", verifyToken, async (req, res) => {
             <body style="margin: 0; padding: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
               <div style="font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
                 <div style="text-align: center; margin-bottom: 30px;">
-                  <h1 style="color: #113a67; margin: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700;">dandylion.ai</h1>
+                  <h1 style="color: #113a67; margin: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700;">Planible</h1>
                 </div>
                 
                 <h2 style="color: #333; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600;">You've been invited to view a travel plan! ✈️</h2>
@@ -269,7 +269,7 @@ router.post("/send-plan-invites", verifyToken, async (req, res) => {
                   Happy travels! 🌎
                 </p>
                 <p style="color: #666; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
-                  - The Dandylion Team
+                  - The Planible Team
                 </p>
                 
                 <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
@@ -289,7 +289,7 @@ View the plan at: ${
         }/plans/${planData.planID}
 
 Happy travels!
-- The Dandylion Team`,
+- The Planible Team`,
       };
 
       return sgMail.send(msg);
@@ -321,8 +321,8 @@ router.post("/send-password-reset", async (req, res) => {
     // Create the email template
     const msg = {
       to: email,
-      from: "noreply@dandylion.ai",
-      subject: "Reset your Dandylion.ai password",
+      from: "noreply@planible.co",
+      subject: "Reset your Planible password",
       html: `<a href="${process.env.FRONTEND_URL}/reset-password?token=${token}">Reset Password</a>`,
     };
 

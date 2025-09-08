@@ -12,7 +12,7 @@ sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 console.log("API Key: ", key);
 const msg = {
   to: "ted.schuster@gmail.com", // Change to your recipient
-  from: "noreply@dandylion.ai", // Change to your verified sender
+  from: "noreply@planible.co", // Change to your verified sender
   subject: "Sending with SendGrid is Fun",
   text: "and easy to do anywhere, even with Node.js",
   html: "<strong>and easy to do anywhere, even with Node.js</strong>",

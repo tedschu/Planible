@@ -39,7 +39,7 @@ router.post("/login", async (req, res) => {
     if (!adminUser) {
       return res
         .status(401)
-        .send({ message: "Email isn't registered with Dandylion.ai admin." });
+        .send({ message: "Email isn't registered with Planible admin." });
     }
 
     const passMatch = await bcrypt.compare(password, adminUser.password);

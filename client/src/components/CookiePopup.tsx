@@ -33,7 +33,7 @@ function CookiePopup({ setShowCookieBanner }: CookieType) {
       </div>
       <h2 style={{ margin: "2px" }}>Cookie settings</h2>
       <p style={{ fontSize: "12px" }}>
-        We use cookies to improve your experience on Dandylion.ai.{" "}
+        We use cookies to improve your experience on Planible.{" "}
         <a
           href="/privacy"
           onClick={handleLearnMore}

@@ -9,7 +9,7 @@ function Privacy() {
 
         <div className="privacyTermsContentContainer">
           <h1 className="privacyHeader" style={{ fontWeight: "normal" }}>
-            Dandylion.ai Privacy Policy
+            Planible Privacy Policy
           </h1>
           <p>Last updated: August, 2025</p>
           <p>
@@ -28,11 +28,11 @@ function Privacy() {
             Please review this entire privacy policy in detail. However, simply
             put, our goals are to protect your data and ensure that the site is
             used responsibly. We believe that we only collect the minimum data
-            required to allow Dandylion.ai to reach its full potential. We do
-            not currently have advertising on our site or partnerships with
-            other entities, although this may change in the future as we explore
-            ways to make Dandylion.ai work better for you. We will NOT share or
-            sell your data to third-parties without your consent.
+            required to allow Planible to reach its full potential. We do not
+            currently have advertising on our site or partnerships with other
+            entities, although this may change in the future as we explore ways
+            to make Planible work better for you. We will NOT share or sell your
+            data to third-parties without your consent.
           </p>
           <p>This policy applies only to information we collect:</p>
           <ul>
@@ -381,7 +381,7 @@ function Privacy() {
             personal data sale, targeted advertising, or profiling, under
             applicable laws, depending on where you live, you may opt out from
             use of these automated technologies for such uses by visiting{" "}
-            <a href="/opt-out">dandylion.ai/opt-out</a>.
+            <a href="/opt-out">planible.co/opt-out</a>.
           </p>
           <p>
             When you interact with the Services, there are third parties that
@@ -628,7 +628,7 @@ function Privacy() {
             The exact scope of these rights vary by state. There are also
             several exceptions where we may not have an obligation to fulfill
             your request. To exercise any of these rights, please notify us at:
-            support@dandylion.ai.
+            support@planible.co.
           </p>
           <p>
             Some browsers and browser extensions support the Global Privacy
@@ -777,7 +777,7 @@ function Privacy() {
           <p>
             To exercise your rights or ask questions or comment about this
             privacy policy or our privacy practices, contact us at:
-            support@dandylion.ai.
+            support@planible.co.
           </p>
         </div>
       </div>

@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   logo: {
-    width: 80,
+    width: 70,
     alignSelf: "center",
   },
   image: {

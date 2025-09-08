@@ -8,7 +8,7 @@ function Terms() {
 
         <div className="privacyTermsContentContainer">
           <h1 className="privacyHeader" style={{ fontWeight: "normal" }}>
-            Dandylion.ai Terms of Use
+            Planible Terms of Use
           </h1>
           <p>Last updated: August, 2025</p>
 
@@ -18,14 +18,14 @@ function Terms() {
             LLC ("Company," "we," or "us"). The following terms and conditions,
             together with any documents they expressly incorporate by reference
             (collectively, "Terms of Use"), govern your access to and use of
-            Dandylion.ai, including any content, functionality, and services
-            offered on or through Dandylion.ai (the "Website").
+            Planible, including any content, functionality, and services offered
+            on or through Planible (the "Website").
           </p>
           <p>
             Please read the Terms of Use carefully before you use the Website.
             By clicking to accept or agree to the Terms of Use when this option
             is made available to you, you agree to be bound and abide by these
-            Terms of Use and our Privacy Policy, found at dandylion.ai/privacy,
+            Terms of Use and our Privacy Policy, found at planible.co/privacy,
             incorporated herein by reference. If you do not want to agree to
             these Terms of Use, or the Privacy Policy, you must not access or
             use the Website.
@@ -138,7 +138,7 @@ function Terms() {
             the Website or any services or materials available through the
             Website. If you wish to make any use of material on the Website
             other than that set out in this section, please address your request
-            to: hello@dandylion.ai.
+            to: hello@planible.co.
           </p>
           <p>
             If you print, copy, modify, download, or otherwise use or provide
@@ -391,7 +391,7 @@ function Terms() {
           <p>
             If you believe that any User Contributions violate your copyright,
             please send us a notice of copyright infringement to:
-            support@dandylion.ai. It is the policy of the Company to terminate
+            support@planible.co. It is the policy of the Company to terminate
             the user accounts of repeat infringers.
           </p>
           <h2>Reliance on Information Posted</h2>
@@ -652,7 +652,7 @@ function Terms() {
           <p>
             This website is operated by Far West LLC. All feedback, comments,
             requests for technical support, and other communications relating to
-            the Website should be directed to: support@dandylion.ai.
+            the Website should be directed to: support@planible.co.
           </p>
         </div>
       </div>

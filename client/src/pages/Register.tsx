@@ -15,7 +15,7 @@ function Register() {
 
   const navigate = useNavigate();
 
-  // Submit button for account registration via Dandylion
+  // Submit button for account registration via Planible
   const submitRegister = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -96,7 +96,7 @@ function Register() {
         <Header variant="header-fixed" shade="light" />
         {/* <div className="backgroundImage"></div> */}
         <div className="registerContentContainer">
-          <h1>Create a Dandylion.ai account to view and create plans!</h1>
+          <h1>Create a Planible account to view and create plans!</h1>
 
           {/* Conditionally render register form as default. */}
           {/* If user clicks "already have an account," render login form instead */}

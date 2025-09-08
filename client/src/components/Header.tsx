@@ -34,11 +34,11 @@ function Header({ variant, shade }: HeaderProps) {
       <div className={`header ${variant}`}>
         <div></div>
         {/* <h1 onClick={() => navigate("/")} style={{ color: "white" }}>
-          dandylion.ai
+          Planible
         </h1> */}
         <img
           src={shade === "dark" ? planibleLogoDark : planibleLogoLight}
-          alt="dandylion logo"
+          alt="Planible logo"
           onClick={() => navigate("/")}
         />
         <div className="navMenu">

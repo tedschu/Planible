@@ -30,11 +30,11 @@ function DeleteAccountModal({ setIsDeleteModalOpen }: DeleteAccountModalType) {
       }
 
       if (!response.ok) {
-        setUserMessage("There was an error. Contact support@dandylion.ai.");
+        setUserMessage("There was an error. Contact support@planible.co.");
       }
     } catch (error) {
       console.error(error);
-      setUserMessage("There was an error. Contact support@dandylion.ai.");
+      setUserMessage("There was an error. Contact support@planible.co.");
     }
   };
 
@@ -56,8 +56,7 @@ function DeleteAccountModal({ setIsDeleteModalOpen }: DeleteAccountModalType) {
             Are you sure you want to delete your account?
           </h2>
           <p>
-            When you delete your Dandylion.ai account, we will permanently
-            remove:
+            When you delete your Planible account, we will permanently remove:
           </p>
           <ul style={{ textAlign: "left" }}>
             <li>Your account information (email, name, password)</li>
@@ -67,7 +66,7 @@ function DeleteAccountModal({ setIsDeleteModalOpen }: DeleteAccountModalType) {
           <p>
             By clicking the email below, you acknowledge that you{" "}
             <span style={{ fontWeight: "bold" }}>
-              will lose access to all of this information on Dandylion.ai.
+              will lose access to all of this information on Planible.
             </span>{" "}
             We recommend downloading any existing plans you've created.
           </p>

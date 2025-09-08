@@ -261,7 +261,7 @@ function Account() {
           <h2 style={{ fontSize: "20px", margin: "5px" }}>
             Welcome back, {userInfo.firstName}.{" "}
           </h2>
-          <p>Joined Dandylion on {userStats.joinedDate}</p>
+          <p>Joined Planible on {userStats.joinedDate}</p>
           <p>You have {userStats.numOfPlans} plans created</p>
         </div>
         <div className="accountContentBox">

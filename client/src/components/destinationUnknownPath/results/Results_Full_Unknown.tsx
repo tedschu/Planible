@@ -155,7 +155,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "dandylion-travel-plan.pdf";
+      link.download = "Planible-travel-plan.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

@@ -20,7 +20,7 @@ function OptOut() {
       <div className="optOutContentContainer">
         <p>
           You are choosing to opt out of analytics cookies and tracking on
-          Dandylion.ai.
+          Planible.
         </p>
         <ul>
           <p>What this means:</p>

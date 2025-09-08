@@ -18,7 +18,7 @@ function Testimonials() {
             WHAT USERS THINK
           </h4>
           <h3>
-            "Dandylion is my new favorite travel site. The interface is
+            "Planible is my new favorite travel site. The interface is
             incredibly easy to use, and has so many thoughtful details built
             into the experience. It asks about things most travel tools
             overlook—like dietary restrictions and accessibility needs—so I feel

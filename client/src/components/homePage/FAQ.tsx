@@ -27,7 +27,7 @@ function FAQ() {
       <div className="faqRowContainer">
         <div className="faqQuestionBox" onClick={() => handleClick(0)}>
           <h3>
-            What if I don't like the destination that Dandylion.ai chose for me?
+            What if I don't like the destination that Planible chose for me?
           </h3>
           {isOpen[0] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
         </div>
@@ -49,15 +49,15 @@ function FAQ() {
                 locations.
               </li>
               <li>
-                <span style={{ fontWeight: "bold" }}>Remember:</span>{" "}
-                Dandylion.ai suggests destinations based on your questionnaire
-                answers, so the more specific you are about preferences,
-                activities, and places to avoid, the better we can match you
-                with your ideal spot.
+                <span style={{ fontWeight: "bold" }}>Remember:</span> Planible
+                suggests destinations based on your questionnaire answers, so
+                the more specific you are about preferences, activities, and
+                places to avoid, the better we can match you with your ideal
+                spot.
               </li>
               <li>
                 Questions or want to discuss what went wrong? We're here to
-                help: support@dandylion.ai"
+                help: support@planible.co"
               </li>
             </ul>
           </div>
@@ -80,7 +80,7 @@ function FAQ() {
             <p>
               That said, we're always listening to our users. If you're a
               frequent traveler who'd prefer a subscription model, we'd love to
-              hear about your specific use case: feedback@dandylion.ai
+              hear about your specific use case: feedback@planible.co
             </p>
           </div>
         )}
@@ -111,10 +111,10 @@ function FAQ() {
               there' moment we're creating, and what makes this special.
             </p>
             <p>
-              Dandylion.ai works alongside your other planning methods - think
-              of it as adding an incredibly well-traveled advisor to your
-              research process, one who knows about hidden gems you may never
-              find otherwise.
+              Planible works alongside your other planning methods - think of it
+              as adding an incredibly well-traveled advisor to your research
+              process, one who knows about hidden gems you may never find
+              otherwise.
             </p>
           </div>
         )}
@@ -137,7 +137,7 @@ function FAQ() {
             </p>
             <ul>
               <li>
-                We've specifically designed Dandylion.ai to address this exact
+                We've specifically designed Planible to address this exact
                 problem. Unlike general AI chatbots that can sometimes
                 hallucinate details, we've chosen AI models that are best suited
                 for a given task, based on our testing. With the recommendations
@@ -153,7 +153,7 @@ function FAQ() {
               <li>
                 All of this being said, we're a young company, and we may make
                 the occasional mistake. If we do, please let us know and we'll
-                make it right for you: support@dandylion.ai.
+                make it right for you: support@planible.co.
               </li>
             </ul>
           </div>
@@ -170,16 +170,16 @@ function FAQ() {
             <p>Totally fair question. Here's our pitch to you:</p>
             <ul>
               <li>
-                We created Dandylion.ai to save you time, and to deliver the
+                We created Planible to save you time, and to deliver the
                 absolute best results. Instead of spending your evening asking
                 follow-up questions, researching each recommendation separately,
                 and cross-referencing reviews, you get a complete, actionable
                 plan that you can share with others and download, in minutes.
               </li>
               <li>
-                Dandylion.ai isn't built on a single model, but several, which
-                we've extensively tested both for quality and accuracy. We use
-                the best AI model + code to generate each task - one excels at
+                Planible isn't built on a single model, but several, which we've
+                extensively tested both for quality and accuracy. We use the
+                best AI model + code to generate each task - one excels at
                 understanding and uncovering your preferences, another at
                 creating images, another at creating itineraries, another at
                 comparing different plans. You get the best of each without the
@@ -187,11 +187,11 @@ function FAQ() {
               </li>
 
               <li>
-                Unlike general AI chatbots, Dandylion.ai is purpose-built for
-                travel planning with access to real-world data across multiple
-                sources. This means reliable results for hotels, restaurants,
-                and activities - not the hallucinations you might get from
-                general models (see our other FAQ on this).
+                Unlike general AI chatbots, Planible is purpose-built for travel
+                planning with access to real-world data across multiple sources.
+                This means reliable results for hotels, restaurants, and
+                activities - not the hallucinations you might get from general
+                models (see our other FAQ on this).
               </li>
             </ul>
           </div>
@@ -217,7 +217,7 @@ function FAQ() {
             </p>
             <p>
               Need more changes? You can always create a fresh plan with updated
-              preferences, or contact us at support@dandylion.ai if you have a
+              preferences, or contact us at support@planible.co if you have a
               special situation.
             </p>
           </div>
@@ -233,7 +233,7 @@ function FAQ() {
           <div className="faqAnswerBox">
             <p>
               We'd love to hear your thoughts on how we can make this as useful
-              as possible. Please share with us at feedback@dandylion.ai.
+              as possible. Please share with us at feedback@planible.co.
             </p>
           </div>
         )}
@@ -242,10 +242,10 @@ function FAQ() {
       {/* I have a subscription to ChatGPT. Why should I use this? 
         I've seen AI make up (hallucinate) some things. Will I see that here? 
             No, but support and we'll make it right
-        What if I don't like the destination that Dandylion.ai chose for me? 
+        What if I don't like the destination that Planible chose for me? 
             Edit, or Redo (or support)
         Do you offer subscriptions rather than charging per plan? (feedback)
-        It'd be really cool if Dandylion.ai also did...
+        It'd be really cool if Planible also did...
             Feedback email
         Why can't I edit this plan? 
             One edit per creator. Invitees can't edit (create your own) */}

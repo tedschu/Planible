@@ -10,7 +10,7 @@ function Feedback() {
         <div className="backgroundImageDay"></div>
         <div className="feedbackContentContainer">
           <h2 style={{ fontSize: "22px", margin: "15px 0" }}>
-            Please share your thoughts on Dandylion.ai
+            Please share your thoughts on Planible
           </h2>
           <p>
             We're a scrappy team dedicated to making trip planning effortless,
@@ -20,8 +20,8 @@ function Feedback() {
           </p>
 
           <p>
-            Your experience on Dandylion.ai is our top priority, so your
-            feedback is incredibly valuable to us.
+            Your experience on Planible is our top priority, so your feedback is
+            incredibly valuable to us.
           </p>
 
           <form action="" className="feedbackForm">

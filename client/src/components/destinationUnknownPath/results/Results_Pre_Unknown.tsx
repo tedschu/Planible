@@ -270,7 +270,7 @@ ResultsProps) {
                           }}
                         >
                           Day 1: This sample content, but upgrade your plan and
-                          purchase the full Dandylion.ai plan to see more{" "}
+                          purchase the full Planible plan to see more{" "}
                           {index % 2 === 0 && ", and more text here."}
                         </h3>
                       </div>

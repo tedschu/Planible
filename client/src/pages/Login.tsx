@@ -14,7 +14,7 @@ function Login() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Submit button for account registration via Dandylion
+  // Submit button for account registration via Planible
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -120,7 +120,7 @@ function Login() {
         <div className="loginContentContainer">
           <form action="" className="loginForm" onSubmit={submit}>
             <h3 style={{ textAlign: "center" }}>
-              Sign in to your Dandylion.ai account
+              Sign in to your Planible account
             </h3>
             <input
               className="loginInput"

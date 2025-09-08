@@ -255,10 +255,10 @@ function EditPlan() {
                 .
               </li>
               <li>
-                Dandylion (at this time) does not plan for specific events (ex.
+                Planible (at this time) does not plan for specific events (ex.
                 "Find me the concert at the Auditorium on June 13th."). If this
                 is a feature you'd like to see, let us know:
-                feedback@dandylion.ai.
+                feedback@planible.co.
               </li>
             </div>
           </div>

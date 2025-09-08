@@ -19,7 +19,7 @@ function AdminLogin() {
   const navigate = useNavigate();
 
   console.log(isAdminLoggedIn);
-  // Submit button for account registration via Dandylion
+  // Submit button for account registration via Planible
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 

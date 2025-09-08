@@ -92,9 +92,9 @@ function FeaturesExplainer() {
           </div>
           <h3>Comparisons</h3>
           <p>
-            If you're using Dandylion.ai to help figure out where to go, we show
-            you two destinations, and give you detailed comparisons based on
-            your preferences.
+            If you're using Planible to help figure out where to go, we show you
+            two destinations, and give you detailed comparisons based on your
+            preferences.
           </p>
         </div>
         <div className="homeFeaturesBlock">

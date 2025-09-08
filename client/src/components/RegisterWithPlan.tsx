@@ -22,7 +22,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
 
   const navigate = useNavigate();
 
-  // Submit button for account registration via Dandylion
+  // Submit button for account registration via Planible
   const submitRegister = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 

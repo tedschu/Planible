@@ -98,7 +98,7 @@ router.post("/login", async (req, res) => {
     if (!user) {
       return res
         .status(401)
-        .send({ message: "Email isn't registered with Dandylion.ai." });
+        .send({ message: "Email isn't registered with Planible." });
     }
 
     //checks if the user exists

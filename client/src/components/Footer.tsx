@@ -9,7 +9,7 @@ function Footer() {
         </a>
 
         <a
-          href="mailto:feedback@dandylion.ai?subject=Dandylion.ai Feedback"
+          href="mailto:feedback@planible.co?subject=Planible Feedback"
           className="footerLinks"
         >
           Feedback

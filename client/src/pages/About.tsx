@@ -56,7 +56,7 @@ function About() {
               blogs, and trying to match your interests with the perfect place.
             </p>
             <p>
-              That's where Dandylion.ai comes in. We believe choosing your next
+              That's where Planible comes in. We believe choosing your next
               adventure should be exciting, not exhausting. Our AI analyzes your
               preferences, travel style, and interests to surface destinations
               you might never have considered - places that could become your
@@ -105,15 +105,15 @@ function About() {
             <h2>Ted Schuster</h2>
             <p>
               Ted is an independent software engineer and product leader who
-              focuses on the technical side of Dandylion.ai, from conception to
+              focuses on the technical side of Planible, from conception to
               design to implementation and testing. Most recently, he worked in
               product strategy and UX at Google, bringing some of their largest
               products to market.
             </p>
             <p>
               He's excited to bring new experiences to everyone who uses
-              Dandylion.ai, and loves - no, really loves - feedback
-              (feedback@dandylion.ai).
+              Planible, and loves - no, really loves - feedback
+              (feedback@planible.co).
             </p>
             <p>
               Favorite place to travel: "Standing on the cliffs off the Hana
@@ -122,7 +122,7 @@ function About() {
               it'd be that."{" "}
             </p>
             <p style={{ color: "var(--ocean-blue)" }}>
-              ted@dandylion.ai | linkedin.com/in/ted-schuster
+              ted@planible.co | linkedin.com/in/ted-schuster
             </p>
           </div>
           <div className="aboutUsBio">
@@ -134,13 +134,13 @@ function About() {
             <h2>April Lane Schuster</h2>
             <p>
               April is an entrepreneurship educator, consultant, and co-founder
-              of Dandylion.ai, where she focuses on the business side of the
+              of Planible, where she focuses on the business side of the
               venture, shaping the vision, strategy, and user experience to make
               travel planning effortless.
             </p>
             <p>
               Like many travelers, she knows the struggle of too many choices
-              and not enough time. That’s why she loves how Dandylion cuts
+              and not enough time. That’s why she loves how Planible cuts
               through the clutter and makes planning a breeze.
             </p>
             <p>
@@ -150,7 +150,7 @@ function About() {
               she loves nothing more than eating her way across Italy.
             </p>
             <p style={{ color: "var(--ocean-blue)" }}>
-              april@dandylion.ai | linkedin.com/in/laneapril
+              april@planible.co | linkedin.com/in/laneapril
             </p>
           </div>
         </div>

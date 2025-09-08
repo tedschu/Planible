@@ -59,9 +59,9 @@ const ScrollRevealSteps = () => {
       <h4 className="homeChip">HOW IT WORKS</h4>
       <h3>Bring your trip to life in 3 simple steps</h3>
       <p>
-        Dandylion.ai makes the early stages of travel planning simple and fun.
-        Maybe you have no set plans yet, or on the flip side, are overwhelmed by
-        too many options - if that sounds like you, we can help.
+        Planible makes the early stages of travel planning simple and fun. Maybe
+        you have no set plans yet, or on the flip side, are overwhelmed by too
+        many options - if that sounds like you, we can help.
       </p>
 
       {/* TESTING NEW FORMAT */}
