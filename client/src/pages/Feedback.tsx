@@ -5,7 +5,7 @@ function Feedback() {
   const { userInfo } = useAuth();
   return (
     <>
-      <Header variant="header-fixed" />
+      <Header variant="header-fixed" shade="dark" />
       <div className="feedbackContainer">
         <div className="backgroundImageDay"></div>
         <div className="feedbackContentContainer">

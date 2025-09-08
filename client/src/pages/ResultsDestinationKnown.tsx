@@ -404,6 +404,7 @@ function ResultsDestinationKnown() {
             ? "header-fixed"
             : "header-relative"
         }
+        shade="light"
       />
       {renderContent()}
     </div>

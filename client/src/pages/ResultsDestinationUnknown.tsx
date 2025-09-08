@@ -441,6 +441,7 @@ function ResultsDestinationUnknown() {
               ? "header-fixed"
               : "header-relative"
           }
+          shade="light"
         />
 
         {renderContent()}

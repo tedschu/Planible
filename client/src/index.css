@@ -51,6 +51,7 @@
   /* Primary brand colors */
   --brand-slate: #2d4049;
   --brand-gold: #d4b24f;
+  --brand-red: #b61835;
 
   /* Action colors */
   --action-bronze: #c17c3a;
@@ -1006,7 +1007,7 @@ button {
 }
 
 .header img {
-  width: 160px;
+  width: 120px;
   align-self: center;
   justify-self: center;
 }
@@ -1314,7 +1315,7 @@ button {
 }
 
 .homeHeroHeaderContainer img {
-  width: 160px;
+  width: 120px;
   align-self: center;
   justify-self: center;
 }
@@ -1324,7 +1325,7 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 100%;
+  width: 95%;
   margin-top: 40px;
   /* min-height: 600px; */
   gap: 20px;
@@ -1332,7 +1333,7 @@ button {
 }
 
 .homeHeroContentContainer > h1 {
-  font-size: 50px;
+  font-size: 40px;
   margin: 15px 0 0 0;
   color: white;
 }

@@ -16,7 +16,7 @@ function OptOut() {
 
   return (
     <div className="optOutContainer">
-      <Header variant="header-fixed" />
+      <Header variant="header-fixed" shade="dark" />
       <div className="optOutContentContainer">
         <p>
           You are choosing to opt out of analytics cookies and tracking on

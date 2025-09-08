@@ -77,7 +77,7 @@ function PlanDetail() {
       {!planError && plan && (
         <div className="resultPageContainer">
           <div className="backgroundImageNoVillage"></div>
-          <Header variant="relative" />
+          <Header variant="relative" shade="light" />
           {plan && plan.plan_type === "DESTINATION_UNKNOWN" && (
             <Results_Full_Unknown plan={plan} planID={planId} />
           )}

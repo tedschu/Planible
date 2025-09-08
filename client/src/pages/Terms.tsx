@@ -4,7 +4,7 @@ function Terms() {
   return (
     <>
       <div className="privacyTermsContainer">
-        <Header variant="header-relative" />
+        <Header variant="header-relative" shade="light" />
 
         <div className="privacyTermsContentContainer">
           <h1 className="privacyHeader" style={{ fontWeight: "normal" }}>

@@ -5,7 +5,7 @@ function Privacy() {
     <>
       <div className="privacyTermsContainer">
         {/* <div className="backgroundImage"> </div> */}
-        <Header variant="header-relative" />
+        <Header variant="header-relative" shade="light" />
 
         <div className="privacyTermsContentContainer">
           <h1 className="privacyHeader" style={{ fontWeight: "normal" }}>

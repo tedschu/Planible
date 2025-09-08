@@ -5,9 +5,7 @@ import { useAuth } from "../contexts/AuthContext";
 import FanOutImages from "../components/homePage/FanOutImages";
 import ScrollRevealSteps from "../components/homePage/ScrollRevealSteps";
 import Footer from "../components/Footer";
-import logo_light from "../assets/logo_white_font_small.png";
 import CookiePopup from "../components/CookiePopup";
-// import logo_dark from "../assets/logo_dark_font_small.png";
 import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import FeaturesExplainer from "../components/homePage/FeaturesExplainer";
 import Testimonials from "../components/homePage/Testimonials";
@@ -15,10 +13,9 @@ import FAQ from "../components/homePage/FAQ";
 // import michigan from "../assets/home_michigan.webp";
 // import beachSunset from "../assets/images/homePage/sunset.webp";
 // import hawaii from "../assets/images/homePage/hawaii.webp";
+import planibleLogo from "../assets/planible_logo_dark_small.webp";
 
 function Home() {
-  // const storedToken = localStorage.getItem("token");
-
   const { isLoggedIn, setUserInfo } = useAuth();
   const [showAlert] = useState(false);
   const [showCookieBanner, setShowCookieBanner] = useState(false);
@@ -88,7 +85,7 @@ function Home() {
 
           <div className="homeHeroHeaderContainer">
             <div></div>
-            <img src={logo_light} alt="" />
+            <img src={planibleLogo} alt="" />
 
             {isLoggedIn ? (
               <button

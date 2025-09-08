@@ -5,14 +5,15 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { IconButton } from "@mui/material";
 import { useAuth } from "../contexts/AuthContext";
-import logo_light from "../assets/logo_white_font_small.png";
-// import logo_dark from "../assets/logo_dark_font_small.png";
+import planibleLogoLight from "../assets/planible_logo_white_small.webp";
+import planibleLogoDark from "../assets/planible_logo_dark_small.webp";
 
 interface HeaderProps {
   variant: string;
+  shade: "light" | "dark";
 }
 
-function Header({ variant }: HeaderProps) {
+function Header({ variant, shade }: HeaderProps) {
   const { isLoggedIn, userInfo, logout } = useAuth();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -36,7 +37,7 @@ function Header({ variant }: HeaderProps) {
           dandylion.ai
         </h1> */}
         <img
-          src={logo_light}
+          src={shade === "dark" ? planibleLogoDark : planibleLogoLight}
           alt="dandylion logo"
           onClick={() => navigate("/")}
         />

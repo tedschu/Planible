@@ -107,7 +107,7 @@ function ResetPassword() {
     <>
       <div className="loginContainer">
         <div className="backgroundImage"></div>
-        <Header variant="header-fixed" />
+        <Header variant="header-fixed" shade="light" />
         <div className="loginContentContainer">
           {isValidToken && !successfulReset && (
             <>

@@ -93,7 +93,7 @@ function Register() {
   return (
     <>
       <div className="registerPageContainer">
-        <Header variant="header-fixed" />
+        <Header variant="header-fixed" shade="light" />
         {/* <div className="backgroundImage"></div> */}
         <div className="registerContentContainer">
           <h1>Create a Dandylion.ai account to view and create plans!</h1>

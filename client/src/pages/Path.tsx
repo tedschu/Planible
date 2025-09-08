@@ -44,8 +44,8 @@ function Path() {
     <>
       <div className="pathContainer">
         {/* <img src={backgroundVillage} alt="" className="heroImage" /> */}
-        <Header variant="header-fixed" />
-        {isLoggedIn && <Header variant="header-fixed" />}
+
+        {isLoggedIn && <Header variant="header-fixed" shade="dark" />}
         <div className="pathContentContainer">
           <h2 style={{ width: "85%" }}>How can we help plan your trip?</h2>
           <div

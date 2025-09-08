@@ -8,7 +8,7 @@ function About() {
   return (
     <div className="aboutContainer">
       <div className="backgroundImageNoVillage"></div>
-      <Header variant="header-fixed" />
+      <Header variant="header-fixed" shade="light" />
 
       <div className="aboutTopBlock">
         <div className="homeChipWhite">About us</div>

@@ -68,7 +68,7 @@ function DestinationUnknown() {
     <>
       <div className={"pageContainer"} data-question={currentStep}>
         <div className="backgroundImage"></div>
-        <Header variant="header-fixed" />
+        <Header variant="header-fixed" shade="light" />
 
         {/* Maps through steps array and outputs the component that matches the currentStep state */}
         {steps.map((ComponentStep, index) => {

@@ -116,7 +116,7 @@ function Login() {
     <>
       <div className="loginContainer">
         <div className="backgroundImage"></div>
-        <Header variant="header-fixed" />
+        <Header variant="header-fixed" shade="light" />
         <div className="loginContentContainer">
           <form action="" className="loginForm" onSubmit={submit}>
             <h3 style={{ textAlign: "center" }}>

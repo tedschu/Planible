@@ -138,7 +138,7 @@ function Me() {
       <div className="myAccountContainer">
         <div className="backgroundImageDay"></div>
 
-        <Header variant="header-relative" />
+        <Header variant="header-relative" shade="dark" />
 
         <div className="myAccountContentContainer">
           {userPlans.length > 0 && (

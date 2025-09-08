@@ -253,7 +253,7 @@ function Account() {
   // Main component to render the container
   return (
     <div className="accountContainer">
-      <Header variant="header-fixed" />
+      <Header variant="header-fixed" shade="dark" />
       <div className="backgroundImageDay"></div>
 
       <div className="accountContentContainer">
