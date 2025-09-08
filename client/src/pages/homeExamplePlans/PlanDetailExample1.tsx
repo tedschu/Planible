@@ -44,7 +44,7 @@ function PlanDetailExample1() {
       {!planError && plan && (
         <div className="resultPageContainer">
           <div className="backgroundImageNoVillage"></div>
-          <Header variant="relative" />
+          <Header variant="relative" shade="light" />
           <div style={{ margin: "20px 0" }}>
             <button className="getStarted" onClick={() => navigate("/path")}>
               Build your plan
