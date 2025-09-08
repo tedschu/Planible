@@ -106,7 +106,7 @@ function Home() {
 
           <div className="homeHeroContentContainer">
             {/* <div className="slantedOverlay"> */}
-            <h1>Stop planning. Start traveling. </h1>
+            <h1>Plan Smarter. Travel Better.</h1>
             <h2
               style={{
                 fontSize: "25px",
