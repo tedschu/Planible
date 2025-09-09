@@ -2,6 +2,7 @@ import itineraryImageTop from "../../assets/images/homePage/itinerary-top.webp";
 import itineraryImageCompare from "../../assets/images/homePage/itinerary-compare.webp";
 import itineraryImageExample from "../../assets/images/homePage/itinerary-example.webp";
 import itineraryImageDining from "../../assets/images/homePage/itinerary-dining.webp";
+import itineraryImageDiningOverlay from "../../assets/images/homePage/itinerary-dining2.webp";
 import CardTravelIcon from "@mui/icons-material/CardTravel";
 import EventIcon from "@mui/icons-material/Event";
 import TranslateIcon from "@mui/icons-material/Translate";
@@ -71,7 +72,12 @@ function FeaturesExplainer() {
             <img
               src={itineraryImageDining}
               alt=""
-              style={{ width: "97%", borderRadius: "10px" }}
+              style={{ width: "98%", borderRadius: "10px" }}
+            />
+            <img
+              src={itineraryImageDiningOverlay}
+              alt="map of recommendations"
+              className="imgDiningOverlay"
             />
           </div>
           <h3>Recommendations</h3>

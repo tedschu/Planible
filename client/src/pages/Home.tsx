@@ -113,7 +113,8 @@ function Home() {
                 margin: "5px",
                 color: "white",
                 fontWeight: "300",
-                width: "75%",
+                width: "85%",
+                maxWidth: "720px",
               }}
             >
               AI-powered itineraries customized to your style, budget, and

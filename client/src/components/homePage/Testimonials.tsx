@@ -7,9 +7,9 @@ function Testimonials() {
     <>
       <hr
         style={{
-          width: "70%",
+          width: "60%",
           height: "1px",
-          backgroundColor: "var(--brand-gold)",
+          backgroundColor: "lightgray",
         }}
       />
       <div className="homeTestimonialsContainer">

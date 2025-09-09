@@ -71,33 +71,33 @@ function Header({ variant, shade }: HeaderProps) {
                 <MenuItem
                   style={{
                     fontWeight: "bold",
-                    fontFamily: "Parkinsans, sans-serif",
+                    fontFamily: "Poppins, sans-serif",
                   }}
                 >
                   Hey, {userInfo.email}
                 </MenuItem>
                 <MenuItem
-                  style={{ fontFamily: "Parkinsans, sans-serif" }}
+                  style={{ fontFamily: "Poppins, sans-serif" }}
                   onClick={() => navigate("/me")}
                 >
                   My plans
                 </MenuItem>
                 <MenuItem
-                  style={{ fontFamily: "Parkinsans, sans-serif" }}
+                  style={{ fontFamily: "Poppins, sans-serif" }}
                   onClick={() => navigate("/path")}
                 >
                   Start a plan
                 </MenuItem>
 
                 <MenuItem
-                  style={{ fontFamily: "Parkinsans, sans-serif" }}
+                  style={{ fontFamily: "Poppins, sans-serif" }}
                   onClick={() => navigate("/account")}
                 >
                   Account
                 </MenuItem>
 
                 <MenuItem
-                  style={{ fontFamily: "Parkinsans, sans-serif" }}
+                  style={{ fontFamily: "Poppins, sans-serif" }}
                   onClick={handleLogout}
                 >
                   Logout
