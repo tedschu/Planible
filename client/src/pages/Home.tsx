@@ -107,16 +107,7 @@ function Home() {
           <div className="homeHeroContentContainer">
             {/* <div className="slantedOverlay"> */}
             <h1>Plan Smarter. Travel Better.</h1>
-            <h2
-              style={{
-                fontSize: "25px",
-                margin: "5px",
-                color: "white",
-                fontWeight: "300",
-                width: "85%",
-                maxWidth: "720px",
-              }}
-            >
+            <h2>
               AI-powered itineraries customized to your style, budget, and
               interests.
             </h2>

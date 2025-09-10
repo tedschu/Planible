@@ -1302,7 +1302,7 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 65%;
+  width: 80%;
   margin-top: 40px;
   /* min-height: 600px; */
 
@@ -1310,11 +1310,19 @@ button {
 }
 
 .homeHeroContentContainer > h1 {
-  font-size: 60px;
+  font-size: 55px;
   margin: 15px 0 0 0;
   color: white;
   font-family: "Sugo";
   font-weight: 500;
+}
+
+.homeHeroContentContainer > h2 {
+  font-size: 22px;
+  margin: 5px;
+  color: white;
+  font-weight: 300;
+  max-width: 680px;
 }
 
 .slantedOverlay {
@@ -3244,6 +3252,10 @@ p {
   .homeHeroContentContainer > h1 {
     font-size: 70px;
     margin: 0px;
+  }
+
+  .homeHeroContentContainer > h2 {
+    font-size: 25px;
   }
 
   .homeBottomItineraryContent {
