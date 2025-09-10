@@ -9,6 +9,11 @@ import {
   Link,
   Font,
 } from "@react-pdf/renderer";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Register Fonts
 Font.register({
@@ -56,7 +61,7 @@ const styles = StyleSheet.create({
     fontFamily: "Sugo",
     fontSize: 24,
     color: colors.textDarkNavy,
-    marginTop: 5,
+    marginTop: 10,
   },
   paragraph: {
     fontSize: 11,
@@ -116,7 +121,7 @@ const PlanPDFDownloadKnown = ({ plan }) => {
       { size: "A4", style: styles.page },
       React.createElement(Image, {
         style: styles.logo,
-        src: "./assets/planible_logo.png",
+        src: path.join(__dirname, "../assets/planible_logo_dark.png"),
       }),
       React.createElement(
         View,

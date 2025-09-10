@@ -9,16 +9,21 @@ import {
   Link,
   Font,
 } from "@react-pdf/renderer";
+import path from "path";
+import { fileURLToPath } from "url";
 
-// Register Google Fonts
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Register Fonts
 Font.register({
-  family: "Parkinsans",
-  src: "./fonts/Parkinsans-VariableFont_wght.ttf",
+  family: "Sugo",
+  src: "./fonts/Sugo-Pro-Display-Regular.ttf",
 });
 
 Font.register({
-  family: "Pacifico",
-  src: "./fonts/Pacifico-Regular.ttf",
+  family: "Poppins",
+  src: "./fonts/Poppins-Regular.ttf",
 });
 
 const colors = {
@@ -37,7 +42,7 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     backgroundColor: colors.backCream,
     padding: 15,
-    fontFamily: "Parkinsans",
+    fontFamily: "Poppins",
     border: `5px solid ${colors.brandGold}`,
   },
   section: {
@@ -53,9 +58,10 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   title: {
-    fontFamily: "Pacifico",
+    fontFamily: "Sugo",
     fontSize: 24,
     color: colors.textDarkNavy,
+    marginTop: 15,
   },
   paragraph: {
     fontSize: 11,
@@ -116,7 +122,7 @@ const PlanPDFDownloadUnknown = ({ plan_data, imgURL }) => {
       { size: "A4", style: styles.page },
       React.createElement(Image, {
         style: styles.logo,
-        src: "./assets/planible_logo.png",
+        src: path.join(__dirname, "../assets/planible_logo_dark.png"),
       }),
       React.createElement(
         View,

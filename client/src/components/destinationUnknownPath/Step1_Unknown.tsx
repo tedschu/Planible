@@ -69,7 +69,7 @@ function Step1() {
         <form className="userForm" action="">
           <textarea
             autoFocus
-            placeholder="We're celebrating our anniversary and want to go somewhere that we've never been before."
+            placeholder="We're celebrating our anniversary and want to go somewhere that we've never been before...someplace that's not too crowded, with a lot of history and culture. We just want to relax, maybe check out some good off-the-beaten-path restaurants and historic scenery."
             rows={3}
             value={unknownDestinationData.travelMotivation}
             name="travelMotivation"

@@ -10,6 +10,8 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const router = express.Router();
 
+// <h1 style="color: #113a67; margin: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700;">Planible</h1>
+
 // ====== RESEND EMAIL ROUTES ======
 
 // Sends plan invite to other travelers
@@ -43,7 +45,9 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
             <body style="margin: 0; padding: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
               <div style="font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
                 <div style="text-align: center; margin-bottom: 30px;">
-                  <h1 style="color: #113a67; margin: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700;">Planible</h1>
+                  <img src="${
+                    process.env.FRONTEND_URL
+                  }/assets/planible_logo_dark.png" />
                 </div>
                 
                 <h2 style="color: #333; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600;">You've been invited to view a travel plan! ✈️</h2>
