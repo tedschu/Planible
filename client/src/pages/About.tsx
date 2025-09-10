@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import paperAirplane from "../assets/airplane.webp";
-// import ted from "../assets/ted.webp";
-// import april from "../assets/april.webp";
+import ted from "../assets/images/aboutPage/ted.webp";
+import april from "../assets/images/aboutPage/april.webp";
 import Footer from "../components/Footer";
 
 function About() {
@@ -91,16 +91,19 @@ function About() {
           }}
         />
 
-        <div className="homeChip" style={{ marginTop: "60px" }}>
+        <div
+          className="homeChip"
+          style={{ marginTop: "60px", color: "var(--ocean-blue)" }}
+        >
           Meet the co-founders
         </div>
 
         <div className="aboutUsContainer">
           <div className="aboutUsBio">
             <img
-              src={paperAirplane}
+              src={ted}
               alt=""
-              style={{ width: "70%", borderRadius: "12px", maxWidth: "320px" }}
+              style={{ width: "75%", borderRadius: "12px", maxWidth: "340px" }}
             />
             <h2>Ted Schuster</h2>
             <p>
@@ -127,7 +130,7 @@ function About() {
           </div>
           <div className="aboutUsBio">
             <img
-              src={paperAirplane}
+              src={april}
               alt=""
               style={{ width: "70%", borderRadius: "12px", maxWidth: "320px" }}
             />

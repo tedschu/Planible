@@ -29,7 +29,7 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
     // Create the email template
     const emailPromises = emails.map(async (email) => {
       const { data, error } = await resend.emails.send({
-        from: "noreply@planible.co",
+        from: "hello@planible.co",
         to: email,
         subject: `${senderName} shared a travel plan with you!`,
         html: `
@@ -45,12 +45,10 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
             <body style="margin: 0; padding: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
               <div style="font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
                 <div style="text-align: center; margin-bottom: 30px;">
-                  <img src="${
-                    process.env.FRONTEND_URL
-                  }/assets/planible_logo_dark.png" />
+                  <img src="http://planible.co/assets/planible_logo_dark.png" style="width: 150px" />
                 </div>
                 
-                <h2 style="color: #333; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600;">You've been invited to view a travel plan! ✈️</h2>
+                <h2 style="color: #333; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600;">You've been invited to view a travel plan at Planible.co! ✈️</h2>
                 <p style="font-size: 16px; color: #555; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
                   <strong style="font-weight: 600;">${senderName} (${senderEmail})</strong> has shared their travel plan for 
                   <strong style="color: #113a67; font-weight: 600;">${
@@ -63,7 +61,6 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
                   <p style="margin: 8px 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;"><strong style="font-weight: 600;">Destination:</strong> ${
                     planData.destination
                   }</p>
-                  <p style="margin: 8px 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;"><strong style="font-weight: 600;">Shared by:</strong> ${senderName}</p>
                   ${
                     imageUrl
                       ? `
@@ -82,13 +79,13 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
                     process.env.FRONTEND_URL || "http://localhost:5173"
                   }/plans/${
           planData.planID
-        }" style="background-color: #113a67; color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: 600; font-size: 16px; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        }" style="background-color: #4a90e2; color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: 600; font-size: 16px; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                     View Travel Plan
                   </a>
                 </div>
                 
                 <p style="color: #666; margin-top: 30px; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
-                  Happy travels! 🌎
+                  Happy travels! 
                 </p>
                 <p style="color: #666; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
                   - The Planible Team
