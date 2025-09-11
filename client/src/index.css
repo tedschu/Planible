@@ -999,7 +999,7 @@ button {
   gap: 20px;
   justify-content: center;
   align-items: center;
-  margin: 45px 0;
+  margin: 65px 0 45px 0;
   text-align: center;
   flex-wrap: wrap;
 }
@@ -1010,12 +1010,12 @@ button {
 
 .footerTopContainer {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   width: 93%;
   justify-content: flex-start;
-  align-items: center;
+  align-items: flex-start;
   /* max-width: 550px; */
-  gap: 35px;
+  /* gap: 15px; */
   margin: 20px 0;
 }
 
@@ -1024,7 +1024,7 @@ button {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 25px;
+  gap: 30px;
   margin: 10px 0;
 }
 
@@ -1038,19 +1038,30 @@ button {
   color: var(--ocean-blue);
 }
 
+.social-link * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-link:hover {
+  fill: var(--ocean-blue);
+}
+
 .footerBottomContainer {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   width: 93%;
   gap: 20px;
 }
 
 .footerBottomContainer a,
 .footerBottomContainer p {
-  color: var(--text-secondary-gray);
+  color: rgb(146, 146, 146);
   font-size: 14px;
+  text-align: left;
 }
 
 .footerBottomLinks {
@@ -1058,7 +1069,7 @@ button {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 25px;
+  gap: 35px;
 }
 
 /* ***** NAV STYLING ***** */
@@ -3416,6 +3427,17 @@ p {
     flex-direction: row;
     justify-content: space-between;
     gap: 0px;
+  }
+
+  .footerTopContainer {
+    display: flex;
+    flex-direction: row;
+    width: 93%;
+    justify-content: flex-start;
+    align-items: center;
+    /* max-width: 550px; */
+    gap: 45px;
+    margin: 20px 0;
   }
 }
 
