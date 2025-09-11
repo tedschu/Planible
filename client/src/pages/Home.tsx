@@ -13,7 +13,7 @@ import FAQ from "../components/homePage/FAQ";
 // import michigan from "../assets/home_michigan.webp";
 // import beachSunset from "../assets/images/homePage/sunset.webp";
 // import hawaii from "../assets/images/homePage/hawaii.webp";
-import planibleLogo from "../assets/planible_logo_dark_small.webp";
+import planibleLogo from "../assets/logos/planible_logo_dark_small.webp";
 
 function Home() {
   const { isLoggedIn, setUserInfo } = useAuth();

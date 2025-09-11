@@ -5,8 +5,8 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { IconButton } from "@mui/material";
 import { useAuth } from "../contexts/AuthContext";
-import planibleLogoLight from "../assets/planible_logo_white_small.webp";
-import planibleLogoDark from "../assets/planible_logo_dark_small.webp";
+import planibleLogoLight from "../assets/logos/planible_logo_white_small.webp";
+import planibleLogoDark from "../assets/logos/planible_logo_dark_small.webp";
 
 interface HeaderProps {
   variant: string;

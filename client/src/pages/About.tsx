@@ -1,5 +1,5 @@
 import Header from "../components/Header";
-import paperAirplane from "../assets/airplane.webp";
+import paperAirplane from "../assets/logos/airplane.webp";
 import ted from "../assets/images/aboutPage/ted.webp";
 import april from "../assets/images/aboutPage/april.webp";
 import Footer from "../components/Footer";

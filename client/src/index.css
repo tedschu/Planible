@@ -994,16 +994,71 @@ button {
 /* ***** FOOTER ***** */
 .footerContainer {
   display: flex;
+  flex-direction: column;
+  width: 100%;
   gap: 20px;
   justify-content: center;
   align-items: center;
-  margin: 15px 0 15px 0;
+  margin: 45px 0;
   text-align: center;
   flex-wrap: wrap;
 }
 
-.footerContainer {
+.footerContainer * {
   font-size: 14px;
+}
+
+.footerTopContainer {
+  display: flex;
+  flex-direction: row;
+  width: 93%;
+  justify-content: flex-start;
+  align-items: center;
+  /* max-width: 550px; */
+  gap: 35px;
+  margin: 20px 0;
+}
+
+.footerTopLinks {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 10px 0;
+}
+
+.footerTopLinks a {
+  text-decoration: none;
+  font-size: 16px;
+  /* color: gray; */
+}
+
+.footerTopLinks a:hover {
+  color: var(--ocean-blue);
+}
+
+.footerBottomContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 93%;
+  gap: 20px;
+}
+
+.footerBottomContainer a,
+.footerBottomContainer p {
+  color: var(--text-secondary-gray);
+  font-size: 14px;
+}
+
+.footerBottomLinks {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
 }
 
 /* ***** NAV STYLING ***** */
@@ -1110,7 +1165,7 @@ button {
   margin: 5px;
 }
 
-.homeContainer p {
+.homeContainer > p {
   font-size: 16px;
 }
 
@@ -1854,6 +1909,10 @@ button {
 .homeFeaturesBlock h3,
 .homeFeaturesBlock p {
   padding: 0 5px;
+}
+
+.homeFeaturesBlock p {
+  font-size: 16px;
 }
 
 .homeFeaturesImageContainer {
@@ -3350,6 +3409,13 @@ p {
 
   .aboutUsBio:last-child {
     order: 1;
+  }
+
+  .footerBottomContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0px;
   }
 }
 

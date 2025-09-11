@@ -122,7 +122,7 @@ const PlanPDFDownloadUnknown = ({ plan_data, imgURL }) => {
       { size: "A4", style: styles.page },
       React.createElement(Image, {
         style: styles.logo,
-        src: path.join(__dirname, "../assets/planible_logo_dark.png"),
+        src: path.join(__dirname, "../assets/logos/planible_logo_dark.png"),
       }),
       React.createElement(
         View,
