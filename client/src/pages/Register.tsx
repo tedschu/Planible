@@ -96,7 +96,9 @@ function Register() {
         <Header variant="header-fixed" shade="light" />
         {/* <div className="backgroundImage"></div> */}
         <div className="registerContentContainer">
-          <h1>Create a Planible account to view and create plans!</h1>
+          <h1 style={{ fontSize: "19px" }}>
+            Create a Planible account to view and create plans!
+          </h1>
 
           {/* Conditionally render register form as default. */}
           {/* If user clicks "already have an account," render login form instead */}
@@ -139,7 +141,7 @@ function Register() {
               </button>
             </div>
           </form>
-          <h4>
+          <h4 style={{ fontSize: "14px", fontWeight: "normal" }}>
             Already have an account?{" "}
             <span
               onClick={() => navigate("/login")}

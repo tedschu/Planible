@@ -115,11 +115,11 @@ function Login() {
   return (
     <>
       <div className="loginContainer">
-        <div className="backgroundImage"></div>
+        {/* <div className="backgroundImage"></div> */}
         <Header variant="header-fixed" shade="light" />
         <div className="loginContentContainer">
           <form action="" className="loginForm" onSubmit={submit}>
-            <h3 style={{ textAlign: "center" }}>
+            <h3 style={{ textAlign: "center", margin: "10px 0 15px 0" }}>
               Sign in to your Planible account
             </h3>
             <input

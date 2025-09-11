@@ -56,7 +56,9 @@ function Footer() {
             <Link to={"/privacy"}>Privacy</Link>
             <Link to={"/terms"}>Terms of use</Link>
           </div>
-          <p>© 2025 Planible™, a Far West LLC company. All rights reserved.</p>
+          <p style={{ fontSize: "14px" }}>
+            © 2025 Planible™, a Far West LLC company. All rights reserved.
+          </p>
         </div>
 
         {/* USE LINK NOT A */}

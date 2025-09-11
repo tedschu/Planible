@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 // import backgroundVillage from "../assets/images/background-village_small.webp";
@@ -14,6 +14,8 @@ import FAQ from "../components/homePage/FAQ";
 // import beachSunset from "../assets/images/homePage/sunset.webp";
 // import hawaii from "../assets/images/homePage/hawaii.webp";
 import planibleLogo from "../assets/logos/planible_logo_dark_small.webp";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import LoginIcon from "@mui/icons-material/Login";
 
 function Home() {
   const { isLoggedIn, setUserInfo } = useAuth();
@@ -87,7 +89,7 @@ function Home() {
             <div></div>
             <img src={planibleLogo} alt="" />
 
-            {isLoggedIn ? (
+            {/* {isLoggedIn ? (
               <button
                 className="homeHeaderButton"
                 onClick={() => navigate("/me")}
@@ -101,7 +103,35 @@ function Home() {
               >
                 Log in
               </button>
-            )}
+            )} */}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                alignItems: "center",
+                padding: "0 15px 0 0 ",
+              }}
+            >
+              {isLoggedIn ? (
+                <Link to={"/me"}>
+                  <PersonOutlineIcon
+                    style={{
+                      fontSize: "27px",
+                      fill: "rgba(255, 255, 255, 0.8)",
+                    }}
+                  />
+                </Link>
+              ) : (
+                <Link to={"/login"}>
+                  <LoginIcon
+                    style={{
+                      fill: "rgba(255, 255, 255, 0.8)",
+                      fontSize: "27px",
+                    }}
+                  />
+                </Link>
+              )}
+            </div>
           </div>
 
           <div className="homeHeroContentContainer">
