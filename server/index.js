@@ -25,6 +25,7 @@ import emailRoutes from "./api/emails.js";
 import adminAuthRoutes from "./admin/adminAuth.js";
 import adminPlanRoutes from "./admin/adminPlans.js";
 import pdfRoutes from "./api/pdf.js";
+import stripeRoutes from "./api/stripe.js";
 
 // import { PrismaClient } from "./generated/prisma/client.ts";
 import pkg from "@prisma/client";
@@ -68,6 +69,7 @@ app.use("/api/emails", emailRoutes);
 app.use("/admin/auth", adminAuthRoutes);
 app.use("/admin/plans", adminPlanRoutes);
 app.use("/api/pdf", pdfRoutes);
+app.use("/api/stripe", stripeRoutes);
 
 app.use(express.static(path.join(__dirname, "../client/dist")));
 // app.use("*", express.static(path.join(__dirname, "../client/dist")));

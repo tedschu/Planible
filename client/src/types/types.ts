@@ -90,6 +90,7 @@ export type Plan = {
   modified_second_destination_count?: number;
   plan_id?: number;
   comparison_data_unknown?: ComparisonData;
+  is_paid?: boolean;
 };
 
 export type ComparisonData = {
@@ -143,6 +144,7 @@ export type PlanKnown = {
   modified_first_destination_count?: number;
   modified_second_destination_count?: number;
   plan_id?: number;
+  is_paid?: boolean;
 };
 
 export type DestinationKnown = {

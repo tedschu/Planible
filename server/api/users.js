@@ -189,6 +189,7 @@ router.get("/my-plans", verifyToken, async (req, res) => {
         id: true,
         photos_first_destination: true,
         photos_second_destination: true,
+        is_paid: true,
         planShares: {
           select: {
             email: true,
@@ -204,6 +205,7 @@ router.get("/my-plans", verifyToken, async (req, res) => {
       plan_data: plan.plan_data,
       photos_first_destination: plan.photos_first_destination,
       photos_second_destination: plan.photos_second_destination,
+      is_paid: plan.is_paid,
       created_at: plan.created_at.toLocaleString(),
       id: plan.id,
       shared_with: plan.planShares.map((share) => share.email),
@@ -286,6 +288,7 @@ router.get("/plans-shared-with-me", verifyToken, async (req, res) => {
             plan_data: true,
             photos_first_destination: true,
             photos_second_destination: true,
+            is_paid: true,
             created_at: true,
             id: true,
           },
@@ -307,6 +310,7 @@ router.get("/plans-shared-with-me", verifyToken, async (req, res) => {
       photos_first_destination: plan.plan.photos_first_destination,
       photos_second_destination: plan.plan.photos_second_destination,
       created_at: plan.plan.created_at.toLocaleString(),
+      is_paid: plan.plan.is_paid,
       id: plan.plan.id,
       invited_by_name: plan.user.first_name,
       invited_by_email: plan.user.email,

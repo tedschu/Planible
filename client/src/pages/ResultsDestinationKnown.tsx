@@ -109,7 +109,7 @@ function ResultsDestinationKnown() {
       if (planData) {
         // setPlanId(planData.planId);
 
-        // Success! Update plan and move to success state
+        // Success: Update plan and move to success state
         setPlan({
           plan_data: textData,
           plan_type: "DESTINATION_KNOWN",
@@ -118,8 +118,10 @@ function ResultsDestinationKnown() {
           modified_first_destination_count: 0,
           user_id: planData.userId,
           plan_id: planData.planId,
+          is_paid: planData.is_paid,
         });
 
+        console.log("Here is plan");
         // Start background processes
         startBackgroundProcesses(planData, textData);
 
@@ -324,6 +326,7 @@ function ResultsDestinationKnown() {
     return {
       planId: parseInt(data.plan.id),
       userId: parseInt(data.plan.user_id),
+      is_paid: data.plan.is_paid,
     };
   };
 

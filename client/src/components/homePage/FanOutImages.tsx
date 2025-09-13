@@ -87,9 +87,9 @@ const FanOutImages = () => {
   const getImageStyle = (index: number) => {
     // Responsive sizing
     const imageWidth = isMobile ? 180 : 250;
-    const imageHeight = isMobile ? 270 : 370;
-    const spreadDistance = isMobile ? 100 : 150; // Reduced spread on mobile
-    const rotationAmount = isMobile ? 8 : 15; // Less rotation on mobile
+    const imageHeight = isMobile ? 270 : 375;
+    const spreadDistance = isMobile ? 85 : 285; // Reduced spread on mobile
+    const rotationAmount = isMobile ? 8 : 0; // Less rotation on mobile
 
     const baseStyle: React.CSSProperties = {
       position: "absolute",

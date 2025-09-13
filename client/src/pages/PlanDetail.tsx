@@ -2,14 +2,18 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Results_Full_Unknown from "../components/destinationUnknownPath/results/Results_Full_Unknown";
 import Results_Full_Known from "../components/destinationKnownPath/results/Results_Full_Known";
+import Results_Pre_Known from "../components/destinationKnownPath/results/Results_Pre_Known";
+import Results_Pre_Unknown from "../components/destinationUnknownPath/results/Results_Pre_Unknown";
 import Header from "../components/Header";
 import { useAppContext } from "../contexts/AppContext";
 import { useAdminAuth } from "../contexts/AdminAuthContext";
+import StripeCheckout from "../components/StripeCheckout";
 
 function PlanDetail() {
   const { plan_id } = useParams();
   const { plan, setPlan, setAppState } = useAppContext();
   const [planError, setPlanError] = useState(false);
+  const [showCheckoutModal, setShowCheckoutModal] = useState(false);
   const { isAdminLoggedIn } = useAdminAuth();
 
   const navigate = useNavigate();
@@ -70,11 +74,10 @@ function PlanDetail() {
     }
   };
 
-  console.log(plan);
-
   return (
     <>
-      {!planError && plan && (
+      {/* Renders paid (Full) plan */}
+      {!planError && plan && plan.is_paid && (
         <div className="resultPageContainer">
           <div className="backgroundImageNoVillage"></div>
           <Header variant="relative" shade="light" />
@@ -83,6 +86,34 @@ function PlanDetail() {
           )}
           {plan && plan.plan_type === "DESTINATION_KNOWN" && (
             <Results_Full_Known plan={plan as any} planID={planId} />
+          )}
+        </div>
+      )}
+
+      {/* Renders unpaid (preview) plan */}
+      {!planError && plan && !plan.is_paid && (
+        <div className="resultPageContainer">
+          <div className="backgroundImageNoVillage"></div>
+          <Header variant="relative" shade="light" />
+          {typeof plan.plan_id === "number" && showCheckoutModal && (
+            <StripeCheckout
+              plan_id={plan.plan_id}
+              closeCheckoutModal={() => setShowCheckoutModal(false)}
+            />
+          )}
+          {plan && plan.plan_type === "DESTINATION_UNKNOWN" && (
+            <Results_Pre_Unknown
+              plan={plan}
+              hasResponse={true}
+              openCheckoutModal={() => setShowCheckoutModal(true)}
+            />
+          )}
+          {plan && plan.plan_type === "DESTINATION_KNOWN" && (
+            <Results_Pre_Known
+              plan={plan as any}
+              hasResponse={true}
+              openCheckoutModal={() => setShowCheckoutModal(true)}
+            />
           )}
         </div>
       )}

@@ -19,6 +19,7 @@ type Plan = {
   photos_first_destination: string[];
   photos_second_destination: string[];
   created_at: string;
+  is_paid: boolean;
   id: number;
   shared_with: [];
 };
@@ -36,6 +37,7 @@ type SharedPlan = {
   photos_first_destination: string[];
   photos_second_destination: string[];
   created_at: string;
+  is_paid: boolean;
   id: number;
   invited_by_email: string;
   invited_by_name: string;

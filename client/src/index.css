@@ -788,17 +788,17 @@ button {
 
 .resultsUpgradeContentContainer {
   background-color: white;
-  border: 4px solid var(--coral);
-  width: 100%;
+  border: 4px solid var(--ocean-blue);
+  width: 90%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   /* margin: 15px 0 0 0; */
-  padding: 0 0 15px 0;
+  /* padding: 0 0 15px 0; */
   border-radius: 12px;
-  box-shadow: 2px 3px 3px lightgray;
-  padding: 8px;
+  box-shadow: 2px 3px 8px gray;
+  z-index: 3;
   box-sizing: border-box;
 }
 
@@ -813,6 +813,76 @@ button {
 
 .resultsUpgradeContentContainer > li {
   font-size: 16px;
+}
+
+.upgradeContainerHeader {
+  /* background-color: var(--ocean-blue); */
+  background: linear-gradient(135deg, #3675be 0%, #4a90e2 50%, #589be7 100%);
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 0;
+  overflow: hidden;
+}
+
+.previewListContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewListContainer > p {
+  font-size: 16px;
+  text-align: left;
+}
+
+.priceBox {
+  background: linear-gradient(135deg, #dfecfb 0%, #edf4fa 50%, #dfecfb 100%);
+  width: 85%;
+  max-width: 400px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0;
+  padding: 8px;
+  /* border: 1px solid var(--ocean-blue); */
+}
+
+.priceBox * {
+  color: var(--ocean-blue);
+}
+
+.priceBox > h3 {
+  margin: 8px 0 0 0;
+}
+
+.priceBox > h2 {
+  margin: 0;
+  font-size: 50px;
+  text-shadow: 1px 1px 2px lightgray;
+}
+
+.priceBox > p {
+  margin: 0 0 10px 0;
+}
+
+.priceBoxButton {
+  background-color: var(--sunset-orange);
+  color: white;
+  padding: 10px 15px;
+  margin: 10px;
+  font-size: 18px;
+  border-radius: 15px;
+  box-shadow: 1px 2px 5px gray;
+  font-weight: bold;
+}
+
+.priceBoxButton:hover {
+  background-color: #ec762d;
+  transform: scale(1.03);
 }
 
 .locationImage {
@@ -938,28 +1008,33 @@ button {
   filter: blur(6px);
 }
 
-/* position: fixed;
+/* ************ STRIPE / CHECKOUT COMPONENT STYLING ************** */
+
+.stripeModalOverlay {
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
   top: 0;
   left: 0;
-  width: 100%;
-  min-height: 100vh;
-  background-image: url("../src/assets/images/starry-background_small.webp");
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(45, 64, 73, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 6;
+}
 
-
-/* .header {
-  position: relative;
-  top: 0;
-  width: 100%;
-  text-align: center;
-  display: grid;
-  grid-template-columns: 20% 60% 20%;
-  overflow: visible;
-  z-index: 2;
-  transition: all 0.3s ease;
-} */
+.stripeModalContentContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 20px 0;
+  overflow-y: auto;
+  background-color: white;
+  padding: 0 50px;
+}
 
 /* Base header styles */
 .header {
@@ -1165,6 +1240,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
+  background-color: var(--back-cream);
 }
 
 .homeContainer h1 {
@@ -1234,11 +1310,11 @@ button {
 
 .homeHeroContainer {
   width: 100%;
-  height: 740px;
+  height: 700px;
   overflow: hidden;
   /* background: url("./assets/images/homePage/cali.webp") center/cover; */
   background: url("./assets/images/homePage/hawaii.webp") center/cover;
-
+  /* background: url("./assets/images/homePage/home-test.webp") center/cover; */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1254,15 +1330,7 @@ button {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0),
-    rgba(0, 0, 0, 0.1),
-    rgba(0, 0, 0, 0.2),
-    rgba(0, 0, 0, 0.3),
-    rgba(0, 0, 0, 0.1),
-    rgba(0, 0, 0, 0)
-  );
+  background: rgba(0, 0, 0, 0.4);
   z-index: 1;
 }
 
@@ -1351,10 +1419,16 @@ button {
   display: grid;
   grid-template-columns: 20% 60% 20%;
   width: 100%;
-  position: absolute;
-  top: 0;
+  /* position: fixed;
+  top: 0; */
   padding: 15px;
   z-index: 1000;
+  background-color: var(--back-cream);
+}
+
+.homeHeroHeaderContainer a {
+  display: flex;
+  align-self: center;
 }
 
 .homeHeroHeaderContainer img {

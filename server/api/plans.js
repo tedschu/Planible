@@ -39,12 +39,20 @@ router.get("/:plan_id", verifyToken, async (req, res) => {
         plan_data: true,
         photos_first_destination: true,
         photos_second_destination: true,
+        is_paid: true,
         user_id: true,
         modified_first_destination_count: true,
         modified_second_destination_count: true,
         comparison_data_unknown: true,
+        id: true,
       },
     });
+
+    // Passes "id" as "plan_id" to match state values
+    if (plan) {
+      plan.plan_id = plan.id;
+      delete plan.id;
+    }
 
     // console.log("Database query completed, plan found:", !!plan);
 

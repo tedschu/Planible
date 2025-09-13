@@ -1,0 +1,49 @@
+import Stripe from "stripe";
+//creates an instance of the Stripe class
+
+// ********************* TODO: REPLACE WITH LIVE API KEY FOR PRODUCTION *************************
+const stripe = new Stripe(process.env.TEST_STRIPE_API_KEY);
+
+import express from "express";
+
+const router = express.Router();
+
+// Creates a checkout session, returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session", async (req, res) => {
+  const { plan_id } = req.body;
+
+  if (!plan_id) {
+    res.status(400).send({ error: "plan_id is required." });
+  }
+
+  try {
+    const session = await stripe.checkout.sessions.create({
+      ui_mode: "embedded",
+      line_items: [
+        {
+          // ******** TODO: UPDATE WITH PRICE_ID FROM LIVE / PRODUCTION STRIPE VIEW
+          price: "price_1S6agM8KJ3EB4eNg3rfzkFkt",
+          quantity: 1,
+        },
+      ],
+      mode: "payment",
+      return_url: `${process.env.FRONTEND_URL}/plans/${plan_id}`,
+      automatic_tax: { enabled: true },
+    });
+
+    res.send({ clientSecret: session.client_secret });
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+});
+
+router.get("/session-status", async (req, res) => {
+  const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
+
+  res.send({
+    status: session.status,
+    customer_email: session.customer_details.email,
+  });
+});
+
+export default router;

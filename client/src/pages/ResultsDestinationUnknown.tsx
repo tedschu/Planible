@@ -135,6 +135,7 @@ function ResultsDestinationUnknown() {
           modified_first_destination_count: 0,
           user_id: planData.userId,
           plan_id: planData.planId,
+          is_paid: planData.is_paid,
         });
 
         // Start background processes
@@ -358,6 +359,7 @@ function ResultsDestinationUnknown() {
       return {
         planId: parseInt(data.plan.id),
         userId: parseInt(data.plan.user_id),
+        is_paid: data.plan.is_paid,
       };
     } catch (error) {
       console.error("Error posting the plan data:", error);

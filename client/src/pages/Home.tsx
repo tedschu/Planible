@@ -81,15 +81,11 @@ function Home() {
     <>
       <div className="homeContainer">
         {/* Wrapper container for hero banner divs */}
-        <div className="homeHeroContainer">
-          {/* <img src={backgroundVillage} alt="hero" className="heroImage" /> */}
-          {/* <img src={hawaii} alt="hero" className="heroImage" /> */}
+        <div className="homeHeroHeaderContainer">
+          <div></div>
+          <img src={planibleLogo} alt="" />
 
-          <div className="homeHeroHeaderContainer">
-            <div></div>
-            <img src={planibleLogo} alt="" />
-
-            {/* {isLoggedIn ? (
+          {/* {isLoggedIn ? (
               <button
                 className="homeHeaderButton"
                 onClick={() => navigate("/me")}
@@ -104,35 +100,40 @@ function Home() {
                 Log in
               </button>
             )} */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "flex-end",
-                alignItems: "center",
-                padding: "0 15px 0 0 ",
-              }}
-            >
-              {isLoggedIn ? (
-                <Link to={"/me"}>
-                  <PersonOutlineIcon
-                    style={{
-                      fontSize: "27px",
-                      fill: "rgba(255, 255, 255, 0.8)",
-                    }}
-                  />
-                </Link>
-              ) : (
-                <Link to={"/login"}>
-                  <LoginIcon
-                    style={{
-                      fill: "rgba(255, 255, 255, 0.8)",
-                      fontSize: "27px",
-                    }}
-                  />
-                </Link>
-              )}
-            </div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              alignItems: "center",
+              padding: "0 15px 0 0 ",
+            }}
+          >
+            {isLoggedIn ? (
+              <Link to={"/me"}>
+                <PersonOutlineIcon
+                  style={{
+                    fontSize: "27px",
+                    // fill: "rgba(255, 255, 255, 0.8)",
+                    fill: "var(--text-dark-navy)",
+                  }}
+                />
+              </Link>
+            ) : (
+              <Link to={"/login"}>
+                <LoginIcon
+                  style={{
+                    // fill: "rgba(255, 255, 255, 0.8)",
+                    fontSize: "27px",
+                    fill: "var(--text-dark-navy)",
+                  }}
+                />
+              </Link>
+            )}
           </div>
+        </div>
+        <div className="homeHeroContainer">
+          {/* <img src={backgroundVillage} alt="hero" className="heroImage" /> */}
+          {/* <img src={hawaii} alt="hero" className="heroImage" /> */}
 
           <div className="homeHeroContentContainer">
             {/* <div className="slantedOverlay"> */}

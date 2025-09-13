@@ -1,16 +1,19 @@
 import { Plan } from "../../../types/types";
 import spain from "../../../assets/images/destinations/spain_no_title.png";
 import { useNavigate } from "react-router-dom";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
 type ResultsProps = {
   plan: Plan;
   hasResponse: boolean;
+  openCheckoutModal: () => void;
   // setShowFullResults: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 function Results_Pre_Unknown({
   plan,
   hasResponse,
+  openCheckoutModal,
 }: // setShowFullResults,
 ResultsProps) {
   const navigate = useNavigate();
@@ -20,6 +23,8 @@ ResultsProps) {
     navigate(`/plans/${plan.plan_id}`);
   };
 
+  console.log(plan);
+
   return (
     <>
       <div className="resultContentContainer">
@@ -28,54 +33,85 @@ ResultsProps) {
           <p className="resultsFullDescription">
             {plan?.plan_data.destination.overview}
           </p>
-          <div className="imgBlurBackground">
-            <div className="resultsUpgradeContentContainer">
-              <h3 style={{ margin: "10px 0 0 0", fontWeight: "normal" }}>
-                This is a preview of your destination
+          {/* <div className="imgBlurBackground"> */}
+          <div className="resultsUpgradeContentContainer">
+            <div className="upgradeContainerHeader">
+              <h3 style={{ color: "white", fontSize: "22px", margin: "5px 0" }}>
+                {plan?.plan_data.destination.location} + bonus destination
               </h3>
-              <h2 style={{ margin: "10px 0 15px 0" }}>
-                Save hours of research: unlock your complete guide and
-                itinerary!
+              <p
+                style={{
+                  color: "white",
+                  fontSize: "14px",
+                  border: "1px solid rgba(255, 255, 255, 0.6)",
+                  background: "#7bb3f3ff",
+                  borderRadius: "12px",
+                  padding: "3px 10px",
+                  fontWeight: "normal",
+                }}
+              >
+                Preview mode
+              </p>
+            </div>
+            <div
+              style={{
+                margin: "5px 0",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
+                padding: "10px",
+              }}
+            >
+              <p style={{ fontSize: "18px", color: "gray" }}>
+                Save hours of research:
+              </p>
+              <h2 style={{ margin: "0px 0 15px 0", fontSize: "22px" }}>
+                Unlock your complete travel guide
               </h2>
+              <div className="previewListContainer">
+                <CheckCircleIcon
+                  style={{ fill: "green", marginRight: "10px" }}
+                />
+                <p>
+                  Customizable plans - save, edit, and share with travel
+                  companions
+                </p>
+              </div>
+              <div className="previewListContainer">
+                <CheckCircleIcon
+                  style={{ fill: "green", marginRight: "10px" }}
+                />
+                <p>
+                  15+ personalized accommodations, experiences, and eateries{" "}
+                </p>
+              </div>
+              <div className="previewListContainer">
+                <CheckCircleIcon
+                  style={{ fill: "green", marginRight: "10px" }}
+                />
+                <p>
+                  Insider tips and timing suggestions: beat the crowds & save
+                  money
+                </p>
+              </div>
 
-              <li>
-                Customizable plans - save, edit, and share with travel
-                companions
-              </li>
-              <li>15+ must-visit attractions and hidden gems</li>
-              <li>
-                Insider tips and timing suggestions - beat the crowds, save
-                money
-              </li>
-
-              <h3 style={{ color: "var(--ocean-blue)" }}>
-                Get your complete guide for{" "}
-                {plan?.plan_data.destination.location}{" "}
-                <span
-                  style={{
-                    textDecoration: "underline",
-                    color: "var(--ocean-blue)",
-                  }}
-                >
-                  and a second destination
-                </span>{" "}
-                for $9!
-              </h3>
+              <div className="priceBox">
+                <h2>$9</h2>
+                <p>One-time purchase * instant access</p>
+              </div>
 
               {hasResponse && (
                 <button
-                  style={{
-                    backgroundColor: "var(--ocean-blue)",
-                    color: "white",
-                    margin: "10px 0px",
-                  }}
+                  className="priceBoxButton"
                   onClick={() => tempFullResults()}
                 >
-                  Show full (paid) results
+                  Get my complete travel guide
                 </button>
               )}
             </div>
           </div>
+          {/* </div> */}
 
           <div className="planContentBlock">
             <h2>Where to stay:</h2>
@@ -340,9 +376,14 @@ ResultsProps) {
           </div>
           <div
             className="resultsUpgradeContentContainer"
-            style={{ margin: "0 0 25px 0" }}
+            style={{
+              margin: "0 0 25px 0",
+              padding: "0 0 10px 0",
+              background:
+                "linear-gradient(135deg, #dfecfb 0%, #edf4fa 50%, #dfecfb 100%)",
+            }}
           >
-            <h3>
+            <h3 style={{ margin: "15px 0 10px 0", padding: "0 15px" }}>
               Get your complete {plan?.plan_data.destination.location} guide as
               well as{" "}
               <span style={{ textDecoration: "underline" }}>
@@ -354,14 +395,10 @@ ResultsProps) {
 
             {hasResponse && (
               <button
-                style={{
-                  backgroundColor: "var(--ocean-blue)",
-                  color: "white",
-                  margin: "10px 0px",
-                }}
+                className="priceBoxButton"
                 onClick={() => tempFullResults()}
               >
-                Show full (paid) results
+                Get my complete travel guide
               </button>
             )}
           </div>
