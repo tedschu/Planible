@@ -119,11 +119,49 @@ function PlanDetail() {
       } else if (data.status === "complete") {
         setPlan((prev) => (prev ? { ...prev, is_paid: true } : prev));
         // TODO: FUNCTION CALL TO ROUTE THAT UPDATES DB "IS_PAID" FIELD
+        if (planId) {
+          updatePlanPurchaseData(planId);
+        }
+
+        if (data.customer_email) {
+          sendCustomerConfirmationEmail(data.customer_email);
+        }
         // TODO: SEND EMAIL CONFIRMATION TO USER
       }
     } catch (error) {
       console.error(error);
     }
+  };
+
+  const updatePlanPurchaseData = async (plan_id: number) => {
+    console.log("Updating DB fields for post-purchase...");
+    try {
+      const response = await fetch(
+        `/api/stripe/${plan_id}/update-paid-status`,
+        {
+          method: "PATCH",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error, status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const sendCustomerConfirmationEmail = async (email: string) => {
+    try {
+    } catch (error) {}
   };
 
   return (

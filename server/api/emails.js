@@ -194,149 +194,158 @@ router.post("/send-password-reset-resend", async (req, res) => {
   }
 });
 
-// ====== SENDGRID EMAIL ROUTES (LEGACY) ======
-
-router.post("/send-plan-invites", verifyToken, async (req, res) => {
+// SEND PURCHASE CONFIRMATION EMAIL TO USER
+router.post("/send-purchase-confirmation-resend", async (req, res) => {
   try {
-    const { emails, planData, senderName, senderEmail, imageUrl } = req.body;
+    console.log("Hitting the purchase confirmation email route...");
+    const { email, planId, imgUrl, destination } = req.body;
+    console.log("Here is imgURL:", imgUrl);
+    const currentDate = new Date().toLocaleDateString("en-US", {
+      month: "numeric",
+      day: "numeric",
+      year: "2-digit",
+    });
 
-    if (!emails || !emails.length) {
+    if (!email || !planId) {
       return res.status(400).json({
         success: false,
-        message: "No emails provided",
+        message: "Missing required fields",
       });
     }
 
     // Create the email template
-    const emailPromises = emails.map((email) => {
-      const msg = {
-        to: email,
-        from: "noreply@planible.co", // Your verified sender
-        subject: `${senderName} shared a travel plan with you!`,
-        html: `
-          <html>
-            <head>
-              <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-              <style>
-                * {
-                  font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-                }
-              </style>
-            </head>
-            <body style="margin: 0; padding: 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-              <div style="font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-                <div style="text-align: center; margin-bottom: 30px;">
-                  <img src="../assets/planible_logo.webp" style="width: 120px">
-                </div>
-                
-                <h2 style="color: #333; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600;">You've been invited to view a travel plan! ✈️</h2>
-                <p style="font-size: 16px; color: #555; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
-                  <strong style="font-weight: 600;">${senderName} (${senderEmail})</strong> has shared their travel plan for 
-                  <strong style="color: #113a67; font-weight: 600;">${
-                    planData.destination
-                  }</strong> with you.
-                </p>
-                
-                <div style="background-color: #f8f9fa; padding: 25px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #f7bc21;">
-                  <h3 style="margin-top: 0; color: #113a67; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600;">Plan Details:</h3>
-                  <p style="margin: 8px 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;"><strong style="font-weight: 600;">Destination:</strong> ${
-                    planData.destination
-                  }</p>
-                  <p style="margin: 8px 0; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;"><strong style="font-weight: 600;">Shared by:</strong> ${senderName}</p>
-                  ${
-                    imageUrl
-                      ? `
-                  <div style="margin: 15px 0;">
-                    <img src="${imageUrl}" 
-                         alt="${planData.destination}" 
-                         style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
-                  </div>
-                  `
-                      : ""
-                  }
-                </div>
-                
-                <div style="text-align: center; margin: 30px 0;">
-                  <a href="${
-                    process.env.FRONTEND_URL || "http://localhost:5173"
-                  }/plans/${
-          planData.planID
-        }" style="background-color: #113a67; color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: 600; font-size: 16px; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                    View Travel Plan
-                  </a>
-                </div>
-                
-                <p style="color: #666; margin-top: 30px; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
-                  Happy travels! 🌎
-                </p>
-                <p style="color: #666; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
-                  - The Planible Team
-                </p>
-                
-                <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
-                <p style="font-size: 12px; color: #999; text-align: center; font-family: 'Parkinsans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400;">
-                  This email was sent because ${senderName} shared a travel plan with you.
-                </p>
-              </div>
-            </body>
-          </html>
-        `,
-        text: `${senderName} has shared their travel plan for ${
-          planData.destination
-        } with you! 
-
-View the plan at: ${
-          process.env.FRONTEND_URL || "http://localhost:5173"
-        }/plans/${planData.planID}
-
-Happy travels!
-- The Planible Team`,
-      };
-
-      return sgMail.send(msg);
-    });
-
-    await Promise.all(emailPromises);
-
-    res.status(200).json({
-      success: true,
-      message: `Invites sent to ${emails.length} email(s)`,
-      emailsSent: emails.length,
-    });
-  } catch (error) {
-    console.error("Error sending emails:", error);
-    res.status(500).json({
-      success: false,
-      message: "Failed to send email invites",
-      error: error.message,
-    });
-  }
-});
-
-// SEND EMAIL TO USER FOR PASSWORD RESET
-router.post("/send-password-reset", async (req, res) => {
-  try {
-    console.log("Hitting the send-password-reset email route...");
-    const { token, email } = req.body;
-
-    // Create the email template
-    const msg = {
+    const { data, error } = await resend.emails.send({
       to: email,
-      from: "noreply@planible.co",
-      subject: "Reset your Planible password",
-      html: `<a href="${process.env.FRONTEND_URL}/reset-password?token=${token}">Reset Password</a>`,
-    };
+      from: "Planible <hello@planible.co>",
+      subject: "Thanks for your Planible purchase",
+      html: `<!DOCTYPE html>
+<html>
+<head>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            color: #1a252b;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+        }
+        .topContentContainer {
+          background-color: #f7f5f4;
+          padding: 20px 10px;
+          text-align: center;
+        }
+        .content {
+            padding: 10px;
+            border-radius: 0 0 8px 8px;
+        }
+        .confirmationBox {
+          margin: 5px 0 25px 0;
+        }
+        .confirmationBox p {
+            margin: 0;
+        }
+        .button {
+            background-color: #4a90e2;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .bottomContentContainer * {
+          font-size: 16px;
+        }
+        .details {
+            margin: 20px 0;
+        }
+        .planList {
+          margin: 5px 0;
+          font-size: 16px;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+  <div class="topContentContainer">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <img src="http://planible.co/assets/planible_logo_dark.png" style="width: 150px" />
+    </div>
 
-    await sgMail.send(msg);
+    <h1 style="font-size: 22px; margin: 18px">You've got a plan for ${destination}</h1>
+
+    <div style="margin: 15px 0;">
+      ${
+        imgUrl
+          ? `
+            <div style="margin: 15px 0;">
+              <img src="${imgUrl}" 
+                    alt="${destination}" 
+                    style="max-width: 400px; width: 90%; height: auto; border-radius: 8px; box-shadow: 1px 2px 8px rgba(0,0,0,0.3);" />
+            </div>
+            `
+          : ""
+      }
+    </div>
+
+    <a href="https://planible.co/plan/${planId}" class="button" style="color: white; font-size: 16px;">See it now</a>
+    
+    <h2 style="margin: 25px 0 5px 0; font-size: 20px">Get the most out of your plan:</h2>
+    <div style="margin: 10px 0; padding-left: 20px;">
+        <div class="planList">• Access your plan anytime at <a href="https://planible.co/plan/${planId}">planible.co/plan/${planId}</a></div>
+        <div class="planList">• Download your recommendations for offline viewing</div>
+        <div class="planList">• Share with your travel companions using the invite feature</div>
+        <div class="planList">• Customize and edit recommendations as needed</div>
+    </div>
+  </div>
+
+  <div class="bottomContentContainer">
+
+    <div class="confirmationBox">
+      <h3 style="margin: 20px 0 12px 0;">Order details:</h3>
+      <p><strong>Confirmation Number:</strong> ${planId}</p>
+      <p><strong>Amount Paid:</strong> $9.00</p>
+      <p><strong>Date:</strong> ${currentDate}</p>
+    </div>
+
+    <p>Questions about your recommendations? Contact us at <a href="mailto:support@planible.co">support@planible.co</a></p>
+    <p>Have an amazing trip!</p>
+    <p>The Planible Team</p>
+
+    <div class="footer">
+        <p style="font-size: 12px">Planible | Far West LLC<br>
+        This email confirms your purchase of personalized vacation recommendations.<br>
+       </p>
+    </div>
+  </div>
+  
+</body>
+</html>`,
+    });
+
+    if (error) {
+      return res.status(400).json({ error });
+    }
 
     res.status(200).json({
       success: true,
+      data,
     });
   } catch (error) {
     console.error("Error sending emails:", error);
     res.status(500).json({
       success: false,
-      message: "Failed to send reset email",
+      message: "Failed to send confirmation email",
       error: error.message,
     });
   }

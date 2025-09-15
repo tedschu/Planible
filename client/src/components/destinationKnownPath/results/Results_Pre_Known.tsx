@@ -109,7 +109,7 @@ ResultsProps) {
                   className="priceBoxButton"
                   onClick={() => openCheckoutModal()}
                 >
-                  Get my complete travel guide
+                  Get my travel guide
                 </button>
               )}
             </div>
@@ -119,29 +119,23 @@ ResultsProps) {
             <h2>Where to stay:</h2>
 
             {plan?.plan_data.destination.places_to_stay.map((place, index) => {
-              return (
-                <>
-                  {index < 1 ? (
-                    <li
-                      key={`${place.name} - ${index}`}
-                      // className={`${index >= 1 ? "textBlur" : ""}`}
-                    >
-                      <span style={{ fontWeight: "bold" }}>{place.name}</span>{" "}
-                      in {place.location}: {place.why_recommended}{" "}
-                      {place.price_range}.
-                    </li>
-                  ) : (
-                    <li key={`fake - ${index}`} className="textBlur">
-                      <span style={{ fontWeight: "bold" }}>Example hotel</span>:
-                      Upgrade to see full results. A historic boutique hotel
-                      near Bourbon Street, the Inn on St Ann offers quirky rooms
-                      with original features and a charming central courtyard
-                      for your morning coffee. It's a well-priced and
-                      atmospheric stay right in the thick of it all. $100 - $200
-                      per night.
-                    </li>
-                  )}
-                </>
+              return index < 1 ? (
+                <li
+                  key={`${place.name} - ${index}`}
+                  // className={`${index >= 1 ? "textBlur" : ""}`}
+                >
+                  <span style={{ fontWeight: "bold" }}>{place.name}</span> in{" "}
+                  {place.location}: {place.why_recommended} {place.price_range}.
+                </li>
+              ) : (
+                <li key={`fake - ${index}`} className="textBlur">
+                  <span style={{ fontWeight: "bold" }}>Example hotel</span>:
+                  Upgrade to see full results. A historic boutique hotel near
+                  Bourbon Street, the Inn on St Ann offers quirky rooms with
+                  original features and a charming central courtyard for your
+                  morning coffee. It's a well-priced and atmospheric stay right
+                  in the thick of it all. $100 - $200 per night.
+                </li>
               );
             })}
           </div>
@@ -150,28 +144,24 @@ ResultsProps) {
             <h2>Places to eat:</h2>
 
             {plan?.plan_data.destination.restaurants.map((place, index) => {
-              return (
-                <>
-                  {index < 1 ? (
-                    <li key={`${place.restaurant_name} - ${index}`}>
-                      <span style={{ fontWeight: "bold" }}>
-                        {place.restaurant_name}
-                      </span>{" "}
-                      ({place.restaurant_type}): {place.description}
-                    </li>
-                  ) : (
-                    <li key={`fake - ${index}`} className="textBlur">
-                      <span style={{ fontWeight: "bold" }}>
-                        Example restaurant (Seafood):
-                      </span>{" "}
-                      Upgrade to see your full results. It's known for its fresh
-                      oysters and delicious tuna dip, and the bar area is a
-                      great place for a solo happy hour, especially if the
-                      weather allows for the side doors to be open.
-                      {index % 2 === 0 && "More text here."}
-                    </li>
-                  )}
-                </>
+              return index < 1 ? (
+                <li key={`${place.restaurant_name} - ${index}`}>
+                  <span style={{ fontWeight: "bold" }}>
+                    {place.restaurant_name}
+                  </span>{" "}
+                  ({place.restaurant_type}): {place.description}
+                </li>
+              ) : (
+                <li key={`fake - ${index}`} className="textBlur">
+                  <span style={{ fontWeight: "bold" }}>
+                    Example restaurant (Seafood):
+                  </span>{" "}
+                  Upgrade to see your full results. It's known for its fresh
+                  oysters and delicious tuna dip, and the bar area is a great
+                  place for a solo happy hour, especially if the weather allows
+                  for the side doors to be open.
+                  {index % 2 === 0 && "More text here."}
+                </li>
               );
             })}
           </div>
@@ -180,32 +170,27 @@ ResultsProps) {
             <h2>Here are some things to do while you're there:</h2>
             {plan?.plan_data.destination.things_to_do.map(
               (destination, index) => {
-                return (
-                  <>
-                    {index <= 1 ? (
-                      <li key={`${destination.destination_name} - ${index}`}>
-                        <span style={{ fontWeight: "bold" }}>
-                          {destination.destination_name}
-                        </span>
-                        : {destination.description}
-                      </li>
-                    ) : (
-                      <li
-                        key={`${destination.destination_name} - ${index}`}
-                        className="textBlur"
-                      >
-                        <span style={{ fontWeight: "bold" }}>
-                          Here's an example attraction to see:
-                        </span>{" "}
-                        Upgrade to see your full content. Experience the iconic
-                        sounds of jazz while cruising along the Mississippi
-                        River. This is a fantastic way to see the city from a
-                        different perspective and enjoy some authentic New
-                        Orleans music.
-                        {index % 2 === 0 && "Add some more text."}
-                      </li>
-                    )}
-                  </>
+                return index <= 1 ? (
+                  <li key={`${destination.destination_name} - ${index}`}>
+                    <span style={{ fontWeight: "bold" }}>
+                      {destination.destination_name}
+                    </span>
+                    : {destination.description}
+                  </li>
+                ) : (
+                  <li
+                    key={`${destination.destination_name} - ${index}`}
+                    className="textBlur"
+                  >
+                    <span style={{ fontWeight: "bold" }}>
+                      Here's an example attraction to see:
+                    </span>{" "}
+                    Upgrade to see your full content. Experience the iconic
+                    sounds of jazz while cruising along the Mississippi River.
+                    This is a fantastic way to see the city from a different
+                    perspective and enjoy some authentic New Orleans music.
+                    {index % 2 === 0 && "Add some more text."}
+                  </li>
                 );
               }
             )}
@@ -250,155 +235,145 @@ ResultsProps) {
           >
             <h2>Your itinerary:</h2>
             {plan?.plan_data?.destination?.itinerary?.map((day, index) => {
-              return (
-                <>
-                  {/* TERNARY TO ONLY SHOW VISIBLE CONTENT FOR FIRST DAY */}
-                  {index < 1 ? (
-                    <div key={index} className="itineraryDayContainer">
-                      <div className="itineraryDayHeader">
-                        <h3
-                          style={{
-                            margin: "10px 0 5px 0",
-                            color: "var(--ocean-blue)",
-                            fontSize: "22px",
-                          }}
-                        >{`Day ${day.day_num}: ${day.summary}`}</h3>
+              return index < 1 ? (
+                <div key={index} className="itineraryDayContainer">
+                  <div className="itineraryDayHeader">
+                    <h3
+                      style={{
+                        margin: "10px 0 5px 0",
+                        color: "var(--ocean-blue)",
+                        fontSize: "22px",
+                      }}
+                    >{`Day ${day.day_num}: ${day.summary}`}</h3>
+                  </div>
+                  <div className="itineraryDayListContainer">
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Morning</h4>
+                        <p>{day.morning?.time || "N/A"}</p>
                       </div>
-                      <div className="itineraryDayListContainer">
-                        <div className="itineraryDayListItemContainer">
-                          <div className="itineraryListItemTime">
-                            <h4 className="resultsItineraryH4">Morning</h4>
-                            <p>{day.morning?.time || "N/A"}</p>
-                          </div>
-                          <div className="lineDivider"></div>
-                          <div className="itineraryListItemContent">
-                            <li>
-                              {" "}
-                              Activities: {day.morning?.activities || "None"}
-                            </li>
-                            <li>Dining: {day.morning?.dining || "None"}</li>
-                          </div>
-                        </div>
-                        <div className="itineraryDayListItemContainer">
-                          <div className="itineraryListItemTime">
-                            <h4 className="resultsItineraryH4">Afternoon</h4>
-                            <p>{day.afternoon?.time || "N/A"}</p>
-                          </div>
-                          <div className="lineDivider"></div>
-                          <div className="itineraryListItemContent">
-                            <li>
-                              Activities: {day.afternoon?.activities || "None"}
-                            </li>
-                            <li>Dining: {day.afternoon?.dining || "None"}</li>
-                          </div>
-                        </div>
-                        <div className="itineraryDayListItemContainer">
-                          <div className="itineraryListItemTime">
-                            <h4 className="resultsItineraryH4">Evening</h4>
-                            <p>{day.evening?.time || "N/A"}</p>
-                          </div>
-                          <div className="lineDivider"></div>
-                          <div className="itineraryListItemContent">
-                            <li>
-                              Activities: {day.evening?.activities || "None"}
-                            </li>
-                            <li>Dining: {day.evening?.dining || "None"}</li>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    // THIS IS THE BLURRED, EXAMPLE CONTENT
-
-                    <div key={index} className="itineraryDayContainer textBlur">
-                      <div className="itineraryDayHeader">
-                        <h3
-                          style={{
-                            margin: "10px 0 5px 0",
-                            color: "var(--ocean-blue)",
-                            fontSize: "22px",
-                          }}
-                        >
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>
                           {" "}
-                          Day 1: This sample content, but upgrade your plan and
-                          purchase the full Planible plan to see more{" "}
-                          {index % 2 === 0 && ", and more text here."}
-                        </h3>
-                      </div>
-                      <div className="itineraryDayListContainer">
-                        <div className="itineraryDayListItemContainer">
-                          <div className="itineraryListItemTime">
-                            <h4 className="resultsItineraryH4">Morning</h4>
-                            <p>{day.morning?.time || "N/A"}</p>
-                          </div>
-                          <div className="lineDivider"></div>
-                          <div className="itineraryListItemContent">
-                            <li>
-                              {" "}
-                              Activities: This is sample content. Embark on the
-                              highly recommended Chicago Architecture Center
-                              River Cruise aboard Chicago's First Lady. This
-                              90-minute tour will be a highlight, offering
-                              unparalleled views and expert commentary on the
-                              city's buildings.
-                            </li>
-                            <li>
-                              Dining: Sample content. Enjoy breakfast at your
-                              hotel or a nearby cafe like Goddess and the Baker
-                              for a quick and delicious start to your day.
-                            </li>
-                          </div>
-                        </div>
-                        <div className="itineraryDayListItemContainer">
-                          <div className="itineraryListItemTime">
-                            <h4 className="resultsItineraryH4">Afternoon</h4>
-                            <p>{day.afternoon?.time || "N/A"}</p>
-                          </div>
-                          <div className="lineDivider"></div>
-                          <div className="itineraryListItemContent">
-                            <li>
-                              {" "}
-                              Activities: This is sample content. Embark on the
-                              highly recommended Chicago Architecture Center
-                              River Cruise aboard Chicago's First Lady. This
-                              90-minute tour will be a highlight, offering
-                              unparalleled views and expert commentary on the
-                              city's buildings.
-                            </li>
-                            <li>
-                              Dining: Sample content. Enjoy breakfast at your
-                              hotel or a nearby cafe like Goddess and the Baker
-                              for a quick and delicious start to your day.
-                            </li>
-                          </div>
-                        </div>
-                        <div className="itineraryDayListItemContainer">
-                          <div className="itineraryListItemTime">
-                            <h4 className="resultsItineraryH4">Evening</h4>
-                            <p>{day.evening?.time || "N/A"}</p>
-                          </div>
-                          <div className="lineDivider"></div>
-                          <div className="itineraryListItemContent">
-                            <li>
-                              {" "}
-                              Activities: This is sample content. Embark on the
-                              highly recommended Chicago Architecture Center
-                              River Cruise aboard Chicago's First Lady. This
-                              90-minute tour will be a highlight, offering
-                              unparalleled views and expert commentary on the
-                              city's buildings.
-                            </li>
-                            <li>
-                              Dining: Sample content. Enjoy breakfast at your
-                              hotel or a nearby cafe like Goddess and the Baker
-                              for a quick and delicious start to your day.
-                            </li>
-                          </div>
-                        </div>
+                          Activities: {day.morning?.activities || "None"}
+                        </li>
+                        <li>Dining: {day.morning?.dining || "None"}</li>
                       </div>
                     </div>
-                  )}
-                </>
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Afternoon</h4>
+                        <p>{day.afternoon?.time || "N/A"}</p>
+                      </div>
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>
+                          Activities: {day.afternoon?.activities || "None"}
+                        </li>
+                        <li>Dining: {day.afternoon?.dining || "None"}</li>
+                      </div>
+                    </div>
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Evening</h4>
+                        <p>{day.evening?.time || "N/A"}</p>
+                      </div>
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>Activities: {day.evening?.activities || "None"}</li>
+                        <li>Dining: {day.evening?.dining || "None"}</li>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                // THIS IS THE BLURRED, EXAMPLE CONTENT
+
+                <div key={index} className="itineraryDayContainer textBlur">
+                  <div className="itineraryDayHeader">
+                    <h3
+                      style={{
+                        margin: "10px 0 5px 0",
+                        color: "var(--ocean-blue)",
+                        fontSize: "22px",
+                      }}
+                    >
+                      {" "}
+                      Day 1: This sample content, but upgrade your plan and
+                      purchase the full Planible plan to see more{" "}
+                      {index % 2 === 0 && ", and more text here."}
+                    </h3>
+                  </div>
+                  <div className="itineraryDayListContainer">
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Morning</h4>
+                        <p>{day.morning?.time || "N/A"}</p>
+                      </div>
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>
+                          {" "}
+                          Activities: This is sample content. Embark on the
+                          highly recommended Chicago Architecture Center River
+                          Cruise aboard Chicago's First Lady. This 90-minute
+                          tour will be a highlight, offering unparalleled views
+                          and expert commentary on the city's buildings.
+                        </li>
+                        <li>
+                          Dining: Sample content. Enjoy breakfast at your hotel
+                          or a nearby cafe like Goddess and the Baker for a
+                          quick and delicious start to your day.
+                        </li>
+                      </div>
+                    </div>
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Afternoon</h4>
+                        <p>{day.afternoon?.time || "N/A"}</p>
+                      </div>
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>
+                          {" "}
+                          Activities: This is sample content. Embark on the
+                          highly recommended Chicago Architecture Center River
+                          Cruise aboard Chicago's First Lady. This 90-minute
+                          tour will be a highlight, offering unparalleled views
+                          and expert commentary on the city's buildings.
+                        </li>
+                        <li>
+                          Dining: Sample content. Enjoy breakfast at your hotel
+                          or a nearby cafe like Goddess and the Baker for a
+                          quick and delicious start to your day.
+                        </li>
+                      </div>
+                    </div>
+                    <div className="itineraryDayListItemContainer">
+                      <div className="itineraryListItemTime">
+                        <h4 className="resultsItineraryH4">Evening</h4>
+                        <p>{day.evening?.time || "N/A"}</p>
+                      </div>
+                      <div className="lineDivider"></div>
+                      <div className="itineraryListItemContent">
+                        <li>
+                          {" "}
+                          Activities: This is sample content. Embark on the
+                          highly recommended Chicago Architecture Center River
+                          Cruise aboard Chicago's First Lady. This 90-minute
+                          tour will be a highlight, offering unparalleled views
+                          and expert commentary on the city's buildings.
+                        </li>
+                        <li>
+                          Dining: Sample content. Enjoy breakfast at your hotel
+                          or a nearby cafe like Goddess and the Baker for a
+                          quick and delicious start to your day.
+                        </li>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </div>

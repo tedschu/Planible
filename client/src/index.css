@@ -1223,6 +1223,7 @@ button {
   border-radius: 50%;
   width: 35px;
   height: 35px;
+  animation: pulse 2s ease-in-out 3;
 }
 
 .icons:hover {
