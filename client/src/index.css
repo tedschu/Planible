@@ -553,6 +553,10 @@ button {
   ); */
 }
 
+.removeScroll {
+  overflow: hidden;
+}
+
 .resultContentContainer {
   display: flex;
   flex-direction: column;
@@ -1012,7 +1016,6 @@ button {
 
 .stripeModalOverlay {
   position: absolute;
-  height: 100vh;
   width: 100vw;
   top: 0;
   left: 0;
@@ -1030,10 +1033,19 @@ button {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  margin: 20px 0;
+  margin: 30px 0;
   overflow-y: auto;
   background-color: white;
-  padding: 0 50px;
+  padding: 10px;
+  position: relative;
+  border-radius: 12px;
+  max-height: 90vh;
+  width: 95%;
+  max-width: 400px;
+}
+
+.body-no-scroll {
+  overflow: hidden;
 }
 
 /* Base header styles */

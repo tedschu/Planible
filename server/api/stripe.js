@@ -1,4 +1,6 @@
 import Stripe from "stripe";
+import verifyToken from "../utilities/verifyToken.mjs";
+
 //creates an instance of the Stripe class
 
 // ********************* TODO: REPLACE WITH LIVE API KEY FOR PRODUCTION *************************
@@ -27,8 +29,9 @@ router.post("/create-checkout-session", async (req, res) => {
         },
       ],
       mode: "payment",
-      return_url: `${process.env.FRONTEND_URL}/plans/${plan_id}`,
+      return_url: `${process.env.FRONTEND_URL}/plans/${plan_id}?session_id={CHECKOUT_SESSION_ID}`,
       automatic_tax: { enabled: true },
+      allow_promotion_codes: true,
     });
 
     res.send({ clientSecret: session.client_secret });
@@ -37,11 +40,12 @@ router.post("/create-checkout-session", async (req, res) => {
   }
 });
 
-router.get("/session-status", async (req, res) => {
+router.get("/session-status", verifyToken, async (req, res) => {
   const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
 
   res.send({
     status: session.status,
+    payment_status: session.payment_status,
     customer_email: session.customer_details.email,
   });
 });

@@ -120,9 +120,9 @@ function About() {
             </p>
             <p>
               Favorite place to travel: "Standing on the cliffs off the Hana
-              Highway overlooking the ocean on Maui was one of the most unreal
-              experiences in my life. If I could do one single thing over again,
-              it'd be that."{" "}
+              Highway overlooking the ocean on Maui was one of the most
+              beautiful places I've seen. If I could do one single thing over
+              again, it'd be that."{" "}
             </p>
             <p style={{ color: "var(--ocean-blue)" }}>
               ted@planible.co | linkedin.com/in/ted-schuster

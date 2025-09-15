@@ -17,10 +17,6 @@ function Results_Pre_Known({
 ResultsProps) {
   const navigate = useNavigate();
 
-  const tempFullResults = () => {
-    navigate(`/plans/${plan.plan_id}`);
-  };
-
   return (
     <>
       <div className="resultContentContainer" id="destination">
@@ -423,7 +419,7 @@ ResultsProps) {
             {hasResponse && (
               <button
                 className="priceBoxButton"
-                onClick={() => tempFullResults()}
+                onClick={() => openCheckoutModal()}
               >
                 Get my complete travel guide
               </button>

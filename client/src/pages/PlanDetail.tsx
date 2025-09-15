@@ -8,6 +8,7 @@ import Header from "../components/Header";
 import { useAppContext } from "../contexts/AppContext";
 import { useAdminAuth } from "../contexts/AdminAuthContext";
 import StripeCheckout from "../components/StripeCheckout";
+import { Preview } from "@mui/icons-material";
 
 function PlanDetail() {
   const { plan_id } = useParams();
@@ -23,7 +24,29 @@ function PlanDetail() {
   useEffect(() => {
     setAppState("REDIRECT");
     checkPlanIds();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionId = urlParams.get("session_id");
+
+    if (sessionId) {
+      verifyCheckoutSuccess(sessionId);
+    }
   }, [plan_id]);
+
+  useEffect(() => {
+    if (showCheckoutModal) {
+      // When modal is open, add class to body
+      document.body.classList.add("body-no-scroll");
+    } else {
+      // When modal is closed, remove class from body
+      document.body.classList.remove("body-no-scroll");
+    }
+
+    // Cleanup function to ensure the class is removed when the component unmounts
+    return () => {
+      document.body.classList.remove("body-no-scroll");
+    };
+  }, [showCheckoutModal]);
 
   // Gets all plan IDs that the user has access to
   const checkPlanIds = async () => {
@@ -74,6 +97,35 @@ function PlanDetail() {
     }
   };
 
+  const verifyCheckoutSuccess = async (sessionId: string) => {
+    try {
+      const response = await fetch(
+        `/api/stripe/session-status?session_id=${sessionId}`,
+        {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      console.log("Here is data inside verifyCheckout function:", data);
+
+      if (data.status === "open") {
+        // remount embedded checkout (there was an error or payment didn't complete)
+      } else if (data.status === "complete") {
+        setPlan((prev) => (prev ? { ...prev, is_paid: true } : prev));
+        // TODO: FUNCTION CALL TO ROUTE THAT UPDATES DB "IS_PAID" FIELD
+        // TODO: SEND EMAIL CONFIRMATION TO USER
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <>
       {/* Renders paid (Full) plan */}
@@ -92,7 +144,13 @@ function PlanDetail() {
 
       {/* Renders unpaid (preview) plan */}
       {!planError && plan && !plan.is_paid && (
-        <div className="resultPageContainer">
+        <div
+          className={
+            showCheckoutModal
+              ? "resultPageContainer removeScroll"
+              : "resultPageContainer"
+          }
+        >
           <div className="backgroundImageNoVillage"></div>
           <Header variant="relative" shade="light" />
           {typeof plan.plan_id === "number" && showCheckoutModal && (
@@ -105,14 +163,20 @@ function PlanDetail() {
             <Results_Pre_Unknown
               plan={plan}
               hasResponse={true}
-              openCheckoutModal={() => setShowCheckoutModal(true)}
+              openCheckoutModal={() => {
+                window.scrollTo({ top: 0, behavior: "instant" });
+                setShowCheckoutModal(true);
+              }}
             />
           )}
           {plan && plan.plan_type === "DESTINATION_KNOWN" && (
             <Results_Pre_Known
               plan={plan as any}
               hasResponse={true}
-              openCheckoutModal={() => setShowCheckoutModal(true)}
+              openCheckoutModal={() => {
+                window.scrollTo({ top: 0, behavior: "instant" });
+                setShowCheckoutModal(true);
+              }}
             />
           )}
         </div>

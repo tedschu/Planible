@@ -10,6 +10,9 @@ import {
   Routes,
   Navigate,
 } from "react-router-dom";
+import logo from "../assets/logos/planible_logo_dark_small.webp";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { Cancel } from "@mui/icons-material";
 
 // ************* TODO: REPLACE WITH LIVE KEY FOR PRODUCTION
 const stripePromise = loadStripe(
@@ -43,7 +46,21 @@ function StripeCheckout({
   return (
     <div className="stripeModalOverlay">
       <div className="stripeModalContentContainer">
-        <p onClick={() => closeCheckoutModal()}>close</p>
+        <CancelIcon
+          onClick={() => closeCheckoutModal()}
+          style={{
+            position: "absolute",
+            top: "5px",
+            left: "5px",
+            fill: "gray",
+          }}
+        />
+        <img
+          src={logo}
+          alt="Planible logo"
+          style={{ width: "130px", margin: "5px 0 20px 0" }}
+        />
+
         <div id="checkout">
           <EmbeddedCheckoutProvider stripe={stripePromise} options={options}>
             <EmbeddedCheckout />

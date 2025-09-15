@@ -104,7 +104,7 @@ ResultsProps) {
               {hasResponse && (
                 <button
                   className="priceBoxButton"
-                  onClick={() => tempFullResults()}
+                  onClick={() => openCheckoutModal()}
                 >
                   Get my complete travel guide
                 </button>
@@ -396,7 +396,7 @@ ResultsProps) {
             {hasResponse && (
               <button
                 className="priceBoxButton"
-                onClick={() => tempFullResults()}
+                onClick={() => openCheckoutModal()}
               >
                 Get my complete travel guide
               </button>
