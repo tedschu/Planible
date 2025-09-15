@@ -195,7 +195,7 @@ router.post("/send-password-reset-resend", async (req, res) => {
 });
 
 // SEND PURCHASE CONFIRMATION EMAIL TO USER
-router.post("/send-purchase-confirmation-resend", async (req, res) => {
+router.post("/send-purchase-confirmation", verifyToken, async (req, res) => {
   try {
     console.log("Hitting the purchase confirmation email route...");
     const { email, planId, imgUrl, destination } = req.body;
@@ -230,20 +230,26 @@ router.post("/send-purchase-confirmation-resend", async (req, res) => {
             margin: 0 auto;
             padding: 20px;
         }
+        .contentContainer {
+          text-align: center;
+        }
         .header {
             text-align: center;
         }
         .topContentContainer {
           background-color: #f7f5f4;
-          padding: 20px 10px;
+          padding: 25px 15px;
           text-align: center;
+          width: 90%;
+          max-width: 600px;
+          margin: 0 auto;
         }
         .content {
             padding: 10px;
             border-radius: 0 0 8px 8px;
         }
         .confirmationBox {
-          margin: 5px 0 25px 0;
+          margin: 5px 0 30px 0;
         }
         .confirmationBox p {
             margin: 0;
@@ -257,6 +263,12 @@ router.post("/send-purchase-confirmation-resend", async (req, res) => {
             display: inline-block;
             margin: 10px 0;
         }
+        .bottomContentContainer {
+          width: 90%;
+          max-width: 600px;
+          margin: 0 auto;
+          text-align: left;
+        }
         .bottomContentContainer * {
           font-size: 16px;
         }
@@ -264,8 +276,9 @@ router.post("/send-purchase-confirmation-resend", async (req, res) => {
             margin: 20px 0;
         }
         .planList {
-          margin: 5px 0;
+          margin: 10px 0;
           font-size: 16px;
+          text-align: left;
         }
         .footer {
             margin-top: 30px;
@@ -274,58 +287,68 @@ router.post("/send-purchase-confirmation-resend", async (req, res) => {
             font-size: 12px;
             color: #6b7280;
         }
+        .divider {
+          height: 2px;
+          background: linear-gradient(90deg, #78aeebff, #4a90e2, #3b72e7ff);
+          margin: 0;
+          width: 300px;
+          margin: 40px auto;
+        }
     </style>
 </head>
 <body>
-  <div class="topContentContainer">
-    <div style="text-align: center; margin-bottom: 20px;">
-        <img src="http://planible.co/assets/planible_logo_dark.png" style="width: 150px" />
+  <div class="contentContainer">
+    <div class="topContentContainer">
+      <div style="text-align: center; margin-bottom: 20px;">
+          <img src="http://planible.co/assets/planible_logo_dark.png" style="width: 150px; margin: 15px 0" />
+      </div>
+
+      <h1 style="font-size: 22px; margin: 18px">You've got a travel guide for ${destination}</h1>
+
+      <div style="margin: 15px 0;">
+        ${
+          imgUrl
+            ? `
+              <div style="margin: 15px 0;">
+                <img src="${imgUrl}" 
+                      alt="${destination}" 
+                      style="max-width: 400px; width: 90%; height: auto; border-radius: 8px; box-shadow: 1px 2px 8px rgba(0,0,0,0.3);" />
+              </div>
+              `
+            : ""
+        }
+      </div>
+
+      <a href="https://planible.co/plan/${planId}" class="button" style="color: white; font-size: 16px;"><strong>Go to your plan</strong></a>
+      
+      <div class="divider"></div>
+      <h2 style="margin: 20px 0 5px 0; font-size: 20px; text-align: left; padding: 0 10px">Get the most out of your plan:</h2>
+      <div style="margin: 10px 0; padding: 0 15px;">
+          <div class="planList">• Access your guide anytime at <a href="https://planible.co/plan/${planId}">planible.co/plan/${planId}</a></div>
+          <div class="planList">• Download your recommendations for offline viewing</div>
+          <div class="planList">• Share with your travel companions using the invite feature</div>
+          <div class="planList">• Customize and edit recommendations as needed</div>
+      </div>
     </div>
 
-    <h1 style="font-size: 22px; margin: 18px">You've got a plan for ${destination}</h1>
+    <div class="bottomContentContainer">
 
-    <div style="margin: 15px 0;">
-      ${
-        imgUrl
-          ? `
-            <div style="margin: 15px 0;">
-              <img src="${imgUrl}" 
-                    alt="${destination}" 
-                    style="max-width: 400px; width: 90%; height: auto; border-radius: 8px; box-shadow: 1px 2px 8px rgba(0,0,0,0.3);" />
-            </div>
-            `
-          : ""
-      }
-    </div>
+      <div class="confirmationBox">
+        <h3 style="margin: 20px 0 5px 0;">Order details:</h3>
+        <p>Confirmation Number: <strong>${planId}</strong></p>
+        <p>Amount Paid: <strong>$9.00</strong></p>
+        <p>Date: <strong>${currentDate}</strong></p>
+      </div>
 
-    <a href="https://planible.co/plan/${planId}" class="button" style="color: white; font-size: 16px;">See it now</a>
-    
-    <h2 style="margin: 25px 0 5px 0; font-size: 20px">Get the most out of your plan:</h2>
-    <div style="margin: 10px 0; padding-left: 20px;">
-        <div class="planList">• Access your plan anytime at <a href="https://planible.co/plan/${planId}">planible.co/plan/${planId}</a></div>
-        <div class="planList">• Download your recommendations for offline viewing</div>
-        <div class="planList">• Share with your travel companions using the invite feature</div>
-        <div class="planList">• Customize and edit recommendations as needed</div>
-    </div>
-  </div>
+      <p>Questions about your recommendations? Contact us at <a href="mailto:support@planible.co">support@planible.co</a></p>
+      <p>Have an amazing trip!</p>
+      <p>The Planible Team</p>
 
-  <div class="bottomContentContainer">
-
-    <div class="confirmationBox">
-      <h3 style="margin: 20px 0 12px 0;">Order details:</h3>
-      <p><strong>Confirmation Number:</strong> ${planId}</p>
-      <p><strong>Amount Paid:</strong> $9.00</p>
-      <p><strong>Date:</strong> ${currentDate}</p>
-    </div>
-
-    <p>Questions about your recommendations? Contact us at <a href="mailto:support@planible.co">support@planible.co</a></p>
-    <p>Have an amazing trip!</p>
-    <p>The Planible Team</p>
-
-    <div class="footer">
-        <p style="font-size: 12px">Planible | Far West LLC<br>
-        This email confirms your purchase of personalized vacation recommendations.<br>
-       </p>
+      <div class="footer">
+          <p style="font-size: 12px">Planible | Far West LLC<br>
+          This email confirms your purchase of personalized vacation recommendations.<br>
+        </p>
+      </div>
     </div>
   </div>
   

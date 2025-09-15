@@ -123,10 +123,33 @@ function PlanDetail() {
           updatePlanPurchaseData(planId);
         }
 
-        if (data.customer_email) {
-          sendCustomerConfirmationEmail(data.customer_email);
+        // Pull fresh plan data to ensure it's loaded on email function call
+        const planResponse = await fetch(`/api/plans/${planId}`, {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+        });
+
+        const freshPlanData = await planResponse.json();
+        console.log(
+          "Here is freshPlanData:",
+          freshPlanData,
+          freshPlanData.plan.photos_first_destination?.[0]
+        );
+
+        if (
+          data.customer_email &&
+          freshPlanData?.plan?.photos_first_destination?.[0]
+        ) {
+          sendCustomerConfirmationEmail(
+            data.customer_email,
+            planId,
+            freshPlanData.plan.photos_first_destination[0],
+            freshPlanData.plan.plan_data.destination.location
+          );
         }
-        // TODO: SEND EMAIL CONFIRMATION TO USER
       }
     } catch (error) {
       console.error(error);
@@ -159,9 +182,45 @@ function PlanDetail() {
     }
   };
 
-  const sendCustomerConfirmationEmail = async (email: string) => {
+  const sendCustomerConfirmationEmail = async (
+    email: string,
+    plan_id: number,
+    imgUrl: string,
+    destination: string
+  ) => {
+    console.log(
+      "Here are the passed values inside of sendCustomerConfirmEmail:",
+      email,
+      plan_id,
+      imgUrl,
+      destination
+    );
     try {
-    } catch (error) {}
+      const response = await fetch("/api/emails/send-purchase-confirmation", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email,
+          planId: plan_id,
+          imgUrl: imgUrl,
+          destination: destination,
+        }),
+      });
+
+      if (!response.ok)
+        throw new Error(`HTTP error status: ${response.status}`);
+
+      const data = await response.json();
+
+      console.log("Here is data within sendCustomerConfirmationEmail:", data);
+
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
