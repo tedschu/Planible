@@ -1,18 +1,12 @@
-import React, { useCallback, useState, useEffect } from "react";
+import { useCallback } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   EmbeddedCheckoutProvider,
   EmbeddedCheckout,
 } from "@stripe/react-stripe-js";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate,
-} from "react-router-dom";
+
 import logo from "../assets/logos/planible_logo_dark_small.webp";
 import CancelIcon from "@mui/icons-material/Cancel";
-import { Cancel } from "@mui/icons-material";
 
 // ************* TODO: REPLACE WITH LIVE KEY FOR PRODUCTION
 const stripePromise = loadStripe(
@@ -42,6 +36,8 @@ function StripeCheckout({
   }, [plan_id]);
 
   const options = { fetchClientSecret };
+
+  console.log("This is plan_id inside the StripeCheckout component: ", plan_id);
 
   return (
     <div className="stripeModalOverlay">

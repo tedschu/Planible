@@ -12,7 +12,8 @@ import { useAppContext } from "../contexts/AppContext";
 function ResultsDestinationKnown() {
   const { userInfo } = useAuth();
   const { knownDestinationData } = useQuestionsResponses();
-  const { plan, setPlan, appState, setAppState } = useAppContext();
+  const { plan, setPlan, appState, setAppState, showCheckoutModal } =
+    useAppContext();
 
   const [error, setError] = useState<string>("");
   // const [planId, setPlanId] = useState<number>();
@@ -51,6 +52,23 @@ function ResultsDestinationKnown() {
     }
   }, []);
 
+  // When the checkout modal is visible, this locks scrolling (applies overflow: hidden) on body
+  useEffect(() => {
+    if (showCheckoutModal) {
+      document.body.classList.add("removeScroll");
+      document.documentElement.classList.add("removeScroll");
+    } else {
+      document.body.classList.remove("removeScroll");
+      document.documentElement.classList.remove("removeScroll");
+    }
+
+    // Cleanup on unmount
+    return () => {
+      document.body.classList.remove("removeScroll");
+      document.documentElement.classList.remove("removeScroll");
+    };
+  }, [showCheckoutModal]);
+
   const getTripResults = async () => {
     try {
       setAppState("LOADING");
@@ -74,7 +92,11 @@ function ResultsDestinationKnown() {
 
       if (!response.ok) {
         // Handle retryable errors
-        if (response.status === 529 || response.status === 500) {
+        if (
+          response.status === 529 ||
+          response.status === 500 ||
+          response.status === 503
+        ) {
           if (apiRetriesRef.current < maxRetries) {
             console.log(
               `API overloaded, retrying... (${
@@ -82,7 +104,7 @@ function ResultsDestinationKnown() {
               }/${maxRetries})`
             );
             apiRetriesRef.current += 1;
-            setTimeout(getTripResults, 4000);
+            setTimeout(getTripResults, 5000);
             return;
           } else {
             throw new Error(
@@ -394,7 +416,7 @@ function ResultsDestinationKnown() {
     }
   };
 
-  console.log(appState);
+  console.log(showCheckoutModal);
 
   return (
     <div className="resultPageContainer">

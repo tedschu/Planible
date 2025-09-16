@@ -1,32 +1,37 @@
 import { Plan } from "../../../types/types";
 import spain from "../../../assets/images/destinations/spain_no_title.png";
-import { useNavigate } from "react-router-dom";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import StripeCheckout from "../../StripeCheckout";
+import { useAppContext } from "../../../contexts/AppContext";
 
 type ResultsProps = {
   plan: Plan;
   hasResponse: boolean;
-  openCheckoutModal: () => void;
+  // openCheckoutModal: () => void;
   // setShowFullResults: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 function Results_Pre_Unknown({
   plan,
   hasResponse,
-  openCheckoutModal,
-}: // setShowFullResults,
+}: // openCheckoutModal,
+// setShowFullResults,
 ResultsProps) {
-  const navigate = useNavigate();
+  const { showCheckoutModal, setShowCheckoutModal } = useAppContext();
 
-  const tempFullResults = () => {
-    // setShowFullResults(true);
-    navigate(`/plans/${plan.plan_id}`);
+  const openCheckoutModal = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setShowCheckoutModal(true);
   };
-
-  console.log(plan);
 
   return (
     <>
+      {showCheckoutModal && typeof plan.plan_id === "number" && (
+        <StripeCheckout
+          plan_id={plan.plan_id}
+          closeCheckoutModal={() => setShowCheckoutModal(false)}
+        />
+      )}
       <div className="resultContentContainer">
         <div className="resultsFullContentContainer">
           <h1>{plan?.plan_data.destination.location}</h1>

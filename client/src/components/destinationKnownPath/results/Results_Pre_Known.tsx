@@ -1,24 +1,36 @@
 import { PlanKnown } from "../../../types/types";
-import { useNavigate } from "react-router-dom";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import StripeCheckout from "../../StripeCheckout";
+import { useAppContext } from "../../../contexts/AppContext";
 
 type ResultsProps = {
   plan: PlanKnown;
   hasResponse: boolean;
-  openCheckoutModal: () => void;
+  // openCheckoutModal: () => void;
   // setShowFullResults: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 function Results_Pre_Known({
   plan,
   hasResponse,
-  openCheckoutModal,
-}: // setShowFullResults,
+}: // openCheckoutModal,
+// setShowFullResults,
 ResultsProps) {
-  const navigate = useNavigate();
+  const { showCheckoutModal, setShowCheckoutModal } = useAppContext();
+
+  const openCheckoutModal = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setShowCheckoutModal(true);
+  };
 
   return (
     <>
+      {showCheckoutModal && typeof plan.plan_id === "number" && (
+        <StripeCheckout
+          plan_id={plan.plan_id}
+          closeCheckoutModal={() => setShowCheckoutModal(false)}
+        />
+      )}
       <div className="resultContentContainer" id="destination">
         <div className="resultsFullContentContainer">
           <h1>{plan?.plan_data.destination.location}</h1>

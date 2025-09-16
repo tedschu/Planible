@@ -7,14 +7,17 @@ import Results_Pre_Unknown from "../components/destinationUnknownPath/results/Re
 import Header from "../components/Header";
 import { useAppContext } from "../contexts/AppContext";
 import { useAdminAuth } from "../contexts/AdminAuthContext";
-import StripeCheckout from "../components/StripeCheckout";
-import { Preview } from "@mui/icons-material";
 
 function PlanDetail() {
   const { plan_id } = useParams();
-  const { plan, setPlan, setAppState } = useAppContext();
+  const {
+    plan,
+    setPlan,
+    setAppState,
+    showCheckoutModal,
+    setShowCheckoutModal,
+  } = useAppContext();
   const [planError, setPlanError] = useState(false);
-  const [showCheckoutModal, setShowCheckoutModal] = useState(false);
   const { isAdminLoggedIn } = useAdminAuth();
 
   const navigate = useNavigate();
@@ -33,18 +36,20 @@ function PlanDetail() {
     }
   }, [plan_id]);
 
+  // When the checkout modal is visible, this locks scrolling (applies overflow: hidden) on body
   useEffect(() => {
     if (showCheckoutModal) {
-      // When modal is open, add class to body
-      document.body.classList.add("body-no-scroll");
+      document.body.classList.add("removeScroll");
+      document.documentElement.classList.add("removeScroll");
     } else {
-      // When modal is closed, remove class from body
-      document.body.classList.remove("body-no-scroll");
+      document.body.classList.remove("removeScroll");
+      document.documentElement.classList.remove("removeScroll");
     }
 
-    // Cleanup function to ensure the class is removed when the component unmounts
+    // Cleanup on unmount
     return () => {
-      document.body.classList.remove("body-no-scroll");
+      document.body.classList.remove("removeScroll");
+      document.documentElement.classList.remove("removeScroll");
     };
   }, [showCheckoutModal]);
 
@@ -115,9 +120,10 @@ function PlanDetail() {
       console.log("Here is data inside verifyCheckout function:", data);
 
       if (data.status === "open") {
-        // remount embedded checkout (there was an error or payment didn't complete)
+        // TODO: remount embedded checkout (there was an error or payment didn't complete)
       } else if (data.status === "complete") {
         setPlan((prev) => (prev ? { ...prev, is_paid: true } : prev));
+        setShowCheckoutModal(false);
         // TODO: FUNCTION CALL TO ROUTE THAT UPDATES DB "IS_PAID" FIELD
         if (planId) {
           updatePlanPurchaseData(planId);
@@ -241,39 +247,33 @@ function PlanDetail() {
 
       {/* Renders unpaid (preview) plan */}
       {!planError && plan && !plan.is_paid && (
-        <div
-          className={
-            showCheckoutModal
-              ? "resultPageContainer removeScroll"
-              : "resultPageContainer"
-          }
-        >
+        <div className="resultPageContainer">
           <div className="backgroundImageNoVillage"></div>
           <Header variant="relative" shade="light" />
-          {typeof plan.plan_id === "number" && showCheckoutModal && (
+          {/* {typeof plan.plan_id === "number" && showCheckoutModal && (
             <StripeCheckout
               plan_id={plan.plan_id}
               closeCheckoutModal={() => setShowCheckoutModal(false)}
             />
-          )}
+          )} */}
           {plan && plan.plan_type === "DESTINATION_UNKNOWN" && (
             <Results_Pre_Unknown
               plan={plan}
               hasResponse={true}
-              openCheckoutModal={() => {
-                window.scrollTo({ top: 0, behavior: "instant" });
-                setShowCheckoutModal(true);
-              }}
+              // openCheckoutModal={() => {
+              //   window.scrollTo({ top: 0, behavior: "instant" });
+              //   setShowCheckoutModal(true);
+              // }}
             />
           )}
           {plan && plan.plan_type === "DESTINATION_KNOWN" && (
             <Results_Pre_Known
               plan={plan as any}
               hasResponse={true}
-              openCheckoutModal={() => {
-                window.scrollTo({ top: 0, behavior: "instant" });
-                setShowCheckoutModal(true);
-              }}
+              // openCheckoutModal={() => {
+              //   window.scrollTo({ top: 0, behavior: "instant" });
+              //   setShowCheckoutModal(true);
+              // }}
             />
           )}
         </div>

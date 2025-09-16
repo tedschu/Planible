@@ -26,6 +26,8 @@ type AppContextType = {
   setAppState: React.Dispatch<React.SetStateAction<AppState>>;
   optedOut: boolean;
   setOptedOut: React.Dispatch<React.SetStateAction<boolean>>;
+  showCheckoutModal: boolean;
+  setShowCheckoutModal: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -63,6 +65,8 @@ export function AppProvider({ children }: AppProviderProps) {
   const [appState, setAppState] = useState<AppState>("REDIRECT");
   // For opt-out of cookies
   const [optedOut, setOptedOut] = useState(false);
+  // Governs render of Stripe checkout modal and parent container class conditional (e.g. removeScroll)
+  const [showCheckoutModal, setShowCheckoutModal] = useState(false);
 
   const value = {
     plan,
@@ -89,6 +93,8 @@ export function AppProvider({ children }: AppProviderProps) {
     setAppState,
     optedOut,
     setOptedOut,
+    showCheckoutModal,
+    setShowCheckoutModal,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

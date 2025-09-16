@@ -555,6 +555,7 @@ button {
 
 .removeScroll {
   overflow: hidden;
+  height: 100%;
 }
 
 .resultContentContainer {

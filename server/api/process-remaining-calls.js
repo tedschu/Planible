@@ -35,7 +35,8 @@ router.post("/", async (req, res) => {
         // Handle retry for overloaded API
         if (
           secondDestinationResponse.status === 529 ||
-          secondDestinationResponse.status === 500
+          secondDestinationResponse.status === 500 ||
+          secondDestinationResponse.status === 503
         ) {
           console.log("Error: Gemini API is overloaded");
 

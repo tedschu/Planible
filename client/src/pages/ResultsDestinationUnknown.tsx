@@ -12,7 +12,8 @@ import RedirectState from "../components/RedirectState";
 function ResultsDestinationUnknown() {
   const { userInfo } = useAuth();
   const { unknownDestinationData } = useQuestionsResponses();
-  const { plan, setPlan, appState, setAppState } = useAppContext();
+  const { plan, setPlan, appState, setAppState, showCheckoutModal } =
+    useAppContext();
 
   // State tracking whether first API call is complete
   // const [hasResponse, setHasResponse] = useState(false);
@@ -57,6 +58,23 @@ function ResultsDestinationUnknown() {
     }
   }, []);
 
+  // When the checkout modal is visible, this locks scrolling (applies overflow: hidden) on body
+  useEffect(() => {
+    if (showCheckoutModal) {
+      document.body.classList.add("removeScroll");
+      document.documentElement.classList.add("removeScroll");
+    } else {
+      document.body.classList.remove("removeScroll");
+      document.documentElement.classList.remove("removeScroll");
+    }
+
+    // Cleanup on unmount
+    return () => {
+      document.body.classList.remove("removeScroll");
+      document.documentElement.classList.remove("removeScroll");
+    };
+  }, [showCheckoutModal]);
+
   // Gets trip recommendation for first destination, and then call to server to complete
   // image and second_destination calls (to save load time + ensure calls complete even if user navs away)
   const getTripResults = async () => {
@@ -90,7 +108,11 @@ function ResultsDestinationUnknown() {
 
       if (!response.ok) {
         // Handle retryable errors
-        if (response.status === 529 || response.status === 500) {
+        if (
+          response.status === 529 ||
+          response.status === 500 ||
+          response.status === 503
+        ) {
           if (apiRetriesRef.current < maxRetries) {
             console.log(
               `API overloaded, retrying... (${
@@ -98,7 +120,7 @@ function ResultsDestinationUnknown() {
               }/${maxRetries})`
             );
             apiRetriesRef.current += 1;
-            setTimeout(getTripResults, 4000);
+            setTimeout(getTripResults, 5000);
             return;
           } else {
             throw new Error(
