@@ -319,12 +319,12 @@ router.post("/send-purchase-confirmation", verifyToken, async (req, res) => {
         }
       </div>
 
-      <a href="https://planible.co/plan/${planId}" class="button" style="color: white; font-size: 16px;"><strong>Go to your plan</strong></a>
+      <a href="https://planible.co/plans/${planId}" class="button" style="color: white; font-size: 16px;"><strong>Go to your plan</strong></a>
       
       <div class="divider"></div>
       <h2 style="margin: 20px 0 5px 0; font-size: 20px; text-align: left; padding: 0 10px">Get the most out of your plan:</h2>
       <div style="margin: 10px 0; padding: 0 15px;">
-          <div class="planList">• Access your guide anytime at <a href="https://planible.co/plan/${planId}">planible.co/plan/${planId}</a></div>
+          <div class="planList">• Access your guide anytime at <a href="https://planible.co/plan/${planId}">planible.co/plans/${planId}</a></div>
           <div class="planList">• Download your recommendations for offline viewing</div>
           <div class="planList">• Share with your travel companions using the invite feature</div>
           <div class="planList">• Customize and edit recommendations as needed</div>

@@ -57,7 +57,7 @@ function FAQ() {
               </li>
               <li>
                 Questions or want to discuss what went wrong? We're here to
-                help: support@planible.co"
+                help: support@planible.co
               </li>
             </ul>
           </div>
@@ -80,7 +80,7 @@ function FAQ() {
             <p>
               That said, we're always listening to our users. If you're a
               frequent traveler who'd prefer a subscription model, we'd love to
-              hear about your specific use case: feedback@planible.co
+              hear about your specific use case: feedback@planible.co.
             </p>
           </div>
         )}
