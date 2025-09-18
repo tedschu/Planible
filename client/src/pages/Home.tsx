@@ -21,7 +21,6 @@ import hero2 from "../assets/images/homePage/hero-people-2.webp";
 
 function Home() {
   const { isLoggedIn, setUserInfo } = useAuth();
-  const [showAlert] = useState(false);
   const [showCookieBanner, setShowCookieBanner] = useState(false);
 
   const navigate = useNavigate();

@@ -1,17 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
-import arrow from "../assets/icons/arrow_forward.png";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
-import { useAuth } from "../contexts/AuthContext";
-import MapIcon from "@mui/icons-material/Map";
-import DirectionsIcon from "@mui/icons-material/Directions";
+
 // import backgroundVillage from "../assets/images/background-village_small.webp";
 import unknownImage from "../assets/images/pathPage/unknown_path.webp";
 import knownImage from "../assets/images/pathPage/known_path.webp";
 
 function Path() {
   const { setCurrentStep, setUserResponses } = useQuestionsResponses();
-  const { isLoggedIn } = useAuth();
 
   const navigate = useNavigate();
 
