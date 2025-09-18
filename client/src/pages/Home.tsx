@@ -192,8 +192,7 @@ function Home() {
 
             <button
               onClick={() => navigate("/path")}
-              className="next"
-              style={{ margin: "20px 0" }}
+              className="getStartedBottom"
             >
               Ready to get started?
             </button>

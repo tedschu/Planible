@@ -1087,7 +1087,7 @@ button {
   gap: 20px;
   justify-content: center;
   align-items: center;
-  margin: 65px 0 45px 0;
+  margin: 45px 0 45px 0;
   text-align: center;
   flex-wrap: wrap;
 }
@@ -1299,6 +1299,19 @@ button {
 }
 
 .getStarted:hover {
+  background-color: var(--md-sys-color-on-primary-container);
+}
+
+.getStartedBottom {
+  background-color: var(--ocean-blue);
+  color: white;
+  padding: 10px 20px;
+  font-size: 18px;
+  transition: background-color 0.3s ease;
+  margin: 40px 0 10px 0;
+}
+
+.getStartedBottom:hover {
   background-color: var(--md-sys-color-on-primary-container);
 }
 
