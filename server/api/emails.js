@@ -29,7 +29,7 @@ router.post("/send-plan-invites-resend", verifyToken, async (req, res) => {
     // Create the email template
     const emailPromises = emails.map(async (email) => {
       const { data, error } = await resend.emails.send({
-        from: "hello@planible.co",
+        from: "Planible <hello@planible.co>",
         to: email,
         subject: `${senderName} shared a travel plan with you!`,
         html: `
@@ -152,7 +152,7 @@ router.post("/send-password-reset-resend", async (req, res) => {
     // Create the email template
     const { data, error } = await resend.emails.send({
       to: email,
-      from: "noreply@planible.co",
+      from: "Planible <noreply@planible.co>",
       subject: "Reset your Planible password",
       html: `<html>
     <head>

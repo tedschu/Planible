@@ -18,6 +18,7 @@ function PlanDetail() {
     setShowCheckoutModal,
   } = useAppContext();
   const [planError, setPlanError] = useState(false);
+
   const { isAdminLoggedIn } = useAdminAuth();
 
   const navigate = useNavigate();
@@ -25,15 +26,56 @@ function PlanDetail() {
   const planId = parseInt(plan_id || "0");
 
   useEffect(() => {
-    setAppState("REDIRECT");
-    checkPlanIds();
+    // async function to load the page based on:
+    // (1) if session_id is present (post Stripe purchase), then make sequential calls (await) to load data in proper order
+    // (2) if session_id is NOT present (normal plan load), then just call checkPlanIds() to get plan data
+    const initializePage = async () => {
+      setAppState("REDIRECT");
+      const urlParams = new URLSearchParams(window.location.search);
+      const sessionId = urlParams.get("session_id");
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const sessionId = urlParams.get("session_id");
+      // This path is post Stripe purchase (there are Stripe params on URL)
+      if (sessionId) {
+        try {
+          // Calls Stripe function to return status of checkout (returns "complete" or "open")
+          const checkoutStatus = await verifyCheckoutSuccess(sessionId);
 
-    if (sessionId) {
-      verifyCheckoutSuccess(sessionId);
-    }
+          // If Stripe checkout didn't complete or errored ("open"), re-open checkout modal
+          if (checkoutStatus && checkoutStatus.status === "open") {
+            setShowCheckoutModal(true);
+            await checkPlanIds();
+            // If Stripe DID complete ("complete" status)...
+          } else if (checkoutStatus && checkoutStatus.status === "complete") {
+            setShowCheckoutModal(false);
+            // ...update DB "is_paid" column to "true"
+            await updatePlanPurchaseData(planId);
+            // ...then get plan data (including updated 'true' value in is_paid)
+            const planData = await getPlanDetail();
+
+            // Send confirmation email to customer
+            if (
+              checkoutStatus.customer_email &&
+              planData?.plan?.photos_first_destination?.[0]
+            ) {
+              sendCustomerConfirmationEmail(
+                checkoutStatus.customer_email,
+                planId,
+                planData.plan.photos_first_destination[0],
+                planData.plan.plan_data.destination.location
+              );
+            }
+          }
+        } catch (error) {
+          console.error("Error handling checkout:", error);
+          setPlanError(true);
+        }
+        // If there is no session_id (normal page load flow), just check ID and load plan data
+      } else {
+        await checkPlanIds();
+      }
+    };
+
+    initializePage();
   }, [plan_id]);
 
   // When the checkout modal is visible, this locks scrolling (applies overflow: hidden) on body
@@ -96,6 +138,8 @@ function PlanDetail() {
       if (data) {
         setPlan(data.plan);
       }
+
+      return data;
     } catch (error) {
       console.error("Error fetching plan:", error);
       setPlanError(true);
@@ -115,48 +159,7 @@ function PlanDetail() {
         }
       );
 
-      const data = await response.json();
-
-      console.log("Here is data inside verifyCheckout function:", data);
-
-      if (data.status === "open") {
-        // TODO: remount embedded checkout (there was an error or payment didn't complete)
-      } else if (data.status === "complete") {
-        setPlan((prev) => (prev ? { ...prev, is_paid: true } : prev));
-        setShowCheckoutModal(false);
-        // TODO: FUNCTION CALL TO ROUTE THAT UPDATES DB "IS_PAID" FIELD
-        if (planId) {
-          updatePlanPurchaseData(planId);
-        }
-
-        // Pull fresh plan data to ensure it's loaded on email function call
-        const planResponse = await fetch(`/api/plans/${planId}`, {
-          method: "GET",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-        });
-
-        const freshPlanData = await planResponse.json();
-        console.log(
-          "Here is freshPlanData:",
-          freshPlanData,
-          freshPlanData.plan.photos_first_destination?.[0]
-        );
-
-        if (
-          data.customer_email &&
-          freshPlanData?.plan?.photos_first_destination?.[0]
-        ) {
-          sendCustomerConfirmationEmail(
-            data.customer_email,
-            planId,
-            freshPlanData.plan.photos_first_destination[0],
-            freshPlanData.plan.plan_data.destination.location
-          );
-        }
-      }
+      return await response.json();
     } catch (error) {
       console.error(error);
     }

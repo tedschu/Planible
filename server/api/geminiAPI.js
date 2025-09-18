@@ -931,6 +931,126 @@ Before responding, verify:
   }
 });
 
+// *********** THIS IS A TEST VERSION OF THE API CALL ****************
+// I AM TESTING WHETHER STREAMLINING THE PROMPT REDUCES THE LATENCY OF RESPONSE
+// "Known" path (e.g. user knows destination already) call to get recommendations
+router.post("/recommendation-known-gemini-test", async (req, res) => {
+  try {
+    const { firstName } = req.body;
+
+    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+    const responseString = JSON.stringify({
+      destination: req.body.destination,
+      departingFrom: req.body.departingFrom,
+      datesTraveling: req.body.datesTraveling,
+      otherTravelers: req.body.otherTravelers,
+      plansSoFar: req.body.plansSoFar,
+      budgetRange: req.body.budgetRange,
+      budgetPriorities: req.body.budgetPriorities,
+      tripStyleActivities: req.body.tripStyleActivities,
+      dietaryRestrictions: req.body.dietaryRestrictions,
+      placesToAvoid: req.body.placesToAvoid,
+      accommodationPreferences: req.body.accommodationPreferences,
+      transportationPreferences: req.body.transportationPreferences,
+      accessibilityNeeds: req.body.accessibilityNeeds,
+      exploreSurroundingAreas: req.body.exploreSurroundingAreas,
+      preferredHotelBrands: req.body.preferredHotelBrands,
+      firstName: req.body.firstName,
+    });
+
+    console.log(responseString);
+
+    const contents = `
+    Generate vacation recommendations based on user responses. Follow their budget constraints, hotel brand preferences, and stated preferences. Write conversationally using their first name: ${firstName}.
+
+User data: ${responseString}
+
+Return this exact JSON structure:
+
+{
+  "destination": {
+    "location": "string", // Specific city/region matching user preferences
+    "overview": "string", // 3-4 sentences explaining fit, use first name
+    "places_to_stay": [ // 3-4 specific accommodations with realistic prices. If the user specified a preferred hotel brand, try to include at least one matching option from this brand.
+      {
+        "name": "string",
+        "type": "string", 
+        "location": "string",
+        "why_recommended": "string",
+        "price_range": "string",
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
+      }
+    ],
+    "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
+      {
+        "destination_name": "string",
+        "description": "string", // 2-3 sentences why it fits preferences
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
+      }
+    ],
+    "restaurants": [ // 5 specific, operational (not permanently closed) restaurants with price ranges
+      {
+        "restaurant_name": "string",
+        "restaurant_type": "string",
+        "description": "string", // Include specialties, mention if reservations needed and approximate price ranges ($ to $$$$)
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
+      }
+    ],
+    "time_to_go": "string", // Optimal months considering weather/crowds/pricing/key events vs user dates
+    "length_of_stay": "string",
+    "estimated_cost": "string", // Total trip cost range, compare to user budget and travel dates
+    "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
+    "what_to_pack": "string", // Weather-appropriate items for planned activities
+    "itinerary": [ // Day-by-day for full stay, 200-300 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
+      {
+        "day_num": 1,
+        "summary": "string",
+        "morning": {
+          "time": "9AM - 12PM",
+          "activities": "string", // Use recommended attractions where possible
+          "dining": "string"
+        },
+        "afternoon": {
+          "time": "12PM - 5PM", 
+          "activities": "string",
+          "dining": "string"
+        },
+        "evening": {
+          "time": "5PM+",
+          "activities": "string", 
+          "dining": "string"
+        }
+      }
+    ]
+  }
+}
+
+CRITICAL RULES:
+- Return ONLY the JSON object, no other text
+- Do NOT use markdown backticks or \`\`\`json
+- Do NOT include citation numbers [1], [12], etc.
+- Single-line strings only (no line breaks)
+- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
+- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Verify all restaurants/attractions are currently operational
+- Must be parseable by JSON.parse() without modification`;
+
+    const systemInstruction =
+      "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+    const response = await callGeminiAPI(contents, systemInstruction);
+
+    console.log(response);
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
 // "Unknown" path comparison of two plans
 router.post("/unknown-plan-comparison", async (req, res) => {
   try {

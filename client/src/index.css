@@ -1324,20 +1324,26 @@ button {
 
 .homeHeroContainer {
   width: 100%;
-  height: 700px;
+  height: 500px;
   overflow: hidden;
   /* background: url("./assets/images/homePage/cali.webp") center/cover; */
-  background: url("./assets/images/homePage/hawaii.webp") center/cover;
+  /* background: url("./assets/images/homePage/hawaii.webp") center/cover; */
   /* background: url("./assets/images/homePage/home-test.webp") center/cover; */
+  background: linear-gradient(
+    135deg,
+    rgba(247, 245, 244, 1) 0%,
+    rgb(241, 233, 230) 50%,
+    rgb(247, 245, 244, 1) 100%
+  );
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
   /* box-sizing: border-box; */
   position: relative;
 }
 
-.homeHeroContainer::before {
+/* .homeHeroContainer::before {
   content: "";
   position: absolute;
   top: 0;
@@ -1346,20 +1352,82 @@ button {
   bottom: 0;
   background: rgba(0, 0, 0, 0.4);
   z-index: 1;
+} */
+
+.homeHeroHeaderContainer {
+  display: grid;
+  grid-template-columns: 20% 60% 20%;
+  width: 100%;
+  /* position: fixed;
+  top: 0; */
+  padding: 15px;
+  z-index: 1000;
+  background-color: var(--back-cream);
 }
 
-.heroImage {
+.homeHeroHeaderContainer a {
+  display: flex;
+  align-self: center;
+}
+
+.homeHeroHeaderContainer img {
+  width: 120px;
+  align-self: center;
+  justify-self: center;
+}
+
+.homeHeroContentContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 45%;
+  margin-top: 40px;
+  /* min-height: 600px; */
+  text-align: left;
+
+  z-index: 5;
+}
+
+.homeHeroContentContainer > h1 {
+  font-size: 55px;
+  margin: 15px 0 0 0;
+  color: var(--text-dark-navy);
+  font-family: "Sugo";
+  font-weight: 500;
+}
+
+.homeHeroContentContainer > h2 {
+  font-size: 22px;
+  margin: 5px;
+  color: var(--text-dark-navy);
+  font-weight: 300;
+  max-width: 680px;
+}
+
+.homeHeroImgContainer {
+  display: flex;
+  width: 45%;
+  position: relative;
+  height: 70%;
+}
+
+.heroImg {
+  width: 50%;
+  border-radius: 30px;
   position: absolute;
-  top: 0;
+  top: 30px;
   left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: bottom;
-  z-index: -1;
-  transform: scale(1);
-  transition: transform 0.5s ease-out;
-  background: rgb(0, 0, 0, 0.2);
+  /* border: 5px solid white; */
+}
+
+.heroImg2 {
+  width: 60%;
+  border-radius: 40px;
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  border: 5px solid white;
 }
 
 .backgroundImage {
@@ -1427,56 +1495,6 @@ button {
   z-index: -1;
   transform: scale(1);
   transition: transform 0.5s ease-out;
-}
-
-.homeHeroHeaderContainer {
-  display: grid;
-  grid-template-columns: 20% 60% 20%;
-  width: 100%;
-  /* position: fixed;
-  top: 0; */
-  padding: 15px;
-  z-index: 1000;
-  background-color: var(--back-cream);
-}
-
-.homeHeroHeaderContainer a {
-  display: flex;
-  align-self: center;
-}
-
-.homeHeroHeaderContainer img {
-  width: 120px;
-  align-self: center;
-  justify-self: center;
-}
-
-.homeHeroContentContainer {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 80%;
-  margin-top: 40px;
-  /* min-height: 600px; */
-
-  z-index: 5;
-}
-
-.homeHeroContentContainer > h1 {
-  font-size: 55px;
-  margin: 15px 0 0 0;
-  color: white;
-  font-family: "Sugo";
-  font-weight: 500;
-}
-
-.homeHeroContentContainer > h2 {
-  font-size: 22px;
-  margin: 5px;
-  color: white;
-  font-weight: 300;
-  max-width: 680px;
 }
 
 .slantedOverlay {
@@ -2163,33 +2181,77 @@ button {
   width: 90%;
   /* background-color: var(--back-cream); */
   /* background: rgba(45, 64, 73, 0.5); */
-  background: rgb(247, 244, 239, 0.5);
+  /* background: rgb(247, 244, 239, 0.5); */
+  /* background: linear-gradient(
+    135deg,
+    rgb(54, 117, 190, 0.9) 0%,
+    rgb(74, 144, 226, 0.7) 50%,
+    rgb(88, 155, 231, 0.9) 20%
+  ); */
+  background: linear-gradient(
+    135deg,
+    rgb(247, 245, 244, 0.8) 0%,
+    rgb(247, 245, 244, 0.7) 50%,
+    rgb(247, 245, 244, 0.8) 20%
+  );
+
   border-radius: 10px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  max-width: 700px;
-  padding: 5px;
+  max-width: 750px;
+  padding: 15px;
   box-sizing: border-box;
-  position: relative;
+  /* position: relative; */
   /* min-height: 40vh; */
-  margin-top: 60px;
+  margin-top: 100px;
   z-index: 3;
-  padding: 15px 0;
+  box-shadow: 3px 2px 8px rgb(84, 84, 84, 0.3);
 }
 
-.pathContentContainer > h2 {
+.pathTopTextBox {
+  margin: 0 0 30px 0;
+}
+
+.pathTopTextBox * {
+  color: var(--text-dark-navy);
+}
+
+.pathTopTextBox > h2 {
   font-size: 25px;
-  color: var(--brand-slate);
+  /* color: var(--brand-slate); */
   text-align: center;
-  padding: 0 0 10px 0;
+  margin: 20px 0 5px 0;
+}
+
+.pathTopTextBox > p {
+  font-size: 16px;
+}
+
+.pathSelectorContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  margin: 10px 0 30px 0;
+  width: 100%;
+  gap: 25px;
 }
 
 .pathSelectorBox {
   display: flex;
-  width: 85%;
-  /* background-color: var(--action-bronze); */
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  width: 90%;
+  overflow: hidden;
+  background-color: var(--back-cream);
+  box-shadow: 3px 2px 8px rgb(70, 70, 70, 0.4);
+  padding: 0 0 5px 0;
+  max-width: 280px;
+  /* width: 85%;
   padding: 10px;
   gap: 10px;
   justify-content: flex-start;
@@ -2201,66 +2263,42 @@ button {
   cursor: pointer;
   border: 1px solid lightgray;
   transition: transform 0.3s ease;
-  background-color: var(--back-cream);
+  background-color: var(--back-cream); */
+}
+
+.pathImage {
+  width: 100%;
 }
 
 .pathSelectorBox:hover {
   /* box-shadow: 5px 5px 8px var(--dark-teal); */
   /* background-color: var(--forest-green); */
   transform: scale(1.02);
-  box-shadow: 2px 3px 10px rgb(125, 125, 125);
-  border: 1px solid var(--ocean-blue);
-}
-
-/* Target the arrow when pathSelectorBox is hovered */
-.pathSelectorBox:hover .arrow {
-  filter: brightness(0) saturate(100%) invert(39%) sepia(57%) saturate(1433%)
-    hue-rotate(184deg) brightness(95%) contrast(86%);
-  transform: scale(1.1);
-  transition: all 0.3s ease; /* Smooth transition */
-}
-
-/* Add transition to arrow for smooth effect */
-.arrow {
-  transition: all 0.3s ease;
 }
 
 .pathSelectorBoxText {
   display: flex;
-  flex: 1;
+  /* flex: 1; */
   flex-direction: column;
   justify-content: center;
-  min-width: 0;
-  overflow: auto;
-  padding-left: 4px;
-}
-
-.icon-left {
-  flex: 0 0 auto;
-  width: 35px;
-}
-
-.icon-right {
-  flex: 0 0 auto;
-  width: 25px;
+  text-align: center;
+  padding: 5px 5px 10px 5px;
 }
 
 .pathSelectorBoxText * {
-  text-align: left;
+  text-align: center;
 }
 
 .pathSelectorBoxText > h3 {
-  font-size: 16px;
+  font-size: 19px;
   margin: 5px 0;
+  color: var(--text-dark-navy);
 }
 
 .pathSelectorBoxText > p {
   font-size: 14px;
-}
-
-.pathSelectorBox > img {
-  position: absolute;
-  right: 10px;
+  color: var(--ocean-blue);
+  margin: 0;
 }
 
 /* ***** MY ACCOUNT (ME) SCREEN ***** */
@@ -3141,9 +3179,38 @@ p {
   text-align: center;
 }
 
-.registerModalContentContainer li {
+.registerModalList {
   font-size: 16px;
   color: var(--ocean-blue);
+}
+
+.registerModalTextBox {
+  background-color: var(--back-sky-blue);
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.registerModalText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 0 5px 0;
+  width: 90%;
+}
+
+.registerModalButton {
+  background-color: var(--ocean-blue);
+  color: white;
+  padding: 8px 12px;
+  font-size: 16px;
+  margin: 10px 0 0 0;
+}
+
+.registerModalButton:hover {
+  transform: scale(1.03);
+  background-color: #327acd;
 }
 
 .registerContentContainer {
@@ -3173,15 +3240,6 @@ p {
 .registerContentContainer li {
   font-size: 16px;
   color: var(--ocean-blue);
-}
-
-.registerModalText {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: 0 0 20px 0;
-  width: 90%;
 }
 
 .registerForm {
@@ -3422,10 +3480,6 @@ p {
     text-align: left;
   }
 
-  .pathSelectorBoxText > h3 {
-    font-size: 18px;
-  }
-
   .accountContentBox {
     width: 90%;
   }
@@ -3516,6 +3570,19 @@ p {
     /* max-width: 550px; */
     gap: 45px;
     margin: 20px 0;
+  }
+
+  .pathSelectorContainer {
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    margin: 10px 0 30px 0;
+    width: 100%;
+    gap: 0;
+  }
+
+  .pathContentContainer {
+    margin-top: 0px;
   }
 }
 

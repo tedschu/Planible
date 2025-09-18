@@ -16,6 +16,8 @@ import FAQ from "../components/homePage/FAQ";
 import planibleLogo from "../assets/logos/planible_logo_dark_small.webp";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import LoginIcon from "@mui/icons-material/Login";
+import hero1 from "../assets/images/homePage/hero-people.webp";
+import hero2 from "../assets/images/homePage/hero-people-2.webp";
 
 function Home() {
   const { isLoggedIn, setUserInfo } = useAuth();
@@ -144,20 +146,14 @@ function Home() {
             </h2>
 
             <div className="buttonContainer">
-              <div className="formContainer">
-                <button
-                  className="getStarted"
-                  onClick={() => navigate("/path")}
-                >
-                  Get started
-                </button>
-              </div>
+              <button className="getStarted" onClick={() => navigate("/path")}>
+                Get started
+              </button>
             </div>
-            {showAlert && (
-              <div className="alert">
-                <h3>Make sure you've added your name and email.</h3>
-              </div>
-            )}
+          </div>
+          <div className="homeHeroImgContainer">
+            <img src={hero1} alt="" className="heroImg" />
+            <img src={hero2} alt="" className="heroImg2" />
           </div>
         </div>
         {/* <div className="divider"> t</div>

@@ -77,7 +77,7 @@ function ResultsDestinationKnown() {
       console.log("Starting API call for:", userInfo.firstName);
 
       const response = await fetch(
-        "/api/geminiAPI/recommendation-known-gemini",
+        "/api/geminiAPI/recommendation-known-gemini-test",
         {
           method: "POST",
           headers: {

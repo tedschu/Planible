@@ -6,6 +6,8 @@ import { useAuth } from "../contexts/AuthContext";
 import MapIcon from "@mui/icons-material/Map";
 import DirectionsIcon from "@mui/icons-material/Directions";
 // import backgroundVillage from "../assets/images/background-village_small.webp";
+import unknownImage from "../assets/images/pathPage/unknown_path.webp";
+import knownImage from "../assets/images/pathPage/known_path.webp";
 
 function Path() {
   const { setCurrentStep, setUserResponses } = useQuestionsResponses();
@@ -45,10 +47,16 @@ function Path() {
       <div className="pathContainer">
         {/* <img src={backgroundVillage} alt="" className="heroImage" /> */}
 
-        {isLoggedIn && <Header variant="header-fixed" shade="dark" />}
+        <Header variant="header-fixed" shade="dark" />
         <div className="pathContentContainer">
-          <h2 style={{ width: "85%" }}>How can we help plan your trip?</h2>
-          <div
+          <div className="pathTopTextBox">
+            <h2>How can we help plan your trip?</h2>
+            <p>
+              Answer a few quick questions and we'll find destinations made for
+              you
+            </p>
+          </div>
+          {/* <div
             className="pathSelectorBox"
             onClick={() => handleKnownDestinationClick()}
           >
@@ -78,25 +86,46 @@ function Path() {
             className="pathSelectorBox"
             onClick={() => handleUnknownDestinationClick()}
           >
-            <div className="icon-left">
-              <DirectionsIcon
-                style={{
-                  width: "25px",
-                  height: "25px",
-                  fill: "white",
-                  backgroundColor: "var(--ocean-blue)",
-                  padding: "5px",
-                  borderRadius: "50%",
-                  margin: "10px 0",
-                }}
-              />
-            </div>
+            <img
+              src={unknownImage}
+              alt="unknown path selector"
+              className="pathImage"
+            />
+
             <div className="pathSelectorBoxText">
               <h3>I need destination ideas</h3>
               <p>Help me find new places to explore.</p>
             </div>
-            <div className="icon-right">
-              <img src={arrow} alt="" className="arrow" />
+          </div> */}
+          <div className="pathSelectorContainer">
+            <div
+              className="pathSelectorBox"
+              onClick={() => handleUnknownDestinationClick()}
+            >
+              <img
+                src={unknownImage}
+                alt="unknown path selector"
+                className="pathImage"
+              />
+              <div className="pathSelectorBoxText">
+                <h3>I need destination ideas</h3>
+                <p>Help me find new places to explore</p>
+              </div>
+            </div>
+
+            <div
+              className="pathSelectorBox"
+              onClick={() => handleKnownDestinationClick()}
+            >
+              <img
+                src={knownImage}
+                alt="unknown path selector"
+                className="pathImage"
+              />
+              <div className="pathSelectorBoxText">
+                <h3>I know where I'm going</h3>
+                <p>I need a plan for while I'm there</p>
+              </div>
             </div>
           </div>
         </div>

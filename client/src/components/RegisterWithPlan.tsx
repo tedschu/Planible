@@ -4,6 +4,7 @@ import { UserInfo, PlanType } from "../types/types";
 import { useAuth } from "../contexts/AuthContext";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { useAppContext } from "../contexts/AppContext";
+import logo from "../assets/logos/planible_logo_dark_small.webp";
 
 type RegisterWithPlanProps = {
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -154,32 +155,66 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
           <p
             style={{
               position: "absolute",
-              top: "10px",
-              left: "10px",
+              top: "5px",
+              left: "7px",
               margin: "0",
-              color: "gray",
+              fill: "blue",
               cursor: "pointer",
-              fontSize: "16px",
+              fontSize: "22px",
             }}
             onClick={() => setIsModalOpen(false)}
           >
-            <CancelIcon />
+            <CancelIcon sx={{ fill: "gray", fontSize: "19px" }} />
           </p>
+          <img src={logo} alt="planible logo" style={{ width: "90px" }} />
           <div className="registerModalText">
-            <h1 style={{ margin: "10px 0 5px 0" }}>
-              Almost there! Your custom travel plan is nearly ready
+            <h1
+              style={{
+                margin: "20px 0 5px 0",
+                fontSize: "18px",
+                fontWeight: "normal",
+              }}
+            >
+              Almost there! Your custom travel plan is nearly ready.
             </h1>
-            <p style={{ marginBottom: "20px" }}>
-              Create a free account to view your personalized preview, then
-              unlock the full plan for $9. Here's what you'll get (and more):
-            </p>
-            <li>Day-by-day itineraries with specific recommendations</li>
-            <li>Restaurant and experience suggestions</li>
-            <li>Accommodation options within your budget</li>
-            <li> Save and share your plans</li>
+            <div className="registerModalTextBox">
+              {!showLogin ? (
+                <p
+                  style={{
+                    margin: "10px 0",
+                    fontSize: "18px",
+                    fontWeight: "bold",
+                  }}
+                >
+                  Create an account to see your personalized preview, then
+                  unlock the full plan for $9. Here's what you'll get (and
+                  more):
+                </p>
+              ) : (
+                <p
+                  style={{
+                    margin: "10px 0",
+                    fontSize: "18px",
+                    fontWeight: "bold",
+                  }}
+                >
+                  Sign in to see your personalized preview, then unlock the full
+                  plan for $9. Here's what you'll get (and more):
+                </p>
+              )}
+              <p className="registerModalList">
+                • Day-by-day itineraries with specific recommendations
+              </p>
+              <p className="registerModalList">
+                • Restaurant and experience suggestions
+              </p>
+              <p className="registerModalList">
+                • Accommodation options within your budget
+              </p>
+              <p className="registerModalList">• Save and share your plans</p>
+            </div>
           </div>
-          <p>[Continue with Google]</p>
-          <p>OR</p>
+
           {/* Conditionally render register form as default. */}
           {/* If user clicks "already have an account," render login form instead */}
           {!showLogin && (
@@ -218,8 +253,8 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
                 />
 
                 <div className="registerButtonContainer">
-                  <button className="register" style={{ color: "white" }}>
-                    Get my results
+                  <button className="registerModalButton">
+                    See my travel plan
                   </button>
                 </div>
               </form>
