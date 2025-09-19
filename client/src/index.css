@@ -422,7 +422,7 @@ button {
   align-items: center;
   width: 95%;
   max-width: 750px;
-  border: 1px dashed rgb(212, 178, 79, 0.4);
+  border: 0.5px solid rgb(212, 178, 79, 0.4);
   border-radius: 8px;
   position: relative;
   margin: 18px 0;
@@ -1186,7 +1186,7 @@ button {
   border-radius: 10px;
   padding: 10px;
   z-index: 2;
-  border: 0.5px dashed var(--brand-gold);
+  border: 0.5px solid var(--brand-gold);
   margin-top: 70px;
 }
 

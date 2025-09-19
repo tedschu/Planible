@@ -41,7 +41,7 @@ function cleanGeminiCitations(jsonString) {
 async function callGeminiAPI(contents, systemInstruction) {
   try {
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-flash", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
+      model: "gemini-2.5-pro", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
       contents: contents, // this is the prompt
       config: {
         systemInstruction: systemInstruction, // this is the system prompt
@@ -270,7 +270,7 @@ Return this exact JSON structure:
     "itinerary": [ // Day-by-day for full stay, 100-150 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
       {
         "day_num": 1,
-        "summary": "string",
+        "summary": "string", // 1-2 sentence summary of the day's activities and highlights
         "morning": "string", // Detailed recommendations for activities and dining
         "afternoon": "string", // Detailed recommendations for activities and dining
         "evening": "string" // Detailed recommendations for activities and dining
@@ -381,7 +381,7 @@ Return this exact JSON structure:
   "itinerary": [ // Day-by-day for full stay, 100-150 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
     {
       "day_num": 1,
-      "summary": "string",
+      "summary": "string", // 1-2 sentence summary of the day's activities and highlights
       "morning": "string", // Detailed recommendations for activities and dining
       "afternoon": "string", // Detailed recommendations for activities and dining
       "evening": "string" // Detailed recommendations for activities and dining
@@ -487,7 +487,7 @@ Return this exact JSON structure:
     "itinerary": [ // Day-by-day for full stay, 200-250 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
       {
         "day_num": 1,
-        "summary": "string",
+        "summary": "string", // 1-2 sentence summary of the day's activities and highlightss
         "morning": {
           "time": "9AM - 12PM",
           "activities": "string", // Use recommended attractions where possible
