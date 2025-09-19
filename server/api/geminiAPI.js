@@ -52,7 +52,7 @@ async function callGeminiAPI(contents, systemInstruction) {
         //   properties: properties,
         //   propertyOrdering: ["destination"],
         // },
-        maxOutputTokens: 30000, // Longer 10-12 day plans use ~7K tokens...
+        maxOutputTokens: 25000, // Longer 10-12 day plans use ~7K tokens...
         tools: [groundingTool],
       },
     });
@@ -227,30 +227,17 @@ router.post("/recommendation-unknown-first-gemini", async (req, res) => {
     console.log("Here is responseString:", responseString);
     console.log("here is firstName: ", firstName);
 
-    const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning recommendations on a vacation destination that you think would be the best fit for them based on their responses in the format specified below ("destination"). Only return the JSON object requested below, nothing else. Do not ask for confirmation - provide the complete JSON response immediately.
+    const contents = `Generate vacation destination recommendations based on user responses. Follow their budget constraints, airline/hotel preferences, and stated preferences. Write conversationally using their first name: ${firstName}.
 
-Make sure that your recommendations follow the parameters of the user's responses. For example:
-* If they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. 
-* If they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
-* If they specify preferred airlines, prioritize destinations where those airlines have good route coverage from their departure city
-* For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits. If there are multiple brands in the destination, focus on properties that are a best fit based on their budget and preferences.
-* If no specific brands are mentioned, focus on highly-rated accommodations within their budget
+User data: ${responseString}
 
-Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
-
-Here is the user object with the questions and responses:
-
-${responseString}
-
-=== RESPONSE FORMAT REQUIREMENTS ===
-
-Your response must be a single, valid JSON object with this EXACT structure:
+Return this exact JSON structure:
 
 {
   "destination": {
-    "location": "string",
-    "overview": "string", 
-    "places_to_stay": [
+    "location": "string", // Specific city/region matching user preferences, not their home city
+    "overview": "string", // 3-4 sentences explaining fit, use first name
+    "places_to_stay": [ // 3-4 specific accommodations with realistic prices. Include preferred hotel brands when specified.
       {
         "name": "string",
         "type": "string",
@@ -260,169 +247,50 @@ Your response must be a single, valid JSON object with this EXACT structure:
         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
       }
     ],
-    "things_to_do": [
+    "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
       {
         "destination_name": "string",
-        "description": "string",
+        "description": "string", // 2-3 sentences why it fits preferences
         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
       }
     ],
-    "restaurants": [
+    "restaurants": [ // 5 specific, operational (not permanently closed) restaurants
       {
-        "restaurant_name": "name of restaurant",
-        "restaurant_type": "type of cuisine",
-        "description": "overview of the restaurant and why it fits the user",
+        "restaurant_name": "string",
+        "restaurant_type": "string",
+        "description": "string", // Include specialties, mention if reservations needed and price ranges ($ to $$$$)
         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
       }
     ],
-    "time_to_go": "Best months/seasons to visit based on user preferences",
-    "length_of_stay": "Length of stay based on user input",
-    "estimated_cost": "Cost range with brief explanation",
-    "helpful_tips": "Key insights for travel to this destination",
-    "what_to_pack": "Important items to pack for this destination",
-    "itinerary": [
+    "time_to_go": "string", // Optimal months considering weather/crowds/pricing vs user dates
+    "length_of_stay": "string",
+    "estimated_cost": "string", // Total trip cost range with breakdown, compare to user budget and travel dates
+    "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
+    "what_to_pack": "string", // Weather-appropriate items for planned activities and local dress codes
+    "itinerary": [ // Day-by-day for full stay, 100-150 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
       {
         "day_num": 1,
-        "summary": "Brief summary of the day's destinations",
-        "morning": "Detailed recommendations for activities and dining",
-        "afternoon": "Detailed recommendations for activities and dining",
-        "evening": "Detailed recommendations for activities and dining"
+        "summary": "string",
+        "morning": "string", // Detailed recommendations for activities and dining
+        "afternoon": "string", // Detailed recommendations for activities and dining
+        "evening": "string" // Detailed recommendations for activities and dining
       }
     ]
   },
-  second_destination: {
+  "second_destination": {
     // leave this as an empty object
   }
 }
 
-FORMATTING RULES:
-- Your ENTIRE response must be this single JSON object only. NO introductory sentences, NO explanations, ONLY the JSON object.
-- Do NOT include markdown backticks like \`\`\`json
-- Do NOT include any text outside the JSON
-- Do NOT include citation numbers like [1], [12], [39] anywhere
-- Do NOT include URLs in any of the ITINERARY responses. Only add URLs in the "google_maps_link" fields.
-- All string values must be properly escaped
+CRITICAL RULES:
+- Return ONLY the JSON object, no other text
+- Do NOT use markdown backticks or \`\`\`json
+- Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Include 3-4 places to stay, 7-9 activities, 5 restaurants
-- Create itinerary for full length of stay specified by user
-- For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.) 
-
-
-
-=== CONTENT REQUIREMENTS ===
-
-DETAILED REQUIREMENTS FOR EACH FIELD:
-
-DESTINATION LOCATION:
-- Must be a specific town/city or region, not the user's home city
-- Should match user's climate, activity, and cultural preferences
-
-OVERVIEW:
-- Write 3-4 sentences as if speaking directly to the user
-- Explain why this destination fits their specific preferences
-- Use their first name and enthusiastic tone
-
-PLACES TO STAY:
-- Provide 3-4 specific accommodation recommendations
-- Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
-- If the user specified a preferred hotel brand, try to include at least one matching option from this brand
-- Include specific resort names if they fit budget and get great reviews
-- Each entry must include realistic price ranges
-
-THINGS TO DO:
-- Provide 7-9 specific, named attractions/activities that are operational and not permanently closed
-- Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
-- Don't just list popular tourist spots - choose activities that match their preferences
-- Reference quality and reviews when recommending
-- Each activity needs 2-3 sentences explaining why it fits their preferences
-
-RESTAURANTS:
-- Provide 5 specific restaurant recommendations that are operational and not permanently closed
-- Include restaurant names, not just cuisine types
-- Focus on highly-rated establishments that match user's dining preferences
-- Consider any dietary restrictions mentioned
-- Include approximate price ranges ($ to $$$$)
-- Note if reservations are typically required
-- Mention specific signature dishes or specialties
-- CRITICAL: Only recommend restaurants that are confirmed to be currently operating. Verify that the establishment is not permanently closed before recommending it. 
-
-TIME TO GO:
-- Identify the optimal months/seasons for visiting this destination considering:
-  * Weather patterns (temperature, rainfall, humidity)
-  * Peak tourist seasons and crowd levels
-  * Local events, festivals, or seasonal attractions
-  * Typical pricing fluctuations throughout the year
-- Compare the user's specified travel dates against these optimal conditions
-- If there's a mismatch, explicitly address it. Examples:
-  * "Your dates coincide with [major event] which means higher prices and crowds"
-  * "Visiting in [month] means you'll experience [specific weather conditions]"
-- Provide specific month recommendations, not just seasons
-- Include brief reasoning for the recommendations
-
-ESTIMATED COST:
-- Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
-- Compare user's travel dates to typical pricing:
-  * "Your [month] dates are peak season - expect 20-30% higher costs"
-  * "Traveling in [month] offers 15-25% savings compared to peak season"
-  * "Your dates coincide with [event/holiday] causing elevated hotel rates"
-- Reference the user's stated budget and address feasibility:
-  * If budget aligns: "This fits comfortably within your $X budget"
-  * If budget is tight: "This may stretch your $X budget - consider [specific cost-saving suggestions]"
-  * If budget is too low: "Your $X budget may be challenging - typical costs are [amount] for this destination"
-- Base estimates on the specific destination, travel style, and group size mentioned by the user
-- EXAMPLE estimated_cost response: "$3,200-4,100 for 2 people (Flights: $800-1,200, Hotels: $150-200/night, Food: $120-150/day, Activities: $400-600). Your June dates are peak season with 25% higher hotel rates. This aligns well with your $4,000 budget, leaving room for souvenirs and unexpected experiences."
-
-HELPFUL TIPS: 
-- Provide 3-4 practical, destination-specific insights covering:
-  * Transportation: Best ways to get around the city/area, local transport options, traffic patterns, parking considerations
-  * Local customs: Cultural etiquette, tipping practices, business hours, local holidays that might affect travel
-  * Money matters: Preferred payment methods, currency exchange tips, typical costs for everyday items
-  * Communication: Language barriers, useful phrases, wifi availability
-  * Timing insights: Best times to visit attractions, restaurant reservation practices, local rush hours
-- Focus on insider knowledge that tourists often overlook
-- DO NOT include packing lists, clothing recommendations, or what to bring
-- Prioritize information that could prevent problems or enhance the experience
-- Make tips actionable and specific to this destination
-- EXAMPLE helpful_tips response: "Public transportation is excellent - get a 7-day MetroCard for $32. Restaurants typically open late (8-9 PM for dinner). Tipping 18-20% is expected at sit-down restaurants. Many attractions offer skip-the-line passes that save 1-2 hours during peak season. WiFi is widely available, but cell service can be spotty in the subway."
-
-WHAT TO PACK:
-- Provide destination-specific packing recommendations based on:
-  * Local weather conditions during the user's travel dates
-  * Planned activities and attractions mentioned in the itinerary
-  * Local dress codes and cultural expectations
-  * Practical items specific to this destination's challenges
-- Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
-- Account for planned activities that require special gear or clothing
-- EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
-
-ITINERARY:
-- Create day-by-day plans for the full length of stay specified by user
-- Include specific timing (morning/afternoon/evening)
-- Use actual restaurant and attraction names from your recommendations above
-- If the user mentions shopping or visiting commercial districts, provide:
-  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
-  * 2-3 specific store names with brief descriptions of their specialty
-  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
-- For dining options, include a primary recommendation and an alternative when:
-  * The trip is 2+ days long
-  * You're recommending the same cuisine type multiple times
-  * The primary option is expensive/upscale (offer a casual alternative)
-  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
-- Plan logical geographic flow to minimize travel time
-- Include transportation suggestions between activities
-- Provide weather backup options
-- Ensure realistic pacing with appropriate time allocations
-- Each day should have 100-150 words minimum of detailed planning
-- Do not include URLs in any of the fields for the itineraries
-- This field is REQUIRED and must be included
-
-
-Before responding, verify:
-1. Response is single JSON object with only "destination" at top level
-2. All fields including "itinerary" are inside "destination" object  
-3. No citation numbers or markdown formatting included
-4. Structure matches the example exactly
-5. Your response must be parseable by JSON.parse() with no modifications.`;
+- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
+- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Verify all restaurants/attractions are currently operational
+- Must be parseable by JSON.parse() without modification`;
 
     const systemInstruction =
       "Imagine that you are a travel agent, but with all of the information from the internet at your disposal. You are helping users find a vacation destination that best fits their preferences based on information that they give you. You should respond with a sense of humor, and enthusiasm for the trip that they are planning. ";
@@ -469,31 +337,18 @@ router.post("/recommendation-unknown-second-gemini", async (req, res) => {
       firstDestination: firstDestination,
     });
 
-    const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning recommendations on a vacation destination that you think would be the best fit for them based on their responses in the format specified below ("destination"). 
+    const contents = `Generate vacation destination recommendations based on user responses. Follow their budget constraints, airline/hotel preferences, and stated preferences. Write conversationally using their first name: ${firstName}. 
 
     This destination recommendation must be COMPLETELY SEPARATE AND UNRELATED to ${firstDestination}. Do not reference any attractions, restaurants, or accommodations from ${firstDestination}. This is an entirely different vacation option. 
 
-    Make sure that your recommendations follow the parameters of the user's responses. For example:
-    * If they say they want to go to a beach destination during the fall, avoid recommending destinations where the fall is the primary hurricane season. 
-    * If they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
-    * If they specify preferred airlines, prioritize destinations where those airlines have good route coverage from their departure city
-    * For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits. If there are multiple brands in the destination, focus on properties that are a best fit based on their budget and preferences.
-    * If no specific brands are mentioned, focus on highly-rated accommodations within their budget
+    User data: ${responseString}
 
-    Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
-
-    Here is the user object with the questions and responses:
-
-${responseString}
-
-=== RESPONSE FORMAT REQUIREMENTS ===
-
-Your response must be a single, valid JSON object with this EXACT structure.
+Return this exact JSON structure:
 
 {
-  "location": "string",
-  "overview": "string", 
-  "places_to_stay": [
+  "location": "string", // Specific city/region matching user preferences, not their home city, and not ${firstDestination}
+  "overview": "string", // 3-4 sentences explaining fit, use first name
+  "places_to_stay": [ // 3-4 specific accommodations with realistic prices. Include preferred hotel brands when specified.
     {
       "name": "string",
       "type": "string",
@@ -503,170 +358,46 @@ Your response must be a single, valid JSON object with this EXACT structure.
       "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
     }
   ],
-  "things_to_do": [
+  "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
     {
       "destination_name": "string",
-      "description": "string",
+      "description": "string", // 2-3 sentences why it fits preferences
       "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
     }
   ],
-  "restaurants": [
+  "restaurants": [ // 5 specific, operational (not permanently closed) restaurants
     {
-      "restaurant_name": "name of restaurant",
-      "restaurant_type": "type of cuisine",
-      "description": "overview of the restaurant and why it fits the user",
+      "restaurant_name": "string",
+      "restaurant_type": "string",
+      "description": "string", // Include specialties, mention if reservations needed and price ranges ($ to $$$$)
       "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
     }
   ],
-  "time_to_go": "Best months/seasons to visit based on user preferences",
-  "length_of_stay": "Length of stay based on user input",
-  "estimated_cost": "Cost range with brief explanation",
-  "helpful_tips": "Key insights for travel to this destination",
-  "what_to_pack": "Important items to pack for this destination",
-  "itinerary": [
+  "time_to_go": "string", // Optimal months considering weather/crowds/pricing vs user dates
+  "length_of_stay": "string",
+  "estimated_cost": "string", // Total trip cost range with breakdown, compare to user budget and travel dates
+  "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
+  "what_to_pack": "string", // Weather-appropriate items for planned activities and local dress codes
+  "itinerary": [ // Day-by-day for full stay, 100-150 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
     {
       "day_num": 1,
-      "summary": "Brief summary of the day's destinations",
-      "morning": "Detailed recommendations for activities and dining",
-      "afternoon": "Detailed recommendations for activities and dining",
-      "evening": "Detailed recommendations for activities and dining"
+      "summary": "string",
+      "morning": "string", // Detailed recommendations for activities and dining
+      "afternoon": "string", // Detailed recommendations for activities and dining
+      "evening": "string" // Detailed recommendations for activities and dining
     }
   ]
 }
 
-
-FORMATTING RULES:
-- Your ENTIRE response must be this single JSON object only. NO introductory sentences, NO explanations, ONLY the JSON object.
-- Do NOT include markdown backticks like \`\`\`json
-- Do NOT include any text outside the JSON
-- Do NOT include citation numbers like [1], [12], [39] anywhere
-- All string values must be properly escaped
+CRITICAL RULES:
+- Return ONLY the JSON object in the exact format shown, no other text
+- Do NOT use markdown backticks or \`\`\`json
+- Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Include 3-4 places to stay, 7-9 activities, 5 restaurants
-- Create itinerary for full length of stay specified by user
-- Do NOT include URLs in any of the ITINERARY responses. Only add URLs in the "google_maps_link" fields.
-- Do NOT include any recommendations from ${firstDestination} or any other location
-- For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.) 
-
-=== CONTENT REQUIREMENTS ===
-
-DETAILED REQUIREMENTS FOR EACH FIELD:
-
-LOCATION:
-- Must be a specific town/city or region, not the user's home city
-- Should match user's climate, activity, and cultural preferences
-
-OVERVIEW:
-- Write 3-4 sentences as if speaking directly to the user
-- Explain why this destination fits their specific preferences
-- Use their first name and enthusiastic tone
-
-PLACES TO STAY:
-- Provide 3-4 specific accommodation recommendations
-- Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
-- If the user specified a preferred hotel brand, try to include at least one matching option from this brand
-- Include specific resort names if they fit budget and get great reviews
-- Each entry must include realistic price ranges
-
-THINGS TO DO:
-- Provide 7-9 specific, named attractions/activities that are operational and not permanently closed
-- Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
-- Don't just list popular tourist spots - choose activities that match their preferences
-- Reference quality and reviews when recommending
-- Each activity needs 2-3 sentences explaining why it fits their preferences
-
-RESTAURANTS:
-- Provide 5 specific restaurant recommendations that are operational and not permanently closed
-- Include restaurant names, not just cuisine types
-- Focus on highly-rated establishments that match user's dining preferences
-- Consider any dietary restrictions mentioned
-- Include approximate price ranges ($ to $$$$)
-- Note if reservations are typically required
-- Mention specific signature dishes or specialties
-- CRITICAL: Only recommend restaurants that are confirmed to be currently operating. Verify that the establishment is not permanently closed before recommending it. 
-
-TIME TO GO:
-- Identify the optimal months/seasons for visiting this destination considering:
-  * Weather patterns (temperature, rainfall, humidity)
-  * Peak tourist seasons and crowd levels
-  * Local events, festivals, or seasonal attractions
-  * Typical pricing fluctuations throughout the year
-- CRITICALLY IMPORTANT: Compare the user's specified travel dates against these optimal conditions
-- If there's a mismatch, explicitly address it. Examples:
-  * "You're planning to visit during hurricane season (June-November)"
-  * "Your dates coincide with [major event] which means higher prices and crowds"
-  * "Visiting in [month] means you'll experience [specific weather conditions]"
-- Provide specific month recommendations, not just seasons
-- Include brief reasoning for the recommendations
-
-ESTIMATED COST:
-- Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
-- Break down the estimate into major categories:
-  * Round-trip flights: $ range
-  * Accommodation: $ per night range  
-  * Food: $ per day range
-  * Activities/attractions: $ total range
-- CRITICALLY IMPORTANT: Compare user's travel dates to typical pricing:
-  * "Your [month] dates are peak season - expect 20-30% higher costs"
-  * "Traveling in [month] offers 15-25% savings compared to peak season"
-  * "Your dates coincide with [event/holiday] causing elevated hotel rates"
-- Reference the user's stated budget and address feasibility:
-  * If budget aligns: "This fits comfortably within your $X budget"
-  * If budget is tight: "This may stretch your $X budget - consider [specific cost-saving suggestions]"
-  * If budget is too low: "Your $X budget may be challenging - typical costs are [amount] for this destination"
-- Base estimates on the specific destination, travel style, and group size mentioned by the user
-- EXAMPLE estimated_cost response: "$3,200-4,100 for 2 people (Flights: $800-1,200, Hotels: $150-200/night, Food: $120-150/day, Activities: $400-600). Your June dates are peak season with 25% higher hotel rates. This aligns well with your $4,000 budget, leaving room for souvenirs and unexpected experiences."
-
-HELPFUL TIPS: 
-- Provide 3-4 practical, destination-specific insights covering:
-  * Transportation: Best ways to get around the city/area, local transport options, traffic patterns, parking considerations
-  * Local customs: Cultural etiquette, tipping practices, business hours, local holidays that might affect travel
-  * Money matters: Preferred payment methods, currency exchange tips, typical costs for everyday items
-  * Communication: Language barriers, useful phrases, wifi availability
-  * Timing insights: Best times to visit attractions, restaurant reservation practices, local rush hours
-- Focus on insider knowledge that tourists often overlook
-- DO NOT include packing lists, clothing recommendations, or what to bring
-- Prioritize information that could prevent problems or enhance the experience
-- Make tips actionable and specific to this destination
-- EXAMPLE helpful_tips response: "Public transportation is excellent - get a 7-day MetroCard for $32. Restaurants typically open late (8-9 PM for dinner). Tipping 18-20% is expected at sit-down restaurants. Many attractions offer skip-the-line passes that save 1-2 hours during peak season. WiFi is widely available, but cell service can be spotty in the subway."
-
-WHAT TO PACK:
-- Provide destination-specific packing recommendations based on:
-  * Local weather conditions during the user's travel dates
-  * Planned activities and attractions mentioned in the itinerary
-  * Local dress codes and cultural expectations
-  * Practical items specific to this destination's challenges
-- Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
-- Account for planned activities that require special gear or clothing
-- EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
-
-ITINERARY:
-- Create day-by-day plans for the full length of stay specified by user
-- Include specific timing (morning/afternoon/evening)
-- Use actual restaurant and attraction names from your recommendations above
-- If the user mentions shopping or visiting commercial districts, provide:
-  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
-  * 2-3 specific store names with brief descriptions of their specialty
-  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
-- For dining options, include a primary recommendation and an alternative when:
-  * The trip is 2+ days long
-  * You're recommending the same cuisine type multiple times
-  * The primary option is expensive/upscale (offer a casual alternative)
-  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
-- Plan logical geographic flow to minimize travel time
-- Include transportation suggestions between activities
-- Provide weather backup options
-- Ensure realistic pacing with appropriate time allocations
-- Do not include URLs in any of the itinerary responses.
-- Each day should have 100-150 words minimum of detailed planning
-
-
-Before responding, verify:
-1. Response is single JSON object with only "destination" at top level
-2. All fields including "itinerary" are inside "destination" object  
-3. No citation numbers or markdown formatting included
-4. Structure matches the example exactly
-5. Your response must be parseable by JSON.parse() with no modifications.`;
+- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
+- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Verify all restaurants/attractions are currently operational
+- Must be parseable by JSON.parse() without modification`;
 
     const systemInstruction =
       "Imagine that you are a travel agent, but with all of the information from the internet at your disposal. You are helping users find a vacation destination that best fits their preferences based on information that they give you. You should respond with a sense of humor, and enthusiasm for the trip that they are planning. ";
@@ -685,7 +416,7 @@ Before responding, verify:
   }
 });
 
-// "Known" path (e.g. user knows destination already) call to get recommendations
+// "Known" path FULL CALL (e.g. user knows destination already) call to get recommendations
 router.post("/recommendation-known-gemini", async (req, res) => {
   try {
     const { firstName } = req.body;
@@ -712,28 +443,18 @@ router.post("/recommendation-known-gemini", async (req, res) => {
 
     console.log(responseString);
 
-    const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning vacation recommendations that you think would be the best fit for them based on their responses in the format specified below. Only return the JSON object requested below, nothing else. 
+    const contents = `
+    Generate vacation recommendations based on user responses. Follow their budget constraints, hotel brand preferences, and stated preferences. Write conversationally using their first name: ${firstName}.
 
-Make sure that your recommendations follow the parameters of the user's responses. For example:
-* If they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
-* For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits. If there are multiple brands in the destination, focus on properties that are a best fit based on their budget and preferences.
-* If no specific brands are mentioned, focus on highly-rated accommodations within their budget
+User data: ${responseString}
 
-Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
-
-Here is the user object with the questions and responses:
-
-${responseString}
-
-=== RESPONSE FORMAT REQUIREMENTS ===
-
-Your response must be a single, valid JSON object with this EXACT structure. 
+Return this exact JSON structure:
 
 {
   "destination": {
-    "location": "string",
-    "overview": "string",
-    "places_to_stay": [
+    "location": "string", // Specific city/region matching user preferences
+    "overview": "string", // 3-4 sentences explaining fit, use first name
+    "places_to_stay": [ // 3-4 specific accommodations with realistic prices. If the user specified a preferred hotel brand, try to include at least one matching option from this brand.
       {
         "name": "string",
         "type": "string", 
@@ -743,33 +464,33 @@ Your response must be a single, valid JSON object with this EXACT structure.
         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
       }
     ],
-    "things_to_do": [
+    "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
       {
         "destination_name": "string",
-        "description": "string",
+        "description": "string", // 2-3 sentences why it fits preferences
         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
       }
     ],
-    "restaurants": [
+    "restaurants": [ // 5 specific, operational (not permanently closed) restaurants with price ranges
       {
         "restaurant_name": "string",
         "restaurant_type": "string",
-        "description": "string",
+        "description": "string", // Include specialties, mention if reservations needed and approximate price ranges ($ to $$$$)
         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
       }
     ],
-    "time_to_go": "string",
+    "time_to_go": "string", // Optimal months considering weather/crowds/pricing/key events vs user dates
     "length_of_stay": "string",
-    "estimated_cost": "string", 
-    "helpful_tips": "string",
-    "what_to_pack": "string",
-    "itinerary": [
+    "estimated_cost": "string", // Total trip cost range, compare to user budget and travel dates
+    "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
+    "what_to_pack": "string", // Weather-appropriate items for planned activities
+    "itinerary": [ // Day-by-day for full stay, 200-250 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
       {
         "day_num": 1,
         "summary": "string",
         "morning": {
           "time": "9AM - 12PM",
-          "activities": "string",
+          "activities": "string", // Use recommended attractions where possible
           "dining": "string"
         },
         "afternoon": {
@@ -778,7 +499,7 @@ Your response must be a single, valid JSON object with this EXACT structure.
           "dining": "string"
         },
         "evening": {
-          "time": "5PM - 9PM",
+          "time": "5PM+",
           "activities": "string", 
           "dining": "string"
         }
@@ -787,133 +508,15 @@ Your response must be a single, valid JSON object with this EXACT structure.
   }
 }
 
-FORMATTING RULES:
-- Your ENTIRE response must be this single JSON object only. NO introductory sentences, NO explanations, ONLY the JSON object.
-- Do NOT include markdown backticks like \`\`\`json
-- Do NOT include any text outside the JSON
-- Do NOT include citation numbers like [1], [12], [39] anywhere
-- All string values must be properly escaped
+CRITICAL RULES:
+- Return ONLY the JSON object, no other text
+- Do NOT use markdown backticks or \`\`\`json
+- Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Include 3-4 places to stay, 7-9 activities, 5 restaurants
-- Create itinerary for full length of stay specified by user
-- Do NOT include URLs in any of the ITINERARY responses. Only add URLs in the "google_maps_link" fields.
-- For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.) 
-
-
-=== CONTENT REQUIREMENTS ===
-
-DETAILED REQUIREMENTS FOR EACH FIELD:
-
-DESTINATION LOCATION:
-- Must be a specific town/city or region, not the user's home city
-- Should match user's climate, activity, and cultural preferences
-
-OVERVIEW:
-- Write 3-4 sentences as if speaking directly to the user
-- Explain why this destination fits their specific preferences
-- Use their first name and enthusiastic tone
-
-PLACES TO STAY:
-- Provide 3-4 specific accommodation recommendations
-- Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
-- Include specific resort names if they fit budget and get great reviews
-- If the user specified a preferred hotel brand, try to include at least one matching option from this brand
-- Each entry must include realistic price ranges
-
-THINGS TO DO:
-- Provide 7-9 specific, named attractions/activities that are operational and not permanently closed
-- Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
-- Don't just list popular tourist spots - choose activities that match their preferences
-- Reference quality and reviews when recommending
-- Each activity needs 2-3 sentences explaining why it fits their preferences
-
-RESTAURANTS:
-- Provide 5 specific restaurant recommendations that are operational and not permanently closed
-- Include restaurant names, not just cuisine types
-- Focus on highly-rated establishments that match user's dining preferences
-- Consider any dietary restrictions mentioned
-- Include approximate price ranges ($ to $$$$)
-- Note if reservations are typically required
-- Mention specific signature dishes or specialties
-- CRITICAL: Only recommend restaurants that are confirmed to be currently operating. Verify that the establishment is not permanently closed before recommending it. 
-
-TIME TO GO:
-- Identify the optimal months/seasons for visiting this destination considering:
-  * Weather patterns (temperature, rainfall, humidity)
-  * Peak tourist seasons and crowd levels
-  * Local events, festivals, or seasonal attractions
-  * Typical pricing fluctuations throughout the year
-- Compare the user's specified travel dates against these optimal conditions
-- If there's a mismatch, explicitly address it. Examples:
-  * "You're planning to visit during hurricane season (June-November)"
-  * "Your dates coincide with [major event] which means higher prices and crowds"
-  * "Visiting in [month] means you'll experience [specific weather conditions]"
-- Provide specific month recommendations, not just seasons
-- Include brief reasoning for the recommendations
-
-ESTIMATED COST:
-- Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
-- Compare user's travel dates to typical pricing:
-  * "Your [month] dates are peak season - expect 20-30% higher costs"
-  * "Traveling in [month] offers 15-25% savings compared to peak season"
-  * "Your dates coincide with [event/holiday] causing elevated hotel rates"
-- Reference the user's stated budget and address feasibility:
-  * If budget aligns: "This fits comfortably within your $X budget"
-  * If budget is tight: "This may stretch your $X budget - consider [specific cost-saving suggestions]"
-  * If budget is too low: "Your $X budget may be challenging - typical costs are [amount] for this destination"
-- Base estimates on the specific destination, travel style, and group size mentioned by the user
-- EXAMPLE estimated_cost response: "$3,200-4,100 for 2 people (Flights: $800-1,200, Hotels: $150-200/night, Food: $120-150/day, Activities: $400-600). Your June dates are peak season with 25% higher hotel rates. This aligns well with your $4,000 budget, leaving room for souvenirs and unexpected experiences."
-
-HELPFUL TIPS: 
-- Provide 3-4 practical, destination-specific insights covering:
-  * Transportation: Best ways to get around the city/area, local transport options, traffic patterns, parking considerations
-  * Local customs: Cultural etiquette, tipping practices, business hours, local holidays that might affect travel
-  * Money matters: Preferred payment methods, currency exchange tips, typical costs for everyday items
-  * Communication: Language barriers, useful phrases, wifi availability
-  * Timing insights: Best times to visit attractions, restaurant reservation practices, local rush hours
-- Focus on insider knowledge that tourists often overlook
-- DO NOT include packing lists, clothing recommendations, or what to bring
-- Prioritize information that could prevent problems or enhance the experience
-- Make tips actionable and specific to this destination
-- EXAMPLE helpful_tips response: "Public transportation is excellent - get a 7-day MetroCard for $32. Restaurants typically open late (8-9 PM for dinner). Tipping 18-20% is expected at sit-down restaurants. Many attractions offer skip-the-line passes that save 1-2 hours during peak season. WiFi is widely available, but cell service can be spotty in the subway."
-
-WHAT TO PACK:
-- Provide destination-specific packing recommendations based on:
-  * Local weather conditions during the user's travel dates
-  * Planned activities and attractions mentioned in the itinerary
-  * Local dress codes and cultural expectations
-  * Practical items specific to this destination's challenges
-- Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
-- Account for planned activities that require special gear or clothing
-- EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
-
-ITINERARY:
-- Create day-by-day plans for the full length of stay specified by user
-- Include specific timing (morning/afternoon/evening)
-- Use actual restaurant and attraction names from your recommendations above, in addition to other dining options and attractions that fit the user's plan.
-- For dining options, include a primary recommendation and an alternative when:
-  * The trip is 2+ days long
-  * You're recommending the same cuisine type multiple times
-  * The primary option is expensive/upscale (offer a casual alternative)
-  * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
-- If the user mentions shopping or visiting commercial districts, provide:
-  * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
-  * 2-3 specific store names with brief descriptions of their specialty
-  * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
-- Plan logical geographic flow to minimize travel time
-- Include transportation suggestions between activities
-- Provide weather backup options
-- Ensure realistic pacing with appropriate time allocations
-- Each day should have 100-150 words minimum of detailed planning
-- Do not include URLs in any of the itinerary responses.
-
-
-Before responding, verify:
-1. Response is single JSON object with only "destination" at top level
-2. All fields including "itinerary" are inside "destination" object  
-3. No citation numbers or markdown formatting included
-4. Structure matches the example exactly
-5. Your response must be parseable by JSON.parse() with no modifications.`;
+- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
+- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Verify all restaurants/attractions are currently operational
+- Must be parseable by JSON.parse() without modification`;
 
     const systemInstruction =
       "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
@@ -931,9 +534,10 @@ Before responding, verify:
   }
 });
 
-// *********** THIS IS A TEST VERSION OF THE API CALL ****************
-// I AM TESTING WHETHER STREAMLINING THE PROMPT REDUCES THE LATENCY OF RESPONSE
-// "Known" path (e.g. user knows destination already) call to get recommendations
+// *************** THIS IS A TEST ROUTE *****************
+// TESTING THE FEASIBILITY OF A MULTI-PART CALL (PREVIEW > FULL)
+// THE INPUT DATA RESPONSE STRING IS MODIFIED TO PULL IN THE PREVIEW DATA AS WELL
+// "Known" path FULL CALL (e.g. user knows destination already) call to get recommendations
 router.post("/recommendation-known-gemini-test", async (req, res) => {
   try {
     const { firstName } = req.body;
@@ -1001,7 +605,121 @@ Return this exact JSON structure:
     "estimated_cost": "string", // Total trip cost range, compare to user budget and travel dates
     "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
     "what_to_pack": "string", // Weather-appropriate items for planned activities
-    "itinerary": [ // Day-by-day for full stay, 200-300 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
+    "itinerary": [ // Day-by-day for full stay, 200-250 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
+      {
+        "day_num": 1,
+        "summary": "string",
+        "morning": {
+          "time": "9AM - 12PM",
+          "activities": "string", // Use recommended attractions where possible
+          "dining": "string"
+        },
+        "afternoon": {
+          "time": "12PM - 5PM", 
+          "activities": "string",
+          "dining": "string"
+        },
+        "evening": {
+          "time": "5PM+",
+          "activities": "string", 
+          "dining": "string"
+        }
+      }
+    ]
+  }
+}
+
+CRITICAL RULES:
+- Return ONLY the JSON object, no other text
+- Do NOT use markdown backticks or \`\`\`json
+- Do NOT include citation numbers [1], [12], etc.
+- Single-line strings only (no line breaks)
+- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
+- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Verify all restaurants/attractions are currently operational
+- Must be parseable by JSON.parse() without modification`;
+
+    const systemInstruction =
+      "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+    const response = await callGeminiAPI(contents, systemInstruction);
+
+    console.log(response);
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
+// "Known" path PREVIEW CALL (e.g. user knows destination already) call to get recommendations
+router.post("/recommendation-known-gemini-preview", async (req, res) => {
+  try {
+    const { firstName } = req.body;
+
+    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+    const responseString = JSON.stringify({
+      destination: req.body.destination,
+      departingFrom: req.body.departingFrom,
+      datesTraveling: req.body.datesTraveling,
+      otherTravelers: req.body.otherTravelers,
+      plansSoFar: req.body.plansSoFar,
+      budgetRange: req.body.budgetRange,
+      budgetPriorities: req.body.budgetPriorities,
+      tripStyleActivities: req.body.tripStyleActivities,
+      dietaryRestrictions: req.body.dietaryRestrictions,
+      placesToAvoid: req.body.placesToAvoid,
+      accommodationPreferences: req.body.accommodationPreferences,
+      transportationPreferences: req.body.transportationPreferences,
+      accessibilityNeeds: req.body.accessibilityNeeds,
+      exploreSurroundingAreas: req.body.exploreSurroundingAreas,
+      preferredHotelBrands: req.body.preferredHotelBrands,
+      firstName: req.body.firstName,
+    });
+
+    console.log(responseString);
+
+    const contents = `
+    Generate vacation recommendations based on user responses. Follow their budget constraints, hotel brand preferences, and stated preferences. Write conversationally using their first name: ${firstName}.
+
+User data: ${responseString}
+
+Return this exact JSON structure:
+
+{
+  "destination": {
+    "location": "string", // Specific city/region matching user preferences
+    "overview": "string", // 3-4 sentences explaining fit, use first name
+    "places_to_stay": [ // 1 specific accommodation with realistic prices. If the user specified a preferred hotel brand, try to include a matching option from this brand.
+      {
+        "name": "string",
+        "type": "string", 
+        "location": "string",
+        "why_recommended": "string",
+        "price_range": "string",
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
+      }
+    ],
+    "things_to_do": [ // 2 specific, currently operational attractions matching interests
+      {
+        "destination_name": "string",
+        "description": "string", // 2-3 sentences why it fits preferences
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
+      }
+    ],
+    "restaurants": [ // 1 specific, operational (not permanently closed) restaurant with price ranges
+      {
+        "restaurant_name": "string",
+        "restaurant_type": "string",
+        "description": "string", // Include specialties, mention if reservations needed and approximate price ranges ($ to $$$$)
+        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
+      }
+    ],
+    "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
+    "itinerary": [ // Day-by-day for the first day (1 day only), 200-250 words in total. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
       {
         "day_num": 1,
         "summary": "string",
@@ -1570,6 +1288,251 @@ Your response must be parseable by JSON.parse() with no modifications.`;
 );
 
 export default router;
+
+// ********** THIS IS A PREVIOUS VERSION OF THE PROMPT, REPLACED ON 9/18/25 TO STREAMLINE INPUT TOKENS **********
+// "Known" path (e.g. user knows destination already) call to get recommendations
+// router.post("/recommendation-known-gemini", async (req, res) => {
+//   try {
+//     const { firstName } = req.body;
+
+//     // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
+//     const responseString = JSON.stringify({
+//       destination: req.body.destination,
+//       departingFrom: req.body.departingFrom,
+//       datesTraveling: req.body.datesTraveling,
+//       otherTravelers: req.body.otherTravelers,
+//       plansSoFar: req.body.plansSoFar,
+//       budgetRange: req.body.budgetRange,
+//       budgetPriorities: req.body.budgetPriorities,
+//       tripStyleActivities: req.body.tripStyleActivities,
+//       dietaryRestrictions: req.body.dietaryRestrictions,
+//       placesToAvoid: req.body.placesToAvoid,
+//       accommodationPreferences: req.body.accommodationPreferences,
+//       transportationPreferences: req.body.transportationPreferences,
+//       accessibilityNeeds: req.body.accessibilityNeeds,
+//       exploreSurroundingAreas: req.body.exploreSurroundingAreas,
+//       preferredHotelBrands: req.body.preferredHotelBrands,
+//       firstName: req.body.firstName,
+//     });
+
+//     console.log(responseString);
+
+//     const contents = `Using the object below, review the questions and then the user's responses to those questions. You will then be returning vacation recommendations that you think would be the best fit for them based on their responses in the format specified below. Only return the JSON object requested below, nothing else.
+
+// Make sure that your recommendations follow the parameters of the user's responses. For example:
+// * If they note that their budget is $5,000, don't recommend a vacation that will cost more than that.
+// * For hotel brand preferences, recommend specific properties from those brands when available, and mention loyalty benefits. If there are multiple brands in the destination, focus on properties that are a best fit based on their budget and preferences.
+// * If no specific brands are mentioned, focus on highly-rated accommodations within their budget
+
+// Write your response as if you were speaking to them (ex. "You will love this area..."), using their first name: ${firstName}.
+
+// Here is the user object with the questions and responses:
+
+// ${responseString}
+
+// === RESPONSE FORMAT REQUIREMENTS ===
+
+// Your response must be a single, valid JSON object with this EXACT structure.
+
+// {
+//   "destination": {
+//     "location": "string",
+//     "overview": "string",
+//     "places_to_stay": [
+//       {
+//         "name": "string",
+//         "type": "string",
+//         "location": "string",
+//         "why_recommended": "string",
+//         "price_range": "string",
+//         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
+//       }
+//     ],
+//     "things_to_do": [
+//       {
+//         "destination_name": "string",
+//         "description": "string",
+//         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
+//       }
+//     ],
+//     "restaurants": [
+//       {
+//         "restaurant_name": "string",
+//         "restaurant_type": "string",
+//         "description": "string",
+//         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
+//       }
+//     ],
+//     "time_to_go": "string",
+//     "length_of_stay": "string",
+//     "estimated_cost": "string",
+//     "helpful_tips": "string",
+//     "what_to_pack": "string",
+//     "itinerary": [
+//       {
+//         "day_num": 1,
+//         "summary": "string",
+//         "morning": {
+//           "time": "9AM - 12PM",
+//           "activities": "string",
+//           "dining": "string"
+//         },
+//         "afternoon": {
+//           "time": "12PM - 5PM",
+//           "activities": "string",
+//           "dining": "string"
+//         },
+//         "evening": {
+//           "time": "5PM - 9PM",
+//           "activities": "string",
+//           "dining": "string"
+//         }
+//       }
+//     ]
+//   }
+// }
+
+// FORMATTING RULES:
+// - Your ENTIRE response must be this single JSON object only. NO introductory sentences, NO explanations, ONLY the JSON object.
+// - Do NOT include markdown backticks like \`\`\`json
+// - Do NOT include any text outside the JSON
+// - Do NOT include citation numbers like [1], [12], [39] anywhere
+// - All string values must be properly escaped
+// - Single-line strings only (no line breaks)
+// - Include 3-4 places to stay, 7-9 activities, 5 restaurants
+// - Create itinerary for full length of stay specified by user
+// - Do NOT include URLs in any of the ITINERARY responses. Only add URLs in the "google_maps_link" fields.
+// - For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.)
+
+// === CONTENT REQUIREMENTS ===
+
+// DETAILED REQUIREMENTS FOR EACH FIELD:
+
+// DESTINATION LOCATION:
+// - Must be a specific town/city or region, not the user's home city
+// - Should match user's climate, activity, and cultural preferences
+
+// OVERVIEW:
+// - Write 3-4 sentences as if speaking directly to the user
+// - Explain why this destination fits their specific preferences
+// - Use their first name and enthusiastic tone
+
+// PLACES TO STAY:
+// - Provide 3-4 specific accommodation recommendations
+// - Match user's budget and accommodation preferences (hotel/resort/airbnb/etc)
+// - Include specific resort names if they fit budget and get great reviews
+// - If the user specified a preferred hotel brand, try to include at least one matching option from this brand
+// - Each entry must include realistic price ranges
+
+// THINGS TO DO:
+// - Provide 7-9 specific, named attractions/activities that are operational and not permanently closed
+// - Focus on user's stated interests (cultural experiences = historical sites, festivals like Mardi Gras)
+// - Don't just list popular tourist spots - choose activities that match their preferences
+// - Reference quality and reviews when recommending
+// - Each activity needs 2-3 sentences explaining why it fits their preferences
+
+// RESTAURANTS:
+// - Provide 5 specific restaurant recommendations that are operational and not permanently closed
+// - Include restaurant names, not just cuisine types
+// - Focus on highly-rated establishments that match user's dining preferences
+// - Consider any dietary restrictions mentioned
+// - Include approximate price ranges ($ to $$$$)
+// - Note if reservations are typically required
+// - Mention specific signature dishes or specialties
+// - CRITICAL: Only recommend restaurants that are confirmed to be currently operating. Verify that the establishment is not permanently closed before recommending it.
+
+// TIME TO GO:
+// - Identify the optimal months/seasons for visiting this destination considering:
+//   * Weather patterns (temperature, rainfall, humidity)
+//   * Peak tourist seasons and crowd levels
+//   * Local events, festivals, or seasonal attractions
+//   * Typical pricing fluctuations throughout the year
+// - Compare the user's specified travel dates against these optimal conditions
+// - If there's a mismatch, explicitly address it. Examples:
+//   * "You're planning to visit during hurricane season (June-November)"
+//   * "Your dates coincide with [major event] which means higher prices and crowds"
+//   * "Visiting in [month] means you'll experience [specific weather conditions]"
+// - Provide specific month recommendations, not just seasons
+// - Include brief reasoning for the recommendations
+
+// ESTIMATED COST:
+// - Provide a specific dollar range for the TOTAL trip cost (e.g., "$2,800-3,500 for 2 people" or "$1,400-1,800 per person")
+// - Compare user's travel dates to typical pricing:
+//   * "Your [month] dates are peak season - expect 20-30% higher costs"
+//   * "Traveling in [month] offers 15-25% savings compared to peak season"
+//   * "Your dates coincide with [event/holiday] causing elevated hotel rates"
+// - Reference the user's stated budget and address feasibility:
+//   * If budget aligns: "This fits comfortably within your $X budget"
+//   * If budget is tight: "This may stretch your $X budget - consider [specific cost-saving suggestions]"
+//   * If budget is too low: "Your $X budget may be challenging - typical costs are [amount] for this destination"
+// - Base estimates on the specific destination, travel style, and group size mentioned by the user
+// - EXAMPLE estimated_cost response: "$3,200-4,100 for 2 people (Flights: $800-1,200, Hotels: $150-200/night, Food: $120-150/day, Activities: $400-600). Your June dates are peak season with 25% higher hotel rates. This aligns well with your $4,000 budget, leaving room for souvenirs and unexpected experiences."
+
+// HELPFUL TIPS:
+// - Provide 3-4 practical, destination-specific insights covering:
+//   * Transportation: Best ways to get around the city/area, local transport options, traffic patterns, parking considerations
+//   * Local customs: Cultural etiquette, tipping practices, business hours, local holidays that might affect travel
+//   * Money matters: Preferred payment methods, currency exchange tips, typical costs for everyday items
+//   * Communication: Language barriers, useful phrases, wifi availability
+//   * Timing insights: Best times to visit attractions, restaurant reservation practices, local rush hours
+// - Focus on insider knowledge that tourists often overlook
+// - DO NOT include packing lists, clothing recommendations, or what to bring
+// - Prioritize information that could prevent problems or enhance the experience
+// - Make tips actionable and specific to this destination
+// - EXAMPLE helpful_tips response: "Public transportation is excellent - get a 7-day MetroCard for $32. Restaurants typically open late (8-9 PM for dinner). Tipping 18-20% is expected at sit-down restaurants. Many attractions offer skip-the-line passes that save 1-2 hours during peak season. WiFi is widely available, but cell service can be spotty in the subway."
+
+// WHAT TO PACK:
+// - Provide destination-specific packing recommendations based on:
+//   * Local weather conditions during the user's travel dates
+//   * Planned activities and attractions mentioned in the itinerary
+//   * Local dress codes and cultural expectations
+//   * Practical items specific to this destination's challenges
+// - Consider the user's accommodation type (hotel amenities vs. vacation rental needs)
+// - Account for planned activities that require special gear or clothing
+// - EXAMPLE what_to_pack response: "Clothing: Lightweight, breathable fabrics for 85°F+ heat; modest attire for temple visits (long pants, covered shoulders). Footwear: Comfortable walking shoes for cobblestone streets, water shoes for beach activities. Electronics: Universal adapter (Type G), portable charger for long sightseeing days. Health: SPF 50+ sunscreen, insect repellent for evening outdoor dining, electrolyte packets for hot weather. Documents: Passport, travel insurance, downloaded offline maps. Essentials: Reusable water bottle (many fountains available), small day pack for market visits."
+
+// ITINERARY:
+// - Create day-by-day plans for the full length of stay specified by user
+// - Include specific timing (morning/afternoon/evening)
+// - Use actual restaurant and attraction names from your recommendations above, in addition to other dining options and attractions that fit the user's plan.
+// - For dining options, include a primary recommendation and an alternative when:
+//   * The trip is 2+ days long
+//   * You're recommending the same cuisine type multiple times
+//   * The primary option is expensive/upscale (offer a casual alternative)
+//   * For example: "For your farewell dinner, enjoy classic Italian at La Scarola. If you want a break from Italian food, though, check out Beatrix in River North for modern American food."
+// - If the user mentions shopping or visiting commercial districts, provide:
+//   * Overview of the area's shopping character (e.g., "SoHo is known for high-end boutiques and artist studios")
+//   * 2-3 specific store names with brief descriptions of their specialty
+//   * Types of unique items or brands available in that district. Example: "The Mission District offers eclectic vintage and local designer shops. Visit Painted Bird for handmade jewelry and Community Thrift for unique vintage finds."
+// - Plan logical geographic flow to minimize travel time
+// - Include transportation suggestions between activities
+// - Provide weather backup options
+// - Ensure realistic pacing with appropriate time allocations
+// - Each day should have 100-150 words minimum of detailed planning
+// - Do not include URLs in any of the itinerary responses.
+
+// Before responding, verify:
+// 1. Response is single JSON object with only "destination" at top level
+// 2. All fields including "itinerary" are inside "destination" object
+// 3. No citation numbers or markdown formatting included
+// 4. Structure matches the example exactly
+// 5. Your response must be parseable by JSON.parse() with no modifications.`;
+
+//     const systemInstruction =
+//       "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+//     const response = await callGeminiAPI(contents, systemInstruction);
+
+//     console.log(response);
+//     res.json(response);
+//   } catch (error) {
+//     console.error("Error returning data:", error);
+//     res.status(500).json({
+//       error: "Failed to retrieve a response",
+//       response: error.response,
+//     });
+//   }
+// });
 
 // LEGACY EXAMPLE, WITH RESPONSE "PROPERTIES" DETAILED
 // These can't be used when using search grounding (for now)
