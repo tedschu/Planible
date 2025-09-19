@@ -54,6 +54,7 @@ model Plan {
   plan_type PlanType
   status PlanStatus @default(DRAFT)
   plan_data Json?
+  preview_plan_data Json?
   photos_first_destination String[] @default([])
   photos_second_destination String[] @default([])
   is_paid Boolean @default(false)

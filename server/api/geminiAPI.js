@@ -41,7 +41,7 @@ function cleanGeminiCitations(jsonString) {
 async function callGeminiAPI(contents, systemInstruction) {
   try {
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-pro", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
+      model: "gemini-2.5-flash", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
       contents: contents, // this is the prompt
       config: {
         systemInstruction: systemInstruction, // this is the system prompt

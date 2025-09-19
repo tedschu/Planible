@@ -799,7 +799,7 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  /* margin: 15px 0 0 0; */
+  margin: 10px 0;
   /* padding: 0 0 15px 0; */
   border-radius: 12px;
   box-shadow: 2px 3px 8px gray;
