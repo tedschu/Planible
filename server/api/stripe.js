@@ -48,11 +48,14 @@ router.post("/create-checkout-session", async (req, res) => {
 router.get("/session-status", verifyToken, async (req, res) => {
   const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
 
+  console.log("THis is session within session-status call: ", session);
+
   res.send({
     status: session.status,
     payment_status: session.payment_status,
     customer_email: session.customer_details.email,
     session_id: session.session_id,
+    cart_amount: session.amount_total, // will show 0 if a coupon was applied
   });
 });
 

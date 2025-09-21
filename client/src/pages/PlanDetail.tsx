@@ -61,13 +61,22 @@ function PlanDetail() {
                 checkoutStatus.customer_email,
                 planId,
                 planData.plan.photos_first_destination[0],
-                planData.plan.plan_data.destination.location
+                planData.plan.plan_data.destination.location,
+                checkoutStatus.cart_amount
               );
             }
           }
         } catch (error) {
           console.error("Error handling checkout:", error);
           setPlanError(true);
+        } finally {
+          // This removes all params from the URL after the Stripe functions return
+          // This way, if a user shares the URL, they won't share with the ?params (thus causing re-send of confirm email)
+          window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+          );
         }
         // If there is no session_id (normal page load flow), just check ID and load plan data
       } else {
@@ -195,14 +204,16 @@ function PlanDetail() {
     email: string,
     plan_id: number,
     imgUrl: string,
-    destination: string
+    destination: string,
+    cart_amount: number
   ) => {
     console.log(
       "Here are the passed values inside of sendCustomerConfirmEmail:",
       email,
       plan_id,
       imgUrl,
-      destination
+      destination,
+      cart_amount
     );
     try {
       const response = await fetch("/api/emails/send-purchase-confirmation", {
@@ -216,6 +227,7 @@ function PlanDetail() {
           planId: plan_id,
           imgUrl: imgUrl,
           destination: destination,
+          cart_amount: Number(cart_amount),
         }),
       });
 

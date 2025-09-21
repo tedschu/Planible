@@ -198,7 +198,8 @@ router.post("/send-password-reset-resend", async (req, res) => {
 router.post("/send-purchase-confirmation", verifyToken, async (req, res) => {
   try {
     console.log("Hitting the purchase confirmation email route...");
-    const { email, planId, imgUrl, destination } = req.body;
+    const { email, planId, imgUrl, destination, cart_amount } = req.body;
+
     console.log("Here is imgURL:", imgUrl);
     const currentDate = new Date().toLocaleDateString("en-US", {
       month: "numeric",
@@ -336,7 +337,9 @@ router.post("/send-purchase-confirmation", verifyToken, async (req, res) => {
       <div class="confirmationBox">
         <h3 style="margin: 20px 0 5px 0;">Order details:</h3>
         <p>Confirmation Number: <strong>${planId}</strong></p>
-        <p>Amount Paid: <strong>$9.00</strong></p>
+        <p>Amount Paid: <strong>${
+          cart_amount === 0 ? "$0 (coupon code used)" : "$9"
+        }</strong></p>
         <p>Date: <strong>${currentDate}</strong></p>
       </div>
 

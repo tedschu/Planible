@@ -141,262 +141,256 @@ function Step5() {
   console.log(knownDestinationData);
 
   return (
-    <>
-      <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
+    <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
+      <div
+        className="multiFormContainer"
+        // onKeyDown={handleKeyDown}
+        tabIndex={0}
+        style={{ margin: "30px 0" }}
+      >
+        <h3 style={{ margin: "5px 0", color: "var(--brand-gold)" }}>
+          [optional] Add special requirements & preferences
+        </h3>
+
+        <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+
         <div
-          className="multiFormContainer"
-          // onKeyDown={handleKeyDown}
-          tabIndex={0}
-          style={{ margin: "30px 0" }}
+          className="advancedSelectionCategoryContainer"
+          style={{ marginTop: "40px" }}
         >
-          <h3 style={{ margin: "5px 0", color: "var(--brand-gold)" }}>
-            [optional] Add special requirements & preferences
-          </h3>
-
-          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
-
-          <div
-            className="advancedSelectionCategoryContainer"
-            style={{ marginTop: "40px" }}
+          <h3
+            style={{
+              position: "absolute",
+              top: "-8px",
+              left: "8px",
+              margin: "0",
+              fontSize: "13px",
+              fontWeight: "bold",
+              color: "var(--brand-gold)",
+            }}
           >
-            <h3
-              style={{
-                position: "absolute",
-                top: "-8px",
-                left: "8px",
-                margin: "0",
-                fontSize: "13px",
-                fontWeight: "bold",
-                color: "var(--brand-gold)",
-              }}
-            >
-              REQUIREMENTS
-            </h3>
-            <div className="multiFormInputBlock">
-              <div className="multiFormInputContent even">
-                <h3>Dietary restrictions:</h3>
-                <textarea
-                  name="dietaryRestrictions"
-                  value={knownDestinationData.dietaryRestrictions}
-                  className="textAreaSmall"
-                  placeholder="My daughter is vegetarian."
-                  onChange={setFormValues}
-                  autoFocus
-                ></textarea>
-              </div>
-              <div className="multiFormInputContent even">
-                <h3>Accessibility:</h3>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: "5px",
-                    height: "58px",
-                    border: "1px solid rgb(211, 211, 211, 0.4)",
-                    borderRadius: "10px",
-                  }}
-                >
-                  <input
-                    style={{ margin: "0 3px 0 10px" }}
-                    type="checkbox"
-                    name="accessibilityNeeds"
-                    checked={knownDestinationData.accessibilityNeeds}
-                    onChange={handleCheckboxChange}
-                  />
-                  <p style={{ textAlign: "left" }}>
-                    I need accessibility-friendly recommendations
-                  </p>
-                </div>
-              </div>
+            REQUIREMENTS
+          </h3>
+          <div className="multiFormInputBlock">
+            <div className="multiFormInputContent even">
+              <h3>Dietary restrictions:</h3>
+              <textarea
+                name="dietaryRestrictions"
+                value={knownDestinationData.dietaryRestrictions}
+                className="textAreaSmall"
+                placeholder="My daughter is vegetarian."
+                onChange={setFormValues}
+                autoFocus
+              ></textarea>
             </div>
-          </div>
-
-          <div className="advancedSelectionCategoryContainer">
-            <h3
-              style={{
-                position: "absolute",
-                top: "-8px",
-                left: "8px",
-                margin: "0",
-                fontSize: "13px",
-                fontWeight: "bold",
-                color: "var(--brand-gold)",
-              }}
-            >
-              TRAVEL PREFERENCES
-            </h3>
-            <div className="multiFormInputBlock">
-              <div className="multiFormInputContent even">
-                <h3>Accommodation types:</h3>
-                <div className="chipsContainer">
-                  {knownDestinationDynamicQuestions?.accommodationPreferencesChips?.map(
-                    (chip, index) => {
-                      return (
-                        <>
-                          <div
-                            className={
-                              isChipSelectedAccommodation(chip)
-                                ? "chip selected"
-                                : "chip notSelected"
-                            }
-                            onClick={() => handleChipClickAccommodation(chip)}
-                            key={index}
-                          >
-                            {chip}
-                          </div>
-                        </>
-                      );
-                    }
-                  )}
-                </div>
-              </div>
-              <div className="multiFormInputContent even">
-                <h3>Getting around:</h3>
-                <div className="chipsContainer">
-                  {knownDestinationDynamicQuestions?.transportationPreferencesChips?.map(
-                    (chip, index) => {
-                      return (
-                        <>
-                          <div
-                            className={
-                              isChipSelectedTransport(chip)
-                                ? "chip selected"
-                                : "chip notSelected"
-                            }
-                            onClick={() => handleChipClickTransport(chip)}
-                            key={index}
-                          >
-                            {chip}
-                          </div>
-                        </>
-                      );
-                    }
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="advancedSelectionCategoryContainer">
-            <h3
-              style={{
-                position: "absolute",
-                top: "-8px",
-                left: "8px",
-                margin: "0",
-                fontSize: "13px",
-                fontWeight: "bold",
-                color: "var(--brand-gold)",
-              }}
-            >
-              EXPERIENCE FILTERS
-            </h3>
-            <div className="multiFormInputBlock">
-              <div className="multiFormInputContent long">
-                <h3>Any places you'd prefer to skip?</h3>
-                <p
-                  style={{
-                    margin: "0 0 10px 0",
-                    fontSize: "12px",
-                    color: "lightgray",
-                  }}
-                >
-                  Museums you've already seen, towns visited, etc.
+            <div className="multiFormInputContent even">
+              <h3>Accessibility:</h3>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: "5px",
+                  height: "58px",
+                  border: "1px solid rgb(211, 211, 211, 0.4)",
+                  borderRadius: "10px",
+                }}
+              >
+                <input
+                  style={{ margin: "0 3px 0 10px" }}
+                  type="checkbox"
+                  name="accessibilityNeeds"
+                  checked={knownDestinationData.accessibilityNeeds}
+                  onChange={handleCheckboxChange}
+                />
+                <p style={{ textAlign: "left" }}>
+                  I need accessibility-friendly recommendations
                 </p>
-                <textarea
-                  name="placesToAvoid"
-                  value={knownDestinationData.placesToAvoid}
-                  className="textAreaSmall"
-                  placeholder="I've been to Navy Pier and Willis Tower a bunch of times."
-                  onChange={setFormValues}
-                ></textarea>
-              </div>
-              <div className="multiFormInputContent short">
-                <h3>Expand destination?</h3>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: "5px",
-                    height: "58px",
-                    border: "1px solid rgb(211, 211, 211, 0.4)",
-                    borderRadius: "10px",
-                  }}
-                >
-                  <input
-                    style={{ margin: "0 3px 0 10px" }}
-                    type="checkbox"
-                    name="exploreSurroundingAreas"
-                    checked={knownDestinationData.exploreSurroundingAreas}
-                    onChange={handleCheckboxChange}
-                  />
-                  <p style={{ textAlign: "left" }}>
-                    Add surrounding areas & day trips
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="advancedSelectionCategoryContainer">
-            <h3
-              style={{
-                position: "absolute",
-                top: "-8px",
-                left: "8px",
-                margin: "0",
-                fontSize: "13px",
-                fontWeight: "bold",
-                color: "var(--brand-gold)",
-              }}
-            >
-              LOYALTY PROGRAMS
-            </h3>
-            <div className="multiFormInputBlock">
-              <div className="multiFormInputContent long">
-                <h3>Preferred hotel brands:</h3>
-                <textarea
-                  name="preferredHotelBrands"
-                  value={knownDestinationData.preferredHotelBrands}
-                  className="textAreaSmall"
-                  placeholder="e.g. Marriott, Hilton, Hyatt"
-                  onChange={setFormValues}
-                  autoFocus
-                ></textarea>
               </div>
             </div>
           </div>
         </div>
-        <div className="buttonContainer">
-          <button
-            type="button"
-            className="back"
-            onClick={() => setCurrentStep(4)}
+
+        <div className="advancedSelectionCategoryContainer">
+          <h3
+            style={{
+              position: "absolute",
+              top: "-8px",
+              left: "8px",
+              margin: "0",
+              fontSize: "13px",
+              fontWeight: "bold",
+              color: "var(--brand-gold)",
+            }}
           >
-            Go back
-          </button>
-          {!showBadWordsAlert && (
-            <button
-              type="button"
-              className="next"
-              onClick={() => handleClick()}
-            >
-              Show me the results!
-            </button>
-          )}
-          {showBadWordsAlert && <BadWordsAlert />}
-          {showFormAlert && <FormAlert />}
-          {isModalOpen && (
-            <RegisterWithPlan
-              setIsModalOpen={setIsModalOpen}
-              planType="DESTINATION_KNOWN"
-            />
-          )}
+            TRAVEL PREFERENCES
+          </h3>
+          <div className="multiFormInputBlock">
+            <div className="multiFormInputContent even">
+              <h3>Accommodation types:</h3>
+              <div className="chipsContainer">
+                {knownDestinationDynamicQuestions?.accommodationPreferencesChips?.map(
+                  (chip, index) => {
+                    return (
+                      <>
+                        <div
+                          className={
+                            isChipSelectedAccommodation(chip)
+                              ? "chip selected"
+                              : "chip notSelected"
+                          }
+                          onClick={() => handleChipClickAccommodation(chip)}
+                          key={index}
+                        >
+                          {chip}
+                        </div>
+                      </>
+                    );
+                  }
+                )}
+              </div>
+            </div>
+            <div className="multiFormInputContent even">
+              <h3>Getting around:</h3>
+              <div className="chipsContainer">
+                {knownDestinationDynamicQuestions?.transportationPreferencesChips?.map(
+                  (chip, index) => {
+                    return (
+                      <>
+                        <div
+                          className={
+                            isChipSelectedTransport(chip)
+                              ? "chip selected"
+                              : "chip notSelected"
+                          }
+                          onClick={() => handleChipClickTransport(chip)}
+                          key={index}
+                        >
+                          {chip}
+                        </div>
+                      </>
+                    );
+                  }
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="advancedSelectionCategoryContainer">
+          <h3
+            style={{
+              position: "absolute",
+              top: "-8px",
+              left: "8px",
+              margin: "0",
+              fontSize: "13px",
+              fontWeight: "bold",
+              color: "var(--brand-gold)",
+            }}
+          >
+            EXPERIENCE FILTERS
+          </h3>
+          <div className="multiFormInputBlock">
+            <div className="multiFormInputContent long">
+              <h3>Any places you'd prefer to skip?</h3>
+              <p
+                style={{
+                  margin: "0 0 10px 0",
+                  fontSize: "12px",
+                  color: "lightgray",
+                }}
+              >
+                Museums you've already seen, towns visited, etc.
+              </p>
+              <textarea
+                name="placesToAvoid"
+                value={knownDestinationData.placesToAvoid}
+                className="textAreaSmall"
+                placeholder="I've been to Navy Pier and Willis Tower a bunch of times."
+                onChange={setFormValues}
+              ></textarea>
+            </div>
+            <div className="multiFormInputContent short">
+              <h3>Expand destination?</h3>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: "5px",
+                  height: "58px",
+                  border: "1px solid rgb(211, 211, 211, 0.4)",
+                  borderRadius: "10px",
+                }}
+              >
+                <input
+                  style={{ margin: "0 3px 0 10px" }}
+                  type="checkbox"
+                  name="exploreSurroundingAreas"
+                  checked={knownDestinationData.exploreSurroundingAreas}
+                  onChange={handleCheckboxChange}
+                />
+                <p style={{ textAlign: "left" }}>
+                  Add surrounding areas & day trips
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="advancedSelectionCategoryContainer">
+          <h3
+            style={{
+              position: "absolute",
+              top: "-8px",
+              left: "8px",
+              margin: "0",
+              fontSize: "13px",
+              fontWeight: "bold",
+              color: "var(--brand-gold)",
+            }}
+          >
+            LOYALTY PROGRAMS
+          </h3>
+          <div className="multiFormInputBlock">
+            <div className="multiFormInputContent long">
+              <h3>Preferred hotel brands:</h3>
+              <textarea
+                name="preferredHotelBrands"
+                value={knownDestinationData.preferredHotelBrands}
+                className="textAreaSmall"
+                placeholder="e.g. Marriott, Hilton, Hyatt"
+                onChange={setFormValues}
+                autoFocus
+              ></textarea>
+            </div>
+          </div>
         </div>
       </div>
-    </>
+      <div className="buttonContainer">
+        <button
+          type="button"
+          className="back"
+          onClick={() => setCurrentStep(4)}
+        >
+          Go back
+        </button>
+        {!showBadWordsAlert && (
+          <button type="button" className="next" onClick={() => handleClick()}>
+            Show me the results!
+          </button>
+        )}
+        {showBadWordsAlert && <BadWordsAlert />}
+        {showFormAlert && <FormAlert />}
+        {isModalOpen && (
+          <RegisterWithPlan
+            setIsModalOpen={setIsModalOpen}
+            planType="DESTINATION_KNOWN"
+          />
+        )}
+      </div>
+    </div>
   );
 }
 

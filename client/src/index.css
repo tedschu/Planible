@@ -2274,7 +2274,7 @@ button {
   background-color: var(--back-cream);
   box-shadow: 3px 2px 8px rgb(70, 70, 70, 0.4);
   padding: 0 0 5px 0;
-  max-width: 280px;
+  max-width: 270px;
   /* width: 85%;
   padding: 10px;
   gap: 10px;
