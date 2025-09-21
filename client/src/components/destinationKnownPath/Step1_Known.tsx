@@ -12,9 +12,9 @@ function Step1() {
     setCurrentStep,
     knownDestinationData,
     setKnownDestinationData,
-    setKnownDestinationDynamicQuestions,
+    // setKnownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert, isLoading, setIsLoading } =
+  const { showBadWordsAlert, setShowBadWordsAlert, isLoading } =
     useAppContext();
 
   const [answerQuestionsAlert, setAnswerQuestionsAlert] = useState("");
