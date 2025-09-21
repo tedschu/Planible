@@ -59,8 +59,10 @@ function Step1() {
       return;
     }
 
-    setIsLoading(true);
-    getQuestionTwoChips();
+    setCurrentStep(2);
+
+    // setIsLoading(true);
+    // getQuestionTwoChips();
   }
 
   // Handle Enter key to trigger Next step
@@ -71,53 +73,53 @@ function Step1() {
     }
   };
 
-  const getQuestionTwoChips = async () => {
-    try {
-      const response = await fetch(
-        "/api/geminiAPI/generate-multi-select-question-gemini",
-        {
-          method: "POST",
-          headers: {
-            "Content-type": "application/json",
-          },
-          body: JSON.stringify({
-            destination: knownDestinationData.destination,
-            departingFrom: knownDestinationData.departingFrom,
-            datesTraveling: knownDestinationData.datesTraveling,
-            otherTravelers: knownDestinationData.otherTravelers,
-            plansSoFar: knownDestinationData.plansSoFar,
-          }),
-        }
-      );
+  // const getQuestionTwoChips = async () => {
+  //   try {
+  //     const response = await fetch(
+  //       "/api/geminiAPI/generate-multi-select-question-gemini",
+  //       {
+  //         method: "POST",
+  //         headers: {
+  //           "Content-type": "application/json",
+  //         },
+  //         body: JSON.stringify({
+  //           destination: knownDestinationData.destination,
+  //           departingFrom: knownDestinationData.departingFrom,
+  //           datesTraveling: knownDestinationData.datesTraveling,
+  //           otherTravelers: knownDestinationData.otherTravelers,
+  //           plansSoFar: knownDestinationData.plansSoFar,
+  //         }),
+  //       }
+  //     );
 
-      console.log("Here's the Gemini response: ", response);
+  //     console.log("Here's the Gemini response: ", response);
 
-      if (!response.ok) {
-        console.warn(`API call failed with status: ${response.status}`);
-        setIsLoading(false);
-        setCurrentStep(2);
-        return;
-      }
+  //     if (!response.ok) {
+  //       console.warn(`API call failed with status: ${response.status}`);
+  //       setIsLoading(false);
+  //       setCurrentStep(2);
+  //       return;
+  //     }
 
-      const textData = await response.json();
+  //     const textData = await response.json();
 
-      if (textData.response_chips) {
-        setKnownDestinationDynamicQuestions((prev) => ({
-          ...prev,
-          tripStyleActivitiesChips: textData.response_chips,
-          destination: textData.destination || "",
-          ...(textData.question && { tripStyleQuestion: textData.question }),
-        }));
-      }
+  //     if (textData.response_chips) {
+  //       setKnownDestinationDynamicQuestions((prev) => ({
+  //         ...prev,
+  //         tripStyleActivitiesChips: textData.response_chips,
+  //         destination: textData.destination || "",
+  //         ...(textData.question && { tripStyleQuestion: textData.question }),
+  //       }));
+  //     }
 
-      setIsLoading(false);
-      setCurrentStep(2);
-    } catch (error) {
-      setIsLoading(false);
-      setCurrentStep(2);
-      console.error(error);
-    }
-  };
+  //     setIsLoading(false);
+  //     setCurrentStep(2);
+  //   } catch (error) {
+  //     setIsLoading(false);
+  //     setCurrentStep(2);
+  //     console.error(error);
+  //   }
+  // };
 
   return (
     <>

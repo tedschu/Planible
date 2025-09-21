@@ -41,18 +41,18 @@ function cleanGeminiCitations(jsonString) {
 async function callGeminiAPI(contents, systemInstruction) {
   try {
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-flash", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
+      model: "gemini-2.5-flash", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster). In testing, Flash with a high temp (1.0) seemed to perform just as well as Pro, and took ~10 seconds less.
       contents: contents, // this is the prompt
       config: {
         systemInstruction: systemInstruction, // this is the system prompt
-        temperature: 0.5, // num 0 - 2
+        temperature: 0.7, // num 0 - 2. 0 = less "thinking" and supposedly slower, more consistent, less creative. In testing, higher temps didn't run slower, and were more natural-sounding and verbose. Did see higher likelihood of bad JSON responses 1.0+ in Flash, so recommend keeping <1.0 at all times.
         // responseMimeType: "application/json", // these are for defining response objects but can't be used with grounding
         // responseSchema: {
         //   type: Type.OBJECT,
         //   properties: properties,
         //   propertyOrdering: ["destination"],
         // },
-        maxOutputTokens: 25000, // Longer 10-12 day plans use ~7K tokens...
+        maxOutputTokens: 18000, // Longer 10-12 day plans use ~8-9K "candidates" / output tokens.
         tools: [groundingTool],
       },
     });
@@ -241,17 +241,16 @@ Return this exact JSON structure:
       {
         "name": "string",
         "type": "string",
-        "location": "string", 
+        "location": "string", // city / area
         "why_recommended": "string",
         "price_range": "string",
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
       }
     ],
     "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
       {
         "destination_name": "string",
         "description": "string", // 2-3 sentences why it fits preferences
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
+        "location": "string", // city / area
       }
     ],
     "restaurants": [ // 5 specific, operational (not permanently closed) restaurants
@@ -259,7 +258,7 @@ Return this exact JSON structure:
         "restaurant_name": "string",
         "restaurant_type": "string",
         "description": "string", // Include specialties, mention if reservations needed and price ranges ($ to $$$$)
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
+        "location": "string", // city / area
       }
     ],
     "time_to_go": "string", // Optimal months considering weather/crowds/pricing vs user dates
@@ -352,17 +351,16 @@ Return this exact JSON structure:
     {
       "name": "string",
       "type": "string",
-      "location": "string", 
+      "location": "string", // city / area
       "why_recommended": "string",
       "price_range": "string",
-      "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
     }
   ],
   "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
     {
       "destination_name": "string",
       "description": "string", // 2-3 sentences why it fits preferences
-      "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
+      "location": "string", // city / area
     }
   ],
   "restaurants": [ // 5 specific, operational (not permanently closed) restaurants
@@ -370,8 +368,8 @@ Return this exact JSON structure:
       "restaurant_name": "string",
       "restaurant_type": "string",
       "description": "string", // Include specialties, mention if reservations needed and price ranges ($ to $$$$)
-      "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
-    }
+      "location": "string", // city / area
+      }
   ],
   "time_to_go": "string", // Optimal months considering weather/crowds/pricing vs user dates
   "length_of_stay": "string",
@@ -458,17 +456,16 @@ Return this exact JSON structure:
       {
         "name": "string",
         "type": "string", 
-        "location": "string",
+        "location": "string", // city / area
         "why_recommended": "string",
         "price_range": "string",
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
       }
     ],
     "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
       {
         "destination_name": "string",
         "description": "string", // 2-3 sentences why it fits preferences
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
+        "location": "string", // city / area
       }
     ],
     "restaurants": [ // 5 specific, operational (not permanently closed) restaurants with price ranges
@@ -476,7 +473,7 @@ Return this exact JSON structure:
         "restaurant_name": "string",
         "restaurant_type": "string",
         "description": "string", // Include specialties, mention if reservations needed and approximate price ranges ($ to $$$$)
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
+        "location": "string", // city / area
       }
     ],
     "time_to_go": "string", // Optimal months considering weather/crowds/pricing/key events vs user dates
@@ -484,131 +481,10 @@ Return this exact JSON structure:
     "estimated_cost": "string", // Total trip cost range, compare to user budget and travel dates
     "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
     "what_to_pack": "string", // Weather-appropriate items for planned activities
-    "itinerary": [ // Day-by-day for full stay, 200-250 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
+    "itinerary": [ // Day-by-day for full stay, 180-220 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
       {
         "day_num": 1,
         "summary": "string", // 1-2 sentence summary of the day's activities and highlightss
-        "morning": {
-          "time": "9AM - 12PM",
-          "activities": "string", // Use recommended attractions where possible
-          "dining": "string"
-        },
-        "afternoon": {
-          "time": "12PM - 5PM", 
-          "activities": "string",
-          "dining": "string"
-        },
-        "evening": {
-          "time": "5PM+",
-          "activities": "string", 
-          "dining": "string"
-        }
-      }
-    ]
-  }
-}
-
-CRITICAL RULES:
-- Return ONLY the JSON object, no other text
-- Do NOT use markdown backticks or \`\`\`json
-- Do NOT include citation numbers [1], [12], etc.
-- Single-line strings only (no line breaks)
-- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
-- Do NOT include URLs in itinerary text, only in google_maps_link fields
-- Verify all restaurants/attractions are currently operational
-- Must be parseable by JSON.parse() without modification`;
-
-    const systemInstruction =
-      "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
-
-    const response = await callGeminiAPI(contents, systemInstruction);
-
-    console.log(response);
-    res.json(response);
-  } catch (error) {
-    console.error("Error returning data:", error);
-    res.status(500).json({
-      error: "Failed to retrieve a response",
-      response: error.response,
-    });
-  }
-});
-
-// *************** THIS IS A TEST ROUTE *****************
-// TESTING THE FEASIBILITY OF A MULTI-PART CALL (PREVIEW > FULL)
-// THE INPUT DATA RESPONSE STRING IS MODIFIED TO PULL IN THE PREVIEW DATA AS WELL
-// "Known" path FULL CALL (e.g. user knows destination already) call to get recommendations
-router.post("/recommendation-known-gemini-test", async (req, res) => {
-  try {
-    const { firstName } = req.body;
-
-    // "stringify" the data to pass to Anthropic, e.g. convert the data object to a string
-    const responseString = JSON.stringify({
-      destination: req.body.destination,
-      departingFrom: req.body.departingFrom,
-      datesTraveling: req.body.datesTraveling,
-      otherTravelers: req.body.otherTravelers,
-      plansSoFar: req.body.plansSoFar,
-      budgetRange: req.body.budgetRange,
-      budgetPriorities: req.body.budgetPriorities,
-      tripStyleActivities: req.body.tripStyleActivities,
-      dietaryRestrictions: req.body.dietaryRestrictions,
-      placesToAvoid: req.body.placesToAvoid,
-      accommodationPreferences: req.body.accommodationPreferences,
-      transportationPreferences: req.body.transportationPreferences,
-      accessibilityNeeds: req.body.accessibilityNeeds,
-      exploreSurroundingAreas: req.body.exploreSurroundingAreas,
-      preferredHotelBrands: req.body.preferredHotelBrands,
-      firstName: req.body.firstName,
-    });
-
-    console.log(responseString);
-
-    const contents = `
-    Generate vacation recommendations based on user responses. Follow their budget constraints, hotel brand preferences, and stated preferences. Write conversationally using their first name: ${firstName}.
-
-User data: ${responseString}
-
-Return this exact JSON structure:
-
-{
-  "destination": {
-    "location": "string", // Specific city/region matching user preferences
-    "overview": "string", // 3-4 sentences explaining fit, use first name
-    "places_to_stay": [ // 3-4 specific accommodations with realistic prices. If the user specified a preferred hotel brand, try to include at least one matching option from this brand.
-      {
-        "name": "string",
-        "type": "string", 
-        "location": "string",
-        "why_recommended": "string",
-        "price_range": "string",
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
-      }
-    ],
-    "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
-      {
-        "destination_name": "string",
-        "description": "string", // 2-3 sentences why it fits preferences
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
-      }
-    ],
-    "restaurants": [ // 5 specific, operational (not permanently closed) restaurants with price ranges
-      {
-        "restaurant_name": "string",
-        "restaurant_type": "string",
-        "description": "string", // Include specialties, mention if reservations needed and approximate price ranges ($ to $$$$)
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
-      }
-    ],
-    "time_to_go": "string", // Optimal months considering weather/crowds/pricing/key events vs user dates
-    "length_of_stay": "string",
-    "estimated_cost": "string", // Total trip cost range, compare to user budget and travel dates
-    "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
-    "what_to_pack": "string", // Weather-appropriate items for planned activities
-    "itinerary": [ // Day-by-day for full stay, 200-250 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
-      {
-        "day_num": 1,
-        "summary": "string",
         "morning": {
           "time": "9AM - 12PM",
           "activities": "string", // Use recommended attractions where possible
@@ -1045,9 +921,9 @@ Your response must be parseable by JSON.parse() with no modifications.`;
   }
 });
 
-// Route to return a dynamically-generated multi-select budget question for user form
+// Route to return a dynamically-generated multi-select experience question for user form (KNOWN)
 router.post(
-  "/generate-multi-select-budget-question-gemini",
+  "/generate-multi-select-experience-question-gemini",
   async (req, res) => {
     try {
       // Previous question / answer
@@ -1064,9 +940,9 @@ router.post(
 
       const contents = `You are helping generate questions for a travel recommendation app that suggests vacation destinations. Review the object below which contains the user's trip information so far, and you will then return an object that will be used as a follow-up question to gather more information.
     
-The user will be asked: "What aspects of travel do you prioritize spending on?"
+The user will be asked: "What kind of experiences or activities are you most excited about?"
 
-Review their trip information and generate relevant spending category chips:
+Review their trip information and generate relevant experience chips:
 
     ${requestString}
 
@@ -1078,13 +954,12 @@ Review their trip information and generate relevant spending category chips:
 DETAILED REQUIREMENTS:
 
 RESPONSE CHIPS:
-- Provide 11 spending category chips for the question "What aspects of travel do you prioritize spending on?"
-- Customize based on their destination and travel style preferences
-- Cover major expense categories relevant to their trip type
+- Provide 11 specific experience chips customized for their destination, travel style preferences, and season
+- For 3-4 chips, offer range of chips that reflect a wide variety of experiences, not just those that most closely match preferences
 - Keep chips to 4 words maximum
 
-EXAMPLES OF GOOD CHIPS:
-- "Food & Restaurants", "Accommodations", "Activities & Tours", "Shopping & Souvenirs", "Nightlife & Entertainment"
+EXAMPLES OF GOOD CHIPS (if Chicago were the destination, for example):
+- "Architecture Boat Tours", "Neighborhood Exploration & Shopping", "Museums & Cultural Institutions", "Lakefront Path & Beach", "Nightlife & Entertainment"
 
     Return ONLY this JSON structure:
     {

@@ -4,7 +4,7 @@ import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../progress/QuestionProgressBar";
 import { useAuth } from "../../contexts/AuthContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import FormAlert from "../FormAlert";
 import RegisterWithPlan from "../RegisterWithPlan";
@@ -29,6 +29,10 @@ function Step5() {
     setIsModalOpen(true);
   };
   const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const { name, value } = event.target;

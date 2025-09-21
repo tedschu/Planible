@@ -7,7 +7,6 @@ function Step3() {
   const {
     currentStep,
     setCurrentStep,
-
     knownDestinationData,
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
@@ -23,17 +22,19 @@ function Step3() {
     // Otherwise, remove from array
 
     setKnownDestinationData((prev) => {
-      const currentSelections = prev.budgetPriorities;
+      const currentSelections = prev.experiencePriorities;
 
       if (currentSelections.includes(chip)) {
         return {
           ...prev,
-          budgetPriorities: currentSelections.filter((item) => item !== chip),
+          experiencePriorities: currentSelections.filter(
+            (item) => item !== chip
+          ),
         };
       } else {
         return {
           ...prev,
-          budgetPriorities: [...currentSelections, chip],
+          experiencePriorities: [...currentSelections, chip],
         };
       }
     });
@@ -42,7 +43,7 @@ function Step3() {
   const isChipSelected = (chip: string) => {
     // return true or false
 
-    if (knownDestinationData.budgetPriorities.includes(chip)) {
+    if (knownDestinationData.experiencePriorities.includes(chip)) {
       return true;
     } else return false;
   };
@@ -63,10 +64,12 @@ function Step3() {
           onKeyDown={handleKeyDown}
           tabIndex={0}
         >
-          <h3>What aspects of travel do you prioritize spending on?</h3>
+          <h3>
+            What kind of experiences or activities are you most excited about?
+          </h3>
 
           <div className="chipsContainer">
-            {knownDestinationDynamicQuestions?.budgetPrioritiesChips?.map(
+            {knownDestinationDynamicQuestions?.experiencePrioritiesChips?.map(
               (chip, index) => {
                 return (
                   <>

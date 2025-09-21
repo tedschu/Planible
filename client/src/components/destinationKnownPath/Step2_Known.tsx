@@ -9,7 +9,6 @@ function Step2() {
   const {
     currentStep,
     setCurrentStep,
-
     knownDestinationData,
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
@@ -34,7 +33,7 @@ function Step2() {
   const getQuestionThreeChips = async () => {
     try {
       const response = await fetch(
-        "/api/geminiAPI/generate-multi-select-budget-question-gemini",
+        "/api/geminiAPI/generate-multi-select-experience-question-gemini",
         {
           method: "POST",
           headers: {
@@ -44,7 +43,8 @@ function Step2() {
             destination: knownDestinationData.destination,
             otherTravelers: knownDestinationData.otherTravelers,
             plansSoFar: knownDestinationData.plansSoFar,
-            tripStyleActivities: knownDestinationData.tripStyleActivities,
+            dayStructurePreferences:
+              knownDestinationData.dayStructurePreferences,
           }),
         }
       );
@@ -63,7 +63,7 @@ function Step2() {
       if (textData.response_chips) {
         setKnownDestinationDynamicQuestions((prev) => ({
           ...prev,
-          budgetPrioritiesChips: textData.response_chips,
+          experiencePrioritiesChips: textData.response_chips,
         }));
       }
 
@@ -77,23 +77,23 @@ function Step2() {
   };
 
   const handleChipClick = (chip: string) => {
-    // If chip exists in state, Add chip name / value to knownDestinationData.tripStyleActivities array
+    // If chip exists in state, Add chip name / value to knownDestinationData.dayStructurepReferences array
     // Otherwise, remove from array
 
     setKnownDestinationData((prev) => {
-      const currentSelections = prev.tripStyleActivities;
+      const currentSelections = prev.dayStructurePreferences;
 
       if (currentSelections.includes(chip)) {
         return {
           ...prev,
-          tripStyleActivities: currentSelections.filter(
+          dayStructurePreferences: currentSelections.filter(
             (item) => item !== chip
           ),
         };
       } else {
         return {
           ...prev,
-          tripStyleActivities: [...currentSelections, chip],
+          dayStructurePreferences: [...currentSelections, chip],
         };
       }
     });
@@ -102,7 +102,7 @@ function Step2() {
   const isChipSelected = (chip: string) => {
     // return true or false
 
-    if (knownDestinationData.tripStyleActivities.includes(chip)) {
+    if (knownDestinationData.dayStructurePreferences.includes(chip)) {
       return true;
     } else return false;
   };
@@ -125,10 +125,12 @@ function Step2() {
           onKeyDown={handleKeyDown}
           tabIndex={0}
         >
-          <h3>{knownDestinationDynamicQuestions.tripStyleQuestion}</h3>
+          <h3>
+            {knownDestinationDynamicQuestions.dayStructurePreferencesQuestion}
+          </h3>
 
-          <div className="chipsContainer">
-            {knownDestinationDynamicQuestions?.tripStyleActivitiesChips?.map(
+          <div className="chipsContainerSmall">
+            {knownDestinationDynamicQuestions?.dayStructurePreferencesChips?.map(
               (chip, index) => {
                 return (
                   <>

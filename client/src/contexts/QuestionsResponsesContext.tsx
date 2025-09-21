@@ -48,31 +48,26 @@ type QuestionsResponsesProviderProps = {
   children: ReactNode;
 };
 
-const defaultTripStyleActivities = [
-  "Relaxed & Leisurely",
-  "Packed & Active",
-  "Cultural Immersion",
-  "Light Sightseeing",
-  "Foodie Focus",
-  "Activity Focus",
-  "Tourist Hotspots",
-  "Hidden Gems",
-  "Planned Itinerary",
-  "Go With the Flow", // <-- The missing binary opposite!
+const defaultDayStructurePreferences = [
+  "Action-packed",
+  "Room for surprises",
+  "Taking your time",
+  "Planned + spontaneous (mix)",
+  "Pure wandering",
 ];
 
-const defaultSpendPriorities = [
-  "Luxury Accommodations",
+const defaultKnownExperiencePriorities = [
   "Amazing Restaurants",
   "Shopping & Souvenirs",
-  "Unique Activities",
-  "Rental Cars / Transportation",
+  "Local Culture & Exploration",
   "Tours & Guides",
   "Nightlife & Entertainment",
   "Spa & Wellness",
-  "Flights",
-  "Cultural Experiences",
   "Adventure Activities",
+  "Museums & Art Galleries",
+  "Outdoor Recreation & Nature",
+  "Photography & Scenic Views",
+  "Family-Friendly Activities",
 ];
 
 const defaultAccommodationPreferences = [
@@ -136,8 +131,8 @@ export function QuestionsResponsesProvider({
       otherTravelers: "",
       plansSoFar: "",
       budgetRange: [1000, 5000],
-      budgetPriorities: [],
-      tripStyleActivities: [],
+      experiencePriorities: [],
+      dayStructurePreferences: [],
       tripStylePace: "",
       dietaryRestrictions: "",
       placesToAvoid: "",
@@ -154,11 +149,11 @@ export function QuestionsResponsesProvider({
     knownDestinationDynamicQuestions,
     setKnownDestinationDynamicQuestions,
   ] = useState<KnownDestinationDynamicQuestionTypes>({
-    tripStyleActivitiesChips: defaultTripStyleActivities,
+    dayStructurePreferencesChips: defaultDayStructurePreferences,
     destination: "",
-    tripStyleQuestion:
-      "What's the trip vibe you're going for? (select all that apply)",
-    budgetPrioritiesChips: defaultSpendPriorities,
+    dayStructurePreferencesQuestion:
+      "How do you prefer to structure your days?",
+    experiencePrioritiesChips: defaultKnownExperiencePriorities,
     accommodationPreferencesChips: defaultAccommodationPreferences,
     transportationPreferencesChips: defaultTransportationPreferences,
   });
@@ -192,7 +187,7 @@ export function QuestionsResponsesProvider({
     unknownDestinationDynamicQuestions,
     setUnknownDestinationDynamicQuestions,
   ] = useState<UnknownDestinationDynamicQuestionTypes>({
-    budgetPrioritiesChips: defaultSpendPriorities,
+    budgetPrioritiesChips: defaultKnownExperiencePriorities,
     destinationPreferencesChips: defaultDestinationPreferences,
     experiencePreferencesChips: defaultExperiencesPreferences,
     accommodationPreferencesChips: defaultAccommodationPreferences,

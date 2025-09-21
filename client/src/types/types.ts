@@ -46,6 +46,7 @@ export type Attraction = {
   destination_name: string;
   description: string;
   google_maps_link?: string;
+  location?: string;
 };
 
 export type PlaceToStay = {
@@ -62,6 +63,7 @@ export type Restaurants = {
   restaurant_name: string;
   restaurant_type: string;
   google_maps_link?: string;
+  location?: string;
 };
 
 export type Destination = {
@@ -194,8 +196,8 @@ export type KnownDestinationDataTypes = {
   otherTravelers: string;
   plansSoFar: string;
   budgetRange: number[];
-  budgetPriorities: string[];
-  tripStyleActivities: string[];
+  experiencePriorities: string[];
+  dayStructurePreferences: string[];
   tripStylePace: string;
   dietaryRestrictions?: string;
   placesToAvoid?: string;
@@ -208,10 +210,10 @@ export type KnownDestinationDataTypes = {
 
 // Used to store the API-generated chips that the user selects from, and stores in KnownDestinationDataTyeps
 export type KnownDestinationDynamicQuestionTypes = {
-  tripStyleActivitiesChips: string[];
-  budgetPrioritiesChips: string[];
+  dayStructurePreferencesChips: string[];
+  experiencePrioritiesChips: string[];
   destination: string;
-  tripStyleQuestion: string;
+  dayStructurePreferencesQuestion: string;
   accommodationPreferencesChips: string[];
   transportationPreferencesChips: string[];
 };
