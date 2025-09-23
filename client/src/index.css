@@ -1422,8 +1422,16 @@ button {
   font-weight: 300;
 }
 
+.heroButtonContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px 0;
+}
+
 .homeHeroButton {
-  margin: 40px 0 20px 0;
   background-color: var(--coral);
   background-color: rgb(0, 22, 89);
   color: white;
@@ -1436,6 +1444,25 @@ button {
 .homeHeroButton:hover {
   background-color: rgb(32, 60, 162);
   transform: scale(1.04);
+}
+
+/* Starting position */
+.airplaneTrail {
+  width: 80px;
+  position: absolute;
+  left: 290px;
+  bottom: -10px; /* Start below */
+  opacity: 0;
+  transform: translateX(-1);
+  transition: left 1s ease-out, bottom 1s ease-out, opacity 0.8s ease-out;
+}
+
+/* Final position */
+.airplaneTrail.animate {
+  opacity: 1;
+  left: 170px; /* Move right */
+  bottom: 15px;
+  animation-delay: 0.3s;
 }
 
 .homeHeroImgContainer {
@@ -1501,21 +1528,6 @@ button {
 .heroImg3.animate {
   opacity: 1;
   transform: translate(-20px, 45px); /* original position */
-  animation-delay: 0.3s;
-}
-
-.airplaneTrail {
-  width: 180px;
-  position: absolute;
-  bottom: -100px; /* Start below viewport */
-  left: 24%;
-  opacity: 0;
-  transition: bottom 1s ease-out, opacity 0.8s ease-out;
-}
-
-.airplaneTrail.animate {
-  opacity: 1;
-  bottom: 0%; /* Slide up to final position */
   animation-delay: 0.3s;
 }
 
@@ -3575,6 +3587,10 @@ p {
     padding: 80px 0;
   }
 
+  .heroButtonContainer {
+    justify-content: flex-start;
+  }
+
   .homeHeroTextContainer {
     width: 47%;
     align-items: flex-start;
@@ -3589,10 +3605,6 @@ p {
 
   .homeHeroTextContainer > h2 {
     font-size: 25px;
-  }
-
-  .homeHeroButton {
-    margin: 30px 0 0 0;
   }
 
   .homeHeroImgContainer {

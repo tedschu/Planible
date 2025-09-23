@@ -67,7 +67,7 @@ function Home() {
       if (paperAirplane) {
         paperAirplane.classList.add("animate");
       }
-    }, 500);
+    }, 600);
   });
 
   const getUserData = async () => {
@@ -155,12 +155,19 @@ function Home() {
               interests.
             </h2>
 
-            <button
-              className="homeHeroButton"
-              onClick={() => navigate("/path")}
-            >
-              Plan my trip
-            </button>
+            <div className="heroButtonContainer">
+              <button
+                className="homeHeroButton"
+                onClick={() => navigate("/path")}
+              >
+                Plan my trip
+              </button>
+              <img
+                src={airplaneTrail}
+                alt="paper airplane"
+                className="airplaneTrail"
+              />
+            </div>
           </div>
 
           <div className="homeHeroImgContainer">
@@ -174,11 +181,6 @@ function Home() {
             className="paperAirplane"
             alt="paper airplane"
           /> */}
-          <img
-            src={airplaneTrail}
-            alt="paper airplane"
-            className="airplaneTrail"
-          />
         </div>
         {/* <div className="divider"> t</div>
 
