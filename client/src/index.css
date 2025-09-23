@@ -1401,7 +1401,7 @@ button {
   width: 90%;
   /* min-height: 600px; */
   text-align: center;
-  padding: 15px 25px 15px 15px;
+  padding: 25px 0;
   z-index: 5;
   box-sizing: border-box;
 }
@@ -3603,6 +3603,7 @@ p {
     width: 47%;
     align-items: flex-start;
     text-align: left;
+    padding: 15px 25px 15px 15px;
   }
 
   .homeHeroTextContainer > h1 {
