@@ -1401,13 +1401,13 @@ button {
   width: 90%;
   /* min-height: 600px; */
   text-align: center;
-  padding: 15px 20px 15px 15px;
+  padding: 15px 25px 15px 15px;
   z-index: 5;
   box-sizing: border-box;
 }
 
 .homeHeroTextContainer > h1 {
-  font-size: clamp(2.5rem, 17vw, 6rem);
+  font-size: clamp(2.5rem, 18vw, 6.5rem);
   margin: 0 0 20px 0;
   color: white;
   font-family: "Sugo";
@@ -1416,7 +1416,7 @@ button {
 }
 
 .homeHeroTextContainer > h2 {
-  font-size: clamp(1.3rem, 4vw, 3rem);
+  font-size: clamp(1.4rem, 4vw, 3rem);
   margin: 5px;
   color: white;
   font-weight: 300;
@@ -3607,12 +3607,13 @@ p {
 
   .homeHeroTextContainer > h1 {
     /* font-size: 90px; */
-    font-size: clamp(3rem, 9vw, 6rem);
+    font-size: clamp(2.5rem, 8vw, 7.2rem);
     margin: 0 0 18px 0;
   }
 
   .homeHeroTextContainer > h2 {
-    font-size: 25px;
+    /* font-size: 25px; */
+    font-size: clamp(1.2rem, 3.2vw, 2rem);
   }
 
   .homeHeroImgContainer {
