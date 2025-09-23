@@ -1,7 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
-// import backgroundVillage from "../assets/images/background-village_small.webp";
 import FanOutImages from "../components/homePage/FanOutImages";
 import ScrollRevealSteps from "../components/homePage/ScrollRevealSteps";
 import Footer from "../components/Footer";
@@ -10,14 +9,14 @@ import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import FeaturesExplainer from "../components/homePage/FeaturesExplainer";
 import Testimonials from "../components/homePage/Testimonials";
 import FAQ from "../components/homePage/FAQ";
-// import michigan from "../assets/home_michigan.webp";
-// import beachSunset from "../assets/images/homePage/sunset.webp";
-// import hawaii from "../assets/images/homePage/hawaii.webp";
 import planibleLogo from "../assets/logos/planible_logo_dark_small.webp";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import LoginIcon from "@mui/icons-material/Login";
-// import hero1 from "../assets/images/homePage/hero-people.webp";
-// import hero2 from "../assets/images/homePage/hero-people-2.webp";
+import hero1 from "../assets/images/homePage/hero-1.webp";
+import hero2 from "../assets/images/homePage/hero-2.webp";
+import hero3 from "../assets/images/homePage/hero-3.webp";
+// import paperAirplane from "../assets/logos/airplane.webp";
+import airplaneTrail from "../assets/images/homePage/airplane_trail.webp";
 
 function Home() {
   const { isLoggedIn, setUserInfo } = useAuth();
@@ -39,6 +38,37 @@ function Home() {
       setShowCookieBanner(true);
     }
   }, []);
+
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const heroImg = document.querySelector(".heroImg");
+      if (heroImg) {
+        heroImg.classList.add("animate");
+      }
+    }, 50);
+
+    setTimeout(() => {
+      const heroImg2 = document.querySelector(".heroImg2");
+      if (heroImg2) {
+        heroImg2.classList.add("animate");
+      }
+    }, 150);
+
+    setTimeout(() => {
+      const heroImg3 = document.querySelector(".heroImg3");
+      if (heroImg3) {
+        heroImg3.classList.add("animate");
+      }
+    }, 200);
+
+    // Add paper airplane after images settle
+    setTimeout(() => {
+      const paperAirplane = document.querySelector(".airplaneTrail");
+      if (paperAirplane) {
+        paperAirplane.classList.add("animate");
+      }
+    }, 500);
+  });
 
   const getUserData = async () => {
     try {
@@ -86,21 +116,6 @@ function Home() {
           <div></div>
           <img src={planibleLogo} alt="" />
 
-          {/* {isLoggedIn ? (
-              <button
-                className="homeHeaderButton"
-                onClick={() => navigate("/me")}
-              >
-                My plans
-              </button>
-            ) : (
-              <button
-                className="homeHeaderButton"
-                onClick={() => navigate("/login")}
-              >
-                Log in
-              </button>
-            )} */}
           <div
             style={{
               display: "flex",
@@ -133,27 +148,37 @@ function Home() {
           </div>
         </div>
         <div className="homeHeroContainer">
-          {/* <img src={backgroundVillage} alt="hero" className="heroImage" /> */}
-          {/* <img src={hawaii} alt="hero" className="heroImage" /> */}
-
-          <div className="homeHeroContentContainer">
-            {/* <div className="slantedOverlay"> */}
+          <div className="homeHeroTextContainer">
             <h1>Plan Smarter. Travel Better.</h1>
             <h2>
               AI-powered itineraries customized to your style, budget, and
               interests.
             </h2>
 
-            <div className="buttonContainer">
-              <button className="getStarted" onClick={() => navigate("/path")}>
-                Get started
-              </button>
-            </div>
+            <button
+              className="homeHeroButton"
+              onClick={() => navigate("/path")}
+            >
+              Plan my trip
+            </button>
           </div>
-          {/* <div className="homeHeroImgContainer">
+
+          <div className="homeHeroImgContainer">
             <img src={hero1} alt="" className="heroImg" />
             <img src={hero2} alt="" className="heroImg2" />
-          </div> */}
+            <img src={hero3} alt="" className="heroImg3" />
+          </div>
+
+          {/* <img
+            src={paperAirplane}
+            className="paperAirplane"
+            alt="paper airplane"
+          /> */}
+          <img
+            src={airplaneTrail}
+            alt="paper airplane"
+            className="airplaneTrail"
+          />
         </div>
         {/* <div className="divider"> t</div>
 
