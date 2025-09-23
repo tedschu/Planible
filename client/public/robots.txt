@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /path
+Allow: /login
+Allow: /register
+Disallow: /plans/
+Disallow: /me/
+
+
+Sitemap: https://planible.co/sitemap.xml

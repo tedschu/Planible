@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./index.css";
 import DestinationUnknown from "./pages/DestinationUnknown";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Me from "./pages/Me";
@@ -34,15 +34,10 @@ function AppContent() {
   // const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
 
+  // Extracts info about the route (ex. / or /login)
+  const location = useLocation();
+
   const getUserData = async () => {
-    // const storedToken = localStorage.getItem("token");
-
-    // if (!storedToken) {
-    //   setIsLoggedIn(false);
-    //   setIsLoading(false);
-    //   return;
-    // }
-
     try {
       // Replace with your actual API endpoint
       const response = await fetch("/api/users/me", {
@@ -80,6 +75,35 @@ function AppContent() {
       // E.G. IF A USER HAS OPTED OUT, DO NOT PLACE GA COOKIE
     }
   }, []);
+
+  // Sets page title / description for 'path' and 'about' pages for SEO
+  useEffect(() => {
+    const routeMetaTags: Record<
+      string,
+      { title: string; description: string }
+    > = {
+      "/about": {
+        title: "About Planible - Smart Travel Planning",
+        description:
+          "Learn how Planible builds travel plans and itineraries customized to your interests and preferences.",
+      },
+      "/path": {
+        title: "Choose Your Plan Type - Planible",
+        description:
+          "Whether you need help finding where to go, or just need a plan for what to do while you're on vacation, Planbile can help.",
+      },
+    };
+
+    const meta = routeMetaTags[location.pathname];
+    if (meta) {
+      document.title = meta.title;
+
+      const description = document.querySelector('meta[name="description"]');
+      if (description) {
+        description.setAttribute("content", meta.description);
+      }
+    }
+  }, [location.pathname]);
 
   // Show loading spinner while checking authentication
   if (isLoading) {
