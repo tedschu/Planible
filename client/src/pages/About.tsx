@@ -3,8 +3,13 @@ import paperAirplane from "../assets/logos/airplane.webp";
 import ted from "../assets/images/aboutPage/ted.webp";
 import april from "../assets/images/aboutPage/april.webp";
 import Footer from "../components/Footer";
+import { useEffect } from "react";
 
 function About() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="aboutContainer">
       <div className="backgroundImageNoVillage"></div>
