@@ -39,7 +39,7 @@ function Home() {
     }
   }, []);
 
-  window.addEventListener("load", () => {
+  useEffect(() => {
     setTimeout(() => {
       const heroImg = document.querySelector(".heroImg");
       if (heroImg) {
@@ -61,14 +61,13 @@ function Home() {
       }
     }, 200);
 
-    // Add paper airplane after images settle
     setTimeout(() => {
       const paperAirplane = document.querySelector(".airplaneTrail");
       if (paperAirplane) {
         paperAirplane.classList.add("animate");
       }
-    }, 600);
-  });
+    }, 500);
+  }, []);
 
   const getUserData = async () => {
     try {
@@ -160,7 +159,7 @@ function Home() {
                 className="homeHeroButton"
                 onClick={() => navigate("/path")}
               >
-                Plan my trip
+                Get started
               </button>
               <img
                 src={airplaneTrail}

@@ -1460,7 +1460,7 @@ button {
 /* Final position */
 .airplaneTrail.animate {
   opacity: 1;
-  left: 170px; /* Move right */
+  left: 170px; /* Move left */
   bottom: 15px;
   animation-delay: 0.3s;
 }
@@ -2284,7 +2284,8 @@ button {
   width: 100%;
   min-height: 100vh;
   /* background-color: var(--brand-slate); */
-  background: url("./assets/images/homePage/hawaii.webp") center/cover;
+  /* background: url("./assets/images/homePage/hawaii.webp") center/cover; */
+  background: var(--back-cream);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2293,7 +2294,7 @@ button {
   overflow: hidden;
 }
 
-.pathContainer::before {
+/* .pathContainer::before {
   content: "";
   position: absolute;
   top: 0;
@@ -2302,7 +2303,7 @@ button {
   bottom: 0;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
   z-index: 1;
-}
+} */
 
 .pathContentContainer {
   width: 90%;
@@ -2315,11 +2316,18 @@ button {
     rgb(74, 144, 226, 0.7) 50%,
     rgb(88, 155, 231, 0.9) 20%
   ); */
-  background: linear-gradient(
+  /* background: linear-gradient(
     135deg,
     rgb(247, 245, 244, 0.8) 0%,
     rgb(247, 245, 244, 0.7) 50%,
     rgb(247, 245, 244, 0.8) 20%
+  ); */
+  background: linear-gradient(
+    to bottom,
+    #2b5483 0%,
+    #3e79bc 30%,
+    #4a90e2 70%,
+    #7ab1f1 100%
   );
 
   border-radius: 10px;
@@ -2332,7 +2340,7 @@ button {
   box-sizing: border-box;
   /* position: relative; */
   /* min-height: 40vh; */
-  margin-top: 100px;
+  margin: 100px 0 20px 0;
   z-index: 3;
   box-shadow: 3px 2px 8px rgb(84, 84, 84, 0.3);
 }
@@ -2342,7 +2350,7 @@ button {
 }
 
 .pathTopTextBox * {
-  color: var(--text-dark-navy);
+  color: white;
 }
 
 .pathTopTextBox > h2 {
