@@ -286,8 +286,7 @@ CRITICAL RULES:
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
-- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Do NOT include URLs in itinerary text
 - Verify all restaurants/attractions are currently operational
 - Must be parseable by JSON.parse() without modification`;
 
@@ -392,8 +391,7 @@ CRITICAL RULES:
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
-- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Do NOT include URLs in itinerary text
 - Verify all restaurants/attractions are currently operational
 - Must be parseable by JSON.parse() without modification`;
 
@@ -510,8 +508,7 @@ CRITICAL RULES:
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
-- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Do NOT include URLs in itinerary text
 - Verify all restaurants/attractions are currently operational
 - Must be parseable by JSON.parse() without modification`;
 
@@ -576,14 +573,12 @@ Return this exact JSON structure:
         "location": "string",
         "why_recommended": "string",
         "price_range": "string",
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
       }
     ],
     "things_to_do": [ // 2 specific, currently operational attractions matching interests
       {
         "destination_name": "string",
         "description": "string", // 2-3 sentences why it fits preferences
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
       }
     ],
     "restaurants": [ // 1 specific, operational (not permanently closed) restaurant with price ranges
@@ -591,7 +586,6 @@ Return this exact JSON structure:
         "restaurant_name": "string",
         "restaurant_type": "string",
         "description": "string", // Include specialties, mention if reservations needed and approximate price ranges ($ to $$$$)
-        "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
       }
     ],
     "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
@@ -624,8 +618,7 @@ CRITICAL RULES:
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Generate Google Maps URLs for all recommendations (URL encode spaces as %20)
-- Do NOT include URLs in itinerary text, only in google_maps_link fields
+- Do NOT include URLs in itinerary text
 - Verify all restaurants/attractions are currently operational
 - Must be parseable by JSON.parse() without modification`;
 
@@ -1220,14 +1213,12 @@ export default router;
 //         "location": "string",
 //         "why_recommended": "string",
 //         "price_range": "string",
-//         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={name}%20{location}"
 //       }
 //     ],
 //     "things_to_do": [
 //       {
 //         "destination_name": "string",
 //         "description": "string",
-//         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={destination_name}%20{location}"
 //       }
 //     ],
 //     "restaurants": [
@@ -1235,7 +1226,6 @@ export default router;
 //         "restaurant_name": "string",
 //         "restaurant_type": "string",
 //         "description": "string",
-//         "google_maps_link": "https://www.google.com/maps/search/?api=1&query={restaurant_name}%20{location}"
 //       }
 //     ],
 //     "time_to_go": "string",
@@ -1276,7 +1266,7 @@ export default router;
 // - Single-line strings only (no line breaks)
 // - Include 3-4 places to stay, 7-9 activities, 5 restaurants
 // - Create itinerary for full length of stay specified by user
-// - Do NOT include URLs in any of the ITINERARY responses. Only add URLs in the "google_maps_link" fields.
+// - Do NOT include URLs in any of the ITINERARY responses.
 // - For every recommendation in places_to_stay, things_to_do, and restaurants, you must also generate a Google Maps Search URL, using "https://www.google.com/maps/search/?api=1&query=" as the default, and then adding the name (ex. restaurant name) and the location (ex. "san diego") to the end of the URL. Ensure all spaces and special characters are properly URL encoded (spaces as %20, etc.)
 
 // === CONTENT REQUIREMENTS ===

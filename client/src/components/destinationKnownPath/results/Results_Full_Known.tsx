@@ -112,6 +112,8 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     }
   };
 
+  console.log(plan);
+
   return (
     <>
       {/* **** EARLY TESTER SURVEY LINK - DELETE PRIOR TO FULL DEPLOY */}

@@ -169,8 +169,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     }
   };
 
-  console.log("This is showShareButton:", showShareButton);
-
   return (
     <>
       {/* **** EARLY TESTER SURVEY LINK - DELETE PRIOR TO FULL DEPLOY */}
