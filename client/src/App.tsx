@@ -27,6 +27,7 @@ import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 import OptOut from "./pages/Opt-out";
 import About from "./pages/About";
 import PlanDetailExample1 from "./pages/homeExamplePlans/PlanDetailExample1";
+import NotFound from "./pages/NotFound";
 
 // Component that handles user data fetching
 function AppContent() {
@@ -184,6 +185,9 @@ function AppContent() {
           </AdminProtectedRoutes>
         }
       />
+
+      {/* TODO: CREATE A 'NOT FOUND' PATH */}
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
