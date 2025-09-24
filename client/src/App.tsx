@@ -29,6 +29,12 @@ import About from "./pages/About";
 import PlanDetailExample1 from "./pages/homeExamplePlans/PlanDetailExample1";
 import NotFound from "./pages/NotFound";
 
+declare global {
+  interface Window {
+    gtag: (...args: any[]) => void;
+  }
+}
+
 // Component that handles user data fetching
 function AppContent() {
   const { setUserInfo, setIsLoggedIn } = useAuth();
@@ -69,15 +75,10 @@ function AppContent() {
 
   useEffect(() => {
     getUserData();
-
-    const hasOptedOut = document.cookie.includes("analytics_optout=true");
-    if (!hasOptedOut) {
-      // ADD GA IMPLEMENTATION SCRIPT HERE.
-      // E.G. IF A USER HAS OPTED OUT, DO NOT PLACE GA COOKIE
-    }
   }, []);
 
   // Sets page title / description for 'path' and 'about' pages for SEO
+  // Also sets path (e.g. URL) for GA measurement
   useEffect(() => {
     const routeMetaTags: Record<
       string,
@@ -103,6 +104,13 @@ function AppContent() {
       if (description) {
         description.setAttribute("content", meta.description);
       }
+    }
+
+    // Updates GA tag with pathname (URL directory)
+    if (window.gtag) {
+      window.gtag("config", "GA_TRACKING_ID", {
+        page_path: location.pathname + location.search,
+      });
     }
   }, [location.pathname]);
 

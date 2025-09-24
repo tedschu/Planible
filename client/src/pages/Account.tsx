@@ -27,7 +27,7 @@ function Account() {
 
   useEffect(() => {
     getUserStats();
-    setHasOptedOut(document.cookie.includes("analytics_optout=true"));
+    setHasOptedOut(document.cookie.includes("analytics_consent=false"));
   }, []);
 
   const getUserStats = async () => {

@@ -1,5 +1,7 @@
 import CancelIcon from "@mui/icons-material/Cancel";
 
+declare function gtag(...args: any[]): void;
+
 type CookieType = {
   setShowCookieBanner: React.Dispatch<React.SetStateAction<boolean>>;
 };
@@ -8,6 +10,15 @@ function CookiePopup({ setShowCookieBanner }: CookieType) {
   const handleAccept = () => {
     document.cookie =
       "cookie_banner_seen=true; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/";
+    // Set the cookie
+    document.cookie =
+      "analytics_consent=true; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/; SameSite=Strict";
+
+    // Tell Google Analytics the user has consented
+    gtag("consent", "update", {
+      analytics_storage: "granted",
+    });
+
     setShowCookieBanner(false);
   };
 
@@ -20,12 +31,28 @@ function CookiePopup({ setShowCookieBanner }: CookieType) {
   const handleOptOut = () => {
     document.cookie =
       "cookie_banner_seen=true; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/";
+    // Sets teh consent cookie
+    document.cookie =
+      "analytics_consent=false; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/; SameSite=Strict";
+
+    // Tells Google Analytics the user has declined
+    gtag("consent", "update", {
+      analytics_storage: "denied",
+    });
+
+    setShowCookieBanner(false);
+  };
+
+  const handleDismiss = () => {
+    document.cookie =
+      "cookie_banner_seen=true; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/";
+
     setShowCookieBanner(false);
   };
 
   return (
     <div className="cookieBannerContainer">
-      <div onClick={handleAccept}>
+      <div onClick={handleDismiss}>
         <CancelIcon
           className="cancelIcon"
           sx={{ fill: "gray", width: "20px" }}

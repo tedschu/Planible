@@ -31,7 +31,7 @@ function Home() {
 
     // Check if user has already seen banner or opted out
     const hasSeenBanner = document.cookie.includes("cookie_banner_seen=true");
-    const hasOptedOut = document.cookie.includes("analytics_optout=true");
+    const hasOptedOut = document.cookie.includes("analytics_consent=false");
 
     // Show banner only if they haven't seen it AND haven't opted out
     if (!hasSeenBanner && !hasOptedOut) {

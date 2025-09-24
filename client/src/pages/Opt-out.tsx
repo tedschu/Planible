@@ -2,14 +2,22 @@ import { useState } from "react";
 import Header from "../components/Header";
 import { useAppContext } from "../contexts/AppContext";
 
+declare function gtag(...args: any[]): void;
+
 function OptOut() {
   const { setOptedOut } = useAppContext();
 
   const [userAlert, setUserAlert] = useState("");
 
   const handleClick = () => {
+    // Sets teh consent cookie
     document.cookie =
-      "analytics_optout=true; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/; SameSite=Strict";
+      "analytics_consent=false; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/; SameSite=Strict";
+
+    // Tells Google Analytics the user has declined
+    gtag("consent", "update", {
+      analytics_storage: "denied",
+    });
     setOptedOut(true);
     setUserAlert("You have opted out of analytics tracking.");
   };
