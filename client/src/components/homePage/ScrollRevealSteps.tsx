@@ -98,8 +98,8 @@ const ScrollRevealSteps = () => {
           />
           <h3>Explore</h3>
           <p>
-            Get your personalized itinerary with detailed recommendations and
-            must-do experiences, which you can refine & share.
+            Get a free preview of your personalized itinerary and travel guide.
+            Unlock the complete plan for just $9.
           </p>
         </div>
       </div>
