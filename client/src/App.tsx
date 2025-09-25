@@ -28,6 +28,7 @@ import OptOut from "./pages/Opt-out";
 import About from "./pages/About";
 import PlanDetailExample1 from "./pages/homeExamplePlans/PlanDetailExample1";
 import NotFound from "./pages/NotFound";
+import { useAppContext } from "./contexts/AppContext";
 
 declare global {
   interface Window {
@@ -38,6 +39,7 @@ declare global {
 // Component that handles user data fetching
 function AppContent() {
   const { setUserInfo, setIsLoggedIn } = useAuth();
+  const { plan } = useAppContext();
   // const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
 
@@ -94,15 +96,44 @@ function AppContent() {
         description:
           "Whether you need help finding where to go, or just need a plan for what to do while you're on vacation, Planbile can help.",
       },
+      "/me": {
+        title: "My Plans | Planible",
+        description:
+          "View and manage your personalized travel plans and itineraries.",
+      },
     };
 
-    const meta = routeMetaTags[location.pathname];
-    if (meta) {
-      document.title = meta.title;
-
+    // **** Logic for setting title / description tags
+    // First, if it's a plan page (/plans/), then set custom title/desc to destination name
+    if (
+      location.pathname.startsWith("/plans/") &&
+      plan?.plan_data?.destination?.location
+    ) {
+      document.title = `${plan?.plan_data?.destination?.location} Travel Plan | Planible`;
       const description = document.querySelector('meta[name="description"]');
       if (description) {
-        description.setAttribute("content", meta.description);
+        description.setAttribute(
+          "content",
+          `Discover a custom travel plan for ${plan?.plan_data?.destination?.location}. Planible builds personalized itinerary based on your preferences and interests.`
+        );
+      }
+      // ...otherwise, use the title/desc for the paths in routeMetaTags.
+      // If there are none (e.g. for any other page), default to standard title/desc
+    } else {
+      // Stores metadata for any of the specified paths in routeMetaTags
+      const routeMetaData = routeMetaTags[location.pathname];
+      const defaultMetaData = {
+        title: "Planible | AI-Powered Travel Planner & Destination Finder",
+        description:
+          "Find your perfect vacation destination and plan what to do there with Planible's AI quiz. Answer 5 questions to get personalized location and activity recommendations.",
+      };
+
+      const finalMetaData = routeMetaData ? routeMetaData : defaultMetaData;
+
+      document.title = finalMetaData.title;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) {
+        description.setAttribute("content", finalMetaData.description);
       }
     }
 
@@ -112,7 +143,7 @@ function AppContent() {
         page_path: location.pathname + location.search,
       });
     }
-  }, [location.pathname]);
+  }, [location.pathname, plan]);
 
   // Show loading spinner while checking authentication
   if (isLoading) {
