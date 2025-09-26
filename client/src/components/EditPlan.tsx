@@ -231,9 +231,13 @@ function EditPlan() {
             </p>
 
             {editsRemaining === 2 ? (
-              <p>You currently have {editsRemaining} edits remaining.</p>
+              <p style={{ fontWeight: "bold" }}>
+                You currently have {editsRemaining} edits remaining.
+              </p>
             ) : (
-              <p>You currently have {editsRemaining} edit remaining</p>
+              <p style={{ fontWeight: "bold" }}>
+                You currently have {editsRemaining} edit remaining.
+              </p>
             )}
             <div className="editModalTextDetails">
               <p style={{ fontWeight: "bold" }}>

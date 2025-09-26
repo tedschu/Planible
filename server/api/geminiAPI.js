@@ -45,7 +45,7 @@ async function callGeminiAPI(contents, systemInstruction) {
       contents: contents, // this is the prompt
       config: {
         systemInstruction: systemInstruction, // this is the system prompt
-        temperature: 0.7, // num 0 - 2. 0 = less "thinking" and supposedly slower, more consistent, less creative. In testing, higher temps didn't run slower, and were more natural-sounding and verbose. Did see higher likelihood of bad JSON responses 1.0+ in Flash, so recommend keeping <1.0 at all times.
+        temperature: 0.6, // num 0 - 2. 0 = less "thinking" and supposedly slower, more consistent, less creative. In testing, higher temps didn't run slower, and were more natural-sounding and verbose. Did see higher likelihood of bad JSON responses 1.0+ in Flash, so recommend keeping <1.0 at all times.
         // responseMimeType: "application/json", // these are for defining response objects but can't be used with grounding
         // responseSchema: {
         //   type: Type.OBJECT,
@@ -112,14 +112,31 @@ async function callGeminiAPI(contents, systemInstruction) {
       return parsedJson; // Return the parsed JavaScript object
     } catch (parseError) {
       console.error("Failed to parse JSON string:", parseError.message);
-      // Log the string that caused the parsing error for debugging
-      console.error(
-        "Cleaned string that failed to parse:",
-        cleanedJsonString.substring(0, 1000) + "..."
-      );
-      throw new Error(
-        "Gemini response was not valid JSON after attempted extraction."
-      );
+
+      // Added new 9/25: Try to extract JSON from conversational response
+      console.log("Attempting to extract JSON from conversational response...");
+      try {
+        // If there is text before the JSON object, remove it:
+        const jsonMatch = cleanedJsonString.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          const extractedJson = JSON.parse(jsonMatch[0]);
+          console.log(
+            "Successfully extracted and parsed JSON from conversational response."
+          );
+          return extractedJson;
+        } else {
+          throw new Error("No JSON object found in response");
+        }
+      } catch (extractError) {
+        console.error("Failed to extract JSON:", extractError.message);
+        console.error(
+          "Cleaned string that failed to parse:",
+          cleanedJsonString.substring(0, 1000) + "..."
+        );
+        throw new Error(
+          "Gemini response was not valid JSON after attempted extraction."
+        );
+      }
     }
 
     // return result.text;
@@ -231,7 +248,7 @@ router.post("/recommendation-unknown-first-gemini", async (req, res) => {
 
 User data: ${responseString}
 
-Return this exact JSON structure:
+Return only this exact JSON structure:
 
 {
   "destination": {
@@ -283,6 +300,8 @@ Return this exact JSON structure:
 
 CRITICAL RULES:
 - Return ONLY the JSON object, no other text
+- Do not include any conversational text before or after the JSON
+- Your entire response must be valid JSON that can be parsed directly
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
@@ -341,7 +360,7 @@ router.post("/recommendation-unknown-second-gemini", async (req, res) => {
 
     User data: ${responseString}
 
-Return this exact JSON structure:
+Return only this exact JSON structure:
 
 {
   "location": "string", // Specific city/region matching user preferences, not their home city, and not ${firstDestination}
@@ -387,7 +406,9 @@ Return this exact JSON structure:
 }
 
 CRITICAL RULES:
-- Return ONLY the JSON object in the exact format shown, no other text
+- Return ONLY the JSON object, no other text
+- Do not include any conversational text before or after the JSON
+- Your entire response must be valid JSON that can be parsed directly
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
@@ -444,7 +465,7 @@ router.post("/recommendation-known-gemini", async (req, res) => {
 
 User data: ${responseString}
 
-Return this exact JSON structure:
+Return only this exact JSON structure:
 
 {
   "destination": {
@@ -505,6 +526,8 @@ Return this exact JSON structure:
 
 CRITICAL RULES:
 - Return ONLY the JSON object, no other text
+- Do not include any conversational text before or after the JSON
+- Your entire response must be valid JSON that can be parsed directly
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)

@@ -2790,6 +2790,10 @@ button {
   text-align: center;
 }
 
+.editModalText p {
+  margin: 5px;
+}
+
 .editModalTextDetails {
   width: 95%;
   margin-top: 10px;
@@ -3005,7 +3009,7 @@ button {
 .privacyTermsContentContainer h2 {
   font-weight: normal;
   font-size: 18px;
-  color: var(--brand-gold);
+  color: var(--ocean-blue);
   margin: 15px 0 8px 0;
 }
 
@@ -3016,7 +3020,7 @@ button {
 }
 
 .privacyHeader {
-  color: var(--brand-gold);
+  color: var(--ocean-blue);
 }
 
 .privacyTermsTableContainer {
@@ -3361,6 +3365,7 @@ button {
 .registerModalList {
   font-size: 16px;
   color: var(--ocean-blue);
+  margin: 8px;
 }
 
 .registerModalTextBox {
