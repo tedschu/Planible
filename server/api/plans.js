@@ -64,6 +64,53 @@ router.get("/:plan_id", verifyToken, async (req, res) => {
   }
 });
 
+// GET an invididual plan (shared via another user and made public)
+// Accessed through URL sharing
+router.get("/public/:plan_id", async (req, res) => {
+  try {
+    const plan_id = parseInt(req.params.plan_id);
+
+    if (isNaN(plan_id)) {
+      console.log("Invalid plan_id");
+      return res.status(400).json({ error: "Invalid plan ID" });
+    }
+
+    console.log("About to query database...");
+
+    const plan = await prisma.plan.findFirst({
+      where: {
+        id: plan_id,
+      },
+      select: {
+        plan_type: true,
+        plan_data: true,
+        photos_first_destination: true,
+        photos_second_destination: true,
+        is_paid: true,
+        user_id: true,
+        modified_first_destination_count: true,
+        modified_second_destination_count: true,
+        comparison_data_unknown: true,
+        id: true,
+      },
+    });
+
+    // Passes "id" as "plan_id" to match state values
+    if (plan) {
+      plan.plan_id = plan.id;
+      delete plan.id;
+    }
+
+    // console.log("Database query completed, plan found:", !!plan);
+
+    res.status(200).send({ plan });
+  } catch (error) {
+    console.error("Error in plan route:", error);
+    console.error("Error stack:", error.stack);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 // GET an invididual plan FOR EXAMPLE PLANS / TESTIMONIAL (no middleware)
 router.get("/:plan_id/example", async (req, res) => {
   try {
@@ -273,7 +320,7 @@ router.patch("/add-comparison-data", verifyToken, async (req, res) => {
 
 router.get(
   "/get-public-share-status/:plan_id",
-  verifyToken,
+
   async (req, res) => {
     try {
       const plan_id = parseInt(req.params.plan_id);

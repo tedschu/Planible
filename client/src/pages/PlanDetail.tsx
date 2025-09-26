@@ -114,7 +114,7 @@ function PlanDetail() {
 
       // If the plan has been shared publicly, grab planDetail
       if (await getPublicShareStatus()) {
-        await getPlanDetail();
+        await getPlanDetailPublic();
         return;
       }
 
@@ -144,6 +144,29 @@ function PlanDetail() {
       const response = await fetch(`/api/plans/${plan_id}`, {
         method: "GET",
         credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+      });
+
+      const data = await response.json();
+
+      if (data) {
+        setPlan(data.plan);
+      }
+
+      return data;
+    } catch (error) {
+      console.error("Error fetching plan:", error);
+      setPlanError(true);
+    }
+  };
+
+  // For publicly shared plans (no auth)
+  const getPlanDetailPublic = async () => {
+    try {
+      const response = await fetch(`/api/plans/public/${plan_id}`, {
+        method: "GET",
         headers: {
           "Content-type": "application/json",
         },
@@ -257,7 +280,6 @@ function PlanDetail() {
         `/api/plans/get-public-share-status/${planId}`,
         {
           method: "GET",
-          credentials: "include",
           headers: {
             "Content-type": "application/json",
           },

@@ -48,7 +48,6 @@ function AppContent() {
 
   const getUserData = async () => {
     try {
-      // Replace with your actual API endpoint
       const response = await fetch("/api/users/me", {
         credentials: "include",
         headers: {
@@ -169,6 +168,7 @@ function AppContent() {
       <Route path="/opt-out" element={<OptOut />} />
       <Route path="/about" element={<About />} />
       <Route path="/example-plan-1" element={<PlanDetailExample1 />} />
+      <Route path="/plans/:plan_id" element={<PlanDetail />} />
 
       {/* Protected routes, e.g. must be logged in */}
       <Route
@@ -195,14 +195,14 @@ function AppContent() {
           </ProtectedRoutes>
         }
       />
-      <Route
+      {/* <Route
         path="/plans/:plan_id"
         element={
           <ProtectedRoutes>
             <PlanDetail />
           </ProtectedRoutes>
         }
-      />
+      /> */}
       <Route
         path="/account"
         element={
