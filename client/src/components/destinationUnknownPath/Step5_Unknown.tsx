@@ -4,7 +4,7 @@ import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../progress/QuestionProgressBar";
 import { useAuth } from "../../contexts/AuthContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import FormAlert from "../FormAlert";
 import RegisterWithPlan from "../RegisterWithPlan";
@@ -25,6 +25,10 @@ function Step5() {
   // @ts-ignore
   const [showFormAlert, setShowFormAlert] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const openModal = () => {
     setIsModalOpen(true);

@@ -49,7 +49,7 @@ function Path() {
             <h2>How can we help plan your trip?</h2>
             <p>
               Answer a few quick questions and we'll find destinations made for
-              you
+              you.
             </p>
           </div>
           {/* <div

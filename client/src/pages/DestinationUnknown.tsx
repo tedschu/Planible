@@ -65,36 +65,34 @@ function DestinationUnknown() {
   // const moonShift = moonPosition[currentStep as keyof typeof moonPosition];
 
   return (
-    <>
-      <div className={"pageContainer"} data-question={currentStep}>
-        <div className="backgroundImage"></div>
-        <Header variant="header-fixed" shade="light" />
+    <div className={"pageContainer"} data-question={currentStep}>
+      <div className="backgroundImage"></div>
+      <Header variant="header-fixed" shade="light" />
 
-        {/* Maps through steps array and outputs the component that matches the currentStep state */}
-        {steps.map((ComponentStep, index) => {
-          const stepNumber = index + 1;
-          return (
-            stepNumber === currentStep && (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={stepNumber}
-                  {...motionProps}
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <ComponentStep key={stepNumber} />
-                </motion.div>
-              </AnimatePresence>
-            )
-          );
-        })}
-      </div>
-    </>
+      {/* Maps through steps array and outputs the component that matches the currentStep state */}
+      {steps.map((ComponentStep, index) => {
+        const stepNumber = index + 1;
+        return (
+          stepNumber === currentStep && (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={stepNumber}
+                {...motionProps}
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <ComponentStep key={stepNumber} />
+              </motion.div>
+            </AnimatePresence>
+          )
+        );
+      })}
+    </div>
   );
 }
 

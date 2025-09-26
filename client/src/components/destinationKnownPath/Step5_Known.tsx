@@ -232,19 +232,17 @@ function Step5() {
                 {knownDestinationDynamicQuestions?.accommodationPreferencesChips?.map(
                   (chip, index) => {
                     return (
-                      <>
-                        <div
-                          className={
-                            isChipSelectedAccommodation(chip)
-                              ? "chip selected"
-                              : "chip notSelected"
-                          }
-                          onClick={() => handleChipClickAccommodation(chip)}
-                          key={index}
-                        >
-                          {chip}
-                        </div>
-                      </>
+                      <div
+                        className={
+                          isChipSelectedAccommodation(chip)
+                            ? "chip selected"
+                            : "chip notSelected"
+                        }
+                        onClick={() => handleChipClickAccommodation(chip)}
+                        key={index}
+                      >
+                        {chip}
+                      </div>
                     );
                   }
                 )}
@@ -256,19 +254,17 @@ function Step5() {
                 {knownDestinationDynamicQuestions?.transportationPreferencesChips?.map(
                   (chip, index) => {
                     return (
-                      <>
-                        <div
-                          className={
-                            isChipSelectedTransport(chip)
-                              ? "chip selected"
-                              : "chip notSelected"
-                          }
-                          onClick={() => handleChipClickTransport(chip)}
-                          key={index}
-                        >
-                          {chip}
-                        </div>
-                      </>
+                      <div
+                        className={
+                          isChipSelectedTransport(chip)
+                            ? "chip selected"
+                            : "chip notSelected"
+                        }
+                        onClick={() => handleChipClickTransport(chip)}
+                        key={index}
+                      >
+                        {chip}
+                      </div>
                     );
                   }
                 )}
