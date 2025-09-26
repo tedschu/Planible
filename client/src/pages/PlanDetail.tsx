@@ -237,14 +237,6 @@ function PlanDetail() {
     destination: string,
     cart_amount: number
   ) => {
-    console.log(
-      "Here are the passed values inside of sendCustomerConfirmEmail:",
-      email,
-      plan_id,
-      imgUrl,
-      destination,
-      cart_amount
-    );
     try {
       const response = await fetch("/api/emails/send-purchase-confirmation", {
         method: "POST",

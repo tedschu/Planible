@@ -280,7 +280,7 @@ Return only this exact JSON structure:
     ],
     "time_to_go": "string", // Optimal months considering weather/crowds/pricing vs user dates
     "length_of_stay": "string",
-    "estimated_cost": "string", // Total trip cost range with breakdown, compare to user budget and travel dates
+    "estimated_cost": "string", // 1-2 sentence summary of total trip cost range with breakdown, compare to user budget and travel dates
     "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
     "what_to_pack": "string", // Weather-appropriate items for planned activities and local dress codes
     "itinerary": [ // Day-by-day for full stay, 100-150 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
@@ -391,7 +391,7 @@ Return only this exact JSON structure:
   ],
   "time_to_go": "string", // Optimal months considering weather/crowds/pricing vs user dates
   "length_of_stay": "string",
-  "estimated_cost": "string", // Total trip cost range with breakdown, compare to user budget and travel dates
+  "estimated_cost": "string", // 1-2 sentence summary of total trip cost range with breakdown, compare to user budget and travel dates
   "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
   "what_to_pack": "string", // Weather-appropriate items for planned activities and local dress codes
   "itinerary": [ // Day-by-day for full stay, 100-150 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
@@ -497,7 +497,7 @@ Return only this exact JSON structure:
     ],
     "time_to_go": "string", // Optimal months considering weather/crowds/pricing/key events vs user dates
     "length_of_stay": "string",
-    "estimated_cost": "string", // Total trip cost range, compare to user budget and travel dates
+    "estimated_cost": "string", // 1-2 sentence summary of total trip cost range with breakdown, compare to user budget and travel dates
     "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
     "what_to_pack": "string", // Weather-appropriate items for planned activities
     "itinerary": [ // Day-by-day for full stay, 180-220 words per day. Use a logical geographic flow to minimize travel time and transportation suggestions between activities where appropriate. Use recommended dining and activities where applicable, and provide alternative suggestions as well, particularly for dinner. 
