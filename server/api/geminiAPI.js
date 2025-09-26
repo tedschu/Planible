@@ -286,7 +286,7 @@ CRITICAL RULES:
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Do NOT include URLs in itinerary text
+- Do NOT include URLs or addresses in itinerary text
 - Verify all restaurants/attractions are currently operational
 - Must be parseable by JSON.parse() without modification`;
 
@@ -391,7 +391,7 @@ CRITICAL RULES:
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Do NOT include URLs in itinerary text
+- Do NOT include URLs or addresses in itinerary text
 - Verify all restaurants/attractions are currently operational
 - Must be parseable by JSON.parse() without modification`;
 
@@ -508,7 +508,7 @@ CRITICAL RULES:
 - Do NOT use markdown backticks or \`\`\`json
 - Do NOT include citation numbers [1], [12], etc.
 - Single-line strings only (no line breaks)
-- Do NOT include URLs in itinerary text
+- Do NOT include URLs or addresses in itinerary text
 - Verify all restaurants/attractions are currently operational
 - Must be parseable by JSON.parse() without modification`;
 

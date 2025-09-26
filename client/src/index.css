@@ -726,6 +726,16 @@ button {
   justify-content: center;
   align-items: center;
   margin-bottom: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.itineraryDayContainer p,
+.itineraryDayContainer div {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .itineraryDayHeader {
