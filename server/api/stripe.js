@@ -9,7 +9,7 @@ const prisma = new PrismaClient();
 //creates an instance of the Stripe class
 
 // ********************* TODO: REPLACE WITH LIVE API KEY FOR PRODUCTION *************************
-const stripe = new Stripe(process.env.TEST_STRIPE_API_KEY);
+const stripe = new Stripe(process.env.STRIPE_API_KEY);
 
 import express from "express";
 
@@ -29,7 +29,7 @@ router.post("/create-checkout-session", async (req, res) => {
       line_items: [
         {
           // ******** TODO: UPDATE WITH PRICE_ID FROM LIVE / PRODUCTION STRIPE VIEW
-          price: "price_1S6agM8KJ3EB4eNg3rfzkFkt",
+          price: "price_1S6Bnk7RpeDZo5kJzXP0ucTD",
           quantity: 1,
         },
       ],

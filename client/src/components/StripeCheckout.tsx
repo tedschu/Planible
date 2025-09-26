@@ -10,7 +10,7 @@ import CancelIcon from "@mui/icons-material/Cancel";
 
 // ************* TODO: REPLACE WITH LIVE KEY FOR PRODUCTION
 const stripePromise = loadStripe(
-  "pk_test_51S6a1K8KJ3EB4eNgspe6U6DjPlA7CTFott6XG0mZgScIufCNn5HlBR6R8fgnnXAEpLs2CzUvajBQrI6Dy526ALAs00CWMC7ZOt"
+  "pk_live_51RxWGl7RpeDZo5kJBq2bqlR31zjViwXQDPsz1DaUvzeAnredXLfq1i3jaTn4n183ea1V2ypSxlr3AMqpROJumkL300KsSubYwg"
 );
 
 function StripeCheckout({
