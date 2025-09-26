@@ -111,6 +111,13 @@ function PlanDetail() {
         await getPlanDetail();
         return;
       }
+
+      // If the plan has been shared publicly, grab planDetail
+      if (await getPublicShareStatus()) {
+        await getPlanDetail();
+        return;
+      }
+
       const response = await fetch("/api/users/my-accessible-plans", {
         method: "GET",
         credentials: "include",
@@ -244,6 +251,30 @@ function PlanDetail() {
     }
   };
 
+  const getPublicShareStatus = async () => {
+    try {
+      const response = await fetch(
+        `/api/plans/get-public-share-status/${planId}`,
+        {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) return false;
+
+      const data = await response.json();
+
+      return data.shared_publicly === true;
+    } catch (error) {
+      console.error("Error:", error);
+      return false;
+    }
+  };
+
   return (
     <>
       {/* Renders paid (Full) plan */}
@@ -295,7 +326,7 @@ function PlanDetail() {
       )}
 
       {planError && (
-        <div className="resultPageContainer">
+        <div className="resultPageContainer backgroundImageFixed">
           <h2 style={{ color: "white" }}>
             It looks like you don't have access to this plan.
           </h2>

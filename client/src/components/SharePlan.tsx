@@ -1,12 +1,17 @@
 import { useAuth } from "../contexts/AuthContext";
 import { useAppContext } from "../contexts/AppContext";
 import { useEffect, useState } from "react";
+import LinkIcon from "@mui/icons-material/Link";
+import Switch from "@mui/material/Switch";
 
 function SharePlan() {
   const [sharedEmails, setSharedEmails] = useState<string[]>([]);
   const [previouslySharedEmails, setPreviouslySharedEmails] = useState<
     string[]
   >([]);
+
+  // For share publicly switch
+  const [checked, setChecked] = useState(false);
   const { userInfo } = useAuth();
   const { planShareData, setIsShareModalOpen, setShouldRefreshPlans } =
     useAppContext();
@@ -14,6 +19,7 @@ function SharePlan() {
 
   useEffect(() => {
     getPreviouslySharedEmails();
+    getPublicShareStatus();
   }, [planShareData]);
 
   const getPreviouslySharedEmails = async () => {
@@ -35,6 +41,29 @@ function SharePlan() {
         setPreviouslySharedEmails(data);
       }
     } catch (error) {}
+  };
+
+  const getPublicShareStatus = async () => {
+    try {
+      const response = await fetch(
+        `/api/plans/get-public-share-status/${planShareData.planID}`,
+        {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.shared_publicly) {
+        setChecked(data.shared_publicly);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
   };
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -148,7 +177,34 @@ function SharePlan() {
     } catch (error) {}
   };
 
-  console.log(userInfo);
+  const handleSwitchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setChecked(event.target.checked);
+    updatePublicShareStatus(event.target.checked);
+  };
+
+  const updatePublicShareStatus = async (status: boolean) => {
+    try {
+      const response = await fetch(`/api/plans/update-public-share-status`, {
+        method: "PATCH",
+        credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          plan_id: planShareData.planID,
+          status: status,
+        }),
+      });
+
+      const data = await response.json();
+
+      console.log(data);
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
+  console.log(checked);
 
   return (
     <>
@@ -178,13 +234,29 @@ function SharePlan() {
             Invite others to see your plan:
           </h3>
 
-          <h2 style={{ margin: "0 0 15px 0", fontSize: "18px" }}>
+          <h2 style={{ margin: "0 0 15px 0", fontSize: "24px" }}>
             {planShareData.destination}{" "}
             {planShareData.second_destination !== "" &&
               "and " + planShareData.second_destination}
           </h2>
 
+          <div className="sharePublicContainer">
+            <LinkIcon />
+            <div className="sharePublicText">
+              <h3>Share with anyone who has the link</h3>
+              <p>Anyone with the link can view this plan</p>
+            </div>
+            <div className="sharePublicCheckbox">
+              <Switch
+                checked={checked}
+                onChange={handleSwitchChange}
+                slotProps={{ input: { "aria-label": "controlled switch" } }}
+              />
+            </div>
+          </div>
+
           <form className="shareFormContainer" action="" onSubmit={submit}>
+            <h3>Or invite specific people:</h3>
             <div className="shareFormInputContainer">
               <input
                 type="text"
@@ -192,14 +264,15 @@ function SharePlan() {
                 name="email"
                 style={{
                   border: "none",
-                  width: "180px",
+                  width: "200px",
                   borderRadius: "5px",
                   padding: "3px",
+                  fontSize: "16px",
                 }}
               />
               <button
                 style={{
-                  backgroundColor: "var(--forest-green)",
+                  backgroundColor: "green",
                   color: "white",
                   padding: "3px 8px",
                   fontSize: "16px",

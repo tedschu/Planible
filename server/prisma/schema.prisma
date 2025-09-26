@@ -63,6 +63,7 @@ model Plan {
   modified_first_destination_count Int @default(0)
   modified_second_destination_count Int @default(0)
   comparison_data_unknown Json?
+  shared_publicly Boolean? @default(false)
   userResponse UserResponse[]
   planShares PlanShares[]
   adminPlanRevisions AdminPlanRevisions[]

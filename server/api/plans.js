@@ -271,6 +271,50 @@ router.patch("/add-comparison-data", verifyToken, async (req, res) => {
   }
 });
 
+router.get(
+  "/get-public-share-status/:plan_id",
+  verifyToken,
+  async (req, res) => {
+    try {
+      const plan_id = parseInt(req.params.plan_id);
+
+      const getShareStatus = await prisma.plan.findUnique({
+        where: {
+          id: plan_id,
+        },
+        select: {
+          shared_publicly: true,
+        },
+      });
+
+      res.status(200).send(getShareStatus);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  }
+);
+
+router.patch("/update-public-share-status", verifyToken, async (req, res) => {
+  try {
+    const { plan_id, status } = req.body;
+
+    const updateShareStatus = await prisma.plan.update({
+      where: {
+        id: parseInt(plan_id),
+      },
+      data: {
+        shared_publicly: status,
+      },
+    });
+
+    res.status(200).send(updateShareStatus);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 // Check "destination" for match in cache table
 // If match, (1) add to planId array, (2) add imgURL to new plan's image object in Plan table. RETURN TRUE
 // If no match, RETURN FALSE
