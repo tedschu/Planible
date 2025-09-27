@@ -153,7 +153,7 @@ ResultsProps) {
               <span style={{ fontWeight: "bold" }}>
                 {plan?.plan_data?.destination?.restaurants[0]?.restaurant_name}
               </span>{" "}
-              {plan?.plan_data?.destination?.restaurants[0]?.restaurant_type}
+              ({plan?.plan_data?.destination?.restaurants[0]?.restaurant_type}):{" "}
               {plan?.plan_data?.destination?.restaurants[0]?.description}
             </li>
 

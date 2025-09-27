@@ -771,6 +771,11 @@ button {
   justify-content: center;
   align-items: center;
   min-width: 95px;
+  margin: 10px 0 5px 0;
+}
+
+.itineraryListItemTime p {
+  margin: 2px;
 }
 
 .itinerary-unknown-p-mod {
@@ -3802,6 +3807,10 @@ button {
   .pathContentContainer {
     margin-top: 0px;
     max-width: 850px;
+  }
+
+  .itineraryListItemTime {
+    margin: 0;
   }
 }
 
