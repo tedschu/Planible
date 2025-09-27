@@ -26,10 +26,6 @@ function Step5() {
   const [showFormAlert, setShowFormAlert] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const openModal = () => {
     setIsModalOpen(true);
   };
@@ -41,6 +37,12 @@ function Step5() {
     const tempObj = { ...unknownDestinationData, [key]: value };
     setUnknownDestinationData(tempObj);
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 0);
+  }, []);
 
   function handleClick() {
     if (unknownDestinationData.placesToAvoid) {

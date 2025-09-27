@@ -30,16 +30,18 @@ function Step5() {
   };
   const navigate = useNavigate();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const { name, value } = event.target;
     const key = name as keyof typeof knownDestinationData;
     const tempObj = { ...knownDestinationData, [key]: value };
     setKnownDestinationData(tempObj);
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 0);
+  }, []);
 
   function handleClick() {
     if (knownDestinationData.placesToAvoid) {
