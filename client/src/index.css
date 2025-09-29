@@ -638,6 +638,18 @@ button {
   margin: 10px 0;
 }
 
+.imageLoadingContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0 5px 0;
+}
+
+.imageLoadingContainer > p {
+  font-style: italic;
+}
+
 .planContentBlock {
   margin-bottom: 10px;
   display: flex;

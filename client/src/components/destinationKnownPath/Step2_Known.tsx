@@ -132,19 +132,15 @@ function Step2() {
           {knownDestinationDynamicQuestions?.dayStructurePreferencesChips?.map(
             (chip, index) => {
               return (
-                <>
-                  <div
-                    className={
-                      isChipSelected(chip)
-                        ? "chip selected"
-                        : "chip notSelected"
-                    }
-                    onClick={() => handleChipClick(chip)}
-                    key={index}
-                  >
-                    {chip}
-                  </div>
-                </>
+                <div
+                  className={
+                    isChipSelected(chip) ? "chip selected" : "chip notSelected"
+                  }
+                  onClick={() => handleChipClick(chip)}
+                  key={index}
+                >
+                  {chip}
+                </div>
               );
             }
           )}
