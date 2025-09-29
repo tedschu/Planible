@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
-import { useEffect } from "react";
 
 // import backgroundVillage from "../assets/images/background-village_small.webp";
 import unknownImage from "../assets/images/pathPage/unknown_path.webp";
