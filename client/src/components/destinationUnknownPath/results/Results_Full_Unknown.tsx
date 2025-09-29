@@ -148,10 +148,13 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
         // Clear interval and set state data when second image comes through (all should be loaded)
         if (
           data?.plan?.plan_data?.second_destination?.location &&
-          data?.plan?.photos_second_destination?.length > 0
+          data?.plan?.photos_second_destination?.length > 0 &&
+          data?.plan?.photos_first_destination?.length > 0 &&
+          data?.plan?.comparison_data_unknown
         ) {
           setPlan(data.plan);
           setIsSecondImageLoading(false);
+          setIsImageLoading(false);
           clearInterval(interval);
         }
       } catch (error) {
