@@ -38,12 +38,6 @@ function Step5() {
     setUnknownDestinationData(tempObj);
   };
 
-  useEffect(() => {
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 0);
-  }, []);
-
   function handleClick() {
     if (unknownDestinationData.placesToAvoid) {
       if (containsBadWords(unknownDestinationData.placesToAvoid)) {
@@ -144,6 +138,12 @@ function Step5() {
       return true;
     } else return false;
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 0.1);
+  }, []);
 
   return (
     <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>

@@ -54,7 +54,11 @@ function Header({ variant, shade }: HeaderProps) {
                   color: "white",
                 }}
               >
-                <MenuIcon />
+                <MenuIcon
+                  sx={{
+                    fill: shade === "dark" ? "var(--text-dark-navy)" : "white",
+                  }}
+                />{" "}
               </IconButton>
               <Menu
                 id="basic-menu"
