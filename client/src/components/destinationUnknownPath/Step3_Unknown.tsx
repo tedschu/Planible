@@ -107,62 +107,60 @@ function Step3() {
   };
 
   return (
-    <>
-      <div className="stepContainer">
-        <div
-          className="multiFormContainer"
-          onKeyDown={handleKeyDown}
-          tabIndex={0}
-        >
-          <h3>What kind of destination environment appeals to you?</h3>
+    <div className="stepContainer">
+      <div
+        className="multiFormContainer"
+        onKeyDown={handleKeyDown}
+        tabIndex={0}
+      >
+        <h3>What kind of destination environment appeals to you?</h3>
 
-          <div className="chipsContainer">
-            {unknownDestinationDynamicQuestions?.destinationPreferencesChips?.map(
-              (chip, index) => {
-                return (
-                  <>
-                    <div
-                      className={
-                        isChipSelected(chip)
-                          ? "chip selected"
-                          : "chip notSelected"
-                      }
-                      onClick={() => handleChipClick(chip)}
-                      key={index}
-                    >
-                      {chip}
-                    </div>
-                  </>
-                );
-              }
-            )}
-          </div>
-          <div className="buttonContainer">
-            {!isLoading && (
-              <>
-                <button
-                  type="button"
-                  className="back"
-                  onClick={() => setCurrentStep(2)}
-                >
-                  Go back
-                </button>
-
-                <button
-                  type="button"
-                  className="next"
-                  onClick={() => handleClick()}
-                >
-                  Next step
-                </button>
-              </>
-            )}
-            {isLoading && <CircularColor />}
-          </div>
-          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+        <div className="chipsContainer">
+          {unknownDestinationDynamicQuestions?.destinationPreferencesChips?.map(
+            (chip, index) => {
+              return (
+                <>
+                  <div
+                    className={
+                      isChipSelected(chip)
+                        ? "chip selected"
+                        : "chip notSelected"
+                    }
+                    onClick={() => handleChipClick(chip)}
+                    key={index}
+                  >
+                    {chip}
+                  </div>
+                </>
+              );
+            }
+          )}
         </div>
+        <div className="buttonContainer">
+          {!isLoading && (
+            <>
+              <button
+                type="button"
+                className="back"
+                onClick={() => setCurrentStep(2)}
+              >
+                Go back
+              </button>
+
+              <button
+                type="button"
+                className="next"
+                onClick={() => handleClick()}
+              >
+                Next step
+              </button>
+            </>
+          )}
+          {isLoading && <CircularColor />}
+        </div>
+        <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
       </div>
-    </>
+    </div>
   );
 }
 

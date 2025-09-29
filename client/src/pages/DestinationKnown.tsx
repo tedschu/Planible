@@ -54,7 +54,7 @@ function DestinationKnown() {
         const stepNumber = index + 1;
         return (
           stepNumber === currentStep && (
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" key={currentStep}>
               <motion.div
                 key={stepNumber}
                 {...motionProps}

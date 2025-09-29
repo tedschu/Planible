@@ -39,11 +39,11 @@ function Path() {
     navigate("/find-destination");
   };
 
-  useEffect(() => {
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 0.1);
-  }, []);
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     window.scrollTo(0, 0);
+  //   }, 0.1);
+  // }, []);
 
   return (
     <>

@@ -4,7 +4,7 @@ import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../progress/QuestionProgressBar";
 import { useAuth } from "../../contexts/AuthContext";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FormAlert from "../FormAlert";
 import RegisterWithPlan from "../RegisterWithPlan";
@@ -138,12 +138,6 @@ function Step5() {
       return true;
     } else return false;
   };
-
-  useEffect(() => {
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 0.1);
-  }, []);
 
   return (
     <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
@@ -372,7 +366,6 @@ function Step5() {
                 className="textAreaSmall"
                 placeholder="e.g. Marriott, Hilton, Hyatt"
                 onChange={setFormValues}
-                autoFocus
               ></textarea>
             </div>
             <div className="multiFormInputContent even">
@@ -383,7 +376,6 @@ function Step5() {
                 className="textAreaSmall"
                 placeholder="e.g. Delta, United, Southwest"
                 onChange={setFormValues}
-                autoFocus
               ></textarea>
             </div>
           </div>

@@ -52,58 +52,55 @@ function Step1() {
   };
 
   return (
-    <>
-      <div className="stepContainer">
-        <div className="multiFormContainer">
-          <h3
-            style={{ width: "90%", maxWidth: "700px", margin: "15px 0 15px 0" }}
-          >
-            What's drawing you to travel right now?{" "}
-            <span style={{ color: "white", fontWeight: "normal" }}>
-              Are you looking to celebrate something special, escape from
-              routine, or is there a particular experience that's been calling
-              to you?
-            </span>
-          </h3>
-        </div>
-        <form className="userForm" action="">
-          <textarea
-            autoFocus
-            placeholder="We're celebrating our anniversary and want to go somewhere that we've never been before...someplace that's not too crowded, with a lot of history and culture. We just want to relax, maybe check out some good off-the-beaten-path restaurants and historic scenery."
-            rows={3}
-            value={unknownDestinationData.travelMotivation}
-            name="travelMotivation"
-            onChange={setFormValues}
-            onKeyDown={handleKeyDown}
-          />
-          <div className="buttonContainer">
-            {!showBadWordsAlert && answerQuestionsAlert === "" && (
-              <button
-                type="button"
-                className="next"
-                onClick={() => handleClick()}
-              >
-                Next step
-              </button>
-            )}
-            {showBadWordsAlert && <BadWordsAlert />}
-            {answerQuestionsAlert !== "" && (
-              <div
-                style={{
-                  backgroundColor: "red",
-                  color: "white",
-                  padding: "5px",
-                  borderRadius: "8px",
-                }}
-              >
-                {answerQuestionsAlert}
-              </div>
-            )}
-          </div>
-        </form>
-        <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+    <div className="stepContainer">
+      <div className="multiFormContainer">
+        <h3
+          style={{ width: "90%", maxWidth: "700px", margin: "15px 0 15px 0" }}
+        >
+          What's drawing you to travel right now?{" "}
+          <span style={{ color: "white", fontWeight: "normal" }}>
+            Are you looking to celebrate something special, escape from routine,
+            or is there a particular experience that's been calling to you?
+          </span>
+        </h3>
       </div>
-    </>
+      <form className="userForm" action="">
+        <textarea
+          autoFocus
+          placeholder="We're celebrating our anniversary and want to go somewhere that we've never been before...someplace that's not too crowded, with a lot of history and culture. We just want to relax, maybe check out some good off-the-beaten-path restaurants and historic scenery."
+          rows={3}
+          value={unknownDestinationData.travelMotivation}
+          name="travelMotivation"
+          onChange={setFormValues}
+          onKeyDown={handleKeyDown}
+        />
+        <div className="buttonContainer">
+          {!showBadWordsAlert && answerQuestionsAlert === "" && (
+            <button
+              type="button"
+              className="next"
+              onClick={() => handleClick()}
+            >
+              Next step
+            </button>
+          )}
+          {showBadWordsAlert && <BadWordsAlert />}
+          {answerQuestionsAlert !== "" && (
+            <div
+              style={{
+                backgroundColor: "red",
+                color: "white",
+                padding: "5px",
+                borderRadius: "8px",
+              }}
+            >
+              {answerQuestionsAlert}
+            </div>
+          )}
+        </div>
+      </form>
+      <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+    </div>
   );
 }
 

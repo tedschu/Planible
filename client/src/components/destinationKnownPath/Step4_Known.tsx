@@ -21,38 +21,36 @@ function Step4() {
   };
 
   return (
-    <>
-      <div className="stepContainer">
-        <div className="multiFormContainer">
-          <h3>Do you have an estimated budget range for the trip?</h3>
+    <div className="stepContainer">
+      <div className="multiFormContainer">
+        <h3>Do you have an estimated budget range for the trip?</h3>
 
-          <div className="budgetSliderContainer">
-            <RangeSlider onKeyDown={handleKeyDown} />
-          </div>
+        <div className="budgetSliderContainer">
+          <RangeSlider onKeyDown={handleKeyDown} />
+        </div>
 
-          <div className="buttonContainer">
+        <div className="buttonContainer">
+          <button
+            type="button"
+            className="back"
+            onClick={() => setCurrentStep(3)}
+          >
+            Go back
+          </button>
+          {!showBadWordsAlert && (
             <button
               type="button"
-              className="back"
-              onClick={() => setCurrentStep(3)}
+              className="next"
+              onClick={() => handleClick()}
             >
-              Go back
+              Next step
             </button>
-            {!showBadWordsAlert && (
-              <button
-                type="button"
-                className="next"
-                onClick={() => handleClick()}
-              >
-                Next step
-              </button>
-            )}
-            {showBadWordsAlert && <BadWordsAlert />}
-          </div>
-          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+          )}
+          {showBadWordsAlert && <BadWordsAlert />}
         </div>
+        <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
       </div>
-    </>
+    </div>
   );
 }
 

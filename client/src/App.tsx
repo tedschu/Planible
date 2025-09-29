@@ -74,6 +74,7 @@ function AppContent() {
     }
   };
 
+  // Get user data on component mount
   useEffect(() => {
     getUserData();
   }, []);
@@ -81,6 +82,9 @@ function AppContent() {
   // Sets page title / description for 'path' and 'about' pages for SEO
   // Also sets path (e.g. URL) for GA measurement
   useEffect(() => {
+    // For every change in location.pathname (new page/component), scroll to top
+    window.scrollTo(0, 0);
+
     const routeMetaTags: Record<
       string,
       { title: string; description: string }

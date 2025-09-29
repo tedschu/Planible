@@ -57,61 +57,59 @@ function Step3() {
   };
 
   return (
-    <>
-      <div className="stepContainer">
-        <div
-          className="multiFormContainer"
-          onKeyDown={handleKeyDown}
-          tabIndex={0}
-        >
-          <h3>
-            What kind of experiences or activities are you most excited about?
-          </h3>
+    <div className="stepContainer">
+      <div
+        className="multiFormContainer"
+        onKeyDown={handleKeyDown}
+        tabIndex={0}
+      >
+        <h3>
+          What kind of experiences or activities are you most excited about?
+        </h3>
 
-          <div className="chipsContainer">
-            {knownDestinationDynamicQuestions?.experiencePrioritiesChips?.map(
-              (chip, index) => {
-                return (
-                  <>
-                    <div
-                      className={
-                        isChipSelected(chip)
-                          ? "chip selected"
-                          : "chip notSelected"
-                      }
-                      onClick={() => handleChipClick(chip)}
-                      key={index}
-                    >
-                      {chip}
-                    </div>
-                  </>
-                );
-              }
-            )}
-          </div>
-          <div className="buttonContainer">
+        <div className="chipsContainer">
+          {knownDestinationDynamicQuestions?.experiencePrioritiesChips?.map(
+            (chip, index) => {
+              return (
+                <>
+                  <div
+                    className={
+                      isChipSelected(chip)
+                        ? "chip selected"
+                        : "chip notSelected"
+                    }
+                    onClick={() => handleChipClick(chip)}
+                    key={index}
+                  >
+                    {chip}
+                  </div>
+                </>
+              );
+            }
+          )}
+        </div>
+        <div className="buttonContainer">
+          <button
+            type="button"
+            className="back"
+            onClick={() => setCurrentStep(2)}
+          >
+            Go back
+          </button>
+          {!showBadWordsAlert && (
             <button
               type="button"
-              className="back"
-              onClick={() => setCurrentStep(2)}
+              className="next"
+              onClick={() => handleClick()}
             >
-              Go back
+              Next step
             </button>
-            {!showBadWordsAlert && (
-              <button
-                type="button"
-                className="next"
-                onClick={() => handleClick()}
-              >
-                Next step
-              </button>
-            )}
-            {showBadWordsAlert && <BadWordsAlert />}
-          </div>
-          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+          )}
+          {showBadWordsAlert && <BadWordsAlert />}
         </div>
+        <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
       </div>
-    </>
+    </div>
   );
 }
 

@@ -110,102 +110,98 @@ function Step2() {
   console.log(unknownDestinationData);
 
   return (
-    <>
-      <div className="stepContainer">
-        <form className="multiFormContainer" action="">
-          <h3 className="formHeader" style={{ color: "var(--ocean-blue)" }}>
-            Tell us a few key details:
-          </h3>
-          <div className="multiFormInputBlock">
-            <div className="multiFormInputContent even">
-              <h3>When are you hoping to travel?</h3>
-              <textarea
-                name="travelTimeline"
-                value={unknownDestinationData.travelTimeline}
-                className="textAreaSmall"
-                autoFocus
-                placeholder="Likely late next summer..."
-                onChange={setFormValues}
-              ></textarea>
-            </div>
-            <div className="multiFormInputContent even">
-              <h3>
-                For how many days{" "}
-                <span style={{ color: "white", fontWeight: "normal" }}>
-                  (estimated)
-                </span>
-                ?
-              </h3>
-              <div className="timelineSliderContainer">
-                <TimelineSlider />
-              </div>
+    <div className="stepContainer">
+      <form className="multiFormContainer" action="">
+        <h3 className="formHeader" style={{ color: "var(--ocean-blue)" }}>
+          Tell us a few key details:
+        </h3>
+        <div className="multiFormInputBlock">
+          <div className="multiFormInputContent even">
+            <h3>When are you hoping to travel?</h3>
+            <textarea
+              name="travelTimeline"
+              value={unknownDestinationData.travelTimeline}
+              className="textAreaSmall"
+              autoFocus
+              placeholder="Likely late next summer..."
+              onChange={setFormValues}
+            ></textarea>
+          </div>
+          <div className="multiFormInputContent even">
+            <h3>
+              For how many days{" "}
+              <span style={{ color: "white", fontWeight: "normal" }}>
+                (estimated)
+              </span>
+              ?
+            </h3>
+            <div className="timelineSliderContainer">
+              <TimelineSlider />
             </div>
           </div>
-          <div className="multiFormInputBlock">
-            <div className="multiFormInputContent long">
-              <h3>Who will you travel with?</h3>
-              <textarea
-                name="otherTravelers"
-                value={unknownDestinationData.otherTravelers}
-                onChange={setFormValues}
-                className="textAreaSmall"
-                placeholder="Me and my brother George"
-              ></textarea>
-            </div>
-            <div className="multiFormInputContent short">
-              <h3>Departing from:</h3>
-              <textarea
-                name="departingFrom"
-                value={unknownDestinationData.departingFrom}
-                onChange={setFormValues}
-                className="textAreaSmall"
-                placeholder="New York City"
-                onKeyDown={handleKeyDown}
-              ></textarea>
-            </div>
+        </div>
+        <div className="multiFormInputBlock">
+          <div className="multiFormInputContent long">
+            <h3>Who will you travel with?</h3>
+            <textarea
+              name="otherTravelers"
+              value={unknownDestinationData.otherTravelers}
+              onChange={setFormValues}
+              className="textAreaSmall"
+              placeholder="Me and my brother George"
+            ></textarea>
           </div>
+          <div className="multiFormInputContent short">
+            <h3>Departing from:</h3>
+            <textarea
+              name="departingFrom"
+              value={unknownDestinationData.departingFrom}
+              onChange={setFormValues}
+              className="textAreaSmall"
+              placeholder="New York City"
+              onKeyDown={handleKeyDown}
+            ></textarea>
+          </div>
+        </div>
 
-          <div className="buttonContainer">
-            {!showBadWordsAlert &&
-              !isLoading &&
-              answerQuestionsAlert === "" && (
-                <>
-                  <button
-                    type="button"
-                    className="back"
-                    onClick={() => setCurrentStep(1)}
-                  >
-                    Go back
-                  </button>
-                  <button
-                    type="button"
-                    className="next"
-                    onClick={() => handleClick()}
-                  >
-                    Next step
-                  </button>
-                </>
-              )}
-            {showBadWordsAlert && <BadWordsAlert />}
-            {isLoading && <CircularColor />}
-            {answerQuestionsAlert !== "" && (
-              <div
-                style={{
-                  backgroundColor: "red",
-                  color: "white",
-                  padding: "5px",
-                  borderRadius: "8px",
-                }}
+        <div className="buttonContainer">
+          {!showBadWordsAlert && !isLoading && answerQuestionsAlert === "" && (
+            <>
+              <button
+                type="button"
+                className="back"
+                onClick={() => setCurrentStep(1)}
               >
-                {answerQuestionsAlert}
-              </div>
-            )}
-          </div>
+                Go back
+              </button>
+              <button
+                type="button"
+                className="next"
+                onClick={() => handleClick()}
+              >
+                Next step
+              </button>
+            </>
+          )}
+          {showBadWordsAlert && <BadWordsAlert />}
+          {isLoading && <CircularColor />}
+          {answerQuestionsAlert !== "" && (
+            <div
+              style={{
+                backgroundColor: "red",
+                color: "white",
+                padding: "5px",
+                borderRadius: "8px",
+              }}
+            >
+              {answerQuestionsAlert}
+            </div>
+          )}
+        </div>
 
-          <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
-        </form>
-      </div>
-    </>
+        <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
+      </form>
+    </div>
   );
 }
 

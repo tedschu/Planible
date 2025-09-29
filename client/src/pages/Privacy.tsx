@@ -1,12 +1,6 @@
 import Header from "../components/Header";
-import { useEffect } from "react";
 
 function Privacy() {
-  useEffect(() => {
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 0.1);
-  }, []);
   return (
     <>
       <div className="privacyTermsContainer">
