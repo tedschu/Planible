@@ -832,6 +832,7 @@ button {
   box-shadow: 2px 3px 8px gray;
   z-index: 3;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .resultsUpgradeContentContainer * {
@@ -860,8 +861,9 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 20px 0;
+  padding: 20px 10px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .previewListContainer {

@@ -27,7 +27,7 @@ ResultsProps) {
     setShowCheckoutModal(true);
   };
 
-  console.log(plan);
+  console.log(plan.plan_data.destination.itinerary.length);
 
   return (
     <>
@@ -324,8 +324,9 @@ ResultsProps) {
             }}
           >
             <h3 style={{ margin: "15px 0 10px 0", padding: "0 15px" }}>
-              Get your full {plan?.plan_data.destination.location} guide &
-              itinerary for $9!
+              Get your full {plan?.plan_data.destination.location} guide &{" "}
+              {plan.plan_data.destination.itinerary.length}-day itinerary for
+              $9!
             </h3>
 
             {hasResponse && (

@@ -277,8 +277,9 @@ ResultsProps) {
             }}
           >
             <h3 style={{ margin: "15px 0 10px 0", padding: "0 15px" }}>
-              Get your complete {plan?.plan_data.destination.location} guide &
-              itinerary as well as{" "}
+              Get your complete {plan?.plan_data.destination.location} guide +{" "}
+              {plan.plan_data.destination.itinerary.length}-day itinerary as
+              well as{" "}
               <span style={{ textDecoration: "underline" }}>
                 {" "}
                 a second destination
