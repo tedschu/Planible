@@ -113,7 +113,7 @@ function Step2() {
     <>
       <div className="stepContainer">
         <form className="multiFormContainer" action="">
-          <h3 className="formHeader" style={{ color: "var(--brand-gold)" }}>
+          <h3 className="formHeader" style={{ color: "var(--ocean-blue)" }}>
             Tell us a few key details:
           </h3>
           <div className="multiFormInputBlock">

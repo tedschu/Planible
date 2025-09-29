@@ -127,7 +127,7 @@ function Step1() {
         <form className="multiFormContainer" action="">
           {/* <CircularWithValueLabel totalQuestions={5} /> */}
 
-          <h3 className="formHeader" style={{ color: "var(--brand-gold)" }}>
+          <h3 className="formHeader" style={{ color: "var(--ocean-blue)" }}>
             Tell us about your trip so far:
           </h3>
           <div className="multiFormInputBlock">

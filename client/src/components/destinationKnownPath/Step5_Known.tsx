@@ -150,7 +150,7 @@ function Step5() {
         tabIndex={0}
         style={{ margin: "30px 0" }}
       >
-        <h3 style={{ margin: "5px 0", color: "var(--brand-gold)" }}>
+        <h3 style={{ margin: "5px 0", color: "var(--ocean-blue)" }}>
           [optional] Add special requirements & preferences
         </h3>
 
