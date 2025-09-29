@@ -202,6 +202,7 @@ router.get("/most-recent-plans", verifyAdminToken, async (req, res) => {
         id: true,
         photos_first_destination: true,
         photos_second_destination: true,
+        is_paid: true,
         planShares: {
           select: {
             email: true,
@@ -230,6 +231,7 @@ router.get("/most-recent-plans", verifyAdminToken, async (req, res) => {
       user_id: plan.user.id,
       user_first_name: plan.user.first_name,
       user_email: plan.user.email,
+      is_paid: plan.is_paid,
     }));
 
     res.status(200).json({

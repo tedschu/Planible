@@ -20,6 +20,7 @@ type UserPlan = {
   user_first_name: string;
   user_email: string;
   modified_count: number;
+  is_paid: boolean;
 };
 
 function AdminPlans() {
@@ -172,7 +173,7 @@ function AdminPlans() {
     setSearchValue(event.target.value);
   };
 
-  console.log(selectorValue);
+  console.log(userPlans);
 
   return (
     <>
@@ -274,6 +275,7 @@ function AdminPlans() {
                   <li>Plan ID: {plan.id}</li>
                   <li>Plan type: {plan.plan_type}</li>
                   <li>User ID: {plan.user_id}</li>
+                  <li>Purchased? {plan.is_paid ? "Yes" : "No"}</li>
                 </div>
               </div>
             );
