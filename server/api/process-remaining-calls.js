@@ -6,8 +6,93 @@ const router = express.Router();
 let apiRetries = 0;
 
 router.post("/", async (req, res) => {
-  const { planId, userId, tripData, firstDestination, firstName } = req.body;
+  const {
+    planId,
+    userId,
+    tripData,
+    firstDestination,
+    firstName,
+    firstDestinationOverview,
+  } = req.body;
 
+  // Call for the first destination's image
+  const getFirstImage = async () => {
+    try {
+      // Generate image via OpenAI
+      const response = await fetch(`${process.env.BASE_URL}/api/gptAPI/image`, {
+        method: "POST",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          location: firstDestination,
+          overview: firstDestinationOverview,
+          userId: userId,
+          planId: planId,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Image generation failed: ${response.status}`);
+      }
+
+      const imgData = await response.json();
+
+      if (imgData.success && imgData.imageUrl) {
+        // Update database with first image
+        const postImage = await fetch(
+          `${process.env.BASE_URL}/api/plans/update-first-image`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-type": "application/json",
+              Cookie: req.get("Cookie"),
+            },
+            body: JSON.stringify({
+              planId: planId,
+              imageUrl: imgData.imageUrl,
+            }),
+          }
+        );
+
+        if (!postImage.ok) {
+          throw new Error(`Failed to update image: ${postImage.status}`);
+        }
+
+        // Cache the image
+        const trimmedDestination = normalizeDestination(firstDestination);
+
+        const postImageToCache = await fetch(
+          `${process.env.BASE_URL}/api/plans/post-cached-image`,
+          {
+            method: "POST",
+            headers: {
+              "Content-type": "application/json",
+              Cookie: req.get("Cookie"),
+            },
+            body: JSON.stringify({
+              destination_key: trimmedDestination,
+              image_url: imgData.imageUrl,
+              user_id: userId,
+              plan_id: planId,
+            }),
+          }
+        );
+
+        if (!postImageToCache.ok) {
+          throw new Error(`Failed to cache image: ${postImageToCache.status}`);
+        }
+
+        const cacheResult = await postImageToCache.json();
+        console.log("Image cached successfully:", cacheResult);
+      }
+    } catch (error) {
+      console.error("Error getting first image:", error);
+      // Don't throw - let background process fail gracefully
+    }
+  };
+
+  // Call for the second destination results
   const getSecondTripResults = async () => {
     try {
       const secondDestinationResponse = await fetch(
@@ -284,7 +369,6 @@ router.post("/", async (req, res) => {
   };
 
   // Looks for cached image based on destination name.
-  // If found, adds to plan and saves to state (skipping getFirstImage OpenAI call)
   const checkForCachedImage = async (planId, destination, photos_param) => {
     try {
       console.log(
@@ -360,24 +444,25 @@ router.post("/", async (req, res) => {
     }
   };
 
-  // Main execution
+  // Main execution - don't wait for response since client disconnects
+  res.json({
+    status: "Background processing started",
+    success: true,
+  });
+
+  // Then process in background
   try {
+    const hasCachedFirstImage = await checkForCachedImage(
+      planId,
+      firstDestination,
+      "photos_first_destination"
+    );
+    if (!hasCachedFirstImage) {
+      getFirstImage();
+    }
     await getSecondTripResults();
-
-    res.json({
-      status: "All API calls completed successfully",
-      success: true,
-    });
   } catch (error) {
-    console.error("Error in processing background API calls: ", error);
-
-    // Reset retry counter on final failure
-    apiRetries = 0;
-
-    res.status(500).json({
-      error: "Failed to process remaining API calls",
-      details: error.message,
-    });
+    console.error("Background processing error:", error);
   }
 });
 

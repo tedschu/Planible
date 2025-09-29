@@ -12,6 +12,8 @@ import DownloadIcon from "@mui/icons-material/Download";
 import { IconButton } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
+import { Skeleton } from "@mui/material";
+
 type ResultsProps = {
   plan: PlanKnown;
   planID: number;
@@ -22,6 +24,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     isShareModalOpen,
     setIsShareModalOpen,
     setPlanShareData,
+    setPlan,
     isEditModalOpen,
     setIsEditModalOpen,
     setRevisedPlan,
@@ -29,6 +32,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   const { userInfo } = useAuth();
   const [showShareButton, setShowShareButton] = useState(true);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [isImageLoading, setIsImageLoading] = useState(true);
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
     // Update planID state value
@@ -70,6 +74,61 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       setShowShareButton(isOwner);
     }
   }, [userInfo?.id, plan?.user_id]);
+
+  // useEffect to trigger re-render when image is updated in Plan state
+  useEffect(() => {
+    console.log(
+      "In useEffect, here is photos_first_dest:",
+      plan.photos_first_destination
+    );
+
+    // If image already exists in array by the time the page renders, do not make further calls and exit function
+    if (plan?.photos_first_destination.length > 0) {
+      console.log(
+        "Image is already in the array - no polling / further calls are needed..."
+      );
+      setIsImageLoading(false);
+      return;
+    }
+
+    // If it hits here, second_dest doesn't exist, so we start "polling" or re-calling every 15 seconds...
+    const interval = setInterval(async () => {
+      try {
+        console.log("Polling for plan data...");
+        const response = await fetch(`/api/plans/${planID}`, {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+        });
+
+        const data = await response.json();
+        console.log("Here is data: ", data);
+
+        if (data?.plan?.photos_first_destination?.length > 0) {
+          console.log("Image loaded successfully...");
+          setPlan(data.plan);
+          setIsImageLoading(false);
+          clearInterval(interval);
+        }
+      } catch (error) {
+        console.error("Error fetching plan data during polling:", error);
+      }
+    }, 15000);
+
+    // Stop polling after 2 minutes
+    const timeout = setTimeout(() => {
+      console.log("polling timeout / 2 minutes");
+      setIsImageLoading(false);
+      clearInterval(interval);
+    }, 120000);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, [planID]);
 
   console.log("Here is showShareButton: ", showShareButton);
   console.log("Here is userInfo.id: ", userInfo.id);
@@ -116,30 +175,6 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
   return (
     <>
-      {/* **** EARLY TESTER SURVEY LINK - DELETE PRIOR TO FULL DEPLOY */}
-      {/* <Link
-        to={
-          "https://docs.google.com/forms/d/e/1FAIpQLSe1BkGol0V4q5MdvmR_iSt1dHKmLi-BRJYgNuEuyjSaduwFAQ/viewform?usp=header"
-        }
-      >
-        <div
-          className="betaFeedbackBanner"
-          style={{
-            position: "absolute",
-            top: "10px",
-            left: "10px",
-            color: "black",
-            fontSize: "12px",
-            backgroundColor: "yellow",
-            width: "140px",
-            padding: "2px",
-            zIndex: "1001",
-            cursor: "pointer",
-          }}
-        >
-          Hey, early testers! Click here to share your feedback.
-        </div>
-      </Link> */}
       <div className="resultContentContainer" id="destination">
         {isShareModalOpen && <SharePlan />}
         {isEditModalOpen && <EditPlan />}
@@ -202,11 +237,25 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           <p className="resultsFullDescription">
             {plan?.plan_data?.destination?.overview}
           </p>
-          <img
-            src={plan.photos_first_destination[0]}
-            alt=""
-            className="locationImage"
-          />
+          {isImageLoading ? (
+            <div className="imageLoadingContainer">
+              <Skeleton
+                variant="rounded"
+                width={210}
+                height={210}
+                sx={{ bgcolor: "lightgray" }}
+              />
+              <p style={{ color: "gray" }}>
+                Generating your destination image...
+              </p>
+            </div>
+          ) : (
+            <img
+              src={plan.photos_first_destination[0]}
+              alt=""
+              className="locationImage"
+            />
+          )}
           <div className="planContentBlock">
             <h2>Where to stay:</h2>
 
