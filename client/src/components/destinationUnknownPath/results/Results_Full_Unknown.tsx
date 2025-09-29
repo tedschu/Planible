@@ -4,7 +4,6 @@ import ModeEditIcon from "@mui/icons-material/ModeEdit";
 import { useAppContext } from "../../../contexts/AppContext";
 import SharePlan from "../../SharePlan";
 import { useEffect, useState } from "react";
-import { CircularProgress } from "@mui/material";
 // import { Link } from "react-router-dom";
 import EditPlan from "../../EditPlan";
 import { useAuth } from "../../../contexts/AuthContext";
@@ -34,7 +33,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   const [isDownloading, setIsDownloading] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
   const [isSecondImageLoading, setIsSecondImageLoading] = useState(true);
-  const [isComparisonLoading, setIsComparisonLoading] = useState(true);
   const [isSecondPlanLoading, setIsSecondPlanLoading] = useState(true);
 
   const openSharePlan = (
@@ -145,7 +143,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
         ) {
           console.log("Comparison loaded successfully...");
           setPlan(data.plan);
-          setIsComparisonLoading(false);
         }
 
         // Clear interval and set state data when second image comes through (all should be loaded)
@@ -166,7 +163,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     const timeout = setTimeout(() => {
       console.log("polling timeout / 2 minutes");
       setIsImageLoading(false);
-      setIsComparisonLoading(false);
       setIsSecondImageLoading(false);
       setIsSecondPlanLoading(false);
       clearInterval(interval);
