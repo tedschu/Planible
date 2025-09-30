@@ -1246,6 +1246,7 @@ button {
   align-items: center;
   gap: 20px;
   margin: 0 0 10px 0;
+  position: relative;
 }
 
 .iconsContainerBottom {
@@ -1269,16 +1270,87 @@ button {
   border-radius: 50%;
   width: 35px;
   height: 35px;
-  animation: pulse 2s ease-in-out 3;
+  animation: buttonPop 0.3s ease-out backwards;
 }
 
 .icons:hover {
   transform: scale(1.3);
 }
 
+/* Stagger each button */
+.icons:nth-child(1) {
+  animation-delay: 0.3s;
+}
+
+.icons:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.icons:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+@keyframes buttonPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 .icons * {
   /* color: var(--ocean-blue) !important; */
   color: white;
+}
+
+/* ************** PLAN EDIT / DOWNLOAD / SHARE TOOLTIP STYLING ************ */
+.tooltipContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #1a3a52;
+  border-radius: 15px;
+  padding: 15px;
+  color: white;
+  position: absolute;
+  width: 240px;
+  top: 55px;
+  right: -70px;
+  box-shadow: 2px 3px 7px gray;
+  animation: buttonPop 0.5s ease-out backwards;
+  animation-delay: 1s;
+}
+
+/* arrow */
+.tooltipContainer::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 135px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid #1a3a52;
+}
+
+.tooltipContainer > h2 {
+  color: white;
+  font-size: 14px;
+  margin: 0;
+}
+
+.tooltipContainer > p {
+  color: white;
+  font-size: 12px;
+  margin: 0;
 }
 
 .mapIcon {

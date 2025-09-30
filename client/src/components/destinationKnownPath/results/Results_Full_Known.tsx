@@ -11,7 +11,7 @@ import DownloadIcon from "@mui/icons-material/Download";
 
 import { IconButton } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-
+import PlanEditTooltip from "../../PlanEditTooltip";
 import { Skeleton } from "@mui/material";
 
 type ResultsProps = {
@@ -33,6 +33,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   const [showShareButton, setShowShareButton] = useState(true);
   const [isDownloading, setIsDownloading] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
+  const [showTooltip, setShowTooltip] = useState(false);
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
     // Update planID state value
@@ -72,6 +73,10 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     if (userInfo?.id && plan?.user_id) {
       const isOwner = userInfo.id === plan.user_id;
       setShowShareButton(isOwner);
+      const hasSeenTooltip = localStorage.getItem("hasSeenTooltip");
+      if (!hasSeenTooltip) {
+        setShowTooltip(true);
+      }
     }
   }, [userInfo?.id, plan?.user_id]);
 
@@ -212,6 +217,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                   >
                     <ModeEditIcon sx={{ fontSize: "extra large" }} />
                   </button>
+                )}
+                {showTooltip && (
+                  <PlanEditTooltip setShowTooltip={setShowTooltip} />
                 )}
               </>
             )}
