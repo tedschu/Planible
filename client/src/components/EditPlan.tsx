@@ -231,56 +231,37 @@ function EditPlan() {
             </p>
 
             {editsRemaining === 2 ? (
-              <p style={{ fontWeight: "bold" }}>
+              <p style={{ fontWeight: "bold", color: "var(--ocean-blue)" }}>
                 You currently have {editsRemaining} edits remaining.
               </p>
             ) : (
               <p style={{ fontWeight: "bold" }}>
-                You currently have {editsRemaining} edit remaining.
+                You have {editsRemaining} edit remaining.
               </p>
             )}
             <div className="editModalTextDetails">
-              <p style={{ fontWeight: "bold" }}>
-                A few things to keep in mind:
-              </p>
+              <p style={{ fontWeight: "bold" }}>Before you edit, a few tips:</p>
               <li>
                 You can edit your plan up to two times. If you'd like additional
                 edits, please create a new plan.{" "}
               </li>
               <li>
-                This isn't intended to change your destination (ex. "I don't
-                want to go to New Orleans anymore"). To do that,{" "}
-                <span
-                  style={{ textDecoration: "underline" }}
-                  onClick={() => navigate("/path")}
-                >
-                  create a new plan
-                </span>
-                .
+                Edits refine your plan, but won't change your destination.
               </li>
               <li>
-                Planible (at this time) does not plan for specific events (ex.
-                "Find me the concert at the Auditorium on June 13th."). If this
-                is a feature you'd like to see, let us know:
-                feedback@planible.co.
+                We don't plan specific events yet - email us at
+                feedback@planible.co if you'd like this!
               </li>
             </div>
           </div>
           <form className="editPlanForm" action="">
             <textarea
               autoFocus
-              placeholder="For example: 'add a few more Italian restaurants to the trip' or 'give me different hotel options'..."
-              rows={4}
+              placeholder="Example: 'Add more Italian restaurants' or 'Show me different hotels'..."
+              rows={5}
               value={revisedPlan?.user_feedback}
               name="user_feedback"
               onChange={setFormValues}
-              style={{
-                width: "100%",
-                borderRadius: "6px",
-                padding: "5px",
-                border: "1px solid var(--action-coral)",
-                fontSize: "18px",
-              }}
             />
             {!isGeminiLoading && (
               <div className="buttonContainer">

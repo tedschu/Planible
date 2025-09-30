@@ -2860,13 +2860,13 @@ button {
   /* height: 100%; */
   width: 85%;
   max-width: 800px;
-  background-color: var(--back-sky-blue);
+  background-color: white;
   border-radius: 12px;
   padding: 18px;
   box-sizing: border-box;
   position: relative;
   text-align: center;
-  margin: 20px 0;
+  margin: 40px 0;
 }
 
 .editModalText {
@@ -2891,8 +2891,9 @@ button {
   margin-top: 10px;
   padding: 10px;
   box-sizing: border-box;
-  border: 1px solid var(--brand-slate);
+  /* border: 1px solid var(--brand-slate); */
   border-radius: 8px;
+  background-color: rgb(243, 243, 243);
 }
 
 .editModalTextDetails * {
@@ -2909,6 +2910,21 @@ button {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+}
+
+.editPlanForm textarea {
+  border: 1px solid #d1d5db;
+  transition: border-color 0.2s;
+  width: 100%;
+  border-radius: 6px;
+  padding: 5px;
+  font-size: 18px;
+}
+
+.editPlanForm > textarea:focus {
+  border-color: #4a90e2;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
 }
 
 /* ***** FEEDBACK PAGE STYLING ***** */
