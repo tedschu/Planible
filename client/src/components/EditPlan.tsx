@@ -1,7 +1,6 @@
 // import { useAuth } from "../contexts/AuthContext";
 import { useState } from "react";
 import { useAppContext } from "../contexts/AppContext";
-import { useNavigate } from "react-router-dom";
 import { CircularProgress } from "@mui/material";
 import { Destination } from "../types/types";
 import { containsBadWords } from "../utils/containsBadWords";
@@ -23,8 +22,6 @@ function EditPlan() {
   const [userAlert, setUserAlert] = useState("");
   let editsRemaining = 2 - Number(revisedPlan?.modified_count);
   console.log(editsRemaining);
-
-  const navigate = useNavigate();
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const { name, value } = event.target;
