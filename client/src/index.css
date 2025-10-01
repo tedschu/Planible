@@ -878,6 +878,13 @@ button {
   box-sizing: border-box;
 }
 
+.previewListBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
 .previewListContainer {
   display: flex;
   align-items: center;
@@ -897,7 +904,7 @@ button {
   display: flex;
   flex-direction: column;
   margin: 15px 0;
-  padding: 8px;
+  padding: 5px;
   /* border: 1px solid var(--ocean-blue); */
 }
 
@@ -911,7 +918,7 @@ button {
 
 .priceBox > h2 {
   margin: 0;
-  font-size: 50px;
+  font-size: 44px;
   text-shadow: 1px 1px 2px lightgray;
 }
 
@@ -3913,6 +3920,10 @@ button {
 
   .itineraryListItemTime {
     margin: 0;
+  }
+
+  .previewListBox {
+    padding: 0 15px;
   }
 }
 

@@ -7,6 +7,7 @@ import Accommodations from "../../planFillerText/Accommodations";
 import Restaurants from "../../planFillerText/Restaurants";
 import Activities from "../../planFillerText/Activities";
 import Itinerary_Unknown from "../../planFillerText/Itinerary_Unknown";
+import StripeImg from "../../../assets/stripe-secure.webp";
 
 type ResultsProps = {
   plan: Plan;
@@ -46,21 +47,9 @@ ResultsProps) {
           <div className="resultsUpgradeContentContainer">
             <div className="upgradeContainerHeader">
               <h3 style={{ color: "white", fontSize: "22px", margin: "5px 0" }}>
+                Unlock your complete travel guide for{" "}
                 {plan?.plan_data.destination.location} + bonus destination
               </h3>
-              <p
-                style={{
-                  color: "white",
-                  fontSize: "14px",
-                  border: "1px solid rgba(255, 255, 255, 0.6)",
-                  background: "#7bb3f3ff",
-                  borderRadius: "12px",
-                  padding: "3px 10px",
-                  fontWeight: "normal",
-                }}
-              >
-                Preview mode
-              </p>
             </div>
             <div
               style={{
@@ -72,52 +61,67 @@ ResultsProps) {
                 padding: "10px",
               }}
             >
-              <p style={{ fontSize: "18px", color: "gray" }}>
-                Save hours of research:
-              </p>
-              <h2 style={{ margin: "0px 0 15px 0", fontSize: "22px" }}>
-                Unlock your complete travel guide
-              </h2>
-              <div className="previewListContainer">
-                <CheckCircleIcon
-                  style={{ fill: "green", marginRight: "10px" }}
-                />
-                <p>
-                  Customizable plans - save, edit, and share with travel
-                  companions
-                </p>
-              </div>
-              <div className="previewListContainer">
-                <CheckCircleIcon
-                  style={{ fill: "green", marginRight: "10px" }}
-                />
-                <p>
-                  15+ personalized accommodations, experiences, and eateries{" "}
-                </p>
-              </div>
-              <div className="previewListContainer">
-                <CheckCircleIcon
-                  style={{ fill: "green", marginRight: "10px" }}
-                />
-                <p>
-                  Insider tips and timing suggestions: beat the crowds & save
-                  money
-                </p>
+              <div className="previewListBox">
+                <div className="previewListContainer">
+                  <CheckCircleIcon
+                    style={{ fill: "green", marginRight: "10px" }}
+                  />
+                  <p>
+                    <span style={{ fontWeight: "bold" }}>
+                      Complete {plan.plan_data.destination.itinerary.length}-day
+                      itinerary
+                    </span>{" "}
+                    - every day planned, no research needed
+                  </p>
+                </div>
+                <div className="previewListContainer">
+                  <CheckCircleIcon
+                    style={{ fill: "green", marginRight: "10px" }}
+                  />
+                  <p>
+                    <span style={{ fontWeight: "bold" }}>
+                      15+ curated recommendations
+                    </span>{" "}
+                    - the best options for YOUR preferences, not generic tourist
+                    traps{" "}
+                  </p>
+                </div>
+                <div className="previewListContainer">
+                  <CheckCircleIcon
+                    style={{ fill: "green", marginRight: "10px" }}
+                  />
+                  <p>
+                    <span style={{ fontWeight: "bold" }}>Save 10+ hours</span>{" "}
+                    of scrolling through travel blogs, Reddit threads, and
+                    searches
+                  </p>
+                </div>
               </div>
 
-              <div className="priceBox">
-                <h2>$9</h2>
-                <p>One-time purchase * instant access</p>
-              </div>
+              <p
+                style={{
+                  fontSize: "16px",
+                  color: "var(--ocean-blue)",
+                  margin: "20px 0",
+                }}
+              >
+                Join 70+ travelers who've planned smarter with Planible since we
+                launched!
+              </p>
 
               {hasResponse && (
                 <button
                   className="priceBoxButton"
                   onClick={() => openCheckoutModal()}
                 >
-                  Get my travel guide
+                  Get my travel guide - $9
                 </button>
               )}
+              <img
+                src={StripeImg}
+                alt="secure checkout with Stripe"
+                style={{ width: "120px", margin: "10px 0 0 0" }}
+              />
             </div>
           </div>
           {/* </div> */}
