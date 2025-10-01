@@ -27,6 +27,7 @@ import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 import OptOut from "./pages/Opt-out";
 import About from "./pages/About";
 import PlanDetailExample1 from "./pages/homeExamplePlans/PlanDetailExample1";
+import PlanDetailExample2 from "./pages/homeExamplePlans/PlanDetailExample2";
 import NotFound from "./pages/NotFound";
 import { useAppContext } from "./contexts/AppContext";
 
@@ -172,6 +173,7 @@ function AppContent() {
       <Route path="/opt-out" element={<OptOut />} />
       <Route path="/about" element={<About />} />
       <Route path="/example-plan-1" element={<PlanDetailExample1 />} />
+      <Route path="/example-plan-2" element={<PlanDetailExample2 />} />
       <Route path="/plans/:plan_id" element={<PlanDetail />} />
 
       {/* Protected routes, e.g. must be logged in */}

@@ -1386,10 +1386,6 @@ button {
   color: white;
 }
 
-.homeContainer h4 {
-  margin: 5px;
-}
-
 .homeContainer > p {
   font-size: 16px;
 }
@@ -1908,6 +1904,13 @@ button {
   font-weight: normal;
 }
 
+.homeChipContainer {
+  display: flex;
+  width: 90%;
+  justify-content: flex-start;
+  margin: 60px 0 0 0;
+}
+
 .homeChip {
   text-align: center;
   margin: 0 0 10px 0;
@@ -1917,6 +1920,7 @@ button {
   border-radius: 30px;
   padding: 10px 20px;
   color: rgb(74, 95, 107, 0.5);
+
   /* background-color: var(--ocean-blue); */
 }
 
@@ -2312,14 +2316,25 @@ button {
   /* background-color: var(--brand-slate); */
   width: 90%;
   max-width: 900px;
-  padding: 60px 20px;
+  padding: 0px 20px 60px 20px;
   gap: 25px;
+  animation: fadeIn 0.9s ease-in-out;
+
   /* padding: 40px 0; */
   /* background-image: url("../src/assets/images/starry-background_small.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat; */
   /* background-attachment: fixed; */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .homeTestimonialsTextContainer {
@@ -2334,7 +2349,7 @@ button {
   color: var(--ocean-blue);
   font-weight: normal;
   font-style: italic;
-  margin: 30px 0 15px 0;
+  margin: 15px 0;
   font-size: 20px;
 }
 
