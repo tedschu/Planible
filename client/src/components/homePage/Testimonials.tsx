@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import caitlin from "../../assets/images/homePage/caitlin.webp";
 import gg from "../../assets/images/homePage/gg.webp";
 import { useEffect, useState } from "react";
-import { text } from "motion/react-client";
 
 function Testimonials() {
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
