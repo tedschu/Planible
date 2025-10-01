@@ -12,7 +12,7 @@ function PlanDetailExample2() {
   const navigate = useNavigate();
 
   // Plan
-  const planId = 140;
+  const planId = 146;
 
   useEffect(() => {
     getPlanDetail();
