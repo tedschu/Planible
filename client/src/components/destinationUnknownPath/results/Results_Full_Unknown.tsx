@@ -77,7 +77,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
 
   // If the user did not create the plan, do not show the share button
   useEffect(() => {
-    // Ensure we have the necessary data before making a comparison
+    if (!plan?.user_id) return;
+
+    // Signed-in users: Verify if share /edit buttons should be shown, and if tooltip should be shown
     if (userInfo?.id && plan?.user_id) {
       const isOwner = userInfo.id === plan.user_id;
       setShowShareButton(isOwner);
@@ -86,6 +88,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
         setShowTooltip(true);
       }
     }
+
+    // For logged out users (e.g. for publicly shared plans), do not show share / edit buttons
+    if (!userInfo?.id) setShowShareButton(false);
   }, [userInfo?.id, plan?.user_id]);
 
   // useEffect to trigger re-render when second_destination data is updated in Plan state
