@@ -2316,7 +2316,7 @@ button {
   /* background-color: var(--brand-slate); */
   width: 90%;
   max-width: 900px;
-  padding: 0px 20px 60px 20px;
+  padding: 0px 20px 15px 20px;
   gap: 25px;
   animation: fadeIn 0.9s ease-in-out;
 
@@ -2341,6 +2341,7 @@ button {
   display: flex;
   flex-direction: column;
   flex: 2;
+
   /* padding: 20px 20px 20px 50px; */
 }
 
@@ -2358,6 +2359,29 @@ button {
   justify-content: center;
   align-items: center;
   flex: 1;
+}
+
+.testimonialCounter {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 50px 0;
+  gap: 4px;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgb(142, 156, 164);
+  background-color: transparent; /* Empty circle */
+  transition: background-color 0.3s ease;
+}
+
+.indicator.active {
+  background-color: rgb(142, 156, 164); /* Filled circle */
 }
 
 .faqRowContainer {

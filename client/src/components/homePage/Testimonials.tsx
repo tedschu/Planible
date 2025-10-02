@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import caitlin from "../../assets/images/homePage/caitlin.webp";
 import gg from "../../assets/images/homePage/gg.webp";
 import { useEffect, useState } from "react";
+import { div } from "motion/react-client";
 
 function Testimonials() {
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
@@ -12,7 +13,7 @@ function Testimonials() {
     {
       name: "Caitlin M.",
       quote_first_paragraph:
-        "Planible is my new favorite travel site. The interface is incredibly easy to use, and has so many thoughtful details built into the experience. It asks about things most travel tools overlook—like dietary restrictions and accessibility needs—so I feel like my trip is actually tailored to me, not just a generic itinerary.",
+        "Planible is my new favorite travel site. The interface is incredibly easy to use, and has so many thoughtful details built into the experience. It asks about things most travel tools overlook—like dietary restrictions and accessibility needs—so I feel like my trip is tailored to me, not just a generic itinerary.",
       quote_second_paragraph:
         "It’s like having a personalized travel guide in my pocket, one that thinks ahead about the details that actually matter to you and your family. For anyone who wants stress-free travel planning with a personal touch, I’d highly recommend it.",
       link_text: "See her plans for Lisbon + New Orleans",
@@ -36,7 +37,7 @@ function Testimonials() {
   ];
 
   useEffect(() => {
-    const intervalId = setInterval(updateTestimonialIndex, 14000);
+    const intervalId = setInterval(updateTestimonialIndex, 15000);
 
     return () => clearInterval(intervalId);
   }, [testimonials.length]);
@@ -122,6 +123,17 @@ function Testimonials() {
             }}
           />
         </div>
+      </div>
+      <div className="testimonialCounter">
+        {testimonials.map((_, index) => {
+          return (
+            <div
+              className={`indicator ${
+                index === currentTestimonialIndex && "active"
+              }`}
+            ></div>
+          );
+        })}
       </div>
     </>
   );
