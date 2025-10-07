@@ -776,7 +776,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     return (
                       <li key={`${place.name} - ${index}`}>
                         <span style={{ fontWeight: "bold" }}>{place.name}</span>{" "}
-                        in {place.location}: {place.why_recommended}.{" "}
+                        in {place.location}: {place.why_recommended}{" "}
                         {place.price_range}.{" "}
                         {place.google_maps_link ? (
                           <IconButton
