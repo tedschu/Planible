@@ -287,9 +287,9 @@ Return only this exact JSON structure:
       {
         "day_num": 1,
         "summary": "string", // 1-2 sentence summary of the day's activities and highlights
-        "morning": "string", // Detailed recommendations for activities and dining
-        "afternoon": "string", // Detailed recommendations for activities and dining
-        "evening": "string" // Detailed recommendations for activities and dining
+        "morning": "string", // Detailed recommendations for activities and dining based on user's preferences
+        "afternoon": "string", // Detailed recommendations for activities and dining based on user's preferences
+        "evening": "string" // Detailed recommendations for activities and dining based on user's preferences
       }
     ]
   },
@@ -403,9 +403,9 @@ Return only this exact JSON structure:
     {
       "day_num": 1,
       "summary": "string", // 1-2 sentence summary of the day's activities and highlights
-      "morning": "string", // Detailed recommendations for activities and dining
-      "afternoon": "string", // Detailed recommendations for activities and dining
-      "evening": "string" // Detailed recommendations for activities and dining
+      "morning": "string", // Detailed recommendations for activities and dining based on user's preferences
+      "afternoon": "string", // Detailed recommendations for activities and dining based on user's preferences
+      "evening": "string" // Detailed recommendations for activities and dining based on user's preferences
     }
   ]
 }
