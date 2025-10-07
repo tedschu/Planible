@@ -283,7 +283,7 @@ Return only this exact JSON structure:
     "estimated_cost": "string", // 1-2 sentence summary of total trip cost range with breakdown, compare to user budget and travel dates
     "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
     "what_to_pack": "string", // Weather-appropriate items for planned activities and local dress codes
-    "itinerary": [ // Day-by-day for full stay, 100-150 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
+    "itinerary": [ // Day-by-day for full stay, 120-170 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
       {
         "day_num": 1,
         "summary": "string", // 1-2 sentence summary of the day's activities and highlights
@@ -354,6 +354,11 @@ router.post("/recommendation-unknown-second-gemini", async (req, res) => {
       firstDestination: firstDestination,
     });
 
+    console.log(
+      "Here is the userData (responseString) inside of recommendation uknonwn second call: ",
+      responseString
+    );
+
     const contents = `Generate vacation destination recommendations based on user responses. Follow their budget constraints, airline/hotel preferences, and stated preferences. Write conversationally using their first name: ${firstName}. 
 
     This destination recommendation must be COMPLETELY SEPARATE AND UNRELATED to ${firstDestination}. Do not reference any attractions, restaurants, or accommodations from ${firstDestination}. This is an entirely different vacation option. 
@@ -370,14 +375,14 @@ Return only this exact JSON structure:
       "name": "string",
       "type": "string",
       "location": "string", // city / area
-      "why_recommended": "string",
+      "why_recommended": "string", // 2-3 sentence overview of the accommodation and explanation of why this accommodation matches with their preferences
       "price_range": "string",
     }
   ],
   "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
     {
       "destination_name": "string",
-      "description": "string", // 2-3 sentences why it fits preferences
+      "description": "string", // 3-4 sentence overview of the attraction and why it fits the user's preferences
       "location": "string", // city / area
     }
   ],
@@ -394,7 +399,7 @@ Return only this exact JSON structure:
   "estimated_cost": "string", // 1-2 sentence summary of total trip cost range with breakdown, compare to user budget and travel dates
   "helpful_tips": "string", // 3-4 practical insights: transport, customs, money, timing
   "what_to_pack": "string", // Weather-appropriate items for planned activities and local dress codes
-  "itinerary": [ // Day-by-day for full stay, 100-150 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
+  "itinerary": [ // Day-by-day for full stay, 120-170 words per day. Use recommended attractions/restaurants, provide alternatives for dinner
     {
       "day_num": 1,
       "summary": "string", // 1-2 sentence summary of the day's activities and highlights
