@@ -16,7 +16,7 @@ import hero1 from "../assets/images/homePage/hero-1.webp";
 import hero2 from "../assets/images/homePage/hero-2.webp";
 import hero3 from "../assets/images/homePage/hero-3.webp";
 // import paperAirplane from "../assets/logos/airplane.webp";
-import airplaneTrail from "../assets/images/homePage/airplane_trail.webp";
+// import airplaneTrail from "../assets/images/homePage/airplane_trail.webp";
 
 function Home() {
   const { isLoggedIn, setUserInfo } = useAuth();
@@ -161,11 +161,11 @@ function Home() {
               >
                 Get started
               </button>
-              <img
+              {/* <img
                 src={airplaneTrail}
                 alt="paper airplane"
                 className="airplaneTrail"
-              />
+              /> */}
             </div>
           </div>
 
