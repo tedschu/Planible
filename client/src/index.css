@@ -1909,6 +1909,7 @@ button {
   width: 90%;
   justify-content: flex-start;
   margin: 60px 0 0 0;
+  max-width: 900px;
 }
 
 .homeChip {
