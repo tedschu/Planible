@@ -95,13 +95,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
 
   // useEffect to trigger re-render when second_destination data is updated in Plan state
   useEffect(() => {
-    // if second_destination already is populated, return (do nothing else)
-    console.log(
-      "In useEffect, here is plan.photos_second_dest:",
-      plan.photos_second_destination
-    );
-
-    // If the second image is found, all data is updated and can exit the function
+    // If the second image is found, all data is updated in state / rendered and can exit the function
     if (plan?.photos_second_destination.length > 0) {
       console.log(
         "Second destination image already exists in array. No polling is needed..."
@@ -112,10 +106,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       return;
     }
 
-    // If it hits here, second_dest doesn't exist, so we start "polling" or re-calling...
-    const interval = setInterval(async () => {
+    const fetchPlanData = async () => {
       try {
-        console.log("Polling for plan data...");
+        console.log("Fetching planData...");
         const response = await fetch(`/api/plans/${planID}`, {
           method: "GET",
           credentials: "include",
@@ -130,7 +123,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
         // Update state and remove loading state for first image when this data returns
         if (
           data?.plan?.photos_first_destination?.length > 0 &&
-          plan.photos_first_destination.length === 0
+          isImageLoading
         ) {
           console.log("First image loaded successfully...");
           setPlan(data.plan);
@@ -171,7 +164,13 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       } catch (error) {
         console.error("Error fetching plan data during polling:", error);
       }
-    }, 20000);
+    };
+
+    // Call for planData immediately on mount
+    console.log("Calling fetchPlanData on mount...");
+    fetchPlanData();
+
+    const interval = setInterval(fetchPlanData, 20000);
 
     // Stop polling after 2 minutes
     const timeout = setTimeout(() => {
@@ -187,6 +186,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       clearTimeout(timeout);
     };
   }, [planID]);
+
+  console.log(plan.photos_second_destination.length);
 
   const downloadPDF = async (plan_data: Destination, imgURL: string) => {
     try {

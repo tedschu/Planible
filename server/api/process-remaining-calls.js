@@ -452,6 +452,7 @@ router.post("/", async (req, res) => {
 
   // Then process in background
   try {
+    console.log("checking for cached image...");
     const hasCachedFirstImage = await checkForCachedImage(
       planId,
       firstDestination,

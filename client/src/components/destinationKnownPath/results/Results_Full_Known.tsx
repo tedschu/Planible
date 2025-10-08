@@ -122,6 +122,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           setPlan(data.plan);
           setIsImageLoading(false);
           clearInterval(interval);
+          return;
         }
       } catch (error) {
         console.error("Error fetching plan data during polling:", error);
