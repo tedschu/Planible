@@ -32,9 +32,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
 
   const [showShareButton, setShowShareButton] = useState(true);
   const [isDownloading, setIsDownloading] = useState(false);
-  const [isImageLoading, setIsImageLoading] = useState(true);
-  const [isSecondImageLoading, setIsSecondImageLoading] = useState(true);
-  const [isSecondPlanLoading, setIsSecondPlanLoading] = useState(true);
+  const [isImageLoading, setIsImageLoading] = useState(false);
+  const [isSecondImageLoading, setIsSecondImageLoading] = useState(false);
+  const [isSecondPlanLoading, setIsSecondPlanLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
 
   const openSharePlan = (
@@ -95,16 +95,25 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
 
   // useEffect to trigger re-render when second_destination data is updated in Plan state
   useEffect(() => {
-    // If the second image is found, all data is updated in state / rendered and can exit the function
-    if (plan?.photos_second_destination.length > 0) {
-      console.log(
-        "Second destination image already exists in array. No polling is needed..."
-      );
+    // Early exit if all data is already loaded
+    if (
+      plan?.photos_second_destination?.length > 0 &&
+      plan?.photos_first_destination?.length > 0 &&
+      plan?.plan_data?.second_destination?.location &&
+      plan?.comparison_data_unknown
+    ) {
+      console.log("All data already exists. No polling needed.");
       setIsSecondPlanLoading(false);
       setIsImageLoading(false);
       setIsSecondImageLoading(false);
       return;
     }
+
+    // The following are checks to update loading states based on what's currently in the Plan state
+    if (!plan?.photos_first_destination?.length) setIsImageLoading(true);
+    if (!plan?.plan_data?.second_destination?.location)
+      setIsSecondPlanLoading(true);
+    if (!plan?.photos_second_destination?.length) setIsSecondImageLoading(true);
 
     const fetchPlanData = async () => {
       try {
@@ -120,13 +129,16 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
         const data = await response.json();
         console.log("Here is data: ", data);
 
+        // Track whether we should update plan state
+        let shouldUpdatePlanState = false;
+
         // Update state and remove loading state for first image when this data returns
         if (
           data?.plan?.photos_first_destination?.length > 0 &&
-          isImageLoading
+          !plan?.photos_first_destination?.length
         ) {
           console.log("First image loaded successfully...");
-          setPlan(data.plan);
+          shouldUpdatePlanState = true;
           setIsImageLoading(false);
         }
 
@@ -136,7 +148,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
           !plan?.plan_data?.second_destination?.location
         ) {
           console.log("Second plan loaded successfully...");
-          setPlan(data.plan);
+          shouldUpdatePlanState = true;
           setIsSecondPlanLoading(false);
         }
 
@@ -146,19 +158,32 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
           !plan.comparison_data_unknown
         ) {
           console.log("Comparison loaded successfully...");
+          shouldUpdatePlanState = true;
+        }
+
+        // Check for second image
+        if (
+          data?.plan?.photos_second_destination?.length > 0 &&
+          !plan?.photos_second_destination?.length
+        ) {
+          console.log("Second image loaded successfully");
+          setIsSecondImageLoading(false);
+          shouldUpdatePlanState = true;
+        }
+
+        // Update plan state once if any new data came in
+        if (shouldUpdatePlanState) {
           setPlan(data.plan);
         }
 
-        // Clear interval and set state data when second image comes through (all should be loaded)
+        // Stop polling when everything is loaded
         if (
           data?.plan?.plan_data?.second_destination?.location &&
           data?.plan?.photos_second_destination?.length > 0 &&
           data?.plan?.photos_first_destination?.length > 0 &&
           data?.plan?.comparison_data_unknown
         ) {
-          setPlan(data.plan);
-          setIsSecondImageLoading(false);
-          setIsImageLoading(false);
+          console.log("All data loaded, stopping poll");
           clearInterval(interval);
         }
       } catch (error) {
@@ -185,7 +210,13 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, [planID]);
+  }, [
+    planID,
+    plan?.photos_first_destination?.length,
+    plan?.photos_second_destination?.length,
+    plan?.plan_data?.second_destination?.location,
+    plan?.comparison_data_unknown,
+  ]);
 
   console.log(plan.photos_second_destination.length);
 

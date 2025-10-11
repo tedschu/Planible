@@ -176,31 +176,64 @@ function ResultsDestinationUnknown() {
     }
   };
 
+  // Overall sequence:
+  // 1. Check for cached first image (first destination) to immediately show on pre_unknown (preview) page
+  // 2. If cached image is not found, call process-remaining-calls-known, which will separately call OpenAI API for an image (first destination)
+  // This is separate because we want to load an image on the preview screen (ideal state) while second_dest is loading
+  // 3. Also call process-remaining-calls, which will call Gemini for the second_destination data + image data
   const startBackgroundProcesses = async (planData: any, textData: any) => {
     try {
-      console.log("=== Starting background processes ===");
-      console.log("planData:", planData);
-      console.log("textData:", textData);
-      console.log("textData.destination:", textData.destination);
       console.log(
-        "textData.destination.location:",
-        textData.destination?.location
+        "=== Starting background processes (firstImage + second_dest) ==="
       );
 
-      // // Get first image
-      // const hasCachedImage = await checkForCachedImage(
-      //   planData.planId,
-      //   textData.destination.location,
-      //   "photos_first_destination"
-      // );
+      // Wrap first image calls in a function that returns a promise when complete (to then update state)
+      // This allows process-remaining-calls to be simultaneously called to get second_destination data (doesn't await first image)
+      const firstImagePromise = (async () => {
+        // Get first image from cache if it exists
+        const hasCachedImage = await checkForCachedImage(
+          planData.planId,
+          textData.destination.location,
+          "photos_first_destination"
+        );
 
-      // console.log("Here is hasCachedImage:", hasCachedImage);
-      // // Only call getFirstImage (OpenAI API call) IF there is no cached image matching destination
-      // if (!hasCachedImage) {
-      //   console.log("No cached image found. Calling getFirstImage...");
-      //   getFirstImage(planData.planId, planData.userId, textData);
-      // }
+        let imageURL;
 
+        // If a cached image is found, update state for re-render in preview
+        if (hasCachedImage) {
+          console.log("Cached image found...");
+          imageURL = await getImageURL(planData.planId);
+        } else {
+          // If no cached image is found...
+          console.log(
+            "No cached image found. Calling server-side getFirstImage..."
+          );
+
+          // Calls for first destination image...
+          const response = await fetch("/api/process-remaining-calls-known", {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-type": "application/json",
+            },
+            body: JSON.stringify({
+              planId: planData.planId,
+              userId: planData.userId,
+              destinationData: textData,
+            }),
+          });
+
+          const data = await response.json();
+
+          console.log("This is updatedURL: ", data);
+
+          imageURL = data.imageUrl;
+        }
+
+        return imageURL;
+      })();
+
+      console.log("Hitting process-remianing-calls...");
       // Start server-side processing
       fetch("/api/process-remaining-calls", {
         method: "POST",
@@ -217,7 +250,24 @@ function ResultsDestinationUnknown() {
           firstName: userInfo?.firstName,
           firstDestinationOverview: textData.destination.overview,
         }),
+      }).catch((error) => {
+        console.error("background second_dest processing error: ", error);
       });
+
+      // firstImagePromise returns imageURL, so await and set into a variable
+      const imageURL = await firstImagePromise;
+      console.log("This is imageURL", imageURL);
+
+      // Update Plan state with imageURL (will trigger re-render in preview component)
+      if (imageURL) {
+        setPlan((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            photos_first_destination: [imageURL],
+          };
+        });
+      }
     } catch (error) {
       console.error("Background process error:", error);
       // Don't fail the main flow for background processes
@@ -226,134 +276,72 @@ function ResultsDestinationUnknown() {
 
   // Looks for cached image based on destination name.
   // If found, adds to plan and saves to state (skipping getFirstImage OpenAI call)
-  // const checkForCachedImage = async (
-  //   planId: any,
-  //   destination: string,
-  //   photos_param: string
-  // ) => {
-  //   try {
-  //     console.log(
-  //       "Looking for cached image. This is planID, destination, and photos_param:",
-  //       planId,
-  //       destination,
-  //       photos_param
-  //     );
+  const checkForCachedImage = async (
+    planId: any,
+    destination: string,
+    photos_param: string
+  ) => {
+    try {
+      console.log(
+        "Looking for cached image. This is planID, destination, and photos_param:",
+        planId,
+        destination,
+        photos_param
+      );
 
-  //     const destinationNormalized = normalizeDestination(destination);
+      const destinationNormalized = normalizeDestination(destination);
 
-  //     const response = await fetch("/api/plans/check-cached-image", {
-  //       method: "PUT",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       credentials: "include",
-  //       body: JSON.stringify({
-  //         destination: destinationNormalized,
-  //         plan_id: planId,
-  //         photos_param: photos_param,
-  //       }),
-  //     });
+      const response = await fetch("/api/plans/check-cached-image", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          destination: destinationNormalized,
+          plan_id: planId,
+          photos_param: photos_param,
+        }),
+      });
 
-  //     if (!response.ok) {
-  //       return false;
-  //     }
+      if (!response.ok) {
+        return false;
+      }
 
-  //     const hasCachedImage = await response.json();
-  //     console.log("hasCachedImage is returning:", hasCachedImage);
-  //     return hasCachedImage;
-  //   } catch (error) {
-  //     console.error("Error finding cached image: ", error);
-  //     return false;
-  //   }
-  // };
+      const hasCachedImage = await response.json();
+      console.log("hasCachedImage is returning:", hasCachedImage);
+      return hasCachedImage;
+    } catch (error) {
+      console.error("Error finding cached image: ", error);
+      return false;
+    }
+  };
 
-  // Calls OpenAI API, passing location and overview info from Gemini response, userId, planId
-  // Returns a postcard-style image for the location
-  // const getFirstImage = async (
-  //   planId: number,
-  //   userId: number,
-  //   destinationData: any
-  // ) => {
-  //   try {
-  //     const images = await fetch("/api/gptAPI/image", {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         location: destinationData.destination.location,
-  //         overview: destinationData.destination.overview,
-  //         userId: userId,
-  //         planId: planId,
-  //       }),
-  //     });
+  // Gets the URL of a cached image
+  const getImageURL = async (plan_id: number) => {
+    try {
+      const response = await fetch(
+        `/api/plans/return-plan-image-url/${plan_id}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-type": "application/json",
+          },
+          credentials: "include",
+        }
+      );
 
-  //     console.log("Here is images (raw response):", images);
+      if (!response.ok) console.log("Error returning image URL");
 
-  //     const imgData = await images.json();
+      const data = await response.json();
 
-  //     console.log("HEre is imgData:", imgData);
+      console.log(data);
 
-  //     // PUT the image G cloud image URL into the plan object in DB
-  //     if (imgData.success && imgData.imageUrl) {
-  //       const postImage = await fetch("/api/plans/update-first-image", {
-  //         method: "PUT",
-  //         credentials: "include",
-  //         headers: {
-  //           "Content-type": "application/json",
-  //         },
-  //         body: JSON.stringify({
-  //           planId: planId,
-  //           imageUrl: imgData.imageUrl,
-  //         }),
-  //       });
-
-  //       const postImageData = await postImage.json();
-
-  //       console.log(
-  //         "Here is the data for image 1 from the put route:",
-  //         postImageData
-  //       );
-
-  //       // UPdate local state
-  //       setPlan((prev) => {
-  //         if (!prev) return prev;
-  //         return {
-  //           ...prev,
-  //           photos_first_destination: [
-  //             ...(prev.photos_first_destination || []),
-  //             imgData.imageUrl,
-  //           ],
-  //         };
-  //       });
-
-  //       // Cache the image
-  //       const trimmedDestination = normalizeDestination(
-  //         destinationData.destination.location
-  //       );
-
-  //       const postImageToCache = await fetch("/api/plans/post-cached-image", {
-  //         method: "POST",
-  //         credentials: "include",
-  //         headers: {
-  //           "Content-type": "application/json",
-  //         },
-  //         body: JSON.stringify({
-  //           destination_key: trimmedDestination,
-  //           image_url: imgData.imageUrl,
-  //           user_id: userId,
-  //           plan_id: planId,
-  //         }),
-  //       });
-
-  //       const postImageToCacheData = await postImageToCache.json();
-
-  //       console.log(postImageToCacheData);
-  //     }
-  //   } catch (error) {
-  //     console.error("Error getting the first image:", error);
-  //   }
-  // };
+      return data.imageURL;
+    } catch (error) {
+      console.error("Error finding URL: ", error);
+    }
+  };
 
   const postPlanAndFormData = async (textData: Plan) => {
     try {
@@ -389,18 +377,18 @@ function ResultsDestinationUnknown() {
     }
   };
 
-  // function normalizeDestination(destination: string) {
-  //   console.log(
-  //     "Inside normalizeDestination...here's destination:",
-  //     destination
-  //   );
+  function normalizeDestination(destination: string) {
+    console.log(
+      "Inside normalizeDestination...here's destination:",
+      destination
+    );
 
-  //   return destination
-  //     .toLowerCase()
-  //     .replace(/[^a-z0-9]/g, "_")
-  //     .replace(/_+/g, "_")
-  //     .trim();
-  // }
+    return destination
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "_")
+      .replace(/_+/g, "_")
+      .trim();
+  }
 
   const handleRetry = () => {
     apiRetriesRef.current = 0;

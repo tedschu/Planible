@@ -281,6 +281,35 @@ router.put("/check-cached-image", verifyToken, async (req, res) => {
   }
 });
 
+// Returns an image URL (first_destination)
+router.get("/return-plan-image-url/:plan_id", verifyToken, async (req, res) => {
+  try {
+    const plan_id = parseInt(req.params.plan_id);
+
+    console.log("This is plan_id:", plan_id);
+
+    if (!plan_id) {
+      return res.status(400).json({ error: "Missing plan_id" });
+    }
+
+    const imageURL = await prisma.plan.findUnique({
+      where: {
+        id: plan_id,
+      },
+      select: {
+        photos_first_destination: true,
+      },
+    });
+
+    console.log("This is imageURL: ", imageURL);
+
+    return res.json({ imageURL: imageURL.photos_first_destination[0] });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Failed to cache image" });
+  }
+});
+
 // Updates "comparison_data_unknown" column with json object comparison data for Unknown path plans
 router.patch("/add-comparison-data", verifyToken, async (req, res) => {
   try {

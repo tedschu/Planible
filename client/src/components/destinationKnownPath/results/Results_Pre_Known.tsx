@@ -6,7 +6,9 @@ import Accommodations from "../../planFillerText/Accommodations";
 import Restaurants from "../../planFillerText/Restaurants";
 import Activities from "../../planFillerText/Activities";
 import Itinerary from "../../planFillerText/Itinerary";
-import StripeImg from "../../../assets/stripe-secure.webp";
+import StripeImg from "../../../assets/stripe-secure-logo.webp";
+import { Skeleton } from "@mui/material";
+import { useEffect, useState } from "react";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -22,13 +24,21 @@ function Results_Pre_Known({
 // setShowFullResults,
 ResultsProps) {
   const { showCheckoutModal, setShowCheckoutModal } = useAppContext();
+  const [isImageLoading, setIsImageLoading] = useState(true);
 
   const openCheckoutModal = () => {
     window.scrollTo({ top: 0, behavior: "instant" });
     setShowCheckoutModal(true);
   };
 
-  console.log(plan.plan_data.destination.itinerary.length);
+  useEffect(() => {
+    if (plan.photos_first_destination.length > 0) {
+      setIsImageLoading(false);
+    }
+  }, [plan]);
+
+  console.log(plan.photos_first_destination);
+  console.log(isImageLoading);
 
   return (
     <>
@@ -44,6 +54,25 @@ ResultsProps) {
           <p className="resultsFullDescription">
             {plan?.plan_data.destination.overview}
           </p>
+          {isImageLoading ? (
+            <div className="imageLoadingContainer">
+              <Skeleton
+                variant="rounded"
+                width={250}
+                height={20}
+                sx={{ bgcolor: "lightgray" }}
+              />
+              <p style={{ color: "gray" }}>
+                Generating your destination image...
+              </p>
+            </div>
+          ) : (
+            <img
+              src={plan?.photos_first_destination[0]}
+              alt=""
+              className="locationImage"
+            />
+          )}
           {/* <img src={marrakesh} className="imgBlurBackground" /> */}
 
           {/* PLAN PURCHASE CONTAINER */}
@@ -59,7 +88,7 @@ ResultsProps) {
                   margin: "0",
                 }}
               >
-                Unlock your complete {plan.plan_data.destination.location}{" "}
+                Unlock your personalized {plan.plan_data.destination.location}{" "}
                 travel guide
               </h3>
             </div>
@@ -89,7 +118,7 @@ ResultsProps) {
                       Complete {plan.plan_data.destination.itinerary.length}-day
                       itinerary
                     </span>{" "}
-                    - every day planned, no research needed
+                    - built around your preferences and timeline
                   </p>
                 </div>
                 <div className="previewListContainer">
@@ -100,7 +129,7 @@ ResultsProps) {
                     <span style={{ fontWeight: "bold" }}>
                       15+ curated recommendations
                     </span>{" "}
-                    - the best options for YOUR preferences, not generic tourist
+                    - the best options for your interests, not generic tourist
                     traps{" "}
                   </p>
                 </div>
@@ -109,14 +138,24 @@ ResultsProps) {
                     style={{ fill: "green", marginRight: "10px" }}
                   />
                   <p>
-                    <span style={{ fontWeight: "bold" }}>Save 10+ hours</span>{" "}
-                    of scrolling through travel blogs, Reddit threads, and
-                    searches
+                    <span style={{ fontWeight: "bold" }}>Save hours</span> of
+                    scrolling through blogs, Reddit threads, and searches
+                  </p>
+                </div>
+                <div className="previewListContainer">
+                  <CheckCircleIcon
+                    style={{ fill: "green", marginRight: "10px" }}
+                  />
+                  <p>
+                    <span style={{ fontWeight: "bold" }}>
+                      Fully customizable
+                    </span>{" "}
+                    - adjust recommendations, invite others, and download PDF
                   </p>
                 </div>
               </div>
 
-              <p
+              {/* <p
                 style={{
                   fontSize: "16px",
                   color: "var(--ocean-blue)",
@@ -125,21 +164,27 @@ ResultsProps) {
               >
                 Join 70+ travelers who've planned smarter with Planible since we
                 launched!
-              </p>
+              </p> */}
 
               {hasResponse && (
-                <button
-                  className="priceBoxButton"
-                  onClick={() => openCheckoutModal()}
-                >
-                  Get my travel guide - $9
-                </button>
+                <>
+                  <button
+                    className="priceBoxButton"
+                    onClick={() => openCheckoutModal()}
+                  >
+                    <div></div>
+                    <div className="priceBoxButtonCenter">
+                      Buy with
+                      <img
+                        src={StripeImg}
+                        alt="secure checkout with Stripe"
+                        className="stripeLogo"
+                      />
+                    </div>
+                    <p className="priceBoxButtonRight">$9</p>
+                  </button>
+                </>
               )}
-              <img
-                src={StripeImg}
-                alt="secure checkout with Stripe"
-                style={{ width: "120px", margin: "10px 0 0 0" }}
-              />
             </div>
           </div>
 
@@ -344,7 +389,16 @@ ResultsProps) {
                 className="priceBoxButton"
                 onClick={() => openCheckoutModal()}
               >
-                Get my complete travel guide
+                <div></div>
+                <div className="priceBoxButtonCenter">
+                  Buy with
+                  <img
+                    src={StripeImg}
+                    alt="secure checkout with Stripe"
+                    className="stripeLogo"
+                  />
+                </div>
+                <p className="priceBoxButtonRight">$9</p>
               </button>
             )}
           </div>

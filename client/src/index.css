@@ -831,9 +831,10 @@ button {
 }
 
 .resultsUpgradeContentContainer {
-  background-color: white;
+  /* background-color: white; */
+  background: linear-gradient(135deg, #eaf3fe 0%, #f2f7fb 50%, #eaf3fe 100%);
   border: 4px solid var(--ocean-blue);
-  width: 90%;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -860,7 +861,7 @@ button {
   font-size: 16px;
 }
 
-.resultsUpgradeContentContainer p {
+.previewListContainer > p {
   margin: 5px;
 }
 
@@ -927,23 +928,50 @@ button {
 }
 
 .priceBoxButton {
-  background-color: var(--sunset-orange);
-  color: white;
-  padding: 10px 15px;
-  margin: 10px;
-  font-size: 18px;
+  background-color: green;
+  padding: 0;
   border-radius: 15px;
   box-shadow: 1px 2px 5px gray;
-  font-weight: bold;
+  /* font-weight: bold; */
+  width: 250px;
+  display: grid;
+  grid-template-columns: 15% 67% 18%;
+  overflow: hidden;
+  margin: 18px 0 15px 0;
 }
 
 .priceBoxButton:hover {
-  background-color: #ec762d;
+  background-color: rgb(1, 108, 1);
   transform: scale(1.03);
 }
 
+.priceBoxButtonCenter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 18px;
+}
+
+.priceBoxButtonRight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(1, 108, 1);
+  padding: 10px 0;
+  margin: 0;
+  color: white;
+  font-size: 18px;
+}
+
+.stripeLogo {
+  width: 48px;
+  /* margin: 10px 0 0 0; */
+  margin: 2px 0 0 5px;
+}
+
 .locationImage {
-  width: 95%;
+  width: 100%;
   border-radius: 8px;
   margin: 15px 0;
 }
@@ -3732,7 +3760,7 @@ button {
   }
 
   .locationImage {
-    width: 75%;
+    width: 90%;
   }
 
   .homeBottomBox {

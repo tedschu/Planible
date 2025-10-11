@@ -75,6 +75,8 @@ router.post("/", async (req, res) => {
 
         const cacheResult = await postImageToCache.json();
         console.log("Image cached successfully:", cacheResult);
+
+        return imgData.imageUrl;
       }
     } catch (error) {
       console.error("Error getting first image:", error);
@@ -90,18 +92,23 @@ router.post("/", async (req, res) => {
       .trim();
   }
 
-  // Main execution - don't wait for response since client disconnects
-  res.json({
-    status: "Background processing started",
-    success: true,
-  });
-
-  // Process after response is sent
   try {
-    await getFirstImage();
+    console.log("Calling for getFirstImage server-side...");
+    const imgUrl = await getFirstImage();
     console.log("Background image processing completed for plan:", planId);
+
+    res.json({
+      status: "Image processing copmleted",
+      success: true,
+      imageUrl: imgUrl,
+    });
   } catch (error) {
     console.error("Background processing error:", error);
+    res.status(500).json({
+      status: "Image processing failed",
+      success: false,
+      error: error.message,
+    });
   }
 });
 

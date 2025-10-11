@@ -33,7 +33,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   // Determines if share and edit buttons are shown
   const [showShareButton, setShowShareButton] = useState(true);
   const [isDownloading, setIsDownloading] = useState(false);
-  const [isImageLoading, setIsImageLoading] = useState(true);
+  const [isImageLoading, setIsImageLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
@@ -102,10 +102,12 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       return;
     }
 
-    // If it hits here, second_dest doesn't exist, so we start "polling" or re-calling every 15 seconds...
-    const interval = setInterval(async () => {
+    // If image doesn't exist in Plan state yet, render loading state
+    if (!plan?.photos_first_destination.length) setIsImageLoading(true);
+
+    const fetchPlanData = async () => {
       try {
-        console.log("Polling for plan data...");
+        console.log("Fetching plan data...");
         const response = await fetch(`/api/plans/${planID}`, {
           method: "GET",
           credentials: "include",
@@ -127,7 +129,14 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       } catch (error) {
         console.error("Error fetching plan data during polling:", error);
       }
-    }, 15000);
+    };
+
+    //Fetch immediately on mount
+    console.log("Calling fetchPlanData on mount...");
+    fetchPlanData();
+
+    // If it hits here, image doesn't exist yet, so we start "polling" or re-calling every 15 seconds...
+    const interval = setInterval(fetchPlanData, 15000);
 
     // Stop polling after 2 minutes
     const timeout = setTimeout(() => {
@@ -140,7 +149,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, [planID]);
+  }, [planID, plan?.photos_first_destination.length]);
 
   console.log("Here is showShareButton: ", showShareButton);
   console.log("Here is userInfo.id: ", userInfo.id);
@@ -266,7 +275,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
             </div>
           ) : (
             <img
-              src={plan.photos_first_destination[0]}
+              src={plan?.photos_first_destination[0]}
               alt=""
               className="locationImage"
             />

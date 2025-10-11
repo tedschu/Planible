@@ -130,6 +130,7 @@ function Testimonials() {
               className={`indicator ${
                 index === currentTestimonialIndex && "active"
               }`}
+              key={index}
             ></div>
           );
         })}

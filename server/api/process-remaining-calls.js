@@ -2,9 +2,6 @@
 import express from "express";
 const router = express.Router();
 
-// Counter for Gemini API call retries
-let apiRetries = 0;
-
 router.post("/", async (req, res) => {
   const {
     planId,
@@ -15,85 +12,87 @@ router.post("/", async (req, res) => {
     firstDestinationOverview,
   } = req.body;
 
-  // Call for the first destination's image
-  const getFirstImage = async () => {
-    try {
-      // Generate image via OpenAI
-      const response = await fetch(`${process.env.BASE_URL}/api/gptAPI/image`, {
-        method: "POST",
-        headers: {
-          "Content-type": "application/json",
-        },
-        body: JSON.stringify({
-          location: firstDestination,
-          overview: firstDestinationOverview,
-          userId: userId,
-          planId: planId,
-        }),
-      });
+  // // Call for the first destination's image
+  // const getFirstImage = async () => {
+  //   try {
+  //     // Generate image via OpenAI
+  //     const response = await fetch(`${process.env.BASE_URL}/api/gptAPI/image`, {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-type": "application/json",
+  //       },
+  //       body: JSON.stringify({
+  //         location: firstDestination,
+  //         overview: firstDestinationOverview,
+  //         userId: userId,
+  //         planId: planId,
+  //       }),
+  //     });
 
-      if (!response.ok) {
-        throw new Error(`Image generation failed: ${response.status}`);
-      }
+  //     if (!response.ok) {
+  //       throw new Error(`Image generation failed: ${response.status}`);
+  //     }
 
-      const imgData = await response.json();
+  //     const imgData = await response.json();
 
-      if (imgData.success && imgData.imageUrl) {
-        // Update database with first image
-        const postImage = await fetch(
-          `${process.env.BASE_URL}/api/plans/update-first-image`,
-          {
-            method: "PUT",
-            headers: {
-              "Content-type": "application/json",
-              Cookie: req.get("Cookie"),
-            },
-            body: JSON.stringify({
-              planId: planId,
-              imageUrl: imgData.imageUrl,
-            }),
-          }
-        );
+  //     if (imgData.success && imgData.imageUrl) {
+  //       // Update database with first image
+  //       const postImage = await fetch(
+  //         `${process.env.BASE_URL}/api/plans/update-first-image`,
+  //         {
+  //           method: "PUT",
+  //           headers: {
+  //             "Content-type": "application/json",
+  //             Cookie: req.get("Cookie"),
+  //           },
+  //           body: JSON.stringify({
+  //             planId: planId,
+  //             imageUrl: imgData.imageUrl,
+  //           }),
+  //         }
+  //       );
 
-        if (!postImage.ok) {
-          throw new Error(`Failed to update image: ${postImage.status}`);
-        }
+  //       if (!postImage.ok) {
+  //         throw new Error(`Failed to update image: ${postImage.status}`);
+  //       }
 
-        // Cache the image
-        const trimmedDestination = normalizeDestination(firstDestination);
+  //       // Cache the image
+  //       const trimmedDestination = normalizeDestination(firstDestination);
 
-        const postImageToCache = await fetch(
-          `${process.env.BASE_URL}/api/plans/post-cached-image`,
-          {
-            method: "POST",
-            headers: {
-              "Content-type": "application/json",
-              Cookie: req.get("Cookie"),
-            },
-            body: JSON.stringify({
-              destination_key: trimmedDestination,
-              image_url: imgData.imageUrl,
-              user_id: userId,
-              plan_id: planId,
-            }),
-          }
-        );
+  //       const postImageToCache = await fetch(
+  //         `${process.env.BASE_URL}/api/plans/post-cached-image`,
+  //         {
+  //           method: "POST",
+  //           headers: {
+  //             "Content-type": "application/json",
+  //             Cookie: req.get("Cookie"),
+  //           },
+  //           body: JSON.stringify({
+  //             destination_key: trimmedDestination,
+  //             image_url: imgData.imageUrl,
+  //             user_id: userId,
+  //             plan_id: planId,
+  //           }),
+  //         }
+  //       );
 
-        if (!postImageToCache.ok) {
-          throw new Error(`Failed to cache image: ${postImageToCache.status}`);
-        }
+  //       if (!postImageToCache.ok) {
+  //         throw new Error(`Failed to cache image: ${postImageToCache.status}`);
+  //       }
 
-        const cacheResult = await postImageToCache.json();
-        console.log("Image cached successfully:", cacheResult);
-      }
-    } catch (error) {
-      console.error("Error getting first image:", error);
-      // Don't throw - let background process fail gracefully
-    }
-  };
+  //       const cacheResult = await postImageToCache.json();
+  //       console.log("Image cached successfully:", cacheResult);
+  //     }
+  //   } catch (error) {
+  //     console.error("Error getting first image:", error);
+  //     // Don't throw - let background process fail gracefully
+  //   }
+  // };
 
   // Call for the second destination results
-  const getSecondTripResults = async () => {
+  const getSecondTripResults = async (retryCount = 0) => {
+    const maxRetries = 3;
+
     try {
       const secondDestinationResponse = await fetch(
         // `${process.env.BASE_URL}/api/anthropicAPI/recommendation-unknown-second`,
@@ -126,18 +125,12 @@ router.post("/", async (req, res) => {
           console.log("Error: Gemini API is overloaded");
 
           // Implement retry logic properly
-          if (apiRetries < 3) {
-            apiRetries += 1;
-            console.log(`Retrying... attempt ${apiRetries}/3`);
+          if (retryCount < maxRetries) {
+            console.log(`Retrying... attempt ${retryCount}/3`);
 
             // Wait 5 seconds then retry
-            await new Promise((resolve) => setTimeout(resolve, 5000));
-            return await getSecondTripResults(); // Recursive retry
-          } else {
-            apiRetries = 0; // Reset counter
-            throw new Error(
-              `Gemini API failed after 3 retries. Status: ${secondDestinationResponse.status}`
-            );
+            await new Promise((resolve) => setTimeout(resolve, 6000));
+            return await getSecondTripResults(retryCount + 1); // Recursive retry, incrementing retryCount
           }
         }
 
@@ -149,9 +142,6 @@ router.post("/", async (req, res) => {
       const textData = await secondDestinationResponse.json();
       console.log("Here is textData from Gemini call: ", textData);
 
-      // Reset retry counter on success
-      apiRetries = 0;
-
       // postPlanResults contains first/second destination, userResponse objects (passes to plan comparison function)
       const postPlanResults = await postPlan(textData, req, planId);
       console.log(
@@ -160,6 +150,7 @@ router.post("/", async (req, res) => {
       );
 
       // Checks whether there is a cached image for the given destination
+      // IF a cached image is found, checkForCachedImage route updates DB Plan table with the URL
       const hasCachedImage = await checkForCachedImage(
         planId,
         textData.location,
@@ -452,16 +443,20 @@ router.post("/", async (req, res) => {
 
   // Then process in background
   try {
-    console.log("checking for cached image...");
-    const hasCachedFirstImage = await checkForCachedImage(
-      planId,
-      firstDestination,
-      "photos_first_destination"
+    // console.log("checking for cached image...");
+    // const hasCachedFirstImage = await checkForCachedImage(
+    //   planId,
+    //   firstDestination,
+    //   "photos_first_destination"
+    // );
+    // if (!hasCachedFirstImage) {
+    //   getFirstImage();
+    // }
+    console.log(
+      `In server processing getSecondTripResults for plan ${planId}...`
     );
-    if (!hasCachedFirstImage) {
-      getFirstImage();
-    }
     await getSecondTripResults();
+    console.log(`All background processing complete for plan ${planId}`);
   } catch (error) {
     console.error("Background processing error:", error);
   }

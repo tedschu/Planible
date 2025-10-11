@@ -259,14 +259,14 @@ Return only this exact JSON structure:
         "name": "string",
         "type": "string",
         "location": "string", // city / area
-        "why_recommended": "string",
+        "why_recommended": "string", // 2-3 sentence overview of the accommodation and explanation of why this accommodation matches with their preferences
         "price_range": "string",
       }
     ],
     "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
       {
         "destination_name": "string",
-        "description": "string", // 2-3 sentences why it fits preferences
+        "description": "string", // 3-4 sentence overview of the attraction and why it fits the user's preferences
         "location": "string", // city / area
       }
     ],
@@ -481,14 +481,14 @@ Return only this exact JSON structure:
         "name": "string",
         "type": "string", 
         "location": "string", // city / area
-        "why_recommended": "string",
+        "why_recommended": "string", // 2-3 sentence overview of the accommodation and explanation of why this accommodation matches with their preferences
         "price_range": "string",
       }
     ],
     "things_to_do": [ // 7-9 specific, currently operational attractions matching interests
       {
         "destination_name": "string",
-        "description": "string", // 2-3 sentences why it fits preferences
+        "description": "string", // 3-4 sentence overview of the attraction and why it fits the user's preferences
         "location": "string", // city / area
       }
     ],
