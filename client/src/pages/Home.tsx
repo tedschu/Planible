@@ -224,7 +224,7 @@ function Home() {
               onClick={() => navigate("/path")}
               className="getStartedBottom"
             >
-              Ready to get started?
+              Start your plan
             </button>
           </div>
           {/* todo: add conditional render for cookieBanner */}
