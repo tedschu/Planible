@@ -1452,7 +1452,7 @@ button {
 }
 
 .getStartedBottom {
-  background-color: var(--ocean-blue);
+  background-color: var(--coral);
   color: white;
   padding: 10px 20px;
   font-size: 18px;
@@ -1461,7 +1461,7 @@ button {
 }
 
 .getStartedBottom:hover {
-  background-color: var(--md-sys-color-on-primary-container);
+  background-color: #df5b3a;
 }
 
 .homeHeroHeaderContainer {

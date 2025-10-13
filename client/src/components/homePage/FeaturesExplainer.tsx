@@ -23,7 +23,7 @@ function FeaturesExplainer() {
       <p>
         From the itineraries to suggested places, experiences, and
         accommodations, to the advice on timing and budget, we've built plans
-        that help you have the best experience. Once built, you can{" "}
+        that help you have the best traveling experience. Once built, you can{" "}
         <span style={{ fontWeight: "bold" }}>
           revise, download, and invite others
         </span>{" "}
