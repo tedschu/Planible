@@ -1566,17 +1566,18 @@ button {
   justify-content: center;
   align-items: center;
 
-  padding: 30px 0;
+  padding: 40px 0 30px 0;
 }
 
 .homeHeroButton {
   background-color: var(--coral);
-  background-color: rgb(0, 22, 89);
+  /* background-color: rgb(0, 22, 89); */
   color: white;
-  padding: 13px 20px;
-  font-size: 18px;
+  padding: 18px 20px;
+  font-size: 22px;
   transition: background-color 0.3s ease;
   box-shadow: 4px 3px 6px rgb(70, 70, 70, 0.3);
+  border-radius: 12px;
 }
 
 .homeHeroButton:hover {
