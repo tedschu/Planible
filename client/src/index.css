@@ -1581,7 +1581,7 @@ button {
 }
 
 .homeHeroButton:hover {
-  background-color: rgb(32, 60, 162);
+  background-color: #df5b3a;
   transform: scale(1.04);
 }
 
