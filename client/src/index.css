@@ -110,6 +110,16 @@ p {
   align-items: center;
 }
 
+.buttonContainerStep1 {
+  gap: 15px;
+  margin: 15px 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
 button {
   border-radius: 6px;
   border: none;
@@ -287,6 +297,7 @@ button {
   /* background-color: rgb(113, 113, 2); */
   box-sizing: border-box;
   margin-top: 70px;
+  position: relative;
 }
 
 .multiFormContainer h3 {
@@ -456,6 +467,52 @@ button {
   height: 60px;
 }
 
+.questionTooltipContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: rgb(255, 122, 90, 0.9);
+  border-radius: 15px;
+  padding: 13px;
+  color: white;
+  position: absolute;
+  width: 220px;
+  top: -90px;
+  right: 20px;
+  box-shadow: 2px 3px 7px rgb(128, 128, 128, 0.5);
+  animation: buttonPop 0.5s ease-out backwards;
+  animation-delay: 1s;
+  z-index: 5;
+}
+
+/* arrow */
+.questionTooltipContainer::before {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 35px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid rgb(255, 122, 90, 0.9);
+  border-bottom: 0;
+}
+
+.questionTooltipContainer > h2 {
+  color: white;
+  font-size: 14px;
+  margin: 0;
+}
+
+.questionTooltipContainer > p {
+  color: white;
+  font-size: 12px;
+  margin: 0;
+  text-align: left;
+}
+
 /* Legacy form styling */
 
 .userForm {
@@ -468,7 +525,7 @@ button {
 
 .userForm textarea {
   width: 90%;
-  height: 90px;
+  height: 140px;
   border: none;
   border-radius: 10px;
   padding: 10px;
@@ -3995,6 +4052,10 @@ button {
   .previewListBox {
     padding: 0 15px;
   }
+
+  .userForm textarea {
+    height: 100px;
+  }
 }
 
 /* FOR "ME" PAGE PLANS >600px */
@@ -4032,5 +4093,28 @@ button {
 
   .shareIconMePage {
     margin-left: auto;
+  }
+}
+
+/* Specific to the question_1 tooltip to encourage details */
+@media screen and (min-width: 980px) {
+  .questionTooltipContainer {
+    width: 150px;
+    top: 256px;
+    right: 700px;
+  }
+
+  /* arrow */
+  .questionTooltipContainer::before {
+    content: "";
+    position: absolute;
+    bottom: 82px;
+    right: 35px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid rgb(255, 122, 90, 0.8);
+    border-top: 0;
   }
 }

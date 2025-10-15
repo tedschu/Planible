@@ -3,7 +3,8 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../progress/QuestionProgressBar";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import QuestionDetailTooltip from "../QuestionDetailTooltip";
 
 function Step1() {
   const {
@@ -15,6 +16,16 @@ function Step1() {
   const { showBadWordsAlert, setShowBadWordsAlert } = useAppContext();
 
   const [answerQuestionsAlert, setAnswerQuestionsAlert] = useState("");
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  useEffect(() => {
+    const hasSeenQuestionTooltip = localStorage.getItem(
+      "hasSeenQuestionTooltip"
+    );
+    if (!hasSeenQuestionTooltip) {
+      setShowTooltip(true);
+    }
+  }, []);
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const { name, value } = event.target;
@@ -54,6 +65,9 @@ function Step1() {
   return (
     <div className="stepContainer">
       <div className="multiFormContainer">
+        {showTooltip && (
+          <QuestionDetailTooltip setShowTooltip={setShowTooltip} />
+        )}
         <h3
           style={{ width: "90%", maxWidth: "700px", margin: "15px 0 15px 0" }}
         >
@@ -74,7 +88,7 @@ function Step1() {
           onChange={setFormValues}
           onKeyDown={handleKeyDown}
         />
-        <div className="buttonContainer">
+        <div className="buttonContainerStep1">
           {!showBadWordsAlert && answerQuestionsAlert === "" && (
             <button
               type="button"
@@ -84,6 +98,7 @@ function Step1() {
               Next step
             </button>
           )}
+
           {showBadWordsAlert && <BadWordsAlert />}
           {answerQuestionsAlert !== "" && (
             <div
