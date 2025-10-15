@@ -258,6 +258,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     }
   };
 
+  console.log(plan);
+
   return (
     <>
       <div className="resultContentContainer">
