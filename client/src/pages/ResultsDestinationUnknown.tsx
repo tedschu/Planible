@@ -233,6 +233,13 @@ function ResultsDestinationUnknown() {
         return imageURL;
       })();
 
+      // TODO ****************
+      // Async function that returns a promise when all thumbnail URLs have returned (called via API, pushed to DB)
+      const thumbnailPromise = (async () => {
+        // Pass the larger data structure (destination) to the backend route, which will loop the objects
+        // Shoudl return an update notifying that all objects have been updated (e.g. with image URLs) and state can be updated
+      })();
+
       console.log("Hitting process-remianing-calls...");
       // Start server-side processing
       fetch("/api/process-remaining-calls", {

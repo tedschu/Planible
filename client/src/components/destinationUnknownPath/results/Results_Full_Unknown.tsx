@@ -12,6 +12,7 @@ import { IconButton } from "@mui/material";
 import DownloadIcon from "@mui/icons-material/Download";
 import { Skeleton } from "@mui/material";
 import PlanEditTooltip from "../../PlanEditTooltip";
+import PlanImageCarousel from "../../PlanImageCarousel";
 
 type ResultsProps = {
   plan: Plan;
@@ -36,6 +37,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   const [isSecondImageLoading, setIsSecondImageLoading] = useState(false);
   const [isSecondPlanLoading, setIsSecondPlanLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   const openSharePlan = (
     id: number,
@@ -218,8 +220,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     plan?.comparison_data_unknown,
   ]);
 
-  console.log(plan.photos_second_destination.length);
-
   const downloadPDF = async (plan_data: Destination, imgURL: string) => {
     try {
       setIsDownloading(true);
@@ -265,6 +265,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       <div className="resultContentContainer">
         {isShareModalOpen && <SharePlan />}
         {isEditModalOpen && <EditPlan />}
+        {isImageModalOpen && (
+          <PlanImageCarousel setIsImageModalOpen={setIsImageModalOpen} />
+        )}
 
         <div className="resultsFullContentContainer">
           <h1>{plan?.plan_data?.destination?.location}</h1>
@@ -387,7 +390,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     ) : (
                       <IconButton
                         component="a"
-                        href={`https://www.google.com/maps/search/?api=1&query=${place.name}%20${place.location}`}
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                          place.name ?? ""
+                        )}%20${encodeURIComponent(place.location ?? "")}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View ${place.name} on Google Maps`}
@@ -437,7 +442,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                   ) : (
                     <IconButton
                       component="a"
-                      href={`https://www.google.com/maps/search/?api=1&query=${place.restaurant_name}%20${place.location}`}
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        place.restaurant_name ?? ""
+                      )}%20${encodeURIComponent(place.location ?? "")}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${place.restaurant_name} on Google Maps`}
@@ -462,50 +469,81 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
             {plan?.plan_data?.destination?.things_to_do?.map(
               (destination, index) => {
                 return (
-                  <li key={`${destination.destination_name} - ${index}`}>
-                    <span style={{ fontWeight: "bold" }}>
-                      {destination.destination_name}
-                    </span>
-                    : {destination.description}{" "}
-                    {destination.google_maps_link ? (
-                      <IconButton
-                        component="a"
-                        href={destination.google_maps_link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${destination.destination_name} on Google Maps`}
-                        size="small"
-                        sx={{
-                          padding: "0px",
-                        }}
-                      >
-                        <OpenInNewIcon
-                          className="mapIcon"
+                  <div className="planListContainer">
+                    <div
+                      className="planListImageContainer"
+                      onClick={() => setIsImageModalOpen(true)}
+                    >
+                      <img
+                        src="https://cdn.choosechicago.com/uploads/2019/10/AIC_Facade-900x600.png"
+                        alt=""
+                        className="planListImage imageLarge"
+                      />
+                      <div className="planListThumbnailContainer">
+                        <img
+                          src="https://www.chicagotribune.com/wp-content/uploads/2025/02/CTC-L-AIC-FRENCH-ART-GIFT-01.jpg?w=1569"
+                          alt=""
+                          className="thumbnail"
+                        />
+                        <img
+                          src="https://media.cntraveler.com/photos/5a60ad04397fd576a36c52e5/16:9/w_2240,c_limit/Art-Institute-of-Chicago_2018_Ryerson_Library.jpg"
+                          alt=""
+                          className="thumbnail thumbnail2"
+                        />
+                      </div>
+                    </div>
+                    <li key={`${destination.destination_name} - ${index}`}>
+                      <span style={{ fontWeight: "bold" }}>
+                        {destination.destination_name}
+                      </span>
+                      : {destination.description}{" "}
+                      {destination.google_maps_link ? (
+                        <IconButton
+                          component="a"
+                          href={destination.google_maps_link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${destination.destination_name} on Google Maps`}
+                          size="small"
                           sx={{
-                            fill: "var(--ocean-blue)",
-                            fontSize: "medium",
+                            padding: "0px",
                           }}
-                        />
-                      </IconButton>
-                    ) : (
-                      <IconButton
-                        component="a"
-                        href={`https://www.google.com/maps/search/?api=1&query=${destination.destination_name}%20${destination.location}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${destination.destination_name} on Google Maps`}
-                        size="small"
-                        sx={{
-                          padding: "0px",
-                        }}
-                      >
-                        <OpenInNewIcon
-                          className="mapIcon"
-                          sx={{ fill: "var(--ocean-blue)", fontSize: "medium" }}
-                        />
-                      </IconButton>
-                    )}
-                  </li>
+                        >
+                          <OpenInNewIcon
+                            className="mapIcon"
+                            sx={{
+                              fill: "var(--ocean-blue)",
+                              fontSize: "medium",
+                            }}
+                          />
+                        </IconButton>
+                      ) : (
+                        <IconButton
+                          component="a"
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                            destination.destination_name ?? ""
+                          )}%20${encodeURIComponent(
+                            destination.location ?? ""
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${destination.destination_name} on Google Maps`}
+                          size="small"
+                          sx={{
+                            padding: "0px",
+                          }}
+                        >
+                          <OpenInNewIcon
+                            className="mapIcon"
+                            sx={{
+                              fill: "var(--ocean-blue)",
+                              fontSize: "medium",
+                            }}
+                          />
+                        </IconButton>
+                      )}
+                    </li>
+                  </div>
                 );
               }
             )}

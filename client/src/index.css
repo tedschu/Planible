@@ -632,7 +632,7 @@ button {
   justify-content: center;
   align-items: center;
   width: 95%;
-  max-width: 850px;
+  max-width: 900px;
   background-color: var(--back-cream);
   border-radius: 10px;
   z-index: 2;
@@ -716,6 +716,74 @@ button {
 
 .planContentBlock > h2 {
   text-align: center;
+}
+
+.planListContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+  margin: 4px 0;
+  border: 0.8px solid rgb(196, 196, 196);
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+.planListImageContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  /* background-color: blue; */
+  /* width: 190px; */
+  /* flex-shrink: 0; */
+
+  position: relative;
+}
+
+.planListThumbnailContainer {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.thumbnail {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.thumbnail2 {
+  margin-left: -35px;
+}
+
+.planListImage {
+  border-radius: 10px;
+  width: 150px;
+
+  height: auto;
+  min-height: 110px;
+  max-height: 250px;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.planListImage:hover {
+  transform: scale(1.02);
+  box-shadow: 1px 3px 3px lightgray;
+}
+
+.imageLarge {
+  height: auto;
+  max-height: 170px;
 }
 
 .resultsInfoBox {
@@ -869,6 +937,69 @@ button {
   color: white;
 }
 
+/* ******* Photo carousel modal in plan view ******** */
+
+.planImageCarouselOverlay {
+  position: fixed;
+  height: auto;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(45, 64, 73, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+  overflow: scroll;
+}
+
+.planImageCarouselContentContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+  max-width: 1200px;
+  position: relative;
+  background-color: var(--text-dark-navy);
+  border-radius: 5px;
+  padding: 25px 0;
+  gap: 15px;
+}
+
+.planImageHeroContainer {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+}
+
+.planImageHeroImage {
+  max-width: 95%;
+  border-radius: 10px;
+  max-height: 700px;
+}
+
+.planImageThumbnailContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+  gap: 15px;
+}
+
+.planImageThumbnailImage {
+  width: 10%;
+  border-radius: 10px;
+  min-width: 65px;
+}
+
+.imageSelected {
+  border: 3px solid white;
+}
+
 /* 
 .lineDivider {
   border-right: 1px solid var(--brand-slate);
@@ -900,7 +1031,7 @@ button {
   /* padding: 0 0 15px 0; */
   border-radius: 12px;
   box-shadow: 2px 3px 8px gray;
-  z-index: 3;
+  z-index: 2;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -4055,6 +4186,10 @@ button {
 
   .userForm textarea {
     height: 100px;
+  }
+
+  .planListContainer {
+    flex-direction: row;
   }
 }
 

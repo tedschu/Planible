@@ -313,7 +313,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                     ) : (
                       <IconButton
                         component="a"
-                        href={`https://www.google.com/maps/search/?api=1&query=${place.name}%20${place.location}`}
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                          place.name ?? ""
+                        )}%20${encodeURIComponent(place.location ?? "")}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View ${place.name} on Google Maps`}
@@ -365,7 +367,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                   ) : (
                     <IconButton
                       component="a"
-                      href={`https://www.google.com/maps/search/?api=1&query=${place.restaurant_name}%20${place.location}`}
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        place.restaurant_name ?? ""
+                      )}%20${encodeURIComponent(place.location ?? "")}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${place.restaurant_name} on Google Maps`}
@@ -421,7 +425,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                     ) : (
                       <IconButton
                         component="a"
-                        href={`https://www.google.com/maps/search/?api=1&query=${destination.destination_name}%20${destination.location}`}
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                          destination.destination_name ?? ""
+                        )}%20${encodeURIComponent(destination.location ?? "")}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View ${destination.destination_name} on Google Maps`}
