@@ -1,5 +1,5 @@
-import sunset from "../../assets/images/homePage/sunset.webp";
-import cali from "../../assets/images/homePage/cali.webp";
+import hotels1 from "../../assets/images/previewItineraries/hotel_1.webp";
+import hotels2 from "../../assets/images/previewItineraries/hotel_2.webp";
 
 function Accommodations() {
   return (
@@ -7,7 +7,7 @@ function Accommodations() {
       <div className="planListContainer">
         <div className="planListImageContainer">
           <img
-            src={sunset}
+            src={hotels1}
             alt=""
             className="planListImage imageLarge textBlur"
           />
@@ -24,7 +24,7 @@ function Accommodations() {
       <div className="planListContainer">
         <div className="planListImageContainer">
           <img
-            src={cali}
+            src={hotels2}
             alt=""
             className="planListImage imageLarge textBlur"
           />

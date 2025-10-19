@@ -966,6 +966,7 @@ button {
   border-radius: 5px;
   padding: 25px 0;
   gap: 15px;
+  max-height: 90vh;
 }
 
 .planImageHeroContainer {
@@ -974,12 +975,12 @@ button {
   justify-content: center;
   align-items: center;
   width: 95%;
+  height: 80%;
 }
 
 .planImageHeroImage {
   max-width: 95%;
   border-radius: 10px;
-  max-height: 700px;
 }
 
 .planImageThumbnailContainer {
@@ -988,6 +989,7 @@ button {
   align-items: center;
   width: 95%;
   gap: 15px;
+  height: 100px;
 }
 
 .planImageThumbnailImage {
