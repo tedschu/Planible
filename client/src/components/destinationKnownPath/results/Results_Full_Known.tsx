@@ -8,11 +8,14 @@ import { useEffect, useState } from "react";
 // import { Link } from "react-router-dom";
 import EditPlan from "../../EditPlan";
 import DownloadIcon from "@mui/icons-material/Download";
-
 import { IconButton } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import PlanEditTooltip from "../../PlanEditTooltip";
 import { Skeleton } from "@mui/material";
+import PlanImageCarousel from "../../PlanImageCarousel";
+import PlacesToStay from "../../resultsItems/PlacesToStay";
+import Restaurants from "../../resultsItems/Restaurants";
+import Activities from "../../resultsItems/Activities";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -35,6 +38,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   const [isDownloading, setIsDownloading] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
     // Update planID state value
@@ -199,6 +203,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       <div className="resultContentContainer" id="destination">
         {isShareModalOpen && <SharePlan />}
         {isEditModalOpen && <EditPlan />}
+        {isImageModalOpen && (
+          <PlanImageCarousel setIsImageModalOpen={setIsImageModalOpen} />
+        )}
 
         <div className="resultsFullContentContainer">
           <h1>{plan?.plan_data?.destination?.location}</h1>
@@ -283,169 +290,24 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           <div className="planContentBlock">
             <h2>Where to stay:</h2>
 
-            {plan?.plan_data?.destination?.places_to_stay?.map(
-              (place, index) => {
-                return (
-                  <li key={`${place.name} - ${index}`}>
-                    <span style={{ fontWeight: "bold" }}>{place.name}</span> in{" "}
-                    {place.location} : {place.why_recommended}{" "}
-                    {place.price_range}.{" "}
-                    {place.google_maps_link ? (
-                      <IconButton
-                        component="a"
-                        href={place.google_maps_link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${place.name} on Google Maps`}
-                        size="small"
-                        sx={{
-                          padding: "0px",
-                        }}
-                      >
-                        <OpenInNewIcon
-                          className="mapIcon"
-                          sx={{
-                            fill: "var(--ocean-blue)",
-                            fontSize: "medium",
-                          }}
-                        />
-                      </IconButton>
-                    ) : (
-                      <IconButton
-                        component="a"
-                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          place.name ?? ""
-                        )}%20${encodeURIComponent(place.location ?? "")}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${place.name} on Google Maps`}
-                        size="small"
-                        sx={{
-                          padding: "0px",
-                        }}
-                      >
-                        <OpenInNewIcon
-                          className="mapIcon"
-                          sx={{ fill: "var(--ocean-blue)", fontSize: "medium" }}
-                        />
-                      </IconButton>
-                    )}
-                  </li>
-                );
-              }
-            )}
+            <PlacesToStay
+              plan={plan}
+              setIsImageModalOpen={setIsImageModalOpen}
+            />
           </div>
 
           <div className="planContentBlock">
             <h2>Places to eat:</h2>
 
-            {plan?.plan_data?.destination?.restaurants?.map((place, index) => {
-              return (
-                <li key={`${place.restaurant_name} - ${index}`}>
-                  <span style={{ fontWeight: "bold" }}>
-                    {place.restaurant_name}
-                  </span>{" "}
-                  ({place.restaurant_type}): {place.description}{" "}
-                  {/* Backwards compatibility for google_maps_link included in AI response (newer plans build this here to conserve API response processing) */}
-                  {place.google_maps_link ? (
-                    <IconButton
-                      component="a"
-                      href={place.google_maps_link} //https://www.google.com/maps/search/?api=1&query={name}%20{location}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${place.restaurant_name} on Google Maps`}
-                      size="small"
-                      sx={{
-                        padding: "0px",
-                      }}
-                    >
-                      <OpenInNewIcon
-                        className="mapIcon"
-                        sx={{ fill: "var(--ocean-blue)", fontSize: "medium" }}
-                      />
-                    </IconButton>
-                  ) : (
-                    <IconButton
-                      component="a"
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        place.restaurant_name ?? ""
-                      )}%20${encodeURIComponent(place.location ?? "")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${place.restaurant_name} on Google Maps`}
-                      size="small"
-                      sx={{
-                        padding: "0px",
-                      }}
-                    >
-                      <OpenInNewIcon
-                        className="mapIcon"
-                        sx={{ fill: "var(--ocean-blue)", fontSize: "medium" }}
-                      />
-                    </IconButton>
-                  )}
-                </li>
-              );
-            })}
+            <Restaurants
+              plan={plan}
+              setIsImageModalOpen={setIsImageModalOpen}
+            />
           </div>
 
           <div className="planContentBlock">
             <h2>Things to do while you're there:</h2>
-            {plan?.plan_data?.destination?.things_to_do?.map(
-              (destination, index) => {
-                return (
-                  <li
-                    key={`${destination.destination_name} - ${index}`}
-                    // style={index > 2 ? { filter: "blur(4px)" } : {}} // BLUR OUT
-                  >
-                    <span style={{ fontWeight: "bold" }}>
-                      {destination.destination_name}
-                    </span>
-                    : {destination.description}{" "}
-                    {destination.google_maps_link ? (
-                      <IconButton
-                        component="a"
-                        href={destination.google_maps_link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${destination.destination_name} on Google Maps`}
-                        size="small"
-                        sx={{
-                          padding: "0px",
-                        }}
-                      >
-                        <OpenInNewIcon
-                          className="mapIcon"
-                          sx={{
-                            fill: "var(--ocean-blue)",
-                            fontSize: "medium",
-                          }}
-                        />
-                      </IconButton>
-                    ) : (
-                      <IconButton
-                        component="a"
-                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          destination.destination_name ?? ""
-                        )}%20${encodeURIComponent(destination.location ?? "")}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${destination.destination_name} on Google Maps`}
-                        size="small"
-                        sx={{
-                          padding: "0px",
-                        }}
-                      >
-                        <OpenInNewIcon
-                          className="mapIcon"
-                          sx={{ fill: "var(--ocean-blue)", fontSize: "medium" }}
-                        />
-                      </IconButton>
-                    )}
-                  </li>
-                );
-              }
-            )}
+            <Activities setIsImageModalOpen={setIsImageModalOpen} plan={plan} />
           </div>
 
           <div className="resultsInfoBox">

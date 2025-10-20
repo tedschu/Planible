@@ -1,17 +1,26 @@
 import hotels1 from "../../assets/images/previewItineraries/hotel_1.webp";
 import hotels2 from "../../assets/images/previewItineraries/hotel_2.webp";
+import { Plan, PlanKnown } from "../../types/types";
 
-function Accommodations() {
+type ResultsProps = {
+  plan: Plan | PlanKnown;
+};
+
+function Accommodations({ plan }: ResultsProps) {
   return (
     <>
       <div className="planListContainer">
-        <div className="planListImageContainer">
-          <img
-            src={hotels1}
-            alt=""
-            className="planListImage imageLarge textBlur"
-          />
-        </div>
+        {plan?.plan_data?.destination?.places_to_stay[0]?.images &&
+          plan?.plan_data?.destination?.places_to_stay[0]?.images.length >
+            0 && (
+            <div className="planListImageContainer">
+              <img
+                src={hotels1}
+                alt=""
+                className="planListImage imageLarge textBlur"
+              />
+            </div>
+          )}
         <li key="example - 2" className="textBlur">
           <span style={{ fontWeight: "bold" }}>Example hotel</span>: Upgrade to
           see full results. A historic boutique hotel near Bourbon Street, the
@@ -22,13 +31,17 @@ function Accommodations() {
         </li>
       </div>
       <div className="planListContainer">
-        <div className="planListImageContainer">
-          <img
-            src={hotels2}
-            alt=""
-            className="planListImage imageLarge textBlur"
-          />
-        </div>
+        {plan?.plan_data?.destination?.places_to_stay[0]?.images &&
+          plan?.plan_data?.destination?.places_to_stay[0]?.images.length >
+            0 && (
+            <div className="planListImageContainer">
+              <img
+                src={hotels2}
+                alt=""
+                className="planListImage imageLarge textBlur"
+              />
+            </div>
+          )}
 
         <li key="example - 3" className="textBlur">
           <span style={{ fontWeight: "bold" }}>Example boutique hotel</span>:

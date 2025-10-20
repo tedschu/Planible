@@ -54,6 +54,8 @@ ResultsProps) {
     setIsImageModalOpen(true);
   };
 
+  console.log(plan);
+
   return (
     <>
       {showCheckoutModal && typeof plan.plan_id === "number" && (
@@ -191,42 +193,46 @@ ResultsProps) {
             <h2>Where to stay:</h2>
 
             <div className="planListContainer">
-              <div
-                className="planListImageContainer"
-                onClick={() =>
-                  openImageModal(
-                    plan?.plan_data?.destination?.places_to_stay?.[0]?.images ??
-                      []
-                  )
-                }
-              >
-                <img
-                  src={
-                    plan?.plan_data.destination?.places_to_stay?.[0]
-                      ?.images?.[0]
-                  }
-                  alt=""
-                  className="planListImage imageLarge"
-                />
-                <div className="planListThumbnailContainer">
-                  <img
-                    src={
-                      plan?.plan_data.destination?.places_to_stay?.[0]
-                        ?.images?.[1]
+              {plan?.plan_data?.destination?.places_to_stay[0]?.images &&
+                plan?.plan_data?.destination?.places_to_stay[0].images.length >
+                  0 && (
+                  <div
+                    className="planListImageContainer"
+                    onClick={() =>
+                      openImageModal(
+                        plan?.plan_data?.destination?.places_to_stay?.[0]
+                          ?.images ?? []
+                      )
                     }
-                    alt=""
-                    className="thumbnail"
-                  />
-                  <img
-                    src={
-                      plan?.plan_data.destination?.places_to_stay?.[0]
-                        ?.images?.[2]
-                    }
-                    alt=""
-                    className="thumbnail thumbnail2"
-                  />
-                </div>
-              </div>
+                  >
+                    <img
+                      src={
+                        plan?.plan_data.destination?.places_to_stay?.[0]
+                          ?.images?.[0]
+                      }
+                      alt=""
+                      className="planListImage imageLarge"
+                    />
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.places_to_stay?.[0]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      <img
+                        src={
+                          plan?.plan_data.destination?.places_to_stay?.[0]
+                            ?.images?.[2]
+                        }
+                        alt=""
+                        className="thumbnail thumbnail2"
+                      />
+                    </div>
+                  </div>
+                )}
               <li
                 key={`${plan?.plan_data?.destination?.places_to_stay[0]?.name}`}
               >
@@ -291,45 +297,53 @@ ResultsProps) {
                 )}
               </li>
             </div>
-            <Accommodations />
+            <Accommodations plan={plan} />
           </div>
 
           <div className="planContentBlock">
             <h2>Places to eat:</h2>
 
             <div className="planListContainer">
-              <div
-                className="planListImageContainer"
-                onClick={() =>
-                  openImageModal(
-                    plan?.plan_data?.destination?.restaurants?.[0]?.images ?? []
-                  )
-                }
-              >
-                <img
-                  src={
-                    plan?.plan_data.destination?.restaurants?.[0]?.images?.[0]
-                  }
-                  alt=""
-                  className="planListImage imageLarge"
-                />
-                <div className="planListThumbnailContainer">
-                  <img
-                    src={
-                      plan?.plan_data.destination?.restaurants?.[0]?.images?.[1]
+              {plan?.plan_data?.destination?.restaurants[0]?.images &&
+                plan?.plan_data?.destination?.restaurants[0]?.images.length >
+                  0 && (
+                  <div
+                    className="planListImageContainer"
+                    onClick={() =>
+                      openImageModal(
+                        plan?.plan_data?.destination?.restaurants?.[0]
+                          ?.images ?? []
+                      )
                     }
-                    alt=""
-                    className="thumbnail"
-                  />
-                  <img
-                    src={
-                      plan?.plan_data.destination?.restaurants?.[0]?.images?.[2]
-                    }
-                    alt=""
-                    className="thumbnail thumbnail2"
-                  />
-                </div>
-              </div>
+                  >
+                    <img
+                      src={
+                        plan?.plan_data.destination?.restaurants?.[0]
+                          ?.images?.[0]
+                      }
+                      alt=""
+                      className="planListImage imageLarge"
+                    />
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.restaurants?.[0]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      <img
+                        src={
+                          plan?.plan_data.destination?.restaurants?.[0]
+                            ?.images?.[2]
+                        }
+                        alt=""
+                        className="thumbnail thumbnail2"
+                      />
+                    </div>
+                  </div>
+                )}
               <li
                 key={`${plan?.plan_data?.destination?.restaurants[0]?.restaurant_name}`}
               >
@@ -394,48 +408,53 @@ ResultsProps) {
               </li>
             </div>
 
-            <Restaurants />
+            <Restaurants plan={plan} />
           </div>
 
           <div className="planContentBlock">
-            <h2>Here are some things to do while you're there:</h2>
+            <h2>Things to do while you're there:</h2>
 
             <div className="planListContainer">
-              <div
-                className="planListImageContainer"
-                onClick={() =>
-                  openImageModal(
-                    plan?.plan_data?.destination?.things_to_do?.[0]?.images ??
-                      []
-                  )
-                }
-              >
-                <img
-                  src={
-                    plan?.plan_data.destination?.things_to_do?.[0]?.images?.[0]
-                  }
-                  alt=""
-                  className="planListImage imageLarge"
-                />
-                <div className="planListThumbnailContainer">
-                  <img
-                    src={
-                      plan?.plan_data.destination?.things_to_do?.[0]
-                        ?.images?.[1]
+              {plan?.plan_data?.destination?.things_to_do[0]?.images &&
+                plan?.plan_data?.destination?.things_to_do[0]?.images.length >
+                  0 && (
+                  <div
+                    className="planListImageContainer"
+                    onClick={() =>
+                      openImageModal(
+                        plan?.plan_data?.destination?.things_to_do?.[0]
+                          ?.images ?? []
+                      )
                     }
-                    alt=""
-                    className="thumbnail"
-                  />
-                  <img
-                    src={
-                      plan?.plan_data.destination?.things_to_do?.[0]
-                        ?.images?.[2]
-                    }
-                    alt=""
-                    className="thumbnail thumbnail2"
-                  />
-                </div>
-              </div>
+                  >
+                    <img
+                      src={
+                        plan?.plan_data.destination?.things_to_do?.[0]
+                          ?.images?.[0]
+                      }
+                      alt=""
+                      className="planListImage imageLarge"
+                    />
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.things_to_do?.[0]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      <img
+                        src={
+                          plan?.plan_data.destination?.things_to_do?.[0]
+                            ?.images?.[2]
+                        }
+                        alt=""
+                        className="thumbnail thumbnail2"
+                      />
+                    </div>
+                  </div>
+                )}
               <li
                 key={`${plan.plan_data.destination.things_to_do[0].destination_name}`}
               >
@@ -494,7 +513,7 @@ ResultsProps) {
                 )}
               </li>
             </div>
-            <Activities />
+            <Activities plan={plan} />
           </div>
 
           <div className="resultsInfoBox">

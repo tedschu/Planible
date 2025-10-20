@@ -2,18 +2,26 @@ import restaurant_1 from "../../assets/images/previewItineraries/restaurants_1.w
 import restaurant_2 from "../../assets/images/previewItineraries/restaurants_2.webp";
 import restaurant_3 from "../../assets/images/previewItineraries/restaurants_3.webp";
 import restaurant_4 from "../../assets/images/previewItineraries/restaurants_4.webp";
+import { Plan, PlanKnown } from "../../types/types";
 
-function Restaurants() {
+type ResultsProps = {
+  plan: Plan | PlanKnown;
+};
+
+function Restaurants({ plan }: ResultsProps) {
   return (
     <>
       <div className="planListContainer">
-        <div className="planListImageContainer">
-          <img
-            src={restaurant_1}
-            alt=""
-            className="planListImage imageLarge textBlur"
-          />
-        </div>
+        {plan?.plan_data?.destination?.restaurants[0]?.images &&
+          plan?.plan_data?.destination?.restaurants[0]?.images.length > 0 && (
+            <div className="planListImageContainer">
+              <img
+                src={restaurant_1}
+                alt=""
+                className="planListImage imageLarge textBlur"
+              />
+            </div>
+          )}
         <li key="example - 2" className="textBlur">
           <span style={{ fontWeight: "bold" }}>
             Example restaurant (Seafood):
@@ -24,13 +32,16 @@ function Restaurants() {
         </li>
       </div>
       <div className="planListContainer">
-        <div className="planListImageContainer">
-          <img
-            src={restaurant_2}
-            alt=""
-            className="planListImage imageLarge textBlur"
-          />
-        </div>
+        {plan?.plan_data?.destination?.restaurants[0]?.images &&
+          plan?.plan_data?.destination?.restaurants[0]?.images.length > 0 && (
+            <div className="planListImageContainer">
+              <img
+                src={restaurant_2}
+                alt=""
+                className="planListImage imageLarge textBlur"
+              />
+            </div>
+          )}
         <li key="example - 3" className="textBlur">
           <span style={{ fontWeight: "bold" }}>
             Example restaurant (Seafood):
@@ -42,13 +53,16 @@ function Restaurants() {
         </li>
       </div>
       <div className="planListContainer">
-        <div className="planListImageContainer">
-          <img
-            src={restaurant_3}
-            alt=""
-            className="planListImage imageLarge textBlur"
-          />
-        </div>
+        {plan?.plan_data?.destination?.restaurants[0]?.images &&
+          plan?.plan_data?.destination?.restaurants[0]?.images.length > 0 && (
+            <div className="planListImageContainer">
+              <img
+                src={restaurant_3}
+                alt=""
+                className="planListImage imageLarge textBlur"
+              />
+            </div>
+          )}
         <li key="example - 4" className="textBlur">
           <span style={{ fontWeight: "bold" }}>
             Example upscale restaurant (Seafood):
@@ -59,13 +73,16 @@ function Restaurants() {
         </li>
       </div>
       <div className="planListContainer">
-        <div className="planListImageContainer">
-          <img
-            src={restaurant_4}
-            alt=""
-            className="planListImage imageLarge textBlur"
-          />
-        </div>
+        {plan?.plan_data?.destination?.restaurants[0]?.images &&
+          plan?.plan_data?.destination?.restaurants[0]?.images.length > 0 && (
+            <div className="planListImageContainer">
+              <img
+                src={restaurant_4}
+                alt=""
+                className="planListImage imageLarge textBlur"
+              />
+            </div>
+          )}
         <li key="example - 5" className="textBlur">
           <span style={{ fontWeight: "bold" }}>Example restaurant:</span>{" "}
           Upgrade to see your full results. It's known for its fresh oysters and

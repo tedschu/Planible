@@ -1,10 +1,10 @@
-import { Plan, Destination, PlanKey } from "../../types/types";
+import { Plan, PlanKnown } from "../../types/types";
 import { IconButton } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { useAppContext } from "../../contexts/AppContext";
 
 type ResultsProps = {
-  plan: Plan;
+  plan: Plan | PlanKnown;
   setIsImageModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
 };
 

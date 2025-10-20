@@ -9,6 +9,9 @@ import Itinerary from "../../planFillerText/Itinerary";
 import StripeImg from "../../../assets/stripe-secure-logo.webp";
 import { Skeleton } from "@mui/material";
 import { useEffect, useState } from "react";
+import { IconButton } from "@mui/material";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import PlanImageCarousel from "../../PlanImageCarousel";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -23,8 +26,10 @@ function Results_Pre_Known({
 }: // openCheckoutModal,
 // setShowFullResults,
 ResultsProps) {
-  const { showCheckoutModal, setShowCheckoutModal } = useAppContext();
+  const { showCheckoutModal, setShowCheckoutModal, setCurrentThumbnailArray } =
+    useAppContext();
   const [isImageLoading, setIsImageLoading] = useState(true);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   const openCheckoutModal = () => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -37,8 +42,13 @@ ResultsProps) {
     }
   }, [plan]);
 
-  console.log(plan.photos_first_destination);
-  console.log(isImageLoading);
+  const openImageModal = (currentArray: string[]) => {
+    setCurrentThumbnailArray(currentArray);
+    setIsImageModalOpen(true);
+  };
+
+  console.log(plan);
+  console.log(plan?.plan_data?.destination?.places_to_stay?.[0]?.images);
 
   return (
     <>
@@ -49,6 +59,9 @@ ResultsProps) {
         />
       )}
       <div className="resultContentContainer" id="destination">
+        {isImageModalOpen && (
+          <PlanImageCarousel setIsImageModalOpen={setIsImageModalOpen} />
+        )}
         <div className="resultsFullContentContainer">
           <h1>{plan?.plan_data.destination.location}</h1>
           <p className="resultsFullDescription">
@@ -190,52 +203,327 @@ ResultsProps) {
 
           <div className="planContentBlock">
             <h2>Where to stay:</h2>
-            <li key="example - 1">
-              <span style={{ fontWeight: "bold" }}>
-                {plan?.plan_data?.destination?.places_to_stay[0]?.name}
-              </span>{" "}
-              in {plan?.plan_data?.destination?.places_to_stay[0]?.location}:{" "}
-              {plan?.plan_data?.destination?.places_to_stay[0]?.why_recommended}{" "}
-              {plan?.plan_data?.destination?.places_to_stay[0]?.price_range}.
-            </li>
-            <Accommodations />
+            <div className="planListContainer">
+              {plan?.plan_data?.destination?.places_to_stay[0]?.images &&
+                plan?.plan_data?.destination?.places_to_stay[0].images.length >
+                  0 && (
+                  <div
+                    className="planListImageContainer"
+                    onClick={() =>
+                      openImageModal(
+                        plan?.plan_data?.destination?.places_to_stay?.[0]
+                          ?.images ?? []
+                      )
+                    }
+                  >
+                    <img
+                      src={
+                        plan?.plan_data.destination?.places_to_stay?.[0]
+                          ?.images?.[0]
+                      }
+                      alt=""
+                      className="planListImage imageLarge"
+                    />
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.places_to_stay?.[0]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      <img
+                        src={
+                          plan?.plan_data.destination?.places_to_stay?.[0]
+                            ?.images?.[2]
+                        }
+                        alt=""
+                        className="thumbnail thumbnail2"
+                      />
+                    </div>
+                  </div>
+                )}
+              <li
+                key={`${plan?.plan_data?.destination?.places_to_stay[0]?.name}`}
+              >
+                <span style={{ fontWeight: "bold" }}>
+                  {plan?.plan_data?.destination?.places_to_stay[0]?.name}
+                </span>{" "}
+                in {plan?.plan_data?.destination?.places_to_stay[0]?.location}:{" "}
+                {
+                  plan?.plan_data?.destination?.places_to_stay[0]
+                    ?.why_recommended
+                }{" "}
+                {plan?.plan_data?.destination?.places_to_stay[0]?.price_range}.{" "}
+                {plan?.plan_data?.destination?.places_to_stay[0]
+                  ?.google_maps_link ? (
+                  <IconButton
+                    component="a"
+                    href={
+                      plan.plan_data.destination.places_to_stay[0]
+                        .google_maps_link
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${plan.plan_data.destination.places_to_stay[0].name} on Google Maps`}
+                    size="small"
+                    sx={{
+                      padding: "0px",
+                    }}
+                  >
+                    <OpenInNewIcon
+                      className="mapIcon"
+                      sx={{
+                        fill: "var(--ocean-blue)",
+                        fontSize: "medium",
+                      }}
+                    />
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    component="a"
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      plan.plan_data.destination.places_to_stay[0].name ?? ""
+                    )}%20${encodeURIComponent(
+                      plan.plan_data.destination.places_to_stay[0].location ??
+                        ""
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${plan.plan_data.destination.places_to_stay[0].name} on Google Maps`}
+                    size="small"
+                    sx={{
+                      padding: "0px",
+                    }}
+                  >
+                    <OpenInNewIcon
+                      className="mapIcon"
+                      sx={{
+                        fill: "var(--ocean-blue)",
+                        fontSize: "medium",
+                      }}
+                    />
+                  </IconButton>
+                )}
+              </li>
+            </div>
+            <Accommodations plan={plan} />
           </div>
 
           <div className="planContentBlock">
             <h2>Places to eat:</h2>
 
-            <li key="example - 1">
-              <span style={{ fontWeight: "bold" }}>
-                {plan?.plan_data?.destination?.restaurants[0]?.restaurant_name}
-              </span>{" "}
-              ({plan?.plan_data?.destination?.restaurants[0]?.restaurant_type}):{" "}
-              {plan?.plan_data?.destination?.restaurants[0]?.description}
-            </li>
+            <div className="planListContainer">
+              {plan?.plan_data?.destination?.restaurants[0]?.images &&
+                plan?.plan_data?.destination?.restaurants[0]?.images.length >
+                  0 && (
+                  <div
+                    className="planListImageContainer"
+                    onClick={() =>
+                      openImageModal(
+                        plan?.plan_data?.destination?.restaurants?.[0]
+                          ?.images ?? []
+                      )
+                    }
+                  >
+                    <img
+                      src={
+                        plan?.plan_data.destination?.restaurants?.[0]
+                          ?.images?.[0]
+                      }
+                      alt=""
+                      className="planListImage imageLarge"
+                    />
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.restaurants?.[0]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      <img
+                        src={
+                          plan?.plan_data.destination?.restaurants?.[0]
+                            ?.images?.[2]
+                        }
+                        alt=""
+                        className="thumbnail thumbnail2"
+                      />
+                    </div>
+                  </div>
+                )}
+              <li
+                key={`${plan?.plan_data?.destination?.restaurants[0]?.restaurant_name}`}
+              >
+                <span style={{ fontWeight: "bold" }}>
+                  {
+                    plan?.plan_data?.destination?.restaurants[0]
+                      ?.restaurant_name
+                  }
+                </span>{" "}
+                ({plan?.plan_data?.destination?.restaurants[0]?.restaurant_type}
+                ): {
+                  plan?.plan_data?.destination?.restaurants[0]?.description
+                }{" "}
+                {plan.plan_data.destination.restaurants[0].google_maps_link ? (
+                  <IconButton
+                    component="a"
+                    href={
+                      plan.plan_data.destination.restaurants[0].google_maps_link
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${plan.plan_data.destination.restaurants[0].restaurant_name} on Google Maps`}
+                    size="small"
+                    sx={{
+                      padding: "0px",
+                    }}
+                  >
+                    <OpenInNewIcon
+                      className="mapIcon"
+                      sx={{
+                        fill: "var(--ocean-blue)",
+                        fontSize: "medium",
+                      }}
+                    />
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    component="a"
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      plan.plan_data.destination.restaurants[0]
+                        .restaurant_name ?? ""
+                    )}%20${encodeURIComponent(
+                      plan.plan_data.destination.restaurants[0].location ?? ""
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${plan.plan_data.destination.restaurants[0].restaurant_name} on Google Maps`}
+                    size="small"
+                    sx={{
+                      padding: "0px",
+                    }}
+                  >
+                    <OpenInNewIcon
+                      className="mapIcon"
+                      sx={{
+                        fill: "var(--ocean-blue)",
+                        fontSize: "medium",
+                      }}
+                    />
+                  </IconButton>
+                )}
+              </li>
+            </div>
 
-            <Restaurants />
+            <Restaurants plan={plan} />
           </div>
 
           <div className="planContentBlock">
-            <h2>Here are some things to do while you're there:</h2>
-            <li key="example - 1">
-              <span style={{ fontWeight: "bold" }}>
-                {
-                  plan?.plan_data?.destination?.things_to_do[0]
-                    ?.destination_name
-                }
-              </span>
-              : {plan?.plan_data?.destination?.things_to_do[0]?.description}
-            </li>
-            <li key="example - 2">
-              <span style={{ fontWeight: "bold" }}>
-                {
-                  plan?.plan_data?.destination?.things_to_do[1]
-                    ?.destination_name
-                }
-              </span>
-              : {plan?.plan_data?.destination?.things_to_do[1]?.description}
-            </li>
-            <Activities />
+            <h2>Things to do while you're there:</h2>
+            <div className="planListContainer">
+              {plan?.plan_data?.destination?.things_to_do[0]?.images &&
+                plan?.plan_data?.destination?.things_to_do[0]?.images.length >
+                  0 && (
+                  <div
+                    className="planListImageContainer"
+                    onClick={() =>
+                      openImageModal(
+                        plan?.plan_data?.destination?.things_to_do?.[0]
+                          ?.images ?? []
+                      )
+                    }
+                  >
+                    <img
+                      src={
+                        plan?.plan_data.destination?.things_to_do?.[0]
+                          ?.images?.[0]
+                      }
+                      alt=""
+                      className="planListImage imageLarge"
+                    />
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.things_to_do?.[0]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      <img
+                        src={
+                          plan?.plan_data.destination?.things_to_do?.[0]
+                            ?.images?.[2]
+                        }
+                        alt=""
+                        className="thumbnail thumbnail2"
+                      />
+                    </div>
+                  </div>
+                )}
+              <li
+                key={`${plan.plan_data.destination.things_to_do[0].destination_name}`}
+              >
+                <span style={{ fontWeight: "bold" }}>
+                  {plan.plan_data.destination.things_to_do[0].destination_name}
+                </span>
+                : {plan.plan_data.destination.things_to_do[0].description}{" "}
+                {plan.plan_data.destination.things_to_do[0].google_maps_link ? (
+                  <IconButton
+                    component="a"
+                    href={
+                      plan.plan_data.destination.things_to_do[0]
+                        .google_maps_link
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${plan.plan_data.destination.things_to_do[0].destination_name} on Google Maps`}
+                    size="small"
+                    sx={{
+                      padding: "0px",
+                    }}
+                  >
+                    <OpenInNewIcon
+                      className="mapIcon"
+                      sx={{
+                        fill: "var(--ocean-blue)",
+                        fontSize: "medium",
+                      }}
+                    />
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    component="a"
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      plan.plan_data.destination.things_to_do[0]
+                        .destination_name ?? ""
+                    )}%20${encodeURIComponent(
+                      plan.plan_data.destination.things_to_do[0].location ?? ""
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${plan.plan_data.destination.things_to_do[0].destination_name} on Google Maps`}
+                    size="small"
+                    sx={{
+                      padding: "0px",
+                    }}
+                  >
+                    <OpenInNewIcon
+                      className="mapIcon"
+                      sx={{
+                        fill: "var(--ocean-blue)",
+                        fontSize: "medium",
+                      }}
+                    />
+                  </IconButton>
+                )}
+              </li>
+            </div>
+            <Activities plan={plan} />
           </div>
 
           <div className="resultsInfoBox">

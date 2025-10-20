@@ -711,7 +711,7 @@ button {
   margin-bottom: 10px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 
 .planContentBlock > h2 {
