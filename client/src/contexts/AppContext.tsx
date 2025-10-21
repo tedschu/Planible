@@ -28,6 +28,8 @@ type AppContextType = {
   setOptedOut: React.Dispatch<React.SetStateAction<boolean>>;
   showCheckoutModal: boolean;
   setShowCheckoutModal: React.Dispatch<React.SetStateAction<boolean>>;
+  currentThumbnailArray: string[];
+  setCurrentThumbnailArray: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -67,6 +69,10 @@ export function AppProvider({ children }: AppProviderProps) {
   const [optedOut, setOptedOut] = useState(false);
   // Governs render of Stripe checkout modal and parent container class conditional (e.g. removeScroll)
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
+  // Stores the current array of thumbnail images to show in popup modal in plan view
+  const [currentThumbnailArray, setCurrentThumbnailArray] = useState<string[]>(
+    []
+  );
 
   const value = {
     plan,
@@ -95,6 +101,8 @@ export function AppProvider({ children }: AppProviderProps) {
     setOptedOut,
     showCheckoutModal,
     setShowCheckoutModal,
+    currentThumbnailArray,
+    setCurrentThumbnailArray,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

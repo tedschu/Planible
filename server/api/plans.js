@@ -45,11 +45,22 @@ router.get("/:plan_id", verifyToken, async (req, res) => {
         modified_second_destination_count: true,
         comparison_data_unknown: true,
         id: true,
+        last_viewed: true,
       },
     });
 
-    // Passes "id" as "plan_id" to match state values
     if (plan) {
+      // Updates "last_viewed" field
+      await prisma.plan.update({
+        where: {
+          id: plan_id,
+        },
+        data: {
+          last_viewed: new Date(),
+        },
+      });
+
+      // Passes "id" as "plan_id" to match state values
       plan.plan_id = plan.id;
       delete plan.id;
     }

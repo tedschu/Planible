@@ -60,6 +60,7 @@ model Plan {
   is_paid Boolean @default(false)
   order_id String?
   created_at DateTime @default(now())
+  last_viewed DateTime @default(now())
   modified_first_destination_count Int @default(0)
   modified_second_destination_count Int @default(0)
   comparison_data_unknown Json?

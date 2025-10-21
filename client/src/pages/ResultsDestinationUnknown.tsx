@@ -233,6 +233,43 @@ function ResultsDestinationUnknown() {
         return imageURL;
       })();
 
+      // Async function that calls for thumbnail images and updates state on return
+      (async () => {
+        // Pass the larger data structure (destination) to the backend route, which will loop the objects
+        // Shoudl return an update notifying that all objects have been updated (e.g. with image URLs) and state can be updated
+
+        console.log("Calling for thumbnail images...");
+        const response = await fetch(
+          "/api/google-places-api/get-thumbnail-images",
+          {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-type": "application/json",
+            },
+            body: JSON.stringify({
+              destination: textData.destination,
+              planId: planData.planId,
+              destination_type: "destination",
+            }),
+          }
+        );
+
+        const data = await response.json();
+        console.log(
+          "This is data from response in thumbnailPromise call: ",
+          data
+        );
+
+        if (data.success) {
+          console.log(
+            "Thumbnails have returned and plan state is being updated..."
+          );
+          //
+          setPlan({ ...data.plan });
+        }
+      })();
+
       console.log("Hitting process-remianing-calls...");
       // Start server-side processing
       fetch("/api/process-remaining-calls", {
@@ -439,8 +476,6 @@ function ResultsDestinationUnknown() {
         return <ResultsLoadingState />;
     }
   };
-
-  console.log(appState);
 
   return (
     <>

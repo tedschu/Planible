@@ -47,6 +47,7 @@ export type Attraction = {
   description: string;
   google_maps_link?: string;
   location?: string;
+  images?: string[];
 };
 
 export type PlaceToStay = {
@@ -56,6 +57,7 @@ export type PlaceToStay = {
   location?: string;
   type?: string;
   google_maps_link?: string;
+  images?: string[];
 };
 
 export type Restaurants = {
@@ -64,6 +66,7 @@ export type Restaurants = {
   restaurant_type: string;
   google_maps_link?: string;
   location?: string;
+  images?: string[];
 };
 
 export type Destination = {
@@ -93,6 +96,7 @@ export type Plan = {
   plan_id?: number;
   comparison_data_unknown?: ComparisonData;
   is_paid?: boolean;
+  last_viewed?: string;
 };
 
 export type ComparisonData = {
