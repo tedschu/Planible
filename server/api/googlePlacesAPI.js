@@ -18,8 +18,13 @@ const apiKey = process.env.GOOGLE_PLACES_API_KEY;
 
 router.post("/get-thumbnail-images", async (req, res) => {
   try {
-    const { destination, planId } = req.body;
-    console.log("Here is destination: ", destination);
+    const { destination, planId, destination_type } = req.body;
+    console.log(
+      "Here is destination: ",
+      destination,
+      "...and type: ",
+      destination_type
+    );
     console.log("here is planId: ", planId);
 
     // Stores the final image URLs for each object (to be added to DB table)
@@ -62,13 +67,6 @@ router.post("/get-thumbnail-images", async (req, res) => {
       restaurantURLs.push(entityURLs);
     }
 
-    // call updateDB here
-    const updatedRestaurants = await updatePlanTable(
-      restaurantURLs,
-      planId,
-      "restaurants"
-    );
-
     // ****** ACCOMMODATIONS
     // Go through each hotel entity in the array
     for (let i = 0; i < destination.places_to_stay.length; i++) {
@@ -102,13 +100,6 @@ router.post("/get-thumbnail-images", async (req, res) => {
 
       accommodationURLs.push(entityURLs);
     }
-
-    // call updateDB here
-    const updatedAccommodations = await updatePlanTable(
-      accommodationURLs,
-      planId,
-      "places_to_stay"
-    );
 
     // ****** ACTIVITIES
     // Go through each things to do entity in the array
@@ -144,14 +135,24 @@ router.post("/get-thumbnail-images", async (req, res) => {
       activitiesURLs.push(entityURLs);
     }
 
-    // call updateDB here
-    const updatedActivities = await updatePlanTable(
-      activitiesURLs,
+    // Push three entity arrays into DB, returning updated Plan object to update state on frontend
+    const updatedPlan = await updatePlanTable(
+      {
+        restaurants: restaurantURLs,
+        places_to_stay: accommodationURLs,
+        things_to_do: activitiesURLs,
+      },
       planId,
-      "things_to_do"
+      destination_type
     );
 
-    return res.json({ success: true });
+    // Passes "id" as "plan_id" to match state values
+    if (updatedPlan) {
+      updatedPlan.plan_id = updatedPlan.id;
+      delete updatedPlan.id;
+    }
+
+    return res.json({ success: true, plan: updatedPlan });
   } catch (error) {
     console.error("Error fetching thumbnails: ", error);
     return res.status(500).json({
@@ -211,13 +212,9 @@ const placeImageURL = async (placeName) => {
   }
 };
 
-// TODO: UPDATE DB TABLE WITH ENTITY URLS
-const updatePlanTable = async (entityURLs, planId, entityType) => {
-  console.log("Adding to database...:", entityURLs, planId);
-  console.log(
-    "Here is entityType (shuld be 'restaurants,' places_to_stay, etc.: ",
-    entityType
-  );
+// For updating the first "destination" object
+const updatePlanTable = async (allURLs, planId, destination_type) => {
+  console.log("Adding to database...:", allURLs, planId);
 
   const currentPlan = await prisma.plan.findUnique({
     where: {
@@ -227,12 +224,24 @@ const updatePlanTable = async (entityURLs, planId, entityType) => {
 
   const updatedPlanData = {
     ...currentPlan.plan_data,
-    destination: {
-      ...currentPlan.plan_data.destination,
-      [entityType]: currentPlan.plan_data.destination[entityType].map(
+    [destination_type]: {
+      ...currentPlan.plan_data[destination_type],
+      restaurants: currentPlan.plan_data[destination_type].restaurants.map(
         (entity, index) => ({
           ...entity,
-          images: entityURLs[index] || [],
+          images: allURLs.restaurants[index] || [],
+        })
+      ),
+      places_to_stay: currentPlan.plan_data[
+        destination_type
+      ].places_to_stay.map((entity, index) => ({
+        ...entity,
+        images: allURLs.places_to_stay[index] || [],
+      })),
+      things_to_do: currentPlan.plan_data[destination_type].things_to_do.map(
+        (entity, index) => ({
+          ...entity,
+          images: allURLs.things_to_do[index] || [],
         })
       ),
     },

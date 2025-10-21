@@ -92,10 +92,10 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
   // useEffect to trigger re-render when image is updated in Plan state
   useEffect(() => {
-    console.log(
-      "In useEffect, here is photos_first_dest:",
-      plan.photos_first_destination
-    );
+    // console.log(
+    //   "In useEffect, here is photos_first_dest:",
+    //   plan.photos_first_destination
+    // );
 
     // If image already exists in array by the time the page renders, do not make further calls and exit function
     if (plan?.photos_first_destination.length > 0) {
@@ -155,10 +155,10 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     };
   }, [planID, plan?.photos_first_destination.length]);
 
-  console.log("Here is showShareButton: ", showShareButton);
-  console.log("Here is userInfo.id: ", userInfo.id);
-  console.log("here is plan.user_id:", plan.user_id);
-  console.log("here is plan:", plan);
+  // console.log("Here is showShareButton: ", showShareButton);
+  // console.log("Here is userInfo.id: ", userInfo.id);
+  // console.log("here is plan.user_id:", plan.user_id);
+  // console.log("here is plan:", plan);
 
   const downloadPDF = async () => {
     try {
@@ -196,7 +196,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     }
   };
 
-  console.log(plan);
+  // console.log(plan);
 
   return (
     <>

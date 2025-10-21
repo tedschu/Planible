@@ -12,83 +12,6 @@ router.post("/", async (req, res) => {
     firstDestinationOverview,
   } = req.body;
 
-  // // Call for the first destination's image
-  // const getFirstImage = async () => {
-  //   try {
-  //     // Generate image via OpenAI
-  //     const response = await fetch(`${process.env.BASE_URL}/api/gptAPI/image`, {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         location: firstDestination,
-  //         overview: firstDestinationOverview,
-  //         userId: userId,
-  //         planId: planId,
-  //       }),
-  //     });
-
-  //     if (!response.ok) {
-  //       throw new Error(`Image generation failed: ${response.status}`);
-  //     }
-
-  //     const imgData = await response.json();
-
-  //     if (imgData.success && imgData.imageUrl) {
-  //       // Update database with first image
-  //       const postImage = await fetch(
-  //         `${process.env.BASE_URL}/api/plans/update-first-image`,
-  //         {
-  //           method: "PUT",
-  //           headers: {
-  //             "Content-type": "application/json",
-  //             Cookie: req.get("Cookie"),
-  //           },
-  //           body: JSON.stringify({
-  //             planId: planId,
-  //             imageUrl: imgData.imageUrl,
-  //           }),
-  //         }
-  //       );
-
-  //       if (!postImage.ok) {
-  //         throw new Error(`Failed to update image: ${postImage.status}`);
-  //       }
-
-  //       // Cache the image
-  //       const trimmedDestination = normalizeDestination(firstDestination);
-
-  //       const postImageToCache = await fetch(
-  //         `${process.env.BASE_URL}/api/plans/post-cached-image`,
-  //         {
-  //           method: "POST",
-  //           headers: {
-  //             "Content-type": "application/json",
-  //             Cookie: req.get("Cookie"),
-  //           },
-  //           body: JSON.stringify({
-  //             destination_key: trimmedDestination,
-  //             image_url: imgData.imageUrl,
-  //             user_id: userId,
-  //             plan_id: planId,
-  //           }),
-  //         }
-  //       );
-
-  //       if (!postImageToCache.ok) {
-  //         throw new Error(`Failed to cache image: ${postImageToCache.status}`);
-  //       }
-
-  //       const cacheResult = await postImageToCache.json();
-  //       console.log("Image cached successfully:", cacheResult);
-  //     }
-  //   } catch (error) {
-  //     console.error("Error getting first image:", error);
-  //     // Don't throw - let background process fail gracefully
-  //   }
-  // };
-
   // Call for the second destination results
   const getSecondTripResults = async (retryCount = 0) => {
     const maxRetries = 3;
@@ -147,6 +70,24 @@ router.post("/", async (req, res) => {
       console.log(
         "(IMPORTANT) This is postPlanResults, to pass to the comparison function: ",
         postPlanResults
+      );
+
+      // Calls for second_destination thumbnail image URLs
+
+      fetch(
+        `${process.env.BASE_URL}/api/google-places-api/get-thumbnail-images`,
+        {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            destination: textData,
+            planId: planId,
+            destination_type: "second_destination",
+          }),
+        }
       );
 
       // Checks whether there is a cached image for the given destination

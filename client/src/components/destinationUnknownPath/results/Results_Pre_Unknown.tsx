@@ -42,22 +42,42 @@ ResultsProps) {
   };
 
   useEffect(() => {
+    console.log(
+      "This is the useEffect in Results Pre, checking to see if it fires when thumbnails update..."
+    );
     if (plan.photos_first_destination.length > 0) {
       setIsImageLoading(false);
     }
   }, [plan]);
 
-  console.log(plan?.plan_data?.destination?.things_to_do?.[0]?.images);
+  // useEffect(() => {
+  //   console.log(
+  //     "Re-rendering based on thumbnail state update: ",
+  //     plan?.plan_data?.destination?.things_to_do[0]?.images
+  //   );
+  // }, [
+  //   plan?.plan_data?.destination?.places_to_stay,
+  //   plan?.plan_data?.destination?.things_to_do,
+  //   plan?.plan_data?.destination?.restaurants,
+  // ]);
 
   const openImageModal = (currentArray: string[]) => {
     setCurrentThumbnailArray(currentArray);
     setIsImageModalOpen(true);
   };
 
+  console.log(showCheckoutModal);
+  console.log(isImageModalOpen);
   console.log(plan);
 
   return (
     <>
+      {console.log(
+        "HEre's plan.plan_id: ",
+        plan.plan_id,
+        "...and the typeof: ",
+        typeof plan.plan_id
+      )}
       {showCheckoutModal && typeof plan.plan_id === "number" && (
         <StripeCheckout
           plan_id={plan.plan_id}

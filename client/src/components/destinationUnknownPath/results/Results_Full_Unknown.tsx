@@ -264,16 +264,17 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     }
   };
 
-  console.log(plan);
-
   return (
     <>
+      {isImageModalOpen && (
+        <PlanImageCarousel setIsImageModalOpen={setIsImageModalOpen} />
+      )}
       <div className="resultContentContainer">
         {isShareModalOpen && <SharePlan />}
         {isEditModalOpen && <EditPlan />}
-        {isImageModalOpen && (
+        {/* {isImageModalOpen && (
           <PlanImageCarousel setIsImageModalOpen={setIsImageModalOpen} />
-        )}
+        )} */}
 
         <div className="resultsFullContentContainer">
           <h1>{plan?.plan_data?.destination?.location}</h1>

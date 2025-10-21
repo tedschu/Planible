@@ -163,54 +163,99 @@ function ResultsDestinationKnown() {
   // Function to (1) check for a cached image, and if none exists, (2) to make server-side call for image create
   const startBackgroundProcesses = async (planData: any, textData: any) => {
     try {
-      const hasCachedImage = await checkForCachedImage(
-        planData.planId,
-        textData.destination.location,
-        "photos_first_destination"
-      );
-
-      let imageURL;
-
-      // If cached image is found, update state for re-render
-      if (hasCachedImage) {
-        console.log("Cached image found...");
-        imageURL = await getImageURL(planData.planId);
-      } else {
-        console.log(
-          "No cached image found. Calling server-side getFirstImage..."
+      // Wrap first image calls in a function that returns a promise when complete (to then update state)
+      // This allows process-remaining-calls to be simultaneously called to get second_destination data (doesn't await first image)
+      const firstImagePromise = (async () => {
+        const hasCachedImage = await checkForCachedImage(
+          planData.planId,
+          textData.destination.location,
+          "photos_first_destination"
         );
-        // This was the previous client-side image call:
-        // getFirstImage(planData.planId, planData.userId, textData)
 
-        const response = await fetch("/api/process-remaining-calls-known", {
-          method: "POST",
-          keepalive: true,
-          headers: {
-            "Content-type": "application/json",
-          },
-          body: JSON.stringify({
-            planId: planData.planId,
-            userId: planData.userId,
-            destinationData: textData,
-          }),
-        });
+        let imageURL;
+
+        // If cached image is found, update state for re-render
+        if (hasCachedImage) {
+          console.log("Cached image found...");
+          imageURL = await getImageURL(planData.planId);
+        } else {
+          console.log(
+            "No cached image found. Calling server-side getFirstImage..."
+          );
+          // This was the previous client-side image call:
+          // getFirstImage(planData.planId, planData.userId, textData)
+
+          const response = await fetch("/api/process-remaining-calls-known", {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-type": "application/json",
+            },
+            body: JSON.stringify({
+              planId: planData.planId,
+              userId: planData.userId,
+              destinationData: textData,
+            }),
+          });
+
+          const data = await response.json();
+
+          console.log("This is updatedURL: ", data);
+
+          imageURL = data.imageUrl;
+        }
+
+        return imageURL;
+      })();
+
+      // Async function that calls for thumbnail images and updates state on return
+      (async () => {
+        // Pass the larger data structure (destination) to the backend route, which will loop the objects
+        // Shoudl return an update notifying that all objects have been updated (e.g. with image URLs) and state can be updated
+
+        console.log("Calling for thumbnail images...");
+        const response = await fetch(
+          "/api/google-places-api/get-thumbnail-images",
+          {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-type": "application/json",
+            },
+            body: JSON.stringify({
+              destination: textData.destination,
+              planId: planData.planId,
+              destination_type: "destination",
+            }),
+          }
+        );
 
         const data = await response.json();
+        console.log(
+          "This is data from response in thumbnailPromise call: ",
+          data
+        );
 
-        console.log("This is updatedURL: ", data);
+        if (data.success) {
+          console.log(
+            "Thumbnails have returned and plan state is being updated..."
+          );
+          //
+          setPlan({ ...data.plan });
+        }
+      })();
 
-        imageURL = data.imageUrl;
-      }
-
-      console.log("This is imageURLL", imageURL);
+      // Variable awaiting the results of firstImagePromise (either cached or pulled from OpenAI)
+      const finalImageURL = await firstImagePromise;
+      console.log("This is finalImageURL:", finalImageURL);
 
       // Update Plan state with imageURL (will trigger re-render in preview component)
-      if (imageURL) {
+      if (finalImageURL) {
         setPlan((prev) => {
           if (!prev) return prev;
           return {
             ...prev,
-            photos_first_destination: [imageURL],
+            photos_first_destination: [finalImageURL],
           };
         });
       }
