@@ -46,7 +46,7 @@ router.post("/get-thumbnail-images", async (req, res) => {
       const photoNames = [];
 
       // Checks to ensure that (1) there are any photo names to push, and then if there are < 4, uses that number
-      const photos = result.places[0]?.photos || [];
+      const photos = result.places?.[0]?.photos || [];
       const photoCount = Math.min(4, photos.length);
 
       // Each entity returns a "photos" array with names for the photos (not the actual URLs).
@@ -80,7 +80,7 @@ router.post("/get-thumbnail-images", async (req, res) => {
       const photoNames = [];
 
       // Checks to ensure that (1) there are any photo names to push, and then if there are < 4, uses that number
-      const photos = result.places[0]?.photos || [];
+      const photos = result.places?.[0]?.photos || [];
       const photoCount = Math.min(4, photos.length);
 
       // Each entity returns a "photos" array with names for the photos (not the actual URLs).
@@ -114,7 +114,7 @@ router.post("/get-thumbnail-images", async (req, res) => {
       const photoNames = [];
 
       // Checks to ensure that (1) there are any photo names to push, and then if there are < 4, uses that number
-      const photos = result.places[0]?.photos || [];
+      const photos = result.places?.[0]?.photos || [];
       const photoCount = Math.min(4, photos.length);
 
       // Each entity returns a "photos" array with names for the photos (not the actual URLs).
