@@ -29,6 +29,7 @@ function PlanDetail() {
     // async function to load the page based on:
     // (1) if session_id is present (post Stripe purchase), then make sequential calls (await) to load data in proper order
     // (2) if session_id is NOT present (normal plan load), then just call checkPlanIds() to get plan data
+
     const initializePage = async () => {
       setAppState("REDIRECT");
       const urlParams = new URLSearchParams(window.location.search);
@@ -37,6 +38,8 @@ function PlanDetail() {
       // This path is post Stripe purchase (there are Stripe params on URL)
       if (sessionId) {
         try {
+          console.log("SessionId is true??..");
+
           // Calls Stripe function to return status of checkout (returns "complete" or "open")
           const checkoutStatus = await verifyCheckoutSuccess(sessionId);
 
@@ -142,14 +145,14 @@ function PlanDetail() {
   const checkPlanIds = async () => {
     try {
       if (isAdminLoggedIn) {
-        await getPlanDetail();
-        return;
+        const planData = await getPlanDetail();
+        return planData;
       }
 
       // If the plan has been shared publicly, grab planDetail
       if (await getPublicShareStatus()) {
-        await getPlanDetailPublic();
-        return;
+        const planData = await getPlanDetailPublic();
+        return planData;
       }
 
       const response = await fetch("/api/users/my-accessible-plans", {
