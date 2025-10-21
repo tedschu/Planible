@@ -47,9 +47,6 @@ ResultsProps) {
     setIsImageModalOpen(true);
   };
 
-  console.log(plan);
-  console.log(plan?.plan_data?.destination?.places_to_stay?.[0]?.images);
-
   return (
     <>
       {showCheckoutModal && typeof plan.plan_id === "number" && (

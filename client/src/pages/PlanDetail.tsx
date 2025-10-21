@@ -78,9 +78,14 @@ function PlanDetail() {
             window.location.pathname
           );
         }
-        // If there is no session_id (normal page load flow), just check ID and load plan data
+        // If there is no session_id (normal page load flow, not post-purchase), just check ID and load plan data
       } else {
-        await checkPlanIds();
+        const planResult = await checkPlanIds();
+        console.log("This is planResult in PlanDetail: ", planResult);
+        // TODO: FUNCTION CALL TO RE-PULL THUMBNAIL IMAGES (TO UPDATE CACHE)??
+        // First check if the plan has been viewed in the past week, if so, do nothing. If not:
+        // Call a function which calls on the get-thumbnail-images endpoint twice: for first and second destination
+        // Update state when both have returned
       }
     };
 
@@ -130,7 +135,8 @@ function PlanDetail() {
 
       // Checks to see if user has access to planId
       if (data.includes(planId)) {
-        await getPlanDetail();
+        const planData = await getPlanDetail();
+        return planData;
       } else {
         setPlanError(true);
       }
@@ -288,6 +294,10 @@ function PlanDetail() {
       return false;
     }
   };
+
+  // On subsequent viewing of a plan (not immediately post-purchase), this re-calls for thumbnails from Places API
+  // API does not allow / recommend caching, as images / URLs update frequently
+  // This function should ONLY be called when the user re-visits a plan (not post-purchase)
 
   return (
     <>

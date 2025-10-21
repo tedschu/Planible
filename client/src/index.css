@@ -1283,7 +1283,7 @@ button {
 }
 
 .textBlur {
-  filter: blur(6px);
+  filter: blur(8px);
 }
 
 /* ************ STRIPE / CHECKOUT COMPONENT STYLING ************** */

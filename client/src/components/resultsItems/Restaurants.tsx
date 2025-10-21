@@ -20,7 +20,7 @@ function Restaurants({ plan, setIsImageModalOpen }: ResultsProps) {
     <>
       {plan?.plan_data?.destination?.restaurants?.map((place, index) => {
         return (
-          <div className="planListContainer">
+          <div className="planListContainer" key={index}>
             {/* Only render the image container / images if there are images in the array (accounting for legacy plans) */}
             {plan?.plan_data?.destination?.restaurants?.[index]?.images &&
               plan?.plan_data?.destination?.restaurants?.[index]?.images
