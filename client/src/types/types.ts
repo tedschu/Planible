@@ -96,6 +96,7 @@ export type Plan = {
   plan_id?: number;
   comparison_data_unknown?: ComparisonData;
   is_paid?: boolean;
+  last_viewed?: string;
 };
 
 export type ComparisonData = {

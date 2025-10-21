@@ -82,10 +82,39 @@ function PlanDetail() {
       } else {
         const planResult = await checkPlanIds();
         console.log("This is planResult in PlanDetail: ", planResult);
-        // TODO: FUNCTION CALL TO RE-PULL THUMBNAIL IMAGES (TO UPDATE CACHE)??
-        // First check if the plan has been viewed in the past week, if so, do nothing. If not:
-        // Call a function which calls on the get-thumbnail-images endpoint twice: for first and second destination
-        // Update state when both have returned
+
+        // If it's been 7+ days since the last plan view, re-call function to update the thumbnails
+        const needsRefreshedThumbnails =
+          !planResult.plan.last_viewed ||
+          Date.now() - new Date(planResult.plan.last_viewed).getTime() >
+            7 * 24 * 60 * 60 * 1000;
+
+        if (needsRefreshedThumbnails) {
+          (async () => {
+            const firstThumbnails = await getThumbnails(
+              planResult.plan.plan_data.destination,
+              planResult.plan.plan_id,
+              "destination"
+            );
+
+            // Re-calls function for a second_destination if it is present (for Unknown plans)
+            let secondThumbnails = null;
+            if (planResult.plan.plan_data.second_destination) {
+              secondThumbnails = await getThumbnails(
+                planResult.plan.plan_data.destination,
+                planResult.plan.plan_id,
+                "second_destination"
+              );
+            }
+
+            const finalPlan = secondThumbnails?.plan || firstThumbnails?.plan;
+            console.log("Here is finalPlan: ", finalPlan);
+            if (finalPlan) {
+              console.log("Updating state after adding thumbnails...``  `");
+              setPlan(finalPlan);
+            }
+          })();
+        }
       }
     };
 
@@ -298,6 +327,59 @@ function PlanDetail() {
   // On subsequent viewing of a plan (not immediately post-purchase), this re-calls for thumbnails from Places API
   // API does not allow / recommend caching, as images / URLs update frequently
   // This function should ONLY be called when the user re-visits a plan (not post-purchase)
+  const getThumbnails = async (
+    destination: string,
+    planId: number,
+    destination_type: string
+  ) => {
+    try {
+      console.log("Calling for thumbnail images...");
+      console.log(
+        "Here are the passed variables: ",
+        destination,
+        planId,
+        destination_type
+      );
+      const response = await fetch(
+        "/api/google-places-api/get-thumbnail-images",
+        {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            destination: destination,
+            planId: planId,
+            destination_type: destination_type,
+          }),
+        }
+      );
+
+      const data = await response.json();
+      console.log(
+        "This is data from response in thumbnailPromise call: ",
+        data
+      );
+
+      if (data.success) {
+        return { success: true, plan: data.plan };
+      }
+
+      return null;
+
+      // if (data.success) {
+      //   console.log(
+      //     "Thumbnails have returned and plan state is being updated..."
+      //   );
+      //   //
+      //   setPlan({ ...data.plan });
+      // }
+    } catch (error) {
+      console.error(error);
+      return null;
+    }
+  };
 
   return (
     <>

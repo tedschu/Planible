@@ -45,6 +45,7 @@ router.get("/:plan_id", verifyToken, async (req, res) => {
         modified_second_destination_count: true,
         comparison_data_unknown: true,
         id: true,
+        last_viewed: true,
       },
     });
 
