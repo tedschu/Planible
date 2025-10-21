@@ -1,4 +1,4 @@
-import { Plan, Destination, PlanKey } from "../../types/types";
+import { Plan } from "../../types/types";
 import { IconButton } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { useAppContext } from "../../contexts/AppContext";

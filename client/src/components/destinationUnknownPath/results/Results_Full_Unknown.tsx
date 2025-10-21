@@ -7,8 +7,6 @@ import { useEffect, useState } from "react";
 // import { Link } from "react-router-dom";
 import EditPlan from "../../EditPlan";
 import { useAuth } from "../../../contexts/AuthContext";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { IconButton } from "@mui/material";
 import DownloadIcon from "@mui/icons-material/Download";
 import { Skeleton } from "@mui/material";
 import PlanEditTooltip from "../../PlanEditTooltip";
