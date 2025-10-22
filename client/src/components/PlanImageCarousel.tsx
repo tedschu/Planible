@@ -17,11 +17,15 @@ function PlanImageCarousel({ setIsImageModalOpen }: ImageModalType) {
   // Arrows / thumbnail clciks will change state (index)
 
   const flipImageForward = () => {
-    setCurrentImageIndex((prev) => (prev + 1 > 1 ? 0 : prev + 1));
+    setCurrentImageIndex((prev) =>
+      prev + 1 > currentThumbnailArray.length - 1 ? 0 : prev + 1
+    );
   };
 
   const flipImageBackward = () => {
-    setCurrentImageIndex((prev) => (prev - 1 < 0 ? 1 : prev - 1));
+    setCurrentImageIndex((prev) =>
+      prev - 1 < 0 ? currentThumbnailArray.length - 1 : prev - 1
+    );
   };
 
   return (
@@ -47,37 +51,41 @@ function PlanImageCarousel({ setIsImageModalOpen }: ImageModalType) {
             alt="recommendation image"
             className="planImageHeroImage"
           />
-          <ArrowCircleLeftIcon
-            sx={{
-              fill: "#eaeaeaff",
-              fontSize: "45px",
-              position: "absolute",
-              left: "-5px",
-              background: "rgba(255, 255, 255, 0.15)",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.2)",
-              borderRadius: "50%",
-            }}
-            onClick={flipImageBackward}
-          />
-          <ArrowCircleRightIcon
-            sx={{
-              fill: "#eaeaeaff",
-              fontSize: "45px",
-              position: "absolute",
-              right: "-10px",
-              background: "rgba(255, 255, 255, 0.15)",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.2)",
-              borderRadius: "50%",
-            }}
-            onClick={flipImageForward}
-          />
+          {currentThumbnailArray.length > 1 && (
+            <>
+              <ArrowCircleLeftIcon
+                sx={{
+                  fill: "#eaeaeaff",
+                  fontSize: "45px",
+                  position: "absolute",
+                  left: "-5px",
+                  background: "rgba(255, 255, 255, 0.15)",
+                  backdropFilter: "blur(10px)",
+                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  borderRadius: "50%",
+                }}
+                onClick={flipImageBackward}
+              />
+              <ArrowCircleRightIcon
+                sx={{
+                  fill: "#eaeaeaff",
+                  fontSize: "45px",
+                  position: "absolute",
+                  right: "-10px",
+                  background: "rgba(255, 255, 255, 0.15)",
+                  backdropFilter: "blur(10px)",
+                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  borderRadius: "50%",
+                }}
+                onClick={flipImageForward}
+              />
+            </>
+          )}
         </div>
 
         <div className="planImageThumbnailContainer">
           {/* Only takes the first 3 images in the array (fourth is extra if needed, e.g. if there's a weird image that needs to be replaced) */}
-          {currentThumbnailArray.slice(0, 2).map((image, index) => {
+          {currentThumbnailArray.map((image, index) => {
             return (
               <img
                 src={image}

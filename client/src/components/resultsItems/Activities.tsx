@@ -42,17 +42,19 @@ function Activities({ plan, setIsImageModalOpen }: ResultsProps) {
                     alt=""
                     className="planListImage imageLarge"
                   />
-                  <div className="planListThumbnailContainer">
-                    <img
-                      src={
-                        plan?.plan_data.destination?.things_to_do?.[index]
-                          ?.images?.[1]
-                      }
-                      alt=""
-                      className="thumbnail"
-                    />
-                    {/* Commenting out second small thumb as I've moved to 2 images (cost savings) */}
-                    {/* <img
+                  {plan?.plan_data.destination?.things_to_do?.[index]
+                    ?.images?.[1] && (
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.things_to_do?.[index]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      {/* Commenting out second small thumb as I've moved to 2 images (cost savings) */}
+                      {/* <img
                       src={
                         plan?.plan_data.destination?.things_to_do?.[index]
                           ?.images?.[2]
@@ -60,7 +62,8 @@ function Activities({ plan, setIsImageModalOpen }: ResultsProps) {
                       alt=""
                       className="thumbnail thumbnail2"
                     /> */}
-                  </div>
+                    </div>
+                  )}
                 </div>
               )}
             <li key={`${destination.destination_name} - ${index}`}>

@@ -42,16 +42,18 @@ function Restaurants({ plan, setIsImageModalOpen }: ResultsProps) {
                     alt=""
                     className="planListImage imageLarge"
                   />
-                  <div className="planListThumbnailContainer">
-                    <img
-                      src={
-                        plan?.plan_data.destination?.restaurants?.[index]
-                          ?.images?.[1]
-                      }
-                      alt=""
-                      className="thumbnail"
-                    />
-                    {/* <img
+                  {plan?.plan_data.destination?.restaurants?.[index]
+                    ?.images?.[1] && (
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.restaurants?.[index]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      {/* <img
                       src={
                         plan?.plan_data.destination?.restaurants?.[index]
                           ?.images?.[2]
@@ -59,7 +61,8 @@ function Restaurants({ plan, setIsImageModalOpen }: ResultsProps) {
                       alt=""
                       className="thumbnail thumbnail2"
                     /> */}
-                  </div>
+                    </div>
+                  )}
                 </div>
               )}
             <li key={`${place.restaurant_name} - ${index}`}>

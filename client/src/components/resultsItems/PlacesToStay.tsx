@@ -42,16 +42,18 @@ function PlacesToStay({ plan, setIsImageModalOpen }: ResultsProps) {
                     alt=""
                     className="planListImage imageLarge"
                   />
-                  <div className="planListThumbnailContainer">
-                    <img
-                      src={
-                        plan?.plan_data.destination?.places_to_stay?.[index]
-                          ?.images?.[1]
-                      }
-                      alt=""
-                      className="thumbnail"
-                    />
-                    {/* <img
+                  {plan?.plan_data.destination?.places_to_stay?.[index]
+                    ?.images?.[1] && (
+                    <div className="planListThumbnailContainer">
+                      <img
+                        src={
+                          plan?.plan_data.destination?.places_to_stay?.[index]
+                            ?.images?.[1]
+                        }
+                        alt=""
+                        className="thumbnail"
+                      />
+                      {/* <img
                       src={
                         plan?.plan_data.destination?.places_to_stay?.[index]
                           ?.images?.[2]
@@ -59,7 +61,8 @@ function PlacesToStay({ plan, setIsImageModalOpen }: ResultsProps) {
                       alt=""
                       className="thumbnail thumbnail2"
                     /> */}
-                  </div>
+                    </div>
+                  )}
                 </div>
               )}
             <li key={`${place.name} - ${index}`}>
