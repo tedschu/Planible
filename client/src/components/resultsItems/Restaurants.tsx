@@ -51,14 +51,14 @@ function Restaurants({ plan, setIsImageModalOpen }: ResultsProps) {
                       alt=""
                       className="thumbnail"
                     />
-                    <img
+                    {/* <img
                       src={
                         plan?.plan_data.destination?.restaurants?.[index]
                           ?.images?.[2]
                       }
                       alt=""
                       className="thumbnail thumbnail2"
-                    />
+                    /> */}
                   </div>
                 </div>
               )}

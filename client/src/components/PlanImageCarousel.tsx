@@ -17,11 +17,11 @@ function PlanImageCarousel({ setIsImageModalOpen }: ImageModalType) {
   // Arrows / thumbnail clciks will change state (index)
 
   const flipImageForward = () => {
-    setCurrentImageIndex((prev) => (prev + 1 > 2 ? 0 : prev + 1));
+    setCurrentImageIndex((prev) => (prev + 1 > 1 ? 0 : prev + 1));
   };
 
   const flipImageBackward = () => {
-    setCurrentImageIndex((prev) => (prev - 1 < 0 ? 2 : prev - 1));
+    setCurrentImageIndex((prev) => (prev - 1 < 0 ? 1 : prev - 1));
   };
 
   return (
@@ -77,7 +77,7 @@ function PlanImageCarousel({ setIsImageModalOpen }: ImageModalType) {
 
         <div className="planImageThumbnailContainer">
           {/* Only takes the first 3 images in the array (fourth is extra if needed, e.g. if there's a weird image that needs to be replaced) */}
-          {currentThumbnailArray.slice(0, 3).map((image, index) => {
+          {currentThumbnailArray.slice(0, 2).map((image, index) => {
             return (
               <img
                 src={image}

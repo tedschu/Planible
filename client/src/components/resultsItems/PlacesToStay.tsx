@@ -51,14 +51,14 @@ function PlacesToStay({ plan, setIsImageModalOpen }: ResultsProps) {
                       alt=""
                       className="thumbnail"
                     />
-                    <img
+                    {/* <img
                       src={
                         plan?.plan_data.destination?.places_to_stay?.[index]
                           ?.images?.[2]
                       }
                       alt=""
                       className="thumbnail thumbnail2"
-                    />
+                    /> */}
                   </div>
                 </div>
               )}

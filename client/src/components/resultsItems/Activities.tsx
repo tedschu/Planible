@@ -51,14 +51,15 @@ function Activities({ plan, setIsImageModalOpen }: ResultsProps) {
                       alt=""
                       className="thumbnail"
                     />
-                    <img
+                    {/* Commenting out second small thumb as I've moved to 2 images (cost savings) */}
+                    {/* <img
                       src={
                         plan?.plan_data.destination?.things_to_do?.[index]
                           ?.images?.[2]
                       }
                       alt=""
                       className="thumbnail thumbnail2"
-                    />
+                    /> */}
                   </div>
                 </div>
               )}
