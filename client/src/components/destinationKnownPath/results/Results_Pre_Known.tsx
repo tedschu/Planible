@@ -221,24 +221,27 @@ ResultsProps) {
                       alt=""
                       className="planListImage imageLarge"
                     />
-                    <div className="planListThumbnailContainer">
-                      <img
-                        src={
-                          plan?.plan_data.destination?.places_to_stay?.[0]
-                            ?.images?.[1]
-                        }
-                        alt=""
-                        className="thumbnail"
-                      />
-                      <img
+                    {plan?.plan_data.destination?.places_to_stay?.[0]
+                      ?.images?.[1] && (
+                      <div className="planListThumbnailContainer">
+                        <img
+                          src={
+                            plan?.plan_data.destination?.places_to_stay?.[0]
+                              ?.images?.[1]
+                          }
+                          alt=""
+                          className="thumbnail"
+                        />
+                        {/* <img
                         src={
                           plan?.plan_data.destination?.places_to_stay?.[0]
                             ?.images?.[2]
                         }
                         alt=""
                         className="thumbnail thumbnail2"
-                      />
-                    </div>
+                      /> */}
+                      </div>
+                    )}
                   </div>
                 )}
               <li
@@ -332,24 +335,27 @@ ResultsProps) {
                       alt=""
                       className="planListImage imageLarge"
                     />
-                    <div className="planListThumbnailContainer">
-                      <img
-                        src={
-                          plan?.plan_data.destination?.restaurants?.[0]
-                            ?.images?.[1]
-                        }
-                        alt=""
-                        className="thumbnail"
-                      />
-                      <img
+                    {plan?.plan_data.destination?.restaurants?.[0]
+                      ?.images?.[1] && (
+                      <div className="planListThumbnailContainer">
+                        <img
+                          src={
+                            plan?.plan_data.destination?.restaurants?.[0]
+                              ?.images?.[1]
+                          }
+                          alt=""
+                          className="thumbnail"
+                        />
+                        {/* <img
                         src={
                           plan?.plan_data.destination?.restaurants?.[0]
                             ?.images?.[2]
                         }
                         alt=""
                         className="thumbnail thumbnail2"
-                      />
-                    </div>
+                      /> */}
+                      </div>
+                    )}
                   </div>
                 )}
               <li
@@ -442,24 +448,27 @@ ResultsProps) {
                       alt=""
                       className="planListImage imageLarge"
                     />
-                    <div className="planListThumbnailContainer">
-                      <img
-                        src={
-                          plan?.plan_data.destination?.things_to_do?.[0]
-                            ?.images?.[1]
-                        }
-                        alt=""
-                        className="thumbnail"
-                      />
-                      <img
+                    {plan?.plan_data.destination?.things_to_do?.[0]
+                      ?.images?.[1] && (
+                      <div className="planListThumbnailContainer">
+                        <img
+                          src={
+                            plan?.plan_data.destination?.things_to_do?.[0]
+                              ?.images?.[1]
+                          }
+                          alt=""
+                          className="thumbnail"
+                        />
+                        {/* <img
                         src={
                           plan?.plan_data.destination?.things_to_do?.[0]
                             ?.images?.[2]
                         }
                         alt=""
                         className="thumbnail thumbnail2"
-                      />
-                    </div>
+                      /> */}
+                      </div>
+                    )}
                   </div>
                 )}
               <li
