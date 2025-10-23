@@ -159,7 +159,9 @@ function Step5() {
 
   return (
     <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
-      {isPurchaseModalOpen && <PurchasePlan />}
+      {isPurchaseModalOpen && (
+        <PurchasePlan setIsPurchaseModalOpen={setIsPurchaseModalOpen} />
+      )}
       <div
         className="multiFormContainer"
         // onKeyDown={handleKeyDown}

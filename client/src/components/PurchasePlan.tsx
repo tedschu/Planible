@@ -1,11 +1,15 @@
 import { PlanKnown } from "../types/types";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CancelIcon from "@mui/icons-material/Cancel";
 
 import { useAppContext } from "../contexts/AppContext";
 import { useAuth } from "../contexts/AuthContext";
 import StripeImg from "../assets/stripe-secure-logo.webp";
 
-function PurchasePlan() {
+interface PurchasePlanProps {
+  setIsPurchaseModalOpen: (open: boolean) => void;
+}
+
+function PurchasePlan({ setIsPurchaseModalOpen }: PurchasePlanProps) {
   const { showCheckoutModal, setShowCheckoutModal, setCurrentThumbnailArray } =
     useAppContext();
 
@@ -18,12 +22,40 @@ function PurchasePlan() {
     <div className="purchaseOverlay">
       {/* PLAN PURCHASE CONTAINER */}
       <div className="purchaseContentContainer">
+        <CancelIcon
+          className="purchaseCancel"
+          sx={{ fill: "white" }}
+          onClick={() => setIsPurchaseModalOpen(false)}
+        />
         <h1 style={{ margin: "5px" }}>Get your personalized travel plan</h1>
         <p style={{ margin: "2px" }}>
           Choose the option that works best for you
         </p>
         <div className="purchasePlanCompareContainer">
           <div className="purchasePlanCompare">
+            <h2 className="purchasePlanTitle">Single Plan</h2>
+            <h1>$9</h1>
+            <p className="purchasePlanGrayText">Per plan</p>
+
+            <p className="purchaseText" style={{ margin: "8px 0 0 0" }}>
+              Perfect for trying out Planible or planning your next adventure
+            </p>
+            <ul className="purchasePlanFeatures">
+              <li>1 personalized travel plan</li>
+              <li>Pay when you plan</li>
+            </ul>
+            <button
+              className="purchasePlanButton"
+              onClick={() => openCheckoutModal()}
+            >
+              Get this plan
+            </button>
+          </div>
+          <div
+            className="purchasePlanCompare featured"
+            style={{ border: "1px solid #50e3c2" }}
+          >
+            <div className="purchase10Chip">Best value</div>
             <h2 className="purchasePlanTitle">10-Plan Pack</h2>
             <h1>$39</h1>
             <p className="purchasePlanGrayText">One-time payment</p>
@@ -37,17 +69,20 @@ function PurchasePlan() {
             <ul className="purchasePlanFeatures">
               <li>10 custom travel plans</li>
               <li>Only $3.90 per plan</li>
-              <li>Use anytime you want</li>
-              <li>Good for one year</li>
             </ul>
             <button
               className="purchasePlanButton"
               onClick={() => openCheckoutModal()}
             >
-              Get 10 Plans - Save 57%
+              Get 10 Plans{" "}
             </button>
           </div>
-          <div className="purchasePlanCompare">
+          <div
+            className="purchasePlanCompare"
+            style={{ border: "1px solid #ff8c42" }}
+          >
+            <div className="purchase20Chip">Maximum savings</div>
+
             <h2 className="purchasePlanTitle">20-Plan Pack</h2>
             <h1>$59</h1>
             <p className="purchasePlanGrayText">One-time payment</p>
@@ -56,57 +91,24 @@ function PurchasePlan() {
               <p className="newPrice">Save $121 (67% off)</p>
             </div>
             <p className="purchaseText">
-              Best for frequent travelers, families, or those planning multiple
-              trips
+              For frequent travelers, families, or those planning multiple trips
             </p>
             <ul className="purchasePlanFeatures">
               <li>20 custom travel plans</li>
               <li>Only $2.95 per plan</li>
-              <li>Share plans with family & friends</li>
-              <li>Good for one year</li>
             </ul>
             <button
               className="purchasePlanButton"
               onClick={() => openCheckoutModal()}
             >
-              Get 20 Plans - Save 67%
-            </button>
-          </div>
-          <div className="purchasePlanCompare">
-            <h2 className="purchasePlanTitle">Single Plan</h2>
-            <h1>$9</h1>
-            <p className="purchasePlanGrayText">Per plan</p>
-
-            <p className="purchaseText" style={{ margin: "8px 0 0 0" }}>
-              Perfect for trying out Planible or planning your next adventure
-            </p>
-            <ul className="purchasePlanFeatures">
-              <li>1 personalized travel plan</li>
-              <li>Only $3.90 per plan</li>
-              <li>Use anytime you want</li>
-              <li>Good for one year</li>
-            </ul>
-            <button
-              className="purchasePlanButton"
-              onClick={() => openCheckoutModal()}
-            >
-              Get this plan
+              Get 20 Plans{" "}
             </button>
           </div>
         </div>
-
-        <button className="priceBoxButton" onClick={() => openCheckoutModal()}>
-          <div></div>
-          <div className="priceBoxButtonCenter">
-            Buy with
-            <img
-              src={StripeImg}
-              alt="secure checkout with Stripe"
-              className="stripeLogo"
-            />
-          </div>
-          <p className="priceBoxButtonRight">$9</p>
-        </button>
+        <div className="purchaseFooter">
+          Secure payments with{" "}
+          <img src={StripeImg} className="purchaseStripeLogo" alt="" />
+        </div>
       </div>
     </div>
   );
