@@ -4,7 +4,7 @@ import {
   EmbeddedCheckoutProvider,
   EmbeddedCheckout,
 } from "@stripe/react-stripe-js";
-
+import { StripeReturnValue, PlanType } from "../types/types";
 import logo from "../assets/logos/planible_logo_dark_small.webp";
 import CancelIcon from "@mui/icons-material/Cancel";
 
@@ -16,19 +16,26 @@ const stripePromise = loadStripe(
 function StripeCheckout({
   plan_id,
   closeCheckoutModal,
+  // Specifies whether Stripe redirects to PlanDetail OR Results post-purchase
+  stripeReturnValue,
+  planType,
 }: {
   plan_id: number;
   closeCheckoutModal: () => void;
+  stripeReturnValue: StripeReturnValue;
+  planType: PlanType;
 }) {
   const fetchClientSecret = useCallback(() => {
     // Create a Checkout Session
-    return fetch("/api/stripe/create-checkout-session", {
+    return fetch("/api/stripe/create-checkout-session/single", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         plan_id: plan_id,
+        stripeReturnValue: stripeReturnValue,
+        planType: planType,
       }),
     })
       .then((res) => res.json())

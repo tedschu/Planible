@@ -936,6 +936,38 @@ button {
   color: white;
 }
 
+/* ******** PURCHASE PLAN MODAL ************ */
+
+.purchaseOverlay {
+  position: fixed;
+  height: auto;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(45, 64, 73, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  overflow: scroll;
+}
+
+.purchaseContentContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+  max-width: 1200px;
+  position: relative;
+  background-color: var(--text-dark-navy);
+  border-radius: 5px;
+  padding: 25px 0;
+  gap: 15px;
+  max-height: 85vh;
+}
+
 /* ******* Photo carousel modal in plan view ******** */
 
 .planImageCarouselOverlay {

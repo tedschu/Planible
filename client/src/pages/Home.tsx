@@ -83,11 +83,7 @@ function Home() {
       const data = await response.json();
 
       if (response.ok) {
-        setUserInfo({
-          firstName: data.firstName,
-          email: data.email,
-          id: data.id,
-        });
+        setUserInfo(data);
       }
 
       if (!response.ok) {

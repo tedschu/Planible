@@ -147,7 +147,8 @@ function ResultsDestinationKnown() {
         // Start background processes
         startBackgroundProcesses(planData, textData);
 
-        setAppState("SUCCESS");
+        // TODO: UPDATE TO SWITCH BETWEEN SUCCESSFUL PLAN "PREPAID" VS "FREE"
+        setAppState("SUCCESS_PREPAID");
       } else {
         throw new Error("Failed to save plan");
       }
@@ -405,7 +406,7 @@ function ResultsDestinationKnown() {
       case "REDIRECT":
         return <RedirectState />;
 
-      case "SUCCESS":
+      case "SUCCESS_PREPAID":
         return plan ? (
           <Results_Pre_Known
             plan={plan as any}

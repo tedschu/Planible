@@ -15,15 +15,36 @@ import express from "express";
 
 const router = express.Router();
 
-// Creates a checkout session, returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
-router.post("/create-checkout-session", async (req, res) => {
-  const { plan_id } = req.body;
+// Creates a checkout session for single ($9 plans), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session/single", async (req, res) => {
+  // TODO: Needs a param that specifies whether the session should return to the plan (e.g. bought from preview screen) OR to the loading screen ("Results", e.g. bought plan or subscription in advance)
+  const { plan_id, stripeReturnValue, planType } = req.body;
 
   if (!plan_id) {
     res.status(400).send({ error: "plan_id is required." });
   }
 
+  if (!stripeReturnValue)
+    res.status(400).send({ error: "No stripeReturnValue included..." });
+
+  if (!planType) res.status(400).send({ error: "No planType included..." });
+
   try {
+    let returnUrl;
+
+    // Sets the return URL for Stripe (e.g. where to go post-purchase)
+    // Accounts for whether the purchase happened in the free plan preview screen where plan data is already generated (go "to_plan") or in login / prior to plan submit (go "to_results_loading" screen)
+    // Also accounts for the different routes / URLs for "unknown" vs. "known" plans (e.g. a known destination plan routes to "/your-plan")
+    if (stripeReturnValue === "to_plan") {
+      returnUrl = `${process.env.FRONTEND_URL}/plans/${plan_id}?session_id={CHECKOUT_SESSION_ID}`;
+    } else if (stripeReturnValue === "to_results_loading") {
+      if (planType === "DESTINATION_KNOWN") {
+        returnUrl = `${process.env.FRONTEND_URL}/your-plan?session_id={CHECKOUT_SESSION_ID}`;
+      } else if (planType === "DESTINATION_UNKNOWN") {
+        returnUrl = `${process.env.FRONTEND_URL}/your-destination-plan?session_id={CHECKOUT_SESSION_ID}`;
+      }
+    }
+
     const session = await stripe.checkout.sessions.create({
       ui_mode: "embedded",
       line_items: [
@@ -34,7 +55,108 @@ router.post("/create-checkout-session", async (req, res) => {
         },
       ],
       mode: "payment",
-      return_url: `${process.env.FRONTEND_URL}/plans/${plan_id}?session_id={CHECKOUT_SESSION_ID}`,
+      return_url: returnUrl,
+      automatic_tax: { enabled: true },
+      allow_promotion_codes: true,
+    });
+
+    res.send({ clientSecret: session.client_secret });
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+});
+
+// Creates a checkout session for 10-pack ($39 plans), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session/pack-10", async (req, res) => {
+  const { plan_id, stripeReturnValue, planType } = req.body;
+
+  if (!plan_id) {
+    res.status(400).send({ error: "plan_id is required." });
+  }
+
+  if (!stripeReturnValue)
+    res.status(400).send({ error: "No stripeReturnValue included..." });
+
+  if (!planType) res.status(400).send({ error: "No planType included..." });
+
+  try {
+    let returnUrl;
+
+    // Sets the return URL for Stripe (e.g. where to go post-purchase)
+    // Accounts for whether the purchase happened in the free plan preview screen where plan data is already generated (go "to_plan") or in login / prior to plan submit (go "to_results_loading" screen)
+    // Also accounts for the different routes / URLs for "unknown" vs. "known" plans (e.g. a known destination plan routes to "/your-plan")
+    if (stripeReturnValue === "to_plan") {
+      returnUrl = `${process.env.FRONTEND_URL}/plans/${plan_id}?session_id={CHECKOUT_SESSION_ID}`;
+    } else if (stripeReturnValue === "to_results_loading") {
+      if (planType === "DESTINATION_KNOWN") {
+        returnUrl = `${process.env.FRONTEND_URL}/your-plan?session_id={CHECKOUT_SESSION_ID}`;
+      } else if (planType === "DESTINATION_UNKNOWN") {
+        returnUrl = `${process.env.FRONTEND_URL}/your-destination-plan?session_id={CHECKOUT_SESSION_ID}`;
+      }
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      ui_mode: "embedded",
+      line_items: [
+        {
+          // ******** TODO: UPDATE WITH PRICE_ID FROM LIVE / PRODUCTION STRIPE VIEW
+          price: "price_1SLMAR7RpeDZo5kJmh5cDPyq",
+          quantity: 1,
+        },
+      ],
+      mode: "payment",
+      return_url: returnUrl,
+      automatic_tax: { enabled: true },
+      allow_promotion_codes: true,
+    });
+
+    res.send({ clientSecret: session.client_secret });
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+});
+
+// Creates a checkout session for 20-pack ($59), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session/pack-20", async (req, res) => {
+  // TODO: Needs a param that specifies whether the session should return to the plan (e.g. bought from preview screen) OR to the loading screen ("Results", e.g. bought plan or subscription in advance)
+  const { plan_id, stripeReturnValue, planType } = req.body;
+
+  if (!plan_id) {
+    res.status(400).send({ error: "plan_id is required." });
+  }
+
+  if (!stripeReturnValue)
+    res.status(400).send({ error: "No stripeReturnValue included..." });
+
+  if (!planType) res.status(400).send({ error: "No planType included..." });
+
+  try {
+    let returnUrl;
+
+    // Sets the return URL for Stripe (e.g. where to go post-purchase)
+    // Accounts for whether the purchase happened in the free plan preview screen where plan data is already generated (go "to_plan") or in login / prior to plan submit (go "to_results_loading" screen)
+    // Also accounts for the different routes / URLs for "unknown" vs. "known" plans (e.g. a known destination plan routes to "/your-plan")
+    if (stripeReturnValue === "to_plan") {
+      returnUrl = `${process.env.FRONTEND_URL}/plans/${plan_id}?session_id={CHECKOUT_SESSION_ID}`;
+    } else if (stripeReturnValue === "to_results_loading") {
+      if (planType === "DESTINATION_KNOWN") {
+        returnUrl = `${process.env.FRONTEND_URL}/your-plan?session_id={CHECKOUT_SESSION_ID}`;
+      } else if (planType === "DESTINATION_UNKNOWN") {
+        returnUrl = `${process.env.FRONTEND_URL}/your-destination-plan?session_id={CHECKOUT_SESSION_ID}`;
+      }
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      ui_mode: "embedded",
+      line_items: [
+        {
+          // ******** TODO: UPDATE WITH PRICE_ID FROM LIVE / PRODUCTION STRIPE VIEW
+          price: "price_1SLMCR7RpeDZo5kJZIurTJBJ",
+          quantity: 1,
+        },
+      ],
+      mode: "payment",
+      return_url: returnUrl,
       automatic_tax: { enabled: true },
       allow_promotion_codes: true,
     });

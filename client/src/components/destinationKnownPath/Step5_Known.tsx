@@ -48,11 +48,20 @@ function Step5() {
       }
     }
 
+    // For first time user, always send to plan creation (post login / register)
+    // For !first time user, if NOT a subscriber with remaining plans, show popup to subscribe or purchase the plan BEFORE creation
+    // For !first time user, if a subscriber with remaining plans, take to normal flow
+
     if (!isLoggedIn) {
+      // Modal will handle the routing logic (paid or free / new user)
       openModal();
     } else if (isLoggedIn) {
+      // Case: logged in, creating a free plan (first time user) OR a subscriber with remaining plans
+      // Results components will handle routing logic from there (e.g. to preview OR full plan / PlanDetail)
       setAppState("LOADING");
       navigate("/your-plan");
+
+      // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
     }
   }
 

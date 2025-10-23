@@ -53,6 +53,7 @@ model User {
   plans_purchased_total Int @default(0)
   plans_remaining_current Int @default(0)
   subscription_expires_at DateTime?
+  free_plans_generated Int @default(0)
   plan Plan[]
   planShares PlanShares[]
   destinationImageCache DestinationImageCache[]

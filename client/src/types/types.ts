@@ -16,7 +16,16 @@ export type UserInfo = {
   email: string;
   password?: string;
   id: number | null;
+  purchaserType: PurchaserType;
+  freePlansGenerated: number;
+  plansPurchasedTotal: number;
+  plansRemainingCurrent: number;
+  subscriptionExpiresAt: string | null;
 };
+
+export type PurchaserType = "none" | "pay_per_plan" | "pack_10" | "pack_20";
+
+export type StripeReturnValue = "to_plan" | "to_results_loading";
 
 export type QuestionPromptsUnknown = {
   question1: string;
@@ -256,7 +265,7 @@ export type UnknownDestinationDynamicQuestionTypes = {
 
 export type AppState =
   | "LOADING"
-  | "SUCCESS"
   | "ERROR"
-  | "FULL_RESULTS"
+  | "SUCCESS_PREPAID"
+  | "SUCCESS_FULL_RESULTS"
   | "REDIRECT";
