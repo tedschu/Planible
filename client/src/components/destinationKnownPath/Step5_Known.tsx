@@ -8,9 +8,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FormAlert from "../FormAlert";
 import RegisterWithPlan from "../RegisterWithPlan";
+import PurchasePlan from "../PurchasePlan";
 
 function Step5() {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, userInfo } = useAuth();
 
   const {
     currentStep,
@@ -24,10 +25,16 @@ function Step5() {
   // @ts-ignore
   const [showFormAlert, setShowFormAlert] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false);
 
   const openModal = () => {
     setIsModalOpen(true);
   };
+
+  const openPurchaseModal = () => {
+    setIsPurchaseModalOpen(true);
+  };
+
   const navigate = useNavigate();
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -58,10 +65,17 @@ function Step5() {
     } else if (isLoggedIn) {
       // Case: logged in, creating a free plan (first time user) OR a subscriber with remaining plans
       // Results components will handle routing logic from there (e.g. to preview OR full plan / PlanDetail)
-      setAppState("LOADING");
-      navigate("/your-plan");
-
-      // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
+      if (
+        userInfo.freePlansGenerated === 0 ||
+        userInfo.plansRemainingCurrent > 0
+      ) {
+        setAppState("LOADING");
+        navigate("/your-plan");
+      } else {
+        // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
+        // User is required to purchase an individual or pack of plans to proceed to plan creation. So, load PurchasePlan:
+        openPurchaseModal();
+      }
     }
   }
 
@@ -145,6 +159,7 @@ function Step5() {
 
   return (
     <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
+      {isPurchaseModalOpen && <PurchasePlan />}
       <div
         className="multiFormContainer"
         // onKeyDown={handleKeyDown}

@@ -3,7 +3,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
 import { useAppContext } from "../contexts/AppContext";
 import { useAuth } from "../contexts/AuthContext";
-import StripeImg from "../../../assets/stripe-secure-logo.webp";
+import StripeImg from "../assets/stripe-secure-logo.webp";
 
 function PurchasePlan() {
   const { showCheckoutModal, setShowCheckoutModal, setCurrentThumbnailArray } =
@@ -16,111 +16,97 @@ function PurchasePlan() {
 
   return (
     <div className="purchaseOverlay">
+      {/* PLAN PURCHASE CONTAINER */}
       <div className="purchaseContentContainer">
-        {/* PLAN PURCHASE CONTAINER */}
-        <div className="resultsUpgradeContentContainer">
-          <div className="upgradeContainerHeader">
-            <p style={{ fontSize: "16px", color: "white", margin: "0" }}>
-              Save hours of research:
-            </p>
-            <h3
-              style={{
-                color: "white",
-                fontSize: "20px",
-                margin: "0",
-              }}
-            >
-              Header
-            </h3>
-          </div>
-          <div
-            style={{
-              margin: "10px 0 5px 0",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "10px",
-            }}
-          >
-            {/* <p style={{ fontSize: "18px", color: "gray" }}>
-                Save hours of research:
-              </p>
-              <h2 style={{ margin: "0px 0 15px 0", fontSize: "22px" }}>
-                Unlock your complete travel guide
-              </h2> */}
-            <div className="previewListBox">
-              <div className="previewListContainer">
-                <CheckCircleIcon
-                  style={{ fill: "green", marginRight: "10px" }}
-                />
-                <p>
-                  <span style={{ fontWeight: "bold" }}>
-                    Complete daily itineraries
-                  </span>{" "}
-                  - built around your preferences and timeline
-                </p>
-              </div>
-              <div className="previewListContainer">
-                <CheckCircleIcon
-                  style={{ fill: "green", marginRight: "10px" }}
-                />
-                <p>
-                  <span style={{ fontWeight: "bold" }}>
-                    15+ curated recommendations
-                  </span>{" "}
-                  - the best options for your interests, not generic tourist
-                  traps{" "}
-                </p>
-              </div>
-              <div className="previewListContainer">
-                <CheckCircleIcon
-                  style={{ fill: "green", marginRight: "10px" }}
-                />
-                <p>
-                  <span style={{ fontWeight: "bold" }}>Save hours</span> of
-                  scrolling through blogs, Reddit threads, and searches
-                </p>
-              </div>
-              <div className="previewListContainer">
-                <CheckCircleIcon
-                  style={{ fill: "green", marginRight: "10px" }}
-                />
-                <p>
-                  <span style={{ fontWeight: "bold" }}>Fully customizable</span>{" "}
-                  - adjust recommendations, invite others, and download PDF
-                </p>
-              </div>
+        <h1 style={{ margin: "5px" }}>Get your personalized travel plan</h1>
+        <p style={{ margin: "2px" }}>
+          Choose the option that works best for you
+        </p>
+        <div className="purchasePlanCompareContainer">
+          <div className="purchasePlanCompare">
+            <h2 className="purchasePlanTitle">10-Plan Pack</h2>
+            <h1>$39</h1>
+            <p className="purchasePlanGrayText">One-time payment</p>
+            <div className="purchasePlanPriceHighlight">
+              <p className="originalPrice">$90</p>
+              <p className="newPrice">Save $51 (57% off)</p>
             </div>
-
-            {/* <p
-                style={{
-                  fontSize: "16px",
-                  color: "var(--ocean-blue)",
-                  margin: "20px 0",
-                }}
-              >
-                Join 70+ travelers who've planned smarter with Planible since we
-                launched!
-              </p> */}
-
+            <p className="purchaseText">
+              Ideal for exploring multiple destinations throughout the year
+            </p>
+            <ul className="purchasePlanFeatures">
+              <li>10 custom travel plans</li>
+              <li>Only $3.90 per plan</li>
+              <li>Use anytime you want</li>
+              <li>Good for one year</li>
+            </ul>
             <button
-              className="priceBoxButton"
+              className="purchasePlanButton"
               onClick={() => openCheckoutModal()}
             >
-              <div></div>
-              <div className="priceBoxButtonCenter">
-                Buy with
-                <img
-                  src={StripeImg}
-                  alt="secure checkout with Stripe"
-                  className="stripeLogo"
-                />
-              </div>
-              <p className="priceBoxButtonRight">$9</p>
+              Get 10 Plans - Save 57%
+            </button>
+          </div>
+          <div className="purchasePlanCompare">
+            <h2 className="purchasePlanTitle">20-Plan Pack</h2>
+            <h1>$59</h1>
+            <p className="purchasePlanGrayText">One-time payment</p>
+            <div className="purchasePlanPriceHighlight">
+              <p className="originalPrice">$180</p>
+              <p className="newPrice">Save $121 (67% off)</p>
+            </div>
+            <p className="purchaseText">
+              Best for frequent travelers, families, or those planning multiple
+              trips
+            </p>
+            <ul className="purchasePlanFeatures">
+              <li>20 custom travel plans</li>
+              <li>Only $2.95 per plan</li>
+              <li>Share plans with family & friends</li>
+              <li>Good for one year</li>
+            </ul>
+            <button
+              className="purchasePlanButton"
+              onClick={() => openCheckoutModal()}
+            >
+              Get 20 Plans - Save 67%
+            </button>
+          </div>
+          <div className="purchasePlanCompare">
+            <h2 className="purchasePlanTitle">Single Plan</h2>
+            <h1>$9</h1>
+            <p className="purchasePlanGrayText">Per plan</p>
+
+            <p className="purchaseText" style={{ margin: "8px 0 0 0" }}>
+              Perfect for trying out Planible or planning your next adventure
+            </p>
+            <ul className="purchasePlanFeatures">
+              <li>1 personalized travel plan</li>
+              <li>Only $3.90 per plan</li>
+              <li>Use anytime you want</li>
+              <li>Good for one year</li>
+            </ul>
+            <button
+              className="purchasePlanButton"
+              onClick={() => openCheckoutModal()}
+            >
+              Get this plan
             </button>
           </div>
         </div>
+
+        <button className="priceBoxButton" onClick={() => openCheckoutModal()}>
+          <div></div>
+          <div className="priceBoxButtonCenter">
+            Buy with
+            <img
+              src={StripeImg}
+              alt="secure checkout with Stripe"
+              className="stripeLogo"
+            />
+          </div>
+          <p className="priceBoxButtonRight">$9</p>
+        </button>
       </div>
     </div>
   );
