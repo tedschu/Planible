@@ -27,6 +27,13 @@ enum PlanStatus {
   DRAFT
 }
 
+enum PurchaserType {
+  NONE
+  PAY_PER_PLAN
+  PACK_10
+  PACK_20
+}
+
 
 //  DB models
 
@@ -42,6 +49,10 @@ model User {
   created_at DateTime @default(now())
   password_reset_token String? @unique
   password_reset_token_expires DateTime?
+  purchaser_type PurchaserType @default(NONE)
+  plans_purchased_total Int @default(0)
+  plans_remaining_current Int @default(0)
+  subscription_expires_at DateTime?
   plan Plan[]
   planShares PlanShares[]
   destinationImageCache DestinationImageCache[]

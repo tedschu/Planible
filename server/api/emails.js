@@ -218,7 +218,7 @@ router.post("/send-purchase-confirmation", verifyToken, async (req, res) => {
     const { data, error } = await resend.emails.send({
       to: email,
       from: "Planible <hello@planible.co>",
-      subject: "Thanks for your Planible purchase",
+      subject: "Your Planible travel plan",
       html: `<!DOCTYPE html>
 <html>
 <head>
@@ -337,9 +337,6 @@ router.post("/send-purchase-confirmation", verifyToken, async (req, res) => {
       <div class="confirmationBox">
         <h3 style="margin: 20px 0 5px 0;">Order details:</h3>
         <p>Confirmation Number: <strong>${planId}</strong></p>
-        <p>Amount Paid: <strong>${
-          cart_amount === 0 ? "$0 (coupon code used)" : "$9"
-        }</strong></p>
         <p>Date: <strong>${currentDate}</strong></p>
       </div>
 
