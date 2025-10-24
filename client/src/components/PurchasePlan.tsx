@@ -1,36 +1,101 @@
 import { PlanKnown } from "../types/types";
 import CancelIcon from "@mui/icons-material/Cancel";
-
+import StripeCheckout from "./StripeCheckout";
 import { useAppContext } from "../contexts/AppContext";
 import { useAuth } from "../contexts/AuthContext";
 import StripeImg from "../assets/stripe-secure-logo.webp";
+import { useNavigate } from "react-router-dom";
+import { button } from "motion/react-client";
+import { useEffect } from "react";
+import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 
-interface PurchasePlanProps {
-  setIsPurchaseModalOpen: (open: boolean) => void;
-}
+function PurchasePlan() {
+  // const { showCheckoutModal, setShowCheckoutModal, setCurrentThumbnailArray } =
+  //   useAppContext();
 
-function PurchasePlan({ setIsPurchaseModalOpen }: PurchasePlanProps) {
-  const { showCheckoutModal, setShowCheckoutModal, setCurrentThumbnailArray } =
-    useAppContext();
+  const navigate = useNavigate();
+  const { plan, checkoutData, setCheckoutData } = useAppContext();
+  const { userInfo } = useAuth();
+  const { knownDestinationData, unknownDestinationData } =
+    useQuestionsResponses();
 
-  const openCheckoutModal = () => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    setShowCheckoutModal(true);
-  };
+  function handleSelectPlan(
+    productType: "pay_per_plan" | "pack_10" | "pack_20"
+  ) {
+    if (productType === "pay_per_plan")
+      navigate(`/checkout?product=${productType}`);
+    if (productType === "pack_10") navigate(`/checkout?product=${productType}`);
+    if (productType === "pack_20") navigate(`/checkout?product=${productType}`);
+  }
+
+  // IF a user comes to /Pricing directly or from home page, there will be no data to pass to Stripe
+  // Stripe requires a returnVal at a minimum, so here, if there is no checkoutData yet, we set it to "to_path_selector"
+  // THis way, a user will be redirected to /Path after they purchase a plan or pack
+  useEffect(() => {
+    if (!checkoutData.stripeReturnVal) {
+      setCheckoutData({
+        planId: null,
+        stripeReturnVal: "to_path_selector",
+        planType: null,
+      });
+    }
+  }, []);
+
+  console.log("knownDestinationdata: ", knownDestinationData);
+  console.log(userInfo);
+  console.log("checkoutData: ", checkoutData);
 
   return (
-    <div className="purchaseOverlay">
+    <>
       {/* PLAN PURCHASE CONTAINER */}
       <div className="purchaseContentContainer">
-        <CancelIcon
+        {/* <CancelIcon
           className="purchaseCancel"
           sx={{ fill: "white" }}
           onClick={() => setIsPurchaseModalOpen(false)}
-        />
-        <h1 style={{ margin: "5px" }}>Get your personalized travel plan</h1>
-        <p style={{ margin: "2px" }}>
-          Choose the option that works best for you
-        </p>
+        /> */}
+        <h1>Get your personalized travel plan</h1>
+        <p>In each plan:</p>
+
+        <div className="purchaseFeaturesContainer">
+          <div className="purchaseFeaturesPairContainer">
+            <div className="purchaseFeaturesBox">
+              <div>
+                <span style={{ fontWeight: "bold", color: "white" }}>
+                  Complete daily itineraries
+                </span>{" "}
+                built around your preferences and timeline
+              </div>
+            </div>
+            <div className="purchaseFeaturesBox">
+              <div>
+                <span style={{ fontWeight: "bold", color: "white" }}>
+                  15+ curated restaurants, places to stay & activities
+                </span>{" "}
+                based on your interests
+              </div>
+            </div>
+          </div>
+          <div className="purchaseFeaturesPairContainer">
+            <div className="purchaseFeaturesBox">
+              <div>
+                <span style={{ fontWeight: "bold", color: "white" }}>
+                  Save 10+ hours
+                </span>{" "}
+                of scrolling through blogs, Reddit threads, and searches
+              </div>
+            </div>
+            <div className="purchaseFeaturesBox">
+              <div>
+                <span style={{ fontWeight: "bold", color: "white" }}>
+                  Fully customizable
+                </span>{" "}
+                - adjust your plan, invite others, and download PDF
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="purchasePlanCompareContainer">
           <div className="purchasePlanCompare">
             <h2 className="purchasePlanTitle">Single Plan</h2>
@@ -44,17 +109,23 @@ function PurchasePlan({ setIsPurchaseModalOpen }: PurchasePlanProps) {
               <li>1 personalized travel plan</li>
               <li>Pay when you plan</li>
             </ul>
-            <button
-              className="purchasePlanButton"
-              onClick={() => openCheckoutModal()}
-            >
-              Get this plan
-            </button>
+            {userInfo.email ? (
+              <button
+                className="purchasePlanButton"
+                onClick={() => handleSelectPlan("pay_per_plan")}
+              >
+                Get this plan
+              </button>
+            ) : (
+              <button
+                className="purchaseLoginButton"
+                onClick={() => navigate("/login")}
+              >
+                Log in / register to buy
+              </button>
+            )}
           </div>
-          <div
-            className="purchasePlanCompare featured"
-            style={{ border: "1px solid #50e3c2" }}
-          >
+          <div className="purchasePlanCompare featured">
             <div className="purchase10Chip">Best value</div>
             <h2 className="purchasePlanTitle">10-Plan Pack</h2>
             <h1>$39</h1>
@@ -70,17 +141,23 @@ function PurchasePlan({ setIsPurchaseModalOpen }: PurchasePlanProps) {
               <li>10 custom travel plans</li>
               <li>Only $3.90 per plan</li>
             </ul>
-            <button
-              className="purchasePlanButton"
-              onClick={() => openCheckoutModal()}
-            >
-              Get 10 Plans{" "}
-            </button>
+            {userInfo.email ? (
+              <button
+                className="purchasePlanButton"
+                onClick={() => handleSelectPlan("pack_10")}
+              >
+                Get 10 Plans
+              </button>
+            ) : (
+              <button
+                className="purchaseLoginButton"
+                onClick={() => navigate("/login")}
+              >
+                Log in / register to buy
+              </button>
+            )}
           </div>
-          <div
-            className="purchasePlanCompare"
-            style={{ border: "1px solid #ff8c42" }}
-          >
+          <div className="purchasePlanCompare">
             <div className="purchase20Chip">Maximum savings</div>
 
             <h2 className="purchasePlanTitle">20-Plan Pack</h2>
@@ -97,12 +174,21 @@ function PurchasePlan({ setIsPurchaseModalOpen }: PurchasePlanProps) {
               <li>20 custom travel plans</li>
               <li>Only $2.95 per plan</li>
             </ul>
-            <button
-              className="purchasePlanButton"
-              onClick={() => openCheckoutModal()}
-            >
-              Get 20 Plans{" "}
-            </button>
+            {userInfo.email ? (
+              <button
+                className="purchasePlanButton"
+                onClick={() => handleSelectPlan("pack_20")}
+              >
+                Get 20 Plans
+              </button>
+            ) : (
+              <button
+                className="purchaseLoginButton"
+                onClick={() => navigate("/login")}
+              >
+                Log in / register to buy
+              </button>
+            )}
           </div>
         </div>
         <div className="purchaseFooter">
@@ -110,7 +196,7 @@ function PurchasePlan({ setIsPurchaseModalOpen }: PurchasePlanProps) {
           <img src={StripeImg} className="purchaseStripeLogo" alt="" />
         </div>
       </div>
-    </div>
+    </>
   );
 }
 

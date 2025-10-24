@@ -51,10 +51,7 @@ ResultsProps) {
     <>
       {showCheckoutModal && typeof plan.plan_id === "number" && (
         <StripeCheckout
-          plan_id={plan.plan_id}
-          closeCheckoutModal={() => setShowCheckoutModal(false)}
-          stripeReturnValue={"to_plan"}
-          planType={"DESTINATION_KNOWN"}
+        // needs productType passed
         />
       )}
       <div className="resultContentContainer" id="destination">

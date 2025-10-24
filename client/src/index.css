@@ -936,9 +936,9 @@ button {
   color: white;
 }
 
-/* ******** PURCHASE PLAN MODAL ************ */
+/* ******** PURCHASE PLAN COMPONENT ************ */
 
-.purchaseOverlay {
+/* .purchaseOverlay {
   position: fixed;
   height: auto;
   top: 0;
@@ -951,7 +951,7 @@ button {
   align-items: flex-start;
   z-index: 5;
   overflow: scroll;
-}
+} */
 
 .purchaseContentContainer {
   display: flex;
@@ -961,73 +961,130 @@ button {
   width: 95%;
   max-width: 1200px;
   position: relative;
-  background: linear-gradient(135deg, #3675be 0%, #5497e4 50%, #4881c2 100%);
+  /* background: linear-gradient(135deg, #3675be 0%, #5497e4 50%, #4881c2 100%); */
   border-radius: 12px;
-  padding: 25px 25px 15px 25px;
+  padding: 0 25px;
   /* max-height: 85vh; */
   box-sizing: border-box;
-  margin: 20px 0;
+  margin-top: 100px;
+  text-align: center;
 }
 
 .purchaseContentContainer > h1,
-.purchaseContentContainer > p {
+.purchaseContentContainer > p,
+.purchaseContentContainer > h2 {
   color: white;
+  margin: 0;
+}
+
+.purchaseContentContainer > h1 {
+  font-size: 32px;
+  margin: 0 0 15px 0;
+}
+
+.purchaseFeaturesBox {
+  font-size: 16px;
+}
+
+.purchaseContentContainer > p {
+  font-size: 22px;
 }
 
 .purchasePlanCompareContainer {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 25px;
+  gap: 45px;
   width: 100%;
   margin: 20px 0 0 0;
+  align-items: center;
+}
+
+.purchaseFeaturesContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
   align-items: stretch;
+  margin: 10px 0 35px 0;
+  width: 95%;
+  gap: 15px;
+  max-width: 550px;
+}
+
+.purchaseFeaturesContainer * {
+  color: white;
+}
+
+.purchaseFeaturesPairContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 15px;
+}
+
+.purchaseFeaturesBox {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background: rgba(45, 64, 73, 0.5);
+  border-radius: 12px;
+  flex: 1;
+  border: 1px solid var(--brand-gold);
 }
 
 .purchasePlanCompare {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
-  background-color: white;
+  align-items: center;
+  background-color: var(--back-cream);
+  border: 3px solid var(--brand-gold);
   flex: 1;
   border-radius: 12px;
   padding: 20px 20px 30px 20px;
   box-sizing: border-box;
-  text-align: left;
+  text-align: center;
   box-shadow: 1px 2px 5px lightblue;
   transition: transform 0.3s ease;
   position: relative;
+  max-width: 450px;
 }
 
 .featured {
-  transform: scale(1.02);
+  transform: scale(1.04);
 }
 
-.purchasePlanCompare:hover {
-  transform: scale(1.01) translateY(-3px);
+.featured:hover {
+  transform: scale(1.04) translateY(-3px);
+}
+
+.purchasePlanCompare:not(.featured):hover {
+  transform: translateY(-3px);
 }
 
 .purchase10Chip {
   position: absolute;
-  top: -10px;
+  top: -13px;
   right: 25px;
-  background: linear-gradient(135deg, #36cead 0%, #50e3c2 50%, #3ad1b0 100%);
+  background: linear-gradient(135deg, #be9e40 0%, #d4b24f 50%, #b39436 100%);
   border-radius: 20px;
-  padding: 2px 9px;
-  font-size: 14px;
-  color: white;
+  padding: 2px 10px;
+  font-size: 15px;
+  color: var(--text-dark-navy);
 }
 
 .purchase20Chip {
   position: absolute;
   top: -10px;
   right: 25px;
-  background: linear-gradient(135deg, #df7431 0%, #ff8c42 50%, #eb7c37 100%);
+  background: linear-gradient(135deg, #c1a348 0%, #d4b24f 50%, #d4b24f 100%);
   border-radius: 20px;
-  padding: 2px 9px;
-  font-size: 14px;
-  color: white;
+  padding: 2px 10px;
+  font-size: 15px;
+  color: var(--text-dark-navy);
 }
 
 .purchaseCancel {
@@ -1039,17 +1096,17 @@ button {
 .purchasePlanTitle {
   font-weight: normal;
   font-size: 22px;
-  color: var(--ocean-blue);
+  color: var(--text-dark-navy);
   margin: 0;
 }
 
-.purchasePlanCompare > h1,
-.purchasePlanCompare > p {
+.purchasePlanCompare > h1 {
   margin: 0;
 }
 
 .purchaseText {
   font-size: 16px;
+  margin: 5px 0 0 0;
 }
 
 .purchasePlanCompare > h1 {
@@ -1059,10 +1116,12 @@ button {
 .purchasePlanGrayText {
   font-size: 14px;
   color: gray;
+  margin: -5px 0 5px 0;
 }
 
 .purchasePlanPriceHighlight {
-  background-color: rgb(219, 249, 219, 0.5);
+  background-color: rgb(253, 245, 218);
+  border: 0.5px solid var(--brand-gold);
   align-self: center;
   display: flex;
   justify-content: center;
@@ -1080,17 +1139,17 @@ button {
 
 .originalPrice {
   text-decoration: line-through;
-  color: gray;
+  color: rgb(147, 147, 147);
 }
 
 .newPrice {
-  color: green;
+  color: var(--action-bronze);
   font-weight: bold;
 }
 
 .purchasePlanFeatures {
   list-style: none;
-  margin-bottom: 30px;
+  margin: 15px 0 20px 0;
   flex-grow: 1;
   padding: 0 0 0 15px;
 }
@@ -1105,7 +1164,7 @@ button {
 
 .purchasePlanFeatures li:before {
   content: "✓";
-  color: #48bb78;
+  color: var(--brand-gold);
   font-weight: bold;
   margin-right: 12px;
   font-size: 1.2rem;
@@ -1114,12 +1173,13 @@ button {
 .purchasePlanButton {
   align-self: center;
   padding: 15px;
-  background: linear-gradient(
+  /* background: linear-gradient(
     135deg,
-    rgb(16, 89, 128) 0%,
-    rgb(27, 126, 180) 50%,
-    rgb(20, 95, 135) 100%
-  );
+    rgb(1, 113, 1) 0%,
+    rgb(5, 143, 5) 50%,
+    rgb(1, 113, 1) 100%
+  ); */
+  background: linear-gradient(135deg, #397fcf 0%, #4a90e2 50%, #3378c7 100%);
   color: white;
   font-size: 18px;
   font-weight: bold;
@@ -1130,7 +1190,31 @@ button {
 }
 
 .purchasePlanButton:hover {
-  background: rgb(13, 75, 108);
+  background: #2663a9;
+  transform: scale(1.02);
+}
+
+.purchaseLoginButton {
+  align-self: center;
+  padding: 15px;
+  /* background: linear-gradient(
+    135deg,
+    rgb(1, 113, 1) 0%,
+    rgb(5, 143, 5) 50%,
+    rgb(1, 113, 1) 100%
+  ); */
+  background: linear-gradient(135deg, #7e7e7e 0%, #979797 50%, #7e7e7e 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 3px 3px 8px rgba(56, 159, 215, 0.4);
+  transition: transform 0.3s ease;
+  width: 90%;
+  max-width: 250px;
+}
+
+.purchaseLoginButton:hover {
+  background: rgb(96, 96, 96) 0%;
   transform: scale(1.02);
 }
 
@@ -1140,12 +1224,29 @@ button {
   align-items: center;
   color: white;
   font-size: 15px;
-  margin: 15px 0 0 0;
+  margin: 20px 0 0 0;
 }
 
 .purchaseStripeLogo {
   width: 40px;
   margin-left: 4px;
+  padding-top: 2px;
+}
+
+/* ********** PRICING PAGE ************** */
+
+.pricingContainer {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* This allows it to scroll with content */
 }
 
 /* ******* Photo carousel modal in plan view ******** */
@@ -1500,7 +1601,7 @@ button {
 
 /* ************ STRIPE / CHECKOUT COMPONENT STYLING ************** */
 
-.stripeModalOverlay {
+/* .stripeModalOverlay {
   position: absolute;
   width: 100vw;
   top: 0;
@@ -1512,6 +1613,20 @@ button {
   justify-content: center;
   align-items: flex-start;
   z-index: 9999;
+} */
+
+.checkoutContainer {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* This allows it to scroll with content */
 }
 
 .stripeModalContentContainer {
@@ -1519,15 +1634,15 @@ button {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  margin: 30px 0;
+  margin: 100px 0 35px 0;
   overflow-y: auto;
   background-color: white;
   padding: 10px;
   position: relative;
   border-radius: 12px;
   max-height: 90vh;
-  width: 95%;
-  max-width: 400px;
+  width: 90%;
+  max-width: 500px;
 }
 
 .body-no-scroll {
@@ -4423,10 +4538,30 @@ button {
     width: 100%;
     margin: 25px 0 0 0;
     align-items: stretch;
+    gap: 35px;
   }
 
-  .purchaseOverlay {
+  .pricingContainer {
     align-items: center;
+    justify-content: center;
+  }
+
+  .purchasePlanCompare {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .purchaseContentContainer {
+    margin-top: 100px;
+  }
+
+  .purchaseFeaturesPairContainer {
+    flex-direction: row;
+  }
+
+  .purchaseFeaturesContainer {
+    width: 80%;
+    max-width: none;
   }
 }
 

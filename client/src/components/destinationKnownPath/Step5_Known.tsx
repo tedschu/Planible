@@ -20,19 +20,19 @@ function Step5() {
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert, setShowBadWordsAlert, setAppState } =
-    useAppContext();
+  const {
+    showBadWordsAlert,
+    setShowBadWordsAlert,
+    setAppState,
+    setCheckoutData,
+    checkoutData,
+  } = useAppContext();
   // @ts-ignore
   const [showFormAlert, setShowFormAlert] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false);
 
   const openModal = () => {
     setIsModalOpen(true);
-  };
-
-  const openPurchaseModal = () => {
-    setIsPurchaseModalOpen(true);
   };
 
   const navigate = useNavigate();
@@ -74,7 +74,12 @@ function Step5() {
       } else {
         // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
         // User is required to purchase an individual or pack of plans to proceed to plan creation. So, load PurchasePlan:
-        openPurchaseModal();
+        setCheckoutData({
+          planId: null,
+          stripeReturnVal: "to_results_loading",
+          planType: "DESTINATION_KNOWN",
+        });
+        navigate("/pricing");
       }
     }
   }
@@ -159,9 +164,6 @@ function Step5() {
 
   return (
     <div className="stepContainer" style={{ margin: "70px 0 25px 0" }}>
-      {isPurchaseModalOpen && (
-        <PurchasePlan setIsPurchaseModalOpen={setIsPurchaseModalOpen} />
-      )}
       <div
         className="multiFormContainer"
         // onKeyDown={handleKeyDown}

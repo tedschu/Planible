@@ -20,14 +20,8 @@ router.post("/create-checkout-session/single", async (req, res) => {
   // TODO: Needs a param that specifies whether the session should return to the plan (e.g. bought from preview screen) OR to the loading screen ("Results", e.g. bought plan or subscription in advance)
   const { plan_id, stripeReturnValue, planType } = req.body;
 
-  if (!plan_id) {
-    res.status(400).send({ error: "plan_id is required." });
-  }
-
   if (!stripeReturnValue)
     res.status(400).send({ error: "No stripeReturnValue included..." });
-
-  if (!planType) res.status(400).send({ error: "No planType included..." });
 
   try {
     let returnUrl;
@@ -43,6 +37,8 @@ router.post("/create-checkout-session/single", async (req, res) => {
       } else if (planType === "DESTINATION_UNKNOWN") {
         returnUrl = `${process.env.FRONTEND_URL}/your-destination-plan?session_id={CHECKOUT_SESSION_ID}`;
       }
+    } else if (stripeReturnValue === "to_path_selector") {
+      returnUrl = `${process.env.FRONTEND_URL}/path`;
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -70,18 +66,13 @@ router.post("/create-checkout-session/single", async (req, res) => {
 router.post("/create-checkout-session/pack-10", async (req, res) => {
   const { plan_id, stripeReturnValue, planType } = req.body;
 
-  if (!plan_id) {
-    res.status(400).send({ error: "plan_id is required." });
-  }
-
   if (!stripeReturnValue)
     res.status(400).send({ error: "No stripeReturnValue included..." });
-
-  if (!planType) res.status(400).send({ error: "No planType included..." });
 
   try {
     let returnUrl;
 
+    console.log("HEre is stripereturnvalue: ", stripeReturnValue);
     // Sets the return URL for Stripe (e.g. where to go post-purchase)
     // Accounts for whether the purchase happened in the free plan preview screen where plan data is already generated (go "to_plan") or in login / prior to plan submit (go "to_results_loading" screen)
     // Also accounts for the different routes / URLs for "unknown" vs. "known" plans (e.g. a known destination plan routes to "/your-plan")
@@ -93,6 +84,8 @@ router.post("/create-checkout-session/pack-10", async (req, res) => {
       } else if (planType === "DESTINATION_UNKNOWN") {
         returnUrl = `${process.env.FRONTEND_URL}/your-destination-plan?session_id={CHECKOUT_SESSION_ID}`;
       }
+    } else if (stripeReturnValue === "to_path_selector") {
+      returnUrl = `${process.env.FRONTEND_URL}/path`;
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -121,14 +114,8 @@ router.post("/create-checkout-session/pack-20", async (req, res) => {
   // TODO: Needs a param that specifies whether the session should return to the plan (e.g. bought from preview screen) OR to the loading screen ("Results", e.g. bought plan or subscription in advance)
   const { plan_id, stripeReturnValue, planType } = req.body;
 
-  if (!plan_id) {
-    res.status(400).send({ error: "plan_id is required." });
-  }
-
   if (!stripeReturnValue)
     res.status(400).send({ error: "No stripeReturnValue included..." });
-
-  if (!planType) res.status(400).send({ error: "No planType included..." });
 
   try {
     let returnUrl;
@@ -144,6 +131,8 @@ router.post("/create-checkout-session/pack-20", async (req, res) => {
       } else if (planType === "DESTINATION_UNKNOWN") {
         returnUrl = `${process.env.FRONTEND_URL}/your-destination-plan?session_id={CHECKOUT_SESSION_ID}`;
       }
+    } else if (stripeReturnValue === "to_path_selector") {
+      returnUrl = `${process.env.FRONTEND_URL}/path`;
     }
 
     const session = await stripe.checkout.sessions.create({
