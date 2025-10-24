@@ -980,6 +980,7 @@ button {
 .purchaseContentContainer > h1 {
   font-size: 32px;
   margin: 0 0 15px 0;
+  color: var(--ocean-blue);
 }
 
 .purchaseFeaturesBox {
@@ -3959,6 +3960,13 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+}
+
+.accountUserStatsBox > p {
+  margin: 3px 0;
 }
 
 .accountContentBox {

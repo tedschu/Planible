@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteAccountModal from "../components/DeleteAccountModal";
+import { Link } from "react-router-dom";
 
 function Account() {
   const { userInfo, setUserInfo } = useAuth();
@@ -250,6 +251,7 @@ function Account() {
     );
   };
 
+  console.log(userInfo);
   // Main component to render the container
   return (
     <div className="accountContainer">
@@ -258,11 +260,27 @@ function Account() {
 
       <div className="accountContentContainer">
         <div className="accountUserStatsBox">
-          <h2 style={{ fontSize: "20px", margin: "5px" }}>
+          <h2 style={{ fontSize: "20px", marginBottom: "10px" }}>
             Welcome back, {userInfo.firstName}.{" "}
           </h2>
           <p>Joined Planible on {userStats.joinedDate}</p>
-          <p>You have {userStats.numOfPlans} plans created</p>
+          <p>You have {userStats.numOfPlans} plans created in total.</p>
+          {userInfo.plansRemainingCurrent !== 0 ? (
+            <p>
+              You're a subscriber, with{" "}
+              <span style={{ color: "white", fontWeight: "bold" }}>
+                {" "}
+                {userInfo.plansRemainingCurrent} plans remaining{" "}
+              </span>
+              . Please use these before {userInfo.subscriptionExpiresAt}.
+            </p>
+          ) : (
+            <p>
+              You're not currently a subscriber with purchased plans available.
+              Check out our <Link to={"/pricing"}>pricing page</Link> to learn
+              more.
+            </p>
+          )}
         </div>
         <div className="accountContentBox">
           {/* Add three accountItemBox components once it's built */}

@@ -267,11 +267,11 @@ router.get("/me", verifyToken, async (req, res) => {
       firstName: userData.first_name,
       email: userData.email,
       id: userData.id,
-      plans_purchased_total: userData.plans_purchased_total,
-      plans_remaining_current: userData.plans_remaining_current,
-      purchaser_type: userData.purchaser_type,
-      subscription_expires_at: userData.subscription_expires_at,
-      free_plans_generated: userData.free_plans_generated,
+      plansPurchasedTotal: userData.plans_purchased_total,
+      plansRemainingCurrent: userData.plans_remaining_current,
+      purchaserType: userData.purchaser_type,
+      subscriptionExpiresAt: userData.subscription_expires_at,
+      freePlansGenerated: userData.free_plans_generated,
     });
   } catch (error) {
     console.log(error);

@@ -32,6 +32,7 @@ import NotFound from "./pages/NotFound";
 import { useAppContext } from "./contexts/AppContext";
 import Checkout from "./pages/Checkout";
 import Pricing from "./pages/Pricing";
+import Thanks from "./pages/Thanks";
 
 declare global {
   interface Window {
@@ -225,6 +226,14 @@ function AppContent() {
         element={
           <ProtectedRoutes>
             <Checkout></Checkout>
+          </ProtectedRoutes>
+        }
+      />
+      <Route
+        path="/thanks"
+        element={
+          <ProtectedRoutes>
+            <Thanks></Thanks>
           </ProtectedRoutes>
         }
       />
