@@ -147,6 +147,9 @@ function ResultsDestinationKnown() {
         // Start background processes
         startBackgroundProcesses(planData, textData);
 
+        // Clears the known / unknownDestinationData (user's responses) from localStorage once the plan is created and data is saved to DB
+        localStorage.removeItem("pendingPlanData");
+
         // TODO: UPDATE TO SWITCH BETWEEN SUCCESSFUL PLAN "PREPAID" VS "FREE"
         setAppState("SUCCESS_PREPAID");
       } else {

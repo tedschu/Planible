@@ -55,6 +55,15 @@ function Step5() {
       }
     }
 
+    // Set user's responses (knownDestinationData) to localStorage so they persist if the user has to check out (page refresh wipes out state / context)
+    localStorage.setItem(
+      "pendingPlanData",
+      JSON.stringify({
+        knownDestinationData: knownDestinationData,
+        planType: "KNOWN",
+      })
+    );
+
     // For first time user, always send to plan creation (post login / register)
     // For !first time user, if NOT a subscriber with remaining plans, show popup to subscribe or purchase the plan BEFORE creation
     // For !first time user, if a subscriber with remaining plans, take to normal flow

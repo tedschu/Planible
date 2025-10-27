@@ -160,6 +160,9 @@ function ResultsDestinationUnknown() {
           is_paid: planData.is_paid,
         });
 
+        // Clears the known / unknownDestinationData (user's responses) from localStorage once the plan is created and data is saved to DB
+        localStorage.removeItem("pendingPlanData");
+
         // Start background processes
         startBackgroundProcesses(planData, textData);
 

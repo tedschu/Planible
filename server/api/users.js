@@ -507,4 +507,101 @@ router.post("/delete-user-account", verifyToken, async (req, res) => {
   }
 });
 
+// PATCH: After a purchase, updates:
+// User table to increment running totals for tracking a user's access (e.g. plans_remaining_current)
+// Order table to store the order data (e.g. stripe_order_id)
+router.patch("/update-purchase-data", verifyToken, async (req, res) => {
+  try {
+    const user_id = req.user;
+    const {
+      plans_purchased_in_order,
+      package_purchased,
+      stripe_order_id,
+      amount_paid,
+      discount_amount,
+    } = req.body;
+
+    console.log("Sending to backend: ", {
+      user_id,
+      plans_purchased_in_order,
+      package_purchased,
+      stripe_order_id,
+      amount_paid,
+      discount_amount,
+    });
+
+    // Checking for required fields
+    if (
+      !plans_purchased_in_order ||
+      !package_purchased ||
+      !stripe_order_id ||
+      amount_paid === null ||
+      amount_paid === undefined ||
+      discount_amount === null ||
+      discount_amount === undefined
+    ) {
+      return res.status(400).json({ error: "MIssing required fields." });
+    }
+
+    if (plans_purchased_in_order <= 0)
+      return res
+        .status(400)
+        .json({ error: "plans_purchased needs to be at least 1." });
+
+    console.log("Still here, looking at existingPurchase...");
+    // Verifying that order hasn't already been processed / avoiding double-counting
+    const existingPurchase = await prisma.order.findUnique({
+      where: {
+        stripe_order_id,
+      },
+    });
+
+    if (existingPurchase) {
+      return res.status(400).json({
+        error: "This stripe_order_id (order) has already been processed.",
+      });
+    }
+
+    // Creating variable to store date one year from today (end of subscription)
+    const today = new Date();
+    const oneYearFromNow = new Date(today);
+    oneYearFromNow.setFullYear(oneYearFromNow.getFullYear() + 1);
+
+    console.log("Still here, about to update the tables...");
+    // Use a prisma transaction to update both tables AND ensure that they BOTH update (or no updates at all)
+    const [purchase, updatedUser] = await prisma.$transaction([
+      prisma.order.create({
+        data: {
+          stripe_order_id,
+          amount_paid,
+          plans_purchased_in_order,
+          package_type: package_purchased,
+          user_id,
+          discount_amount,
+        },
+      }),
+      prisma.user.update({
+        where: {
+          id: user_id,
+        },
+        data: {
+          plans_purchased_total: { increment: plans_purchased_in_order },
+          plans_remaining_current: { increment: plans_purchased_in_order },
+          purchaser_type: package_purchased,
+          subscription_expires_at: oneYearFromNow,
+        },
+      }),
+    ]);
+
+    console.log("Here is purchase and updatedUser: ", purchase, updatedUser);
+
+    res.json({ success: true, updatedUser, purchase });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ error: "Failed to update User table with purchase data" });
+  }
+});
+
 export default router;

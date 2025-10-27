@@ -936,6 +936,111 @@ button {
   color: white;
 }
 
+/* *********** THANKS / CONFIRMATION PAGE ************ */
+.thanksContainer {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  /* background: linear-gradient(
+    135deg,
+    rgb(247, 245, 244, 0.8) 0%,
+    rgb(247, 245, 244, 1) 50%,
+    rgba(243, 239, 237, 0.8) 20%
+  ); */
+}
+
+.thanksContentContainer {
+  display: flex;
+  margin: 80px 0 0 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background: #f7f5f4;
+  background: linear-gradient(135deg, #f7f5f4 0%, #e9e7e6 50%, #f7f5f4 100%);
+  /* border-radius: 12px; */
+  /* border: 3px solid var(--brand-gold); */
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.thanksContentContainer * {
+  margin: 0;
+  font-weight: normal;
+}
+
+.thanksConfirmationBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* background-color: var(--brand-gold); */
+  border-radius: 12px;
+  width: 80%;
+  max-width: 500px;
+  margin: 0 0 20px 0;
+}
+
+.thanksButtonContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  width: 90%;
+}
+
+.thanksConfirmationBox * {
+  font-size: 16px;
+}
+
+.thanksButtonPlan {
+  align-self: center;
+  padding: 15px;
+  /* background: linear-gradient(
+    135deg,
+    rgb(1, 113, 1) 0%,
+    rgb(5, 143, 5) 50%,
+    rgb(1, 113, 1) 100%
+  ); */
+  background: linear-gradient(135deg, #397fcf 0%, #4a90e2 50%, #3378c7 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 3px 3px 8px rgba(56, 159, 215, 0.4);
+  transition: transform 0.3s ease;
+  width: 90%;
+  max-width: 250px;
+}
+
+.thanksButtonAccount {
+  align-self: center;
+  padding: 15px;
+  /* background: linear-gradient(
+    135deg,
+    rgb(1, 113, 1) 0%,
+    rgb(5, 143, 5) 50%,
+    rgb(1, 113, 1) 100%
+  ); */
+  background: linear-gradient(135deg, #848484 0%, #a2a2a2 50%, #848484 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 3px 3px 8px rgba(199, 199, 199, 0.4);
+  transition: transform 0.3s ease;
+  width: 90%;
+  max-width: 250px;
+}
+
 /* ******** PURCHASE PLAN COMPONENT ************ */
 
 /* .purchaseOverlay {

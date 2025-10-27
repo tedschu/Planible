@@ -51,8 +51,7 @@ router.post("/create-checkout-session/single", async (req, res) => {
         },
       ],
       mode: "payment",
-      return_url:
-        "${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}",
+      return_url: `${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}`,
       automatic_tax: { enabled: true },
       allow_promotion_codes: true,
     });
@@ -99,8 +98,7 @@ router.post("/create-checkout-session/pack-10", async (req, res) => {
         },
       ],
       mode: "payment",
-      return_url:
-        "${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}",
+      return_url: `${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}`,
       automatic_tax: { enabled: true },
       allow_promotion_codes: true,
     });
@@ -147,8 +145,7 @@ router.post("/create-checkout-session/pack-20", async (req, res) => {
         },
       ],
       mode: "payment",
-      return_url:
-        "${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}",
+      return_url: `${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}`,
       automatic_tax: { enabled: true },
       allow_promotion_codes: true,
     });
@@ -162,7 +159,7 @@ router.post("/create-checkout-session/pack-20", async (req, res) => {
 router.get("/session-status", verifyToken, async (req, res) => {
   const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
 
-  console.log("THis is session within session-status call: ", session);
+  // console.log("THis is session within session-status call: ", session);
 
   res.send({
     status: session.status,
@@ -170,6 +167,9 @@ router.get("/session-status", verifyToken, async (req, res) => {
     customer_email: session.customer_details.email,
     session_id: session.session_id,
     cart_amount: session.amount_total, // will show 0 if a coupon was applied
+    total_discount: session.total_details.amount_discount,
+    amount_subtotal: session.amount_subtotal, // specifies the type of purchase made ($9, $39, $59)
+    stripe_order_id: session.id,
   });
 });
 

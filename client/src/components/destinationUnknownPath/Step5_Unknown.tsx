@@ -49,6 +49,15 @@ function Step5() {
       }
     }
 
+    // Set user's responses (unnownDestinationData) to localStorage so they persist if the user has to check out (page refresh wipes out state / context)
+    localStorage.setItem(
+      "pendingPlanData",
+      JSON.stringify({
+        knownDestinationData: unknownDestinationData,
+        planType: "UNKNOWN",
+      })
+    );
+
     if (!isLoggedIn) {
       openModal();
     } else if (isLoggedIn) {
