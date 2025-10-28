@@ -1,13 +1,10 @@
-import { useCallback } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   EmbeddedCheckoutProvider,
   EmbeddedCheckout,
 } from "@stripe/react-stripe-js";
-import logo from "../assets/logos/planible_logo_dark_small.webp";
-import { useAppContext } from "../contexts/AppContext";
+
 import { ProductType } from "../types/types";
-import CancelIcon from "@mui/icons-material/Cancel";
 
 // ************* TODO: REPLACE WITH LIVE KEY FOR PRODUCTION
 const stripePromise = loadStripe(
@@ -15,8 +12,6 @@ const stripePromise = loadStripe(
 );
 
 function StripeCheckout({ productType }: { productType: ProductType }) {
-  const { checkoutData } = useAppContext();
-
   const routeMap = {
     pay_per_plan: "single",
     pack_10: "pack-10",
@@ -25,34 +20,19 @@ function StripeCheckout({ productType }: { productType: ProductType }) {
 
   const route = routeMap[productType];
 
-  const fetchClientSecret = useCallback(() => {
+  const fetchClientSecret = () => {
     // Create a Checkout Session
     return fetch(`/api/stripe/create-checkout-session/${route}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        plan_id: checkoutData.planId,
-        stripeReturnValue: checkoutData.stripeReturnVal,
-        planType: checkoutData.planType,
-      }),
     })
       .then((res) => res.json())
       .then((data) => data.clientSecret);
-  }, [
-    checkoutData.planId,
-    checkoutData.planType,
-    checkoutData.stripeReturnVal,
-    productType,
-  ]);
+  };
 
   const options = { fetchClientSecret };
-
-  console.log(
-    "This is plan_id inside the StripeCheckout component: ",
-    checkoutData.planId
-  );
 
   return (
     <div className="stripeModalContentContainer">

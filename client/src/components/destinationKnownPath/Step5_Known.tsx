@@ -20,13 +20,8 @@ function Step5() {
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const {
-    showBadWordsAlert,
-    setShowBadWordsAlert,
-    setAppState,
-    setCheckoutData,
-    checkoutData,
-  } = useAppContext();
+  const { showBadWordsAlert, setShowBadWordsAlert, setAppState } =
+    useAppContext();
   // @ts-ignore
   const [showFormAlert, setShowFormAlert] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -44,6 +39,8 @@ function Step5() {
     setKnownDestinationData(tempObj);
   };
 
+  console.log("This is userInfo: ", userInfo);
+
   function handleClick() {
     if (knownDestinationData.placesToAvoid) {
       if (containsBadWords(knownDestinationData.placesToAvoid)) {
@@ -54,15 +51,6 @@ function Step5() {
         return;
       }
     }
-
-    // Set user's responses (knownDestinationData) to localStorage so they persist if the user has to check out (page refresh wipes out state / context)
-    localStorage.setItem(
-      "pendingPlanData",
-      JSON.stringify({
-        knownDestinationData: knownDestinationData,
-        planType: "KNOWN",
-      })
-    );
 
     // For first time user, always send to plan creation (post login / register)
     // For !first time user, if NOT a subscriber with remaining plans, show popup to subscribe or purchase the plan BEFORE creation
@@ -82,12 +70,18 @@ function Step5() {
         navigate("/your-plan");
       } else {
         // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
+
+        // Set user's responses (knownDestinationData) to localStorage so they persist if the user has to check out (page refresh wipes out state / context)
+        localStorage.setItem(
+          "pendingPlanData",
+          JSON.stringify({
+            knownDestinationData: knownDestinationData,
+            planType: "DESTINATION_KNOWN",
+            redirectValue: "to_results_loading",
+          })
+        );
+
         // User is required to purchase an individual or pack of plans to proceed to plan creation. So, load PurchasePlan:
-        setCheckoutData({
-          planId: null,
-          stripeReturnVal: "to_results_loading",
-          planType: "DESTINATION_KNOWN",
-        });
         navigate("/pricing");
       }
     }

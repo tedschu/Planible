@@ -1,11 +1,9 @@
 import { PlanKnown } from "../types/types";
-import CancelIcon from "@mui/icons-material/Cancel";
-import StripeCheckout from "./StripeCheckout";
+
 import { useAppContext } from "../contexts/AppContext";
 import { useAuth } from "../contexts/AuthContext";
 import StripeImg from "../assets/stripe-secure-logo.webp";
 import { useNavigate } from "react-router-dom";
-import { button } from "motion/react-client";
 import { useEffect } from "react";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 
@@ -14,7 +12,7 @@ function PurchasePlan() {
   //   useAppContext();
 
   const navigate = useNavigate();
-  const { plan, checkoutData, setCheckoutData } = useAppContext();
+  const { plan } = useAppContext();
   const { userInfo } = useAuth();
   const { knownDestinationData, unknownDestinationData } =
     useQuestionsResponses();
@@ -29,21 +27,19 @@ function PurchasePlan() {
   }
 
   // IF a user comes to /Pricing directly or from home page, there will be no data to pass to Stripe
-  // Stripe requires a returnVal at a minimum, so here, if there is no checkoutData yet, we set it to "to_path_selector"
   // THis way, a user will be redirected to /Path after they purchase a plan or pack
   useEffect(() => {
-    if (!checkoutData.stripeReturnVal) {
-      setCheckoutData({
-        planId: null,
-        stripeReturnVal: "to_path_selector",
-        planType: null,
-      });
-    }
+    // if (!checkoutData.stripeReturnVal) {
+    //   setCheckoutData({
+    //     planId: null,
+    //     stripeReturnVal: "to_path_selector",
+    //     planType: null,
+    //   });
+    // }
   }, []);
 
   console.log("knownDestinationdata: ", knownDestinationData);
   console.log(userInfo);
-  console.log("checkoutData: ", checkoutData);
 
   return (
     <>

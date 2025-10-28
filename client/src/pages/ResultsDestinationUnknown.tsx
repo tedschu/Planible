@@ -8,12 +8,14 @@ import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
 import RedirectState from "../components/RedirectState";
+import { useNavigate } from "react-router-dom";
 
 function ResultsDestinationUnknown() {
-  const { userInfo } = useAuth();
+  const { userInfo, setUserInfo } = useAuth();
   const { unknownDestinationData } = useQuestionsResponses();
   const { plan, setPlan, appState, setAppState, showCheckoutModal } =
     useAppContext();
+  const navigate = useNavigate();
 
   // State tracking whether first API call is complete
   // const [hasResponse, setHasResponse] = useState(false);
@@ -33,6 +35,13 @@ function ResultsDestinationUnknown() {
   // On page load, calls getTripResults() IF all userResponse fields are populated
   useEffect(() => {
     if (appState !== "LOADING") return;
+
+    // Check credits first
+    if (userInfo.plansRemainingCurrent <= 0) {
+      alert("You have no plan credits available.");
+      setTimeout(() => navigate("/pricing"), 3000);
+      return;
+    }
 
     console.log("Here is appState:", appState);
     console.log("Here is unknownDestinationData:", unknownDestinationData);
@@ -189,6 +198,47 @@ function ResultsDestinationUnknown() {
       console.log(
         "=== Starting background processes (firstImage + second_dest) ==="
       );
+
+      // Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
+      (async () => {
+        console.log("Decrementing the plans_remaining in User table...");
+
+        const response = await fetch("/api/users/update-plan-count", {
+          method: "PATCH",
+          keepalive: true,
+          headers: {
+            "Content-type": "application/json",
+          },
+        });
+
+        const responseData = await response.json();
+
+        console.log(
+          "Here is data inside the update-plan-count function: ",
+          responseData
+        );
+
+        if (responseData.success) {
+          console.log("Updated successfully. ", responseData.message);
+
+          setUserInfo({
+            firstName: responseData.data.first_name,
+            email: responseData.data.email,
+            id: responseData.data.id,
+            plansPurchasedTotal: responseData.data.plans_purchased_total,
+            plansRemainingCurrent: responseData.data.plans_remaining_current,
+            purchaserType: responseData.data.purchaser_type,
+            subscriptionExpiresAt: responseData.data.subscription_expires_at,
+            freePlansGenerated: responseData.data.free_plans_generated,
+          });
+        }
+        if (responseData.success === "false") {
+          console.log(responseData.message);
+          alert(
+            "You don't have any plans purchased. Please buy a plan or contact support (support@planible.co)."
+          );
+        }
+      })();
 
       // Wrap first image calls in a function that returns a promise when complete (to then update state)
       // This allows process-remaining-calls to be simultaneously called to get second_destination data (doesn't await first image)

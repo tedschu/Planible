@@ -604,4 +604,77 @@ router.patch("/update-purchase-data", verifyToken, async (req, res) => {
   }
 });
 
+// When a user successfully creates a plan, this route will update the number of plan "credits" they have remaining
+// If this is a first-time user, the function will increment free_plans_generated (to 1)
+// If this is a return user / user with purchased plan credits, the function will decrement their plans_remaining_current by 1
+router.patch("/update-plan-count", verifyToken, async (req, res) => {
+  try {
+    const user_id = req.user;
+
+    // IF a user's free_plans === 0, set to 1
+    // IF a user's free_plans > 0, decrement plans_remaining_current
+
+    const planCount = await prisma.user.findUnique({
+      where: {
+        id: user_id,
+      },
+      select: {
+        free_plans_generated: true,
+        plans_remaining_current: true,
+      },
+    });
+
+    if (!planCount) {
+      return res.status(404).json({
+        error: "User not found.",
+      });
+    }
+
+    // If the user has no free plans used, increment and return:
+    if (planCount.free_plans_generated === 0) {
+      const incrementFreePlan = await prisma.user.update({
+        where: {
+          id: user_id,
+        },
+        data: {
+          free_plans_generated: { increment: 1 },
+        },
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "Incremented freePlan count",
+        data: incrementFreePlan,
+      });
+      // If the user has no free plans but has purchased plans, decrement those and return:
+    } else if (planCount.plans_remaining_current > 0) {
+      const decrementPlanCount = await prisma.user.update({
+        where: {
+          id: user_id,
+        },
+        data: {
+          plans_remaining_current: { decrement: 1 },
+        },
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "Decremented plansRemaining count",
+        data: decrementPlanCount,
+      });
+      // If the user (somehow) has arrived with no free plans and no paid credits, set error and return:
+    } else {
+      return res.status(403).json({
+        success: false,
+        message: "No free or paid plans were available!",
+      });
+    }
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ error: "Failed to update User table with updated plan counts" });
+  }
+});
+
 export default router;

@@ -4,9 +4,7 @@ import {
   PlanShareData,
   RevisedPlan,
   AppState,
-  StripeReturnValue,
   PlanType,
-  CheckoutData,
 } from "../types/types";
 
 type AppContextType = {
@@ -38,8 +36,6 @@ type AppContextType = {
   setShowCheckoutModal: React.Dispatch<React.SetStateAction<boolean>>;
   currentThumbnailArray: string[];
   setCurrentThumbnailArray: React.Dispatch<React.SetStateAction<string[]>>;
-  checkoutData: CheckoutData;
-  setCheckoutData: React.Dispatch<React.SetStateAction<CheckoutData>>;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -83,14 +79,6 @@ export function AppProvider({ children }: AppProviderProps) {
   const [currentThumbnailArray, setCurrentThumbnailArray] = useState<string[]>(
     []
   );
-  const [checkoutData, setCheckoutData] = useState<CheckoutData>({
-    // Stores the plan_id for a plan that will be passed to Stripe
-    planId: null,
-    // Stores the returnValue enum that will be passed to Stripe which dictates which return URL Stripe uses post-purchase
-    stripeReturnVal: null,
-    // Stores "known" or "unknown" for a given plan for purchase to also dictate STripe's return URL
-    planType: null,
-  });
 
   const value = {
     plan,
@@ -121,8 +109,6 @@ export function AppProvider({ children }: AppProviderProps) {
     setShowCheckoutModal,
     currentThumbnailArray,
     setCurrentThumbnailArray,
-    checkoutData,
-    setCheckoutData,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

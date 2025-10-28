@@ -5,19 +5,25 @@ import Header from "../components/Header";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import {
   KnownDestinationDataTypes,
+  PlanType,
+  RedirectData,
+  RedirectValue,
   UnknownDestinationDataTypes,
 } from "../types/types";
 import logo from "../assets/logos/planible_airplane_logo.webp";
+import { useAuth } from "../contexts/AuthContext";
 
 type StoredUserResponseData = {
   knownDestinationData?: KnownDestinationDataTypes;
   unknownDestinationData?: UnknownDestinationDataTypes;
-  planType: "KNOWN" | "UNKNOWN";
+  planType: PlanType;
+  redirectValue: RedirectValue;
 };
 
 function Thanks() {
   const navigate = useNavigate();
-  const { plan, checkoutData, setCheckoutData } = useAppContext();
+  const { userInfo, setUserInfo } = useAuth();
+  const { plan, setAppState } = useAppContext();
   const {
     knownDestinationData,
     setKnownDestinationData,
@@ -38,9 +44,16 @@ function Thanks() {
     plans_ordered: null,
   });
 
+  const [redirectData, setRedirectData] = useState<RedirectData>({
+    unknownDestinationData: undefined,
+    knownDestinationData: undefined,
+    redirectValue: null,
+    planType: null,
+  });
+
   const purchaseDataKey = {
-    999: {
-      price: 9.99,
+    900: {
+      price: 9.0,
       plans: 1,
       packageType: "PAY_PER_PLAN",
     },
@@ -64,17 +77,22 @@ function Thanks() {
       // Gets the user response data for the plan from localStorage:
       const storedUserResponseData = getStoredPlanData();
 
-      console.log(storedUserResponseData);
+      // Set storedUserResponseData into redirectData, which will govern the buttons that are rendered on the page (e.g. where to go next)
+      if (storedUserResponseData) {
+        setRedirectData(storedUserResponseData);
+      }
+
+      console.log("Here is storedUserResponseData: ", storedUserResponseData);
 
       // Sets the user response data back into state:
       if (storedUserResponseData) {
         if (
-          storedUserResponseData.planType === "KNOWN" &&
+          storedUserResponseData.planType === "DESTINATION_KNOWN" &&
           storedUserResponseData.knownDestinationData
         ) {
           setKnownDestinationData(storedUserResponseData.knownDestinationData);
         } else if (
-          storedUserResponseData.planType === "UNKNOWN" &&
+          storedUserResponseData.planType === "DESTINATION_UNKNOWN" &&
           storedUserResponseData.unknownDestinationData
         ) {
           setUnknownDestinationData(
@@ -90,7 +108,6 @@ function Thanks() {
           const checkoutStatus = await verifyCheckoutSuccess(sessionId);
 
           console.log("This is checkoutStatus from Stripe: ", checkoutStatus);
-          console.log("Here is checkoutData: ", checkoutData);
 
           // If Stripe checkout didn't complete or errored ("open"), re-open checkout modal
           if (checkoutStatus && checkoutStatus.status === "open") {
@@ -105,6 +122,7 @@ function Thanks() {
 
             // If Stripe DID complete ("complete" status)...
           } else if (checkoutStatus && checkoutStatus.status === "complete") {
+            console.log("Stripe return came back as COMPLETE...");
             const priceAndQuantity =
               purchaseDataKey[
                 checkoutStatus.amount_subtotal as keyof typeof purchaseDataKey
@@ -119,7 +137,8 @@ function Thanks() {
               plans_ordered: priceAndQuantity.plans,
             });
 
-            // Update the User and Order tables with order data:
+            console.log("about to updatePurchaseData...");
+            // Update the User and Order tables with order data, and update userInfo state:
             updatePurchaseData(
               priceAndQuantity.plans,
               priceAndQuantity.packageType,
@@ -146,6 +165,7 @@ function Thanks() {
         }
         // If there is no session_id, redirect user to the /account page where the user can see their order history
       } else {
+        // TODO: UNCOMMENT THIS: ****************************
         navigate("/account");
       }
     };
@@ -186,12 +206,26 @@ function Thanks() {
         }),
       });
 
+      console.log("Here is response from updatePurchasedata: ", response);
+
       if (!response.ok) {
         throw new Error(`HTTP error, status: ${response.status}`);
       }
 
       const data = await response.json();
-      console.log(data);
+      console.log("This is the data from updatePurchasedata: ", data);
+
+      // TODO: UPDATE USERINFO HERE
+      setUserInfo({
+        firstName: data.updatedUser.first_name,
+        email: data.updatedUser.email,
+        id: data.updatedUser.id,
+        plansPurchasedTotal: data.updatedUser.plans_purchased_total,
+        plansRemainingCurrent: data.updatedUser.plans_remaining_current,
+        purchaserType: data.updatedUser.purchaser_type,
+        subscriptionExpiresAt: data.updatedUser.subscription_expires_at,
+        freePlansGenerated: data.updatedUser.free_plans_generated,
+      });
 
       return data;
     } catch (error) {
@@ -219,15 +253,16 @@ function Thanks() {
     }
   };
 
-  console.log(purchaseConfirmationData);
-  console.log(checkoutData);
+  console.log("This is purchaseConfirmData: ", purchaseConfirmationData);
+  console.log("This is knownDestinationData: ", knownDestinationData);
+  console.log("this is redirectData: ", redirectData);
 
   const handlePlanClick = () => {
-    const storedData = getStoredPlanData();
-
-    if (storedData?.planType === "KNOWN") {
+    if (redirectData?.planType === "DESTINATION_KNOWN") {
+      setAppState("LOADING");
       navigate("/your-plan");
-    } else if (storedData?.planType === "UNKNOWN") {
+    } else if (redirectData?.planType === "DESTINATION_UNKNOWN") {
+      setAppState("LOADING");
       navigate("/your-destination-plan");
     } else {
       navigate("/path");
@@ -246,66 +281,143 @@ function Thanks() {
     // TODO: UNCOMMENT LINE 148 NAVIGATE('/ACCOUNT')
     <div className="thanksContainer">
       <Header variant="header-fixed" shade="light" />
-      <div className="thanksContentContainer">
-        <h1>Thanks so much for using Planible!</h1>
-        <img src={logo} style={{ width: "100px", margin: "15px 0" }} alt="" />
-        <div className="thanksConfirmationBox">
-          <h2 style={{ fontWeight: "bold", margin: "10px" }}>
-            Order confirmation
-          </h2>
-          <p>
-            Amount paid:{" "}
-            <span className="thanksBoldText">
-              ${purchaseConfirmationData.amount_total}
-            </span>
-          </p>
-          {purchaseConfirmationData.discount_amount && (
-            <p>{purchaseConfirmationData.discount_amount} discount applied</p>
-          )}
-          <p>
-            Plans ordered:{" "}
-            <span className="thanksBoldText">
-              {purchaseConfirmationData.plans_ordered}
-            </span>
-          </p>
-          <p>
-            Email confirmation sent to:{" "}
-            <span className="thanksBoldText">
-              {purchaseConfirmationData.customer_email}
-            </span>
-          </p>
-          <p>Please use these plans within 1 year.</p>
-        </div>
+      {/* Checkbox */}
 
-        <div className="thanksButtonContainer">
-          {checkoutData.stripeReturnVal === "to_results_loading" && (
-            <button className="thanksButtonPlan" onClick={handlePlanClick}>
-              Go to my plan
-            </button>
+      <div className="thanksTopContainer">
+        <div
+          style={{
+            width: "80px",
+            height: "80px",
+            margin: "0 auto 24px",
+            background: "linear-gradient(135deg, #4CAF50 0%, #45a049 100%)",
+            borderRadius: "50%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 8px 24px rgba(76, 175, 80, 0.3)",
+            animation: "scaleIn 0.5s ease-out",
+          }}
+        >
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h1 style={{ margin: 0, fontSize: "30px", color: "white" }}>
+          You're all set!
+        </h1>
+        <h2
+          style={{
+            margin: "10px 0 30px 0",
+            color: "lightgray",
+            fontSize: "18px",
+          }}
+        >
+          Thanks for choosing Planible
+        </h2>
+      </div>
+      <div className="thanksContentContainer">
+        {/* <img src={logo} style={{ width: "100px", margin: "15px 0" }} alt="" /> */}
+        <div className="thanksCreditsBox">
+          <p style={{ color: "white", fontSize: "16px" }}>
+            In total, you now have
+          </p>
+          <h2 style={{ color: "white", fontSize: "28px" }}>
+            {userInfo.plansRemainingCurrent} plan credits
+          </h2>
+        </div>
+        <hr style={{ color: "white" }} />
+        <div className="thanksConfirmationBox">
+          <h3 style={{ marginBottom: "10px", fontWeight: "bold" }}>
+            ORDER SUMMARY
+          </h3>
+          <div className="thanksSummaryRow">
+            <p>Amount paid: </p>
+            <p>
+              <span className="thanksBoldText">
+                ${purchaseConfirmationData?.amount_total}
+              </span>
+            </p>
+          </div>
+          {purchaseConfirmationData?.discount_amount && (
+            <div className="thanksSummaryRow">
+              <p style={{ color: "green" }}>Discount applied:</p>
+              <p style={{ color: "green" }}>
+                ${purchaseConfirmationData?.discount_amount}
+              </p>
+            </div>
           )}
-          {checkoutData.stripeReturnVal === "to_plan" && (
-            <button
-              className="thanksButtonPlan"
-              onClick={() => navigate("/me")}
-            >
-              View my plans
-            </button>
-          )}
-          {checkoutData.stripeReturnVal === "to_path_selector" && (
+          <div className="thanksSummaryRow">
+            <p>Plans in this order: </p>
+            <p>
+              <span className="thanksBoldText">
+                {purchaseConfirmationData?.plans_ordered}
+              </span>
+            </p>
+          </div>
+        </div>
+        <div className="thanksBottomContainer">
+          <p style={{ fontSize: "14px", color: "gray" }}>
+            Confirmation sent to:
+          </p>
+          <p style={{ fontSize: "16px", margin: "5px 0 15px 0" }}>
+            {purchaseConfirmationData?.customer_email}
+          </p>
+          <p
+            style={{
+              fontSize: "14px",
+              color: "gray",
+              fontStyle: "italic",
+            }}
+          >
+            Valid 1 year from date of purchase.
+          </p>
+        </div>
+      </div>
+      <div className="thanksButtonContainer">
+        <h2
+          style={{
+            color: "white",
+            margin: "0",
+            fontWeight: "normal",
+            fontSize: "16px",
+          }}
+        >
+          What's next?
+        </h2>
+        {redirectData?.redirectValue === "to_results_loading" && (
+          <button className="thanksButtonPlan" onClick={handlePlanClick}>
+            Go to my plan
+          </button>
+        )}
+        {redirectData?.redirectValue === "to_plan" && (
+          <button className="thanksButtonPlan" onClick={() => navigate("/me")}>
+            View my plans
+          </button>
+        )}
+        {redirectData?.redirectValue === "to_path_selector" ||
+          (!redirectData.redirectValue && (
             <button
               className="thanksButtonPlan"
               onClick={() => navigate("/path")}
             >
               Start a plan
             </button>
-          )}
-          <button
-            className="thanksButtonAccount"
-            onClick={() => navigate("/account")}
-          >
-            View my account
-          </button>
-        </div>
+          ))}
+        <button
+          className="thanksButtonAccount"
+          onClick={() => navigate("/account")}
+        >
+          View my account
+        </button>
       </div>
     </div>
   );

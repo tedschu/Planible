@@ -28,18 +28,19 @@ export type PurchaserType = "none" | "pay_per_plan" | "pack_10" | "pack_20";
 // To distinguish between the different Stripe products when loading its component
 export type ProductType = "pay_per_plan" | "pack_10" | "pack_20";
 
-// Stripe return values (post-purhcase)
+// Post-purchase eturn values
 // to_plan when the user was on a plan page and purchased (e.g. first time user)
 // to_results_loading when a user was on the last form page and was prompted to buy (e.g. return user, not subscriber)
 // to_path_selector when a user navigates to /pricing page and buys a plan / package - sends them to /path page
-export type StripeReturnValue =
+export type RedirectValue =
   | "to_plan"
   | "to_results_loading"
   | "to_path_selector";
 
-export type CheckoutData = {
-  planId: number | null;
-  stripeReturnVal: StripeReturnValue | null;
+export type RedirectData = {
+  knownDestinationData?: KnownDestinationDataTypes;
+  unknownDestinationData?: UnknownDestinationDataTypes;
+  redirectValue: RedirectValue | null;
   planType: PlanType | null;
 };
 

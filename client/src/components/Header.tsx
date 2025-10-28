@@ -95,6 +95,13 @@ function Header({ variant, shade }: HeaderProps) {
 
                 <MenuItem
                   style={{ fontFamily: "Poppins, sans-serif" }}
+                  onClick={() => navigate("/pricing")}
+                >
+                  Pricing
+                </MenuItem>
+
+                <MenuItem
+                  style={{ fontFamily: "Poppins, sans-serif" }}
                   onClick={() => navigate("/account")}
                 >
                   Account

@@ -8,15 +8,17 @@ import Results_Pre_Known from "../components/destinationKnownPath/results/Result
 import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
+import { useNavigate } from "react-router-dom";
 
 function ResultsDestinationKnown() {
-  const { userInfo } = useAuth();
+  const { userInfo, setUserInfo } = useAuth();
   const { knownDestinationData } = useQuestionsResponses();
   const { plan, setPlan, appState, setAppState, showCheckoutModal } =
     useAppContext();
 
   const [error, setError] = useState<string>("");
   // const [planId, setPlanId] = useState<number>();
+  const navigate = useNavigate();
 
   const apiRetriesRef = useRef(0);
   const maxRetries = 3;
@@ -24,6 +26,13 @@ function ResultsDestinationKnown() {
   // On page load, validate responses and start API call
   useEffect(() => {
     if (appState !== "LOADING") return;
+
+    // Check credits first
+    if (userInfo.plansRemainingCurrent <= 0) {
+      alert("You have no plan credits available.");
+      setTimeout(() => navigate("/pricing"), 3000);
+      return;
+    }
 
     console.log("This is knownDestinationData:", knownDestinationData);
     console.log("This is appState:", appState);
@@ -150,8 +159,8 @@ function ResultsDestinationKnown() {
         // Clears the known / unknownDestinationData (user's responses) from localStorage once the plan is created and data is saved to DB
         localStorage.removeItem("pendingPlanData");
 
-        // TODO: UPDATE TO SWITCH BETWEEN SUCCESSFUL PLAN "PREPAID" VS "FREE"
-        setAppState("SUCCESS_PREPAID");
+        // Once the plan is completed and state updated, send the user to their full (paid / free) plan page:
+        navigate(`/plans/${planData.planId}`);
       } else {
         throw new Error("Failed to save plan");
       }
@@ -167,6 +176,47 @@ function ResultsDestinationKnown() {
   // Function to (1) check for a cached image, and if none exists, (2) to make server-side call for image create
   const startBackgroundProcesses = async (planData: any, textData: any) => {
     try {
+      // Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
+      (async () => {
+        console.log("Decrementing the plans_remaining in User table...");
+
+        const response = await fetch("/api/users/update-plan-count", {
+          method: "PATCH",
+          keepalive: true,
+          headers: {
+            "Content-type": "application/json",
+          },
+        });
+
+        const responseData = await response.json();
+
+        console.log(
+          "Here is data inside the update-plan-count function: ",
+          responseData
+        );
+
+        if (responseData.success) {
+          console.log("Updated successfully. ", responseData.message);
+
+          setUserInfo({
+            firstName: responseData.data.first_name,
+            email: responseData.data.email,
+            id: responseData.data.id,
+            plansPurchasedTotal: responseData.data.plans_purchased_total,
+            plansRemainingCurrent: responseData.data.plans_remaining_current,
+            purchaserType: responseData.data.purchaser_type,
+            subscriptionExpiresAt: responseData.data.subscription_expires_at,
+            freePlansGenerated: responseData.data.free_plans_generated,
+          });
+        }
+        if (responseData.success === "false") {
+          console.log(responseData.message);
+          alert(
+            "You don't have any plans purchased. Please buy a plan or contact support (support@planible.co)."
+          );
+        }
+      })();
+
       // Wrap first image calls in a function that returns a promise when complete (to then update state)
       // This allows process-remaining-calls to be simultaneously called to get second_destination data (doesn't await first image)
       const firstImagePromise = (async () => {
@@ -418,7 +468,7 @@ function ResultsDestinationKnown() {
           />
         ) : null;
 
-      // case "FULL_RESULTS":
+      // case "SUCCESS_FULL_RESULTS":
       //   // TODO: NAVIGATE INSTEAD TO PLANDETAIL COMPONENT? LOOK AT HOW 'ME' PAGE SETS PARAMS
       //   // WOULD LAND USERS ON A URL SPECIFIC TO THE PLAN (IDEAL)
       //   return plan ? (

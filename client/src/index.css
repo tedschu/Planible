@@ -57,6 +57,7 @@
   --back-sky-blue: #e8eef2;
   --back-cream: #f7f5f4;
   --back-light-sage: #f0f4f1;
+  --back-dark-blue: #061d30;
 
   /* States */
   --error: #d64045;
@@ -944,11 +945,13 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
+  /* background-image: url("../src/assets/images/starry-background-no-village_small.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-attachment: fixed; */
+  /* background: var(--back-dark-blue); */
+  background: linear-gradient(135deg, #061d30 0%, #0a2945 50%, #061d30 100%);
   /* background: linear-gradient(
     135deg,
     rgb(247, 245, 244, 0.8) 0%,
@@ -957,19 +960,49 @@ button {
   ); */
 }
 
-.thanksContentContainer {
+.thanksTopContainer {
   display: flex;
-  margin: 80px 0 0 0;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 30px 20px;
-  background: #f7f5f4;
+  text-align: center;
+  margin: 100px 0 0 0;
+}
+
+.thanksTopContainer > h1,
+.thanksTopContainer > h2 {
+  font-weight: normal;
+}
+
+.thanksCreditsBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  padding: 15px;
+  border-radius: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.thanksContentContainer {
+  display: flex;
+  margin: 0 0 20px 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  /* background: #f7f5f4; */
   background: linear-gradient(135deg, #f7f5f4 0%, #e9e7e6 50%, #f7f5f4 100%);
   /* border-radius: 12px; */
   /* border: 3px solid var(--brand-gold); */
   text-align: center;
-  width: 100%;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 16px;
   box-sizing: border-box;
 }
 
@@ -982,12 +1015,32 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   /* background-color: var(--brand-gold); */
   border-radius: 12px;
-  width: 80%;
+  width: 100%;
   max-width: 500px;
-  margin: 0 0 20px 0;
+  margin: 20px 0;
+  padding: 20px 0;
+  border-top: 1px solid lightgray;
+  border-bottom: 1px solid lightgray;
+  text-align: left;
+}
+
+.thanksSummaryRow {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.thanksBottomContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 0;
 }
 
 .thanksButtonContainer {
@@ -997,6 +1050,7 @@ button {
   align-items: center;
   gap: 15px;
   width: 90%;
+  margin: 5px 0 30px 0;
 }
 
 .thanksConfirmationBox * {
@@ -1019,7 +1073,7 @@ button {
   box-shadow: 3px 3px 8px rgba(56, 159, 215, 0.4);
   transition: transform 0.3s ease;
   width: 90%;
-  max-width: 250px;
+  max-width: 350px;
 }
 
 .thanksButtonAccount {
@@ -1031,14 +1085,16 @@ button {
     rgb(5, 143, 5) 50%,
     rgb(1, 113, 1) 100%
   ); */
-  background: linear-gradient(135deg, #848484 0%, #a2a2a2 50%, #848484 100%);
+  /* background: linear-gradient(135deg, #848484 0%, #a2a2a2 50%, #848484 100%); */
+  background-color: rgb(162, 162, 162, 0.3);
+  border: 1px solid rgb(162, 162, 162, 0.3);
   color: white;
   font-size: 18px;
   font-weight: bold;
-  box-shadow: 3px 3px 8px rgba(199, 199, 199, 0.4);
+  box-shadow: 3px 3px 8px rgba(199, 199, 199, 0.2);
   transition: transform 0.3s ease;
   width: 90%;
-  max-width: 250px;
+  max-width: 350px;
 }
 
 /* ******** PURCHASE PLAN COMPONENT ************ */
@@ -1348,11 +1404,12 @@ button {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
+  /* background-image: url("../src/assets/images/starry-background-no-village_small.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  background-attachment: fixed; /* This allows it to scroll with content */
+  background-attachment: fixed;  */
+  background: linear-gradient(135deg, #061d30 0%, #0a2945 50%, #061d30 100%);
 }
 
 /* ******* Photo carousel modal in plan view ******** */
@@ -1728,11 +1785,12 @@ button {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  background-image: url("../src/assets/images/starry-background-no-village_small.webp");
+  /* background-image: url("../src/assets/images/starry-background-no-village_small.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  background-attachment: fixed; /* This allows it to scroll with content */
+  background-attachment: fixed;  */
+  background: linear-gradient(135deg, #061d30 0%, #0a2945 50%, #061d30 100%);
 }
 
 .stripeModalContentContainer {
@@ -1743,7 +1801,7 @@ button {
   margin: 100px 0 35px 0;
   overflow-y: auto;
   background-color: white;
-  padding: 10px;
+  padding: 15px 10px;
   position: relative;
   border-radius: 12px;
   max-height: 90vh;
