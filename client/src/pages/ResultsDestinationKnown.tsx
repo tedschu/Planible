@@ -9,6 +9,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
 import { useNavigate } from "react-router-dom";
+import Results_Full_Known from "../components/destinationKnownPath/results/Results_Full_Known";
 
 function ResultsDestinationKnown() {
   const { userInfo, setUserInfo } = useAuth();
@@ -48,7 +49,6 @@ function ResultsDestinationKnown() {
     };
 
     if (hasValidResponses()) {
-      console.log("This is hasValidresponses:", hasValidResponses);
       getTripResults();
     } else {
       console.log("hasValidResponses was false....");
@@ -153,13 +153,17 @@ function ResultsDestinationKnown() {
         });
 
         console.log("Here is plan");
-        // Start background processes
-        startBackgroundProcesses(planData, textData);
+
+        // Render initial results while images / email confirmation are sent:
+        setAppState("SUCCESS_FULL_RESULTS");
+
+        // Start background processes: store updated plan count in User table, get hero & thumbnail images, send confirmation email, update state:
+        await startBackgroundProcesses(planData, textData);
 
         // Clears the known / unknownDestinationData (user's responses) from localStorage once the plan is created and data is saved to DB
         localStorage.removeItem("pendingPlanData");
 
-        // Once the plan is completed and state updated, send the user to their full (paid / free) plan page:
+        // Once the plan is completed and state updated, send the user to their full (paid / free) plan page (planible.co/plans/123):
         navigate(`/plans/${planData.planId}`);
       } else {
         throw new Error("Failed to save plan");
@@ -173,146 +177,155 @@ function ResultsDestinationKnown() {
     }
   };
 
-  // Function to (1) check for a cached image, and if none exists, (2) to make server-side call for image create
+  // Function to (1) check for a cached image, and if none exists, (2) to make server-side call for image create, (3) send email confirmation
+  // Wrapping inside an async function and structuring so they run in sequential order (e.g. await promise.all for some)
   const startBackgroundProcesses = async (planData: any, textData: any) => {
     try {
-      // Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
-      (async () => {
-        console.log("Decrementing the plans_remaining in User table...");
+      // STEP 1: Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
+      console.log("Updating plan counts in the User table...");
 
-        const response = await fetch("/api/users/update-plan-count", {
-          method: "PATCH",
-          keepalive: true,
-          headers: {
-            "Content-type": "application/json",
-          },
+      const updatedPlanCounts = await fetch("/api/users/update-plan-count", {
+        method: "PATCH",
+        credentials: "include",
+        keepalive: true,
+        headers: {
+          "Content-type": "application/json",
+        },
+      });
+
+      const planCountsResponse = await updatedPlanCounts.json();
+
+      if (planCountsResponse.success) {
+        console.log("Updated successfully. ", planCountsResponse.message);
+
+        setUserInfo({
+          firstName: planCountsResponse.data.first_name,
+          email: planCountsResponse.data.email,
+          id: planCountsResponse.data.id,
+          plansPurchasedTotal: planCountsResponse.data.plans_purchased_total,
+          plansRemainingCurrent:
+            planCountsResponse.data.plans_remaining_current,
+          purchaserType: planCountsResponse.data.purchaser_type,
+          subscriptionExpiresAt:
+            planCountsResponse.data.subscription_expires_at,
+          freePlansGenerated: planCountsResponse.data.free_plans_generated,
         });
+      }
 
-        const responseData = await response.json();
-
-        console.log(
-          "Here is data inside the update-plan-count function: ",
-          responseData
-        );
-
-        if (responseData.success) {
-          console.log("Updated successfully. ", responseData.message);
-
-          setUserInfo({
-            firstName: responseData.data.first_name,
-            email: responseData.data.email,
-            id: responseData.data.id,
-            plansPurchasedTotal: responseData.data.plans_purchased_total,
-            plansRemainingCurrent: responseData.data.plans_remaining_current,
-            purchaserType: responseData.data.purchaser_type,
-            subscriptionExpiresAt: responseData.data.subscription_expires_at,
-            freePlansGenerated: responseData.data.free_plans_generated,
-          });
-        }
-        if (responseData.success === "false") {
-          console.log(responseData.message);
-          alert(
-            "You don't have any plans purchased. Please buy a plan or contact support (support@planible.co)."
+      // STEP 2: Run image and thumbnail calls in parallel, awaiting promises to return from both
+      const [imageURL, thumbnailData] = await Promise.all([
+        // STEP 2(A): Get hero image from cache OR by calling OpenAI
+        (async () => {
+          const hasCachedImage = await checkForCachedImage(
+            planData.planId,
+            textData.destination.location,
+            "photos_first_destination"
           );
-        }
-      })();
 
-      // Wrap first image calls in a function that returns a promise when complete (to then update state)
-      // This allows process-remaining-calls to be simultaneously called to get second_destination data (doesn't await first image)
-      const firstImagePromise = (async () => {
-        const hasCachedImage = await checkForCachedImage(
-          planData.planId,
-          textData.destination.location,
-          "photos_first_destination"
-        );
+          let imageURL;
 
-        let imageURL;
+          // If cached image is found, update state for re-render
+          if (hasCachedImage) {
+            console.log("Cached image found...");
+            imageURL = await getImageURL(planData.planId);
+          } else {
+            console.log(
+              "No cached image found. Calling server-side getFirstImage..."
+            );
+            // This was the previous client-side image call:
+            // getFirstImage(planData.planId, planData.userId, textData)
 
-        // If cached image is found, update state for re-render
-        if (hasCachedImage) {
-          console.log("Cached image found...");
-          imageURL = await getImageURL(planData.planId);
-        } else {
-          console.log(
-            "No cached image found. Calling server-side getFirstImage..."
+            const response = await fetch("/api/process-remaining-calls-known", {
+              method: "POST",
+              keepalive: true,
+              headers: {
+                "Content-type": "application/json",
+              },
+              body: JSON.stringify({
+                planId: planData.planId,
+                userId: planData.userId,
+                destinationData: textData,
+              }),
+            });
+
+            const data = await response.json();
+
+            console.log("This is updatedURL: ", data);
+
+            imageURL = data.imageUrl;
+          }
+
+          return imageURL;
+        })(),
+
+        // Step 2(B): Async function that calls for thumbnail images and updates state on return
+        (async () => {
+          // Pass the larger data structure (destination) to the backend route, which will loop the objects
+          // Shoudl return an update notifying that all objects have been updated (e.g. with image URLs) and state can be updated
+
+          console.log("Calling for thumbnail images...");
+          const response = await fetch(
+            "/api/google-places-api/get-thumbnail-images",
+            {
+              method: "POST",
+              keepalive: true,
+              headers: {
+                "Content-type": "application/json",
+              },
+              body: JSON.stringify({
+                destination: textData.destination,
+                planId: planData.planId,
+                destination_type: "destination",
+              }),
+            }
           );
-          // This was the previous client-side image call:
-          // getFirstImage(planData.planId, planData.userId, textData)
-
-          const response = await fetch("/api/process-remaining-calls-known", {
-            method: "POST",
-            keepalive: true,
-            headers: {
-              "Content-type": "application/json",
-            },
-            body: JSON.stringify({
-              planId: planData.planId,
-              userId: planData.userId,
-              destinationData: textData,
-            }),
-          });
 
           const data = await response.json();
-
-          console.log("This is updatedURL: ", data);
-
-          imageURL = data.imageUrl;
-        }
-
-        return imageURL;
-      })();
-
-      // Async function that calls for thumbnail images and updates state on return
-      (async () => {
-        // Pass the larger data structure (destination) to the backend route, which will loop the objects
-        // Shoudl return an update notifying that all objects have been updated (e.g. with image URLs) and state can be updated
-
-        console.log("Calling for thumbnail images...");
-        const response = await fetch(
-          "/api/google-places-api/get-thumbnail-images",
-          {
-            method: "POST",
-            keepalive: true,
-            headers: {
-              "Content-type": "application/json",
-            },
-            body: JSON.stringify({
-              destination: textData.destination,
-              planId: planData.planId,
-              destination_type: "destination",
-            }),
-          }
-        );
-
-        const data = await response.json();
-        console.log(
-          "This is data from response in thumbnailPromise call: ",
-          data
-        );
-
-        if (data.success) {
           console.log(
-            "Thumbnails have returned and plan state is being updated..."
+            "This is data from response in thumbnailPromise call: ",
+            data
           );
-          //
-          setPlan({ ...data.plan });
-        }
-      })();
 
-      // Variable awaiting the results of firstImagePromise (either cached or pulled from OpenAI)
-      const finalImageURL = await firstImagePromise;
-      console.log("This is finalImageURL:", finalImageURL);
+          return data;
+        })(),
+      ]);
 
       // Update Plan state with imageURL (will trigger re-render in preview component)
-      if (finalImageURL) {
+      if (imageURL) {
         setPlan((prev) => {
           if (!prev) return prev;
           return {
             ...prev,
-            photos_first_destination: [finalImageURL],
+            photos_first_destination: [imageURL],
           };
         });
       }
+
+      // Update Plan state with thumbnail images
+      if (thumbnailData.success) {
+        console.log(
+          "Thumbnails have returned and plan state is being updated..."
+        );
+        //
+        setPlan({ ...thumbnailData.plan });
+      }
+
+      // STEP 3: Send confirmation email with trip plan to user
+      await fetch("/api/emails/send-purchase-confirmation", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          email: userInfo.email,
+          planId: planData.planId,
+          imgUrl: imageURL,
+          destination: textData.destination.location,
+        }),
+      });
+
+      console.log("Completed backgroundProcesses functions...");
     } catch (error) {
       console.error("Background process error:", error);
       // Don't fail the main flow for background processes
@@ -468,12 +481,12 @@ function ResultsDestinationKnown() {
           />
         ) : null;
 
-      // case "SUCCESS_FULL_RESULTS":
-      //   // TODO: NAVIGATE INSTEAD TO PLANDETAIL COMPONENT? LOOK AT HOW 'ME' PAGE SETS PARAMS
-      //   // WOULD LAND USERS ON A URL SPECIFIC TO THE PLAN (IDEAL)
-      //   return plan ? (
-      //     <Results_Full_Known plan={plan as any} planID={planId ?? 0} />
-      //   ) : null;
+      case "SUCCESS_FULL_RESULTS":
+        // TODO: NAVIGATE INSTEAD TO PLANDETAIL COMPONENT? LOOK AT HOW 'ME' PAGE SETS PARAMS
+        // WOULD LAND USERS ON A URL SPECIFIC TO THE PLAN (IDEAL)
+        return plan ? (
+          <Results_Full_Known plan={plan as any} planID={plan.plan_id ?? 0} />
+        ) : null;
 
       default:
         return <ResultsLoadingState />;

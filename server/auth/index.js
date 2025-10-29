@@ -111,6 +111,11 @@ router.post("/login", async (req, res) => {
         first_name: true,
         password: true,
         email: true,
+        plans_purchased_total: true,
+        plans_remaining_current: true,
+        purchaser_type: true,
+        subscription_expires_at: true,
+        free_plans_generated: true,
       },
     });
 
@@ -154,6 +159,11 @@ router.post("/login", async (req, res) => {
       id: userMatch.id,
       firstName: userMatch.first_name,
       email: userMatch.email,
+      plansPurchasedTotal: userMatch.plans_purchased_total,
+      plansRemainingCurrent: userMatch.plans_remaining_current,
+      purchaserType: userMatch.purchaser_type,
+      subscriptionExpiresAt: userMatch.subscription_expires_at,
+      freePlansGenerated: userMatch.free_plans_generated,
     });
   } catch (error) {
     console.log(error);

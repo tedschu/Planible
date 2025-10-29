@@ -165,8 +165,8 @@ function Thanks() {
         }
         // If there is no session_id, redirect user to the /account page where the user can see their order history
       } else {
-        // TODO: UNCOMMENT THIS: ****************************
-        navigate("/account");
+        // TODO: REMOVE THIS (USED IN TESTING):
+        // navigate("/account");
       }
     };
 

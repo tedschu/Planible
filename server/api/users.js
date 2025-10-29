@@ -677,4 +677,30 @@ router.patch("/update-plan-count", verifyToken, async (req, res) => {
   }
 });
 
+router.get("/account-purchase-history", verifyToken, async (req, res) => {
+  try {
+    const user_id = req.user;
+    // const { user_id } = req.body;
+
+    console.log(typeof user_id);
+
+    const planPurchases = await prisma.order.findMany({
+      where: {
+        user_id: user_id,
+      },
+      select: {
+        amount_paid: true,
+        plans_purchased_in_order: true,
+        created_at: true,
+        discount_amount: true,
+      },
+    });
+
+    res.json(planPurchases);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to get user account history" });
+  }
+});
+
 export default router;

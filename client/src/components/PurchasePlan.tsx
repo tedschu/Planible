@@ -6,6 +6,7 @@ import StripeImg from "../assets/stripe-secure-logo.webp";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
+import { Link } from "react-router-dom";
 
 function PurchasePlan() {
   // const { showCheckoutModal, setShowCheckoutModal, setCurrentThumbnailArray } =
@@ -50,6 +51,15 @@ function PurchasePlan() {
           sx={{ fill: "white" }}
           onClick={() => setIsPurchaseModalOpen(false)}
         /> */}
+        {userInfo.plansRemainingCurrent > 0 && (
+          <div className="purchasePlanReminder">
+            <p>Hey there, {userInfo.firstName}.</p>
+            <p style={{ fontWeight: "bold" }}>
+              You currently have {userInfo.plansRemainingCurrent} plans
+              remaining. See details <Link to={"/account"}>here</Link>.
+            </p>
+          </div>
+        )}
         <h1>Get your personalized travel plan</h1>
         <p>In each plan:</p>
 
