@@ -11,7 +11,7 @@ import RegisterWithPlan from "../RegisterWithPlan";
 import RangeSliderUnknown from "../sliders/RangeSliderUnknown";
 
 function Step5() {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, userInfo } = useAuth();
 
   const {
     currentStep,
@@ -53,16 +53,28 @@ function Step5() {
     localStorage.setItem(
       "pendingPlanData",
       JSON.stringify({
-        knownDestinationData: unknownDestinationData,
-        planType: "UNKNOWN",
+        unknownDestinationData: unknownDestinationData,
+        planType: "DESTINATION_UNKNOWN",
+        redirectValue: "to_results_loading",
       })
     );
 
     if (!isLoggedIn) {
+      // Opens login / register modal
       openModal();
     } else if (isLoggedIn) {
-      setAppState("LOADING");
-      navigate("/your-destination-plan");
+      // Case: logged in, creating a free plan (first time user) OR a subscriber with remaining plans
+      if (
+        userInfo.freePlansGenerated === 0 ||
+        userInfo.plansRemainingCurrent > 0
+      ) {
+        setAppState("LOADING");
+        navigate("/your-destination-plan");
+      } else {
+        // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
+        // User is required to purchase an individual or pack of plans to proceed to plan creation. So, load PurchasePlan:
+        navigate("/pricing");
+      }
     }
   }
 

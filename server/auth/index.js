@@ -64,16 +64,17 @@ router.post("/register", async (req, res) => {
       maxAge: 48 * 60 * 60 * 1000, // 48 hours (matches JWT expiration)
     });
 
-    res.json({
+    res.status(200).json({
       // token: token,
-      user: {
-        id: newUser.id,
-        firstName: newUser.first_name,
-        email: newUser.email,
-        login_count: newUser.login_count,
-        last_login: newUser.last_login,
-        created_at: newUser.created_at,
-      },
+
+      id: newUser.id,
+      firstName: newUser.first_name,
+      email: newUser.email,
+      plansPurchasedTotal: newUser.plans_purchased_total,
+      plansRemainingCurrent: newUser.plans_remaining_current,
+      purchaserType: newUser.purchaser_type,
+      subscriptionExpiresAt: newUser.subscription_expires_at,
+      freePlansGenerated: newUser.free_plans_generated,
     });
   } catch (error) {
     console.error(error);
@@ -154,7 +155,7 @@ router.post("/login", async (req, res) => {
       maxAge: 48 * 60 * 60 * 1000, // 48 hours (matches JWT expiration)
     });
 
-    res.status(200).send({
+    res.status(200).json({
       // token: token,
       id: userMatch.id,
       firstName: userMatch.first_name,

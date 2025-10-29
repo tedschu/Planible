@@ -30,8 +30,7 @@ function ResultsDestinationKnown() {
 
     // Check credits first
     if (userInfo.plansRemainingCurrent <= 0) {
-      alert("You have no plan credits available.");
-      setTimeout(() => navigate("/pricing"), 3000);
+      navigate("/pricing");
       return;
     }
 
@@ -482,8 +481,6 @@ function ResultsDestinationKnown() {
         ) : null;
 
       case "SUCCESS_FULL_RESULTS":
-        // TODO: NAVIGATE INSTEAD TO PLANDETAIL COMPONENT? LOOK AT HOW 'ME' PAGE SETS PARAMS
-        // WOULD LAND USERS ON A URL SPECIFIC TO THE PLAN (IDEAL)
         return plan ? (
           <Results_Full_Known plan={plan as any} planID={plan.plan_id ?? 0} />
         ) : null;

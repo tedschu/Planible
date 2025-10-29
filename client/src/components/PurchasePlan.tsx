@@ -14,7 +14,7 @@ function PurchasePlan() {
 
   const navigate = useNavigate();
   const { plan } = useAppContext();
-  const { userInfo } = useAuth();
+  const { userInfo, isLoggedIn } = useAuth();
   const { knownDestinationData, unknownDestinationData } =
     useQuestionsResponses();
 
@@ -29,15 +29,15 @@ function PurchasePlan() {
 
   // IF a user comes to /Pricing directly or from home page, there will be no data to pass to Stripe
   // THis way, a user will be redirected to /Path after they purchase a plan or pack
-  useEffect(() => {
-    // if (!checkoutData.stripeReturnVal) {
-    //   setCheckoutData({
-    //     planId: null,
-    //     stripeReturnVal: "to_path_selector",
-    //     planType: null,
-    //   });
-    // }
-  }, []);
+  // useEffect(() => {
+  //   // if (!checkoutData.stripeReturnVal) {
+  //   //   setCheckoutData({
+  //   //     planId: null,
+  //   //     stripeReturnVal: "to_path_selector",
+  //   //     planType: null,
+  //   //   });
+  //   // }
+  // }, []);
 
   console.log("knownDestinationdata: ", knownDestinationData);
   console.log(userInfo);
@@ -53,10 +53,27 @@ function PurchasePlan() {
         /> */}
         {userInfo.plansRemainingCurrent > 0 && (
           <div className="purchasePlanReminder">
-            <p>Hey there, {userInfo.firstName}.</p>
-            <p style={{ fontWeight: "bold" }}>
+            <p style={{ fontWeight: "bold", fontSize: "18px" }}>
+              Welcome back, {userInfo.firstName}.
+            </p>
+            <p>
               You currently have {userInfo.plansRemainingCurrent} plans
-              remaining. See details <Link to={"/account"}>here</Link>.
+              remaining. See details{" "}
+              <Link style={{ color: "white" }} to={"/account"}>
+                here
+              </Link>
+              .
+            </p>
+          </div>
+        )}
+        {userInfo.plansRemainingCurrent === 0 && isLoggedIn && (
+          <div className="purchasePlanReminder">
+            <p style={{ fontWeight: "bold", fontSize: "18px" }}>
+              Welcome back, {userInfo.firstName}.
+            </p>
+            <p>
+              You're out of plan credits. Choose a package below to continue
+              planning your adventures.
             </p>
           </div>
         )}

@@ -6,7 +6,7 @@ import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteAccountModal from "../components/DeleteAccountModal";
 import { Link } from "react-router-dom";
-import { p } from "motion/react-client";
+import { useNavigate } from "react-router-dom";
 
 type PurchaseData = {
   amount_paid: number;
@@ -17,6 +17,7 @@ type PurchaseData = {
 
 function Account() {
   const { userInfo, setUserInfo } = useAuth();
+  const navigate = useNavigate();
 
   const [userMessage, setUserMessage] = useState("");
   const [userStats, setUserStats] = useState({
@@ -293,6 +294,13 @@ function Account() {
     year: "numeric",
   });
 
+  const purchaseType = {
+    PACK_10: "10 pack",
+    PACK_20: "20 pack",
+    PAY_PER_PLAN: "1 plan",
+    none: "N/A",
+  };
+
   // Main component to render the container
   return (
     <div className="accountContainer">
@@ -320,8 +328,14 @@ function Account() {
               </div>
               <div className="accountStatsBox statsBoxWhite">
                 <p>Current subscription</p>
-                <h2>{userInfo.purchaserType}</h2>
-                <p>All time</p>
+                <h2 style={{ fontSize: "30px" }}>
+                  {
+                    purchaseType[
+                      userInfo.purchaserType?.toUpperCase() as keyof typeof purchaseType
+                    ]
+                  }
+                </h2>
+                <p></p>
               </div>{" "}
             </>
           ) : (
@@ -414,7 +428,12 @@ function Account() {
               );
             })}
 
-          <button className="accountBuyPlanButton">Buy more plans</button>
+          <button
+            className="accountBuyPlanButton"
+            onClick={() => navigate("/pricing")}
+          >
+            Buy more plans
+          </button>
         </div>
 
         <div className="accountInfoContainer">

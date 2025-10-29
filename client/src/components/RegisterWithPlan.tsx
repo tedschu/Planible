@@ -70,10 +70,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
         throw new Error(data.error || "Registration failed.");
       } else {
         setIsLoggedIn(true);
-        setUserInfo((prev) => ({
-          ...prev,
-          id: data.id,
-        }));
+        setUserInfo(data);
         setAppState("LOADING");
         setIsModalOpen(false);
 
@@ -125,11 +122,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
         throw new Error("Login failed");
       } else {
         setIsLoggedIn(true);
-        setUserInfo((prev) => ({
-          ...prev,
-          firstName: data.firstName,
-          id: data.id,
-        }));
+        setUserInfo(data);
         setAppState("LOADING");
 
         setLoginFailed(false);
@@ -262,7 +255,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
                 Already have an account?{" "}
                 <span
                   onClick={() => setShowLogin(true)}
-                  style={{ cursor: "pointer" }}
+                  style={{ cursor: "pointer", textDecoration: "underline" }}
                 >
                   Sign in
                 </span>

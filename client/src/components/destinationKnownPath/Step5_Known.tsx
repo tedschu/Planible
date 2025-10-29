@@ -56,12 +56,21 @@ function Step5() {
     // For !first time user, if NOT a subscriber with remaining plans, show popup to subscribe or purchase the plan BEFORE creation
     // For !first time user, if a subscriber with remaining plans, take to normal flow
 
+    // Set user's responses (knownDestinationData) to localStorage so they persist if the user has to check out (page refresh wipes out state / context)
+    localStorage.setItem(
+      "pendingPlanData",
+      JSON.stringify({
+        knownDestinationData: knownDestinationData,
+        planType: "DESTINATION_KNOWN",
+        redirectValue: "to_results_loading",
+      })
+    );
+
     if (!isLoggedIn) {
-      // Modal will handle the routing logic (paid or free / new user)
+      // Opens login / register modal
       openModal();
     } else if (isLoggedIn) {
       // Case: logged in, creating a free plan (first time user) OR a subscriber with remaining plans
-      // Results components will handle routing logic from there (e.g. to preview OR full plan / PlanDetail)
       if (
         userInfo.freePlansGenerated === 0 ||
         userInfo.plansRemainingCurrent > 0
@@ -70,16 +79,6 @@ function Step5() {
         navigate("/your-plan");
       } else {
         // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
-
-        // Set user's responses (knownDestinationData) to localStorage so they persist if the user has to check out (page refresh wipes out state / context)
-        localStorage.setItem(
-          "pendingPlanData",
-          JSON.stringify({
-            knownDestinationData: knownDestinationData,
-            planType: "DESTINATION_KNOWN",
-            redirectValue: "to_results_loading",
-          })
-        );
 
         // User is required to purchase an individual or pack of plans to proceed to plan creation. So, load PurchasePlan:
         navigate("/pricing");

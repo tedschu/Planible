@@ -254,7 +254,6 @@ function Thanks() {
   };
 
   console.log("This is purchaseConfirmData: ", purchaseConfirmationData);
-  console.log("This is knownDestinationData: ", knownDestinationData);
   console.log("this is redirectData: ", redirectData);
 
   const handlePlanClick = () => {

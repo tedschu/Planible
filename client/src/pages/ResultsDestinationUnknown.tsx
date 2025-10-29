@@ -9,6 +9,7 @@ import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 import { useAppContext } from "../contexts/AppContext";
 import RedirectState from "../components/RedirectState";
 import { useNavigate } from "react-router-dom";
+import Results_Full_Unknown from "../components/destinationUnknownPath/results/Results_Full_Unknown";
 
 function ResultsDestinationUnknown() {
   const { userInfo, setUserInfo } = useAuth();
@@ -24,9 +25,6 @@ function ResultsDestinationUnknown() {
   // const [isGeminiLoading, setIsGeminiLoading] = useState(false);
   const [error, setError] = useState<string>("");
 
-  // Stores planID from the DB route response, to pass to Results_Full component (enables sharing functionality)
-  // const [planId, setPlanId] = useState<number>();
-
   // useRef is appropriate for this since it doesn't require a re-render
   // and is just counting api calls.
   const apiRetriesRef = useRef(0);
@@ -38,8 +36,7 @@ function ResultsDestinationUnknown() {
 
     // Check credits first
     if (userInfo.plansRemainingCurrent <= 0) {
-      alert("You have no plan credits available.");
-      setTimeout(() => navigate("/pricing"), 3000);
+      navigate("/pricing");
       return;
     }
 
@@ -169,13 +166,17 @@ function ResultsDestinationUnknown() {
           is_paid: planData.is_paid,
         });
 
+        // Render initial results while images / email confirmation are sent:
+        setAppState("SUCCESS_FULL_RESULTS");
+
         // Clears the known / unknownDestinationData (user's responses) from localStorage once the plan is created and data is saved to DB
         localStorage.removeItem("pendingPlanData");
 
         // Start background processes
-        startBackgroundProcesses(planData, textData);
+        await startBackgroundProcesses(planData, textData);
 
-        setAppState("SUCCESS");
+        // Once the plan is completed and state updated, send the user to their full (paid / free) plan page (planible.co/plans/123):
+        navigate(`/plans/${planData.planId}`);
       } else {
         throw new Error("Failed to save plan");
       }
@@ -195,50 +196,40 @@ function ResultsDestinationUnknown() {
   // 3. Also call process-remaining-calls, which will call Gemini for the second_destination data + image data
   const startBackgroundProcesses = async (planData: any, textData: any) => {
     try {
-      console.log(
-        "=== Starting background processes (firstImage + second_dest) ==="
-      );
+      console.log("=== Starting background processes ===");
 
-      // Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
-      (async () => {
-        console.log("Decrementing the plans_remaining in User table...");
+      // STEP 1: Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
+      console.log("Updating plan counts in the User table...");
 
-        const response = await fetch("/api/users/update-plan-count", {
-          method: "PATCH",
-          keepalive: true,
-          headers: {
-            "Content-type": "application/json",
-          },
+      const updatedPlanCounts = await fetch("/api/users/update-plan-count", {
+        method: "PATCH",
+        credentials: "include",
+        keepalive: true,
+        headers: {
+          "Content-type": "application/json",
+        },
+      });
+
+      const planCountsResponse = await updatedPlanCounts.json();
+
+      if (planCountsResponse.success) {
+        console.log("Updated successfully. ", planCountsResponse.message);
+
+        setUserInfo({
+          firstName: planCountsResponse.data.first_name,
+          email: planCountsResponse.data.email,
+          id: planCountsResponse.data.id,
+          plansPurchasedTotal: planCountsResponse.data.plans_purchased_total,
+          plansRemainingCurrent:
+            planCountsResponse.data.plans_remaining_current,
+          purchaserType: planCountsResponse.data.purchaser_type,
+          subscriptionExpiresAt:
+            planCountsResponse.data.subscription_expires_at,
+          freePlansGenerated: planCountsResponse.data.free_plans_generated,
         });
+      }
 
-        const responseData = await response.json();
-
-        console.log(
-          "Here is data inside the update-plan-count function: ",
-          responseData
-        );
-
-        if (responseData.success) {
-          console.log("Updated successfully. ", responseData.message);
-
-          setUserInfo({
-            firstName: responseData.data.first_name,
-            email: responseData.data.email,
-            id: responseData.data.id,
-            plansPurchasedTotal: responseData.data.plans_purchased_total,
-            plansRemainingCurrent: responseData.data.plans_remaining_current,
-            purchaserType: responseData.data.purchaser_type,
-            subscriptionExpiresAt: responseData.data.subscription_expires_at,
-            freePlansGenerated: responseData.data.free_plans_generated,
-          });
-        }
-        if (responseData.success === "false") {
-          console.log(responseData.message);
-          alert(
-            "You don't have any plans purchased. Please buy a plan or contact support (support@planible.co)."
-          );
-        }
-      })();
+      // ******* TODO: UPDATE THE BELOW CALLS TO ENSURE THEY MAP TO THE KNOWN STRUCTURE / E.G. ALL RETURN PROMISES AND IT PASSES TO PLANDETAIL
 
       // Wrap first image calls in a function that returns a promise when complete (to then update state)
       // This allows process-remaining-calls to be simultaneously called to get second_destination data (doesn't await first image)
@@ -511,7 +502,7 @@ function ResultsDestinationUnknown() {
       case "REDIRECT":
         return <RedirectState />;
 
-      case "SUCCESS":
+      case "SUCCESS_PREPAID":
         return plan ? (
           <Results_Pre_Unknown
             plan={plan}
@@ -520,10 +511,10 @@ function ResultsDestinationUnknown() {
           />
         ) : null;
 
-      // case "FULL_RESULTS":
-      //   return plan ? (
-      //     <Results_Full_Unknown plan={plan} planID={planId ?? 0} />
-      //   ) : null;
+      case "SUCCESS_FULL_RESULTS":
+        return plan ? (
+          <Results_Full_Unknown plan={plan as any} planID={plan.plan_id ?? 0} />
+        ) : null;
 
       default:
         return <ResultsLoadingState />;
