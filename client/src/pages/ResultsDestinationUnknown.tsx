@@ -10,6 +10,7 @@ import { useAppContext } from "../contexts/AppContext";
 import RedirectState from "../components/RedirectState";
 import { useNavigate } from "react-router-dom";
 import Results_Full_Unknown from "../components/destinationUnknownPath/results/Results_Full_Unknown";
+import { Preview, Try } from "@mui/icons-material";
 
 function ResultsDestinationUnknown() {
   const { userInfo, setUserInfo } = useAuth();
@@ -172,8 +173,30 @@ function ResultsDestinationUnknown() {
         // Clears the known / unknownDestinationData (user's responses) from localStorage once the plan is created and data is saved to DB
         localStorage.removeItem("pendingPlanData");
 
-        // Start background processes
-        await startBackgroundProcesses(planData, textData);
+        // 1. Update plan counts in DB
+        // 2. Check for cached image and return / update state immediately if found. If not, call API for image and DON'T AWAIT return (update state at end of img function)
+        // 3 & 4. Call for process-remaining-calls AND thumbnails (first) in parallel
+        // 5. When ALL functions have returned and completed, send confirmation email
+
+        // STEP 1: Calls to get first hero image, thumbnails, and call server-side second_dest
+        const [imageURL, thumbnailData, secondDestData] = await Promise.all([
+          getFirstImage(planData, textData),
+          getFirstThumbnails(planData, textData),
+          getSecondDestination(planData, textData),
+        ]);
+
+        console.log("This is secondDestData: ", secondDestData);
+
+        // STEP 2: Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
+        if (secondDestData?.success) {
+          await updatePlanCounts();
+          // STEP 3: Send confirmation email with trip plan to user
+          await sendConfirmationEmail(planData, textData, imageURL);
+        } else {
+          console.error(
+            "Second destination had an error - did not charge customer (decrement plan count) or send confirmation email"
+          );
+        }
 
         // Once the plan is completed and state updated, send the user to their full (paid / free) plan page (planible.co/plans/123):
         navigate(`/plans/${planData.planId}`);
@@ -189,19 +212,12 @@ function ResultsDestinationUnknown() {
     }
   };
 
-  // Overall sequence:
-  // 1. Check for cached first image (first destination) to immediately show on pre_unknown (preview) page
-  // 2. If cached image is not found, call process-remaining-calls-known, which will separately call OpenAI API for an image (first destination)
-  // This is separate because we want to load an image on the preview screen (ideal state) while second_dest is loading
-  // 3. Also call process-remaining-calls, which will call Gemini for the second_destination data + image data
-  const startBackgroundProcesses = async (planData: any, textData: any) => {
+  // STEP 1: Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
+  const updatePlanCounts = async () => {
     try {
-      console.log("=== Starting background processes ===");
-
-      // STEP 1: Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
       console.log("Updating plan counts in the User table...");
 
-      const updatedPlanCounts = await fetch("/api/users/update-plan-count", {
+      const response = await fetch("/api/users/update-plan-count", {
         method: "PATCH",
         credentials: "include",
         keepalive: true,
@@ -210,11 +226,20 @@ function ResultsDestinationUnknown() {
         },
       });
 
-      const planCountsResponse = await updatedPlanCounts.json();
+      if (!response.ok) {
+        console.error("API error: ", response.status);
+        return null;
+      }
+
+      const planCountsResponse = await response.json();
 
       if (planCountsResponse.success) {
-        console.log("Updated successfully. ", planCountsResponse.message);
+        console.log(
+          "Updated plan counts successfully. ",
+          planCountsResponse.message
+        );
 
+        console.log("Updating userInfo after updating plan counts...");
         setUserInfo({
           firstName: planCountsResponse.data.first_name,
           email: planCountsResponse.data.email,
@@ -228,95 +253,117 @@ function ResultsDestinationUnknown() {
           freePlansGenerated: planCountsResponse.data.free_plans_generated,
         });
       }
+    } catch (error) {
+      console.error("Error updating plan counts: ", error);
+      return null;
+    }
+  };
 
-      // ******* TODO: UPDATE THE BELOW CALLS TO ENSURE THEY MAP TO THE KNOWN STRUCTURE / E.G. ALL RETURN PROMISES AND IT PASSES TO PLANDETAIL
+  // STEP 2(A): Get hero image from cache OR by calling OpenAI
+  const getFirstImage = async (planData: any, textData: any) => {
+    try {
+      console.log("Calling getFirstImage...");
+      // Get first image from cache if it exists
+      const hasCachedImage = await checkForCachedImage(
+        planData.planId,
+        textData.destination.location,
+        "photos_first_destination"
+      );
 
-      // Wrap first image calls in a function that returns a promise when complete (to then update state)
-      // This allows process-remaining-calls to be simultaneously called to get second_destination data (doesn't await first image)
-      const firstImagePromise = (async () => {
-        // Get first image from cache if it exists
-        const hasCachedImage = await checkForCachedImage(
-          planData.planId,
-          textData.destination.location,
-          "photos_first_destination"
+      let imageURL;
+
+      // If a cached image is found, update state for re-render in preview
+      if (hasCachedImage) {
+        console.log("Cached image found...");
+        imageURL = await getImageURL(planData.planId);
+      } else {
+        // If no cached image is found...
+        console.log(
+          "No cached image found. Calling server-side getFirstImage..."
         );
 
-        let imageURL;
+        // Calls for first destination image...
+        const response = await fetch("/api/process-remaining-calls-known", {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            planId: planData.planId,
+            userId: planData.userId,
+            destinationData: textData,
+          }),
+        });
 
-        // If a cached image is found, update state for re-render in preview
-        if (hasCachedImage) {
-          console.log("Cached image found...");
-          imageURL = await getImageURL(planData.planId);
-        } else {
-          // If no cached image is found...
-          console.log(
-            "No cached image found. Calling server-side getFirstImage..."
-          );
-
-          // Calls for first destination image...
-          const response = await fetch("/api/process-remaining-calls-known", {
-            method: "POST",
-            keepalive: true,
-            headers: {
-              "Content-type": "application/json",
-            },
-            body: JSON.stringify({
-              planId: planData.planId,
-              userId: planData.userId,
-              destinationData: textData,
-            }),
-          });
-
-          const data = await response.json();
-
-          console.log("This is updatedURL: ", data);
-
-          imageURL = data.imageUrl;
+        if (!response.ok) {
+          console.error("API error: ", response.status);
+          return null;
         }
-
-        return imageURL;
-      })();
-
-      // Async function that calls for thumbnail images and updates state on return
-      (async () => {
-        // Pass the larger data structure (destination) to the backend route, which will loop the objects
-        // Shoudl return an update notifying that all objects have been updated (e.g. with image URLs) and state can be updated
-
-        console.log("Calling for thumbnail images...");
-        const response = await fetch(
-          "/api/google-places-api/get-thumbnail-images",
-          {
-            method: "POST",
-            keepalive: true,
-            headers: {
-              "Content-type": "application/json",
-            },
-            body: JSON.stringify({
-              destination: textData.destination,
-              planId: planData.planId,
-              destination_type: "destination",
-            }),
-          }
-        );
 
         const data = await response.json();
-        console.log(
-          "This is data from response in thumbnailPromise call: ",
-          data
-        );
 
-        if (data.success) {
-          console.log(
-            "Thumbnails have returned and plan state is being updated..."
-          );
-          //
-          setPlan({ ...data.plan });
+        imageURL = data.imageUrl;
+      }
+
+      // Functional update to Plan state when imageURL returns, whether cached or newly generated
+      setPlan((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          photos_first_destination: [imageURL],
+        };
+      });
+
+      return imageURL;
+    } catch (error) {
+      console.error("Error processing first Image...");
+      return null;
+    }
+  };
+
+  const getFirstThumbnails = async (planData: any, textData: any) => {
+    try {
+      console.log("Calling getFirstThumbnails...");
+      const response = await fetch(
+        "/api/google-places-api/get-thumbnail-images",
+        {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            destination: textData.destination,
+            planId: planData.planId,
+            destination_type: "destination",
+          }),
         }
-      })();
+      );
 
-      console.log("Hitting process-remianing-calls...");
-      // Start server-side processing
-      fetch("/api/process-remaining-calls", {
+      if (!response.ok) {
+        console.error("API error: ", response.status);
+        return null;
+      }
+
+      const data = await response.json();
+
+      // Update Plan state with thumbnail images
+      if (data.success) {
+        setPlan({ ...data.plan });
+      }
+
+      return data;
+    } catch (error) {
+      console.error("Error processing firstThumbnails...", error);
+      return null;
+    }
+  };
+
+  const getSecondDestination = async (planData: any, textData: any) => {
+    try {
+      console.log("Calling getSecondDestination...");
+      const response = await fetch("/api/process-remaining-calls", {
         method: "POST",
         credentials: "include",
         keepalive: true,
@@ -331,27 +378,52 @@ function ResultsDestinationUnknown() {
           firstName: userInfo?.firstName,
           firstDestinationOverview: textData.destination.overview,
         }),
-      }).catch((error) => {
-        console.error("background second_dest processing error: ", error);
       });
 
-      // firstImagePromise returns imageURL, so await and set into a variable
-      const imageURL = await firstImagePromise;
-      console.log("This is imageURL", imageURL);
-
-      // Update Plan state with imageURL (will trigger re-render in preview component)
-      if (imageURL) {
-        setPlan((prev) => {
-          if (!prev) return prev;
-          return {
-            ...prev,
-            photos_first_destination: [imageURL],
-          };
-        });
+      if (!response.ok) {
+        console.error("API error: ", response.status);
+        return null;
       }
+
+      const data = await response.json();
+
+      return data;
     } catch (error) {
-      console.error("Background process error:", error);
-      // Don't fail the main flow for background processes
+      console.error("Error processing secondDestination data...", error);
+      return null;
+    }
+  };
+
+  const sendConfirmationEmail = async (
+    planData: any,
+    textData: any,
+    imageURL: string
+  ) => {
+    try {
+      const response = await fetch("/api/emails/send-purchase-confirmation", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          email: userInfo.email,
+          planId: planData.planId,
+          imgUrl: imageURL,
+          destination: textData.destination.location,
+        }),
+      });
+
+      if (!response.ok) {
+        console.error("API error: ", response.status);
+        return null;
+      }
+
+      const data = await response.json();
+
+      return data;
+    } catch (error) {
+      console.error("Error sending confirmation email: ", error);
     }
   };
 

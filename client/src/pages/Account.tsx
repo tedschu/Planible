@@ -7,6 +7,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteAccountModal from "../components/DeleteAccountModal";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { div } from "motion/react-client";
 
 type PurchaseData = {
   amount_paid: number;
@@ -339,11 +340,13 @@ function Account() {
               </div>{" "}
             </>
           ) : (
-            <p className="accountStatsBox">
-              You're not currently a subscriber with purchased plans available.
-              Check out our <Link to={"/pricing"}>pricing page</Link> to learn
-              more.
-            </p>
+            <div className="accountStatsBox statsBoxBlue">
+              <p>
+                You're not currently a subscriber with purchased plans
+                available. Check out our{" "}
+                <Link to={"/pricing"}>pricing page</Link> to learn more.
+              </p>
+            </div>
           )}
         </div>
 

@@ -56,7 +56,7 @@ function ActivitiesSecond({ plan, setIsImageModalOpen }: ResultsProps) {
                         alt=""
                         className="thumbnail"
                       />
-                      <img
+                      {/* <img
                         src={
                           plan?.plan_data.second_destination?.things_to_do?.[
                             index
@@ -64,7 +64,7 @@ function ActivitiesSecond({ plan, setIsImageModalOpen }: ResultsProps) {
                         }
                         alt=""
                         className="thumbnail thumbnail2"
-                      />
+                      /> */}
                     </div>
                   </div>
                 )}
