@@ -41,6 +41,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [isSecondImageLoading, setIsSecondImageLoading] = useState(false);
   const [isSecondPlanLoading, setIsSecondPlanLoading] = useState(false);
+  // @ts-ignore
   const [isComparisonLoading, setIsComparisonLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
