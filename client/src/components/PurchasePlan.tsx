@@ -80,8 +80,8 @@ function PurchasePlan() {
                 Hey there, {userInfo.firstName}.
               </p>
               <p style={{ fontWeight: "bold" }}>
-                Choose a package below to create additional plans and unlock
-                plan editing.
+                You've used your free plan. Choose a package below to create
+                additional plans and unlock plan editing.
               </p>
             </div>
           )}

@@ -339,9 +339,9 @@ function Account() {
           ) : (
             <div className="accountStatsBox statsBoxBlue">
               <p>
-                You're not currently a subscriber with purchased plans
-                available. Check out our{" "}
-                <Link to={"/pricing"}>pricing page</Link> to learn more.
+                You're not currently a subscriber with plan credits available.
+                Check out our <Link to={"/pricing"}>pricing page</Link> to learn
+                more.
               </p>
             </div>
           )}
