@@ -10,8 +10,8 @@ import newOrleans from "../assets/images/destinations/new_orleans.png";
 import olympic from "../assets/images/destinations/olympic_national_park.png";
 import thailand from "../assets/images/destinations/thailand.png";
 // import { useNavigate } from "react-router-dom";
-import LinearProgress from "@mui/material/LinearProgress";
-import Box from "@mui/material/Box";
+// import LinearProgress from "@mui/material/LinearProgress";
+// import Box from "@mui/material/Box";
 // import { useAppContext } from "../contexts/AppContext";
 import { CircularProgress } from "@mui/material";
 
@@ -43,6 +43,7 @@ function ResultsLoadingState() {
 
   // const navigate = useNavigate();
 
+  //@ts-ignore
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     setProgress(0);

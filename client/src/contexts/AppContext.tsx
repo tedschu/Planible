@@ -1,11 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
-import {
-  Plan,
-  PlanShareData,
-  RevisedPlan,
-  AppState,
-  PlanType,
-} from "../types/types";
+import { Plan, PlanShareData, RevisedPlan, AppState } from "../types/types";
 
 type AppContextType = {
   plan: Plan | null;

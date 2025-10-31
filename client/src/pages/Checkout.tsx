@@ -1,15 +1,13 @@
 import { useSearchParams } from "react-router-dom";
 import Header from "../components/Header";
 import StripeCheckout from "../components/StripeCheckout";
-import { useAppContext } from "../contexts/AppContext";
-import { useAuth } from "../contexts/AuthContext";
+// import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { nav } from "motion/react-client";
 import { ProductType } from "../types/types";
 
 function Checkout() {
   //   const { plan, checkoutData } = useAppContext();
-  const { userInfo } = useAuth();
+  // const { userInfo } = useAuth();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 

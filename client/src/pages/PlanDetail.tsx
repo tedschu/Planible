@@ -10,13 +10,7 @@ import { useAdminAuth } from "../contexts/AdminAuthContext";
 
 function PlanDetail() {
   const { plan_id } = useParams();
-  const {
-    plan,
-    setPlan,
-    setAppState,
-    showCheckoutModal,
-    setShowCheckoutModal,
-  } = useAppContext();
+  const { plan, setPlan, setAppState, showCheckoutModal } = useAppContext();
   const [planError, setPlanError] = useState(false);
 
   const { isAdminLoggedIn } = useAdminAuth();
@@ -197,86 +191,86 @@ function PlanDetail() {
     }
   };
 
-  const verifyCheckoutSuccess = async (sessionId: string) => {
-    try {
-      const response = await fetch(
-        `/api/stripe/session-status?session_id=${sessionId}`,
-        {
-          method: "GET",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-        }
-      );
+  // const verifyCheckoutSuccess = async (sessionId: string) => {
+  //   try {
+  //     const response = await fetch(
+  //       `/api/stripe/session-status?session_id=${sessionId}`,
+  //       {
+  //         method: "GET",
+  //         credentials: "include",
+  //         headers: {
+  //           "Content-type": "application/json",
+  //         },
+  //       }
+  //     );
 
-      return await response.json();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  //     return await response.json();
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
-  const updatePlanPurchaseData = async (plan_id: number) => {
-    console.log("Updating DB fields for post-purchase...");
-    try {
-      const response = await fetch(
-        `/api/stripe/${plan_id}/update-paid-status`,
-        {
-          method: "PATCH",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-        }
-      );
+  // const updatePlanPurchaseData = async (plan_id: number) => {
+  //   console.log("Updating DB fields for post-purchase...");
+  //   try {
+  //     const response = await fetch(
+  //       `/api/stripe/${plan_id}/update-paid-status`,
+  //       {
+  //         method: "PATCH",
+  //         credentials: "include",
+  //         headers: {
+  //           "Content-type": "application/json",
+  //         },
+  //       }
+  //     );
 
-      if (!response.ok) {
-        throw new Error(`HTTP error, status: ${response.status}`);
-      }
+  //     if (!response.ok) {
+  //       throw new Error(`HTTP error, status: ${response.status}`);
+  //     }
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      return data;
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  //     return data;
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
-  const sendCustomerConfirmationEmail = async (
-    email: string,
-    plan_id: number,
-    imgUrl: string,
-    destination: string,
-    cart_amount: number
-  ) => {
-    try {
-      const response = await fetch("/api/emails/send-purchase-confirmation", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-          planId: plan_id,
-          imgUrl: imgUrl,
-          destination: destination,
-          cart_amount: Number(cart_amount),
-        }),
-      });
+  // const sendCustomerConfirmationEmail = async (
+  //   email: string,
+  //   plan_id: number,
+  //   imgUrl: string,
+  //   destination: string,
+  //   cart_amount: number
+  // ) => {
+  //   try {
+  //     const response = await fetch("/api/emails/send-purchase-confirmation", {
+  //       method: "POST",
+  //       credentials: "include",
+  //       headers: {
+  //         "Content-type": "application/json",
+  //       },
+  //       body: JSON.stringify({
+  //         email: email,
+  //         planId: plan_id,
+  //         imgUrl: imgUrl,
+  //         destination: destination,
+  //         cart_amount: Number(cart_amount),
+  //       }),
+  //     });
 
-      if (!response.ok)
-        throw new Error(`HTTP error status: ${response.status}`);
+  //     if (!response.ok)
+  //       throw new Error(`HTTP error status: ${response.status}`);
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      console.log("Here is data within sendCustomerConfirmationEmail:", data);
+  //     console.log("Here is data within sendCustomerConfirmationEmail:", data);
 
-      return data;
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  //     return data;
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
   const getPublicShareStatus = async () => {
     try {

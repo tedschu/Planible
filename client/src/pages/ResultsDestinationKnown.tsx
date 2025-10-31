@@ -176,6 +176,7 @@ function ResultsDestinationKnown() {
         // STEP 3: Send confirmation email with trip plan to user
         await sendConfirmationEmail(planData, textData, imageURL);
 
+        console.log("here's thumbnailData: ", thumbnailData);
         console.log("All calls have completed...navigating to PlanDetail...");
 
         // Once the plan is completed and state updated, send the user to their full (paid / free) plan page (planible.co/plans/123):

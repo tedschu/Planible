@@ -8,7 +8,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FormAlert from "../FormAlert";
 import RegisterWithPlan from "../RegisterWithPlan";
-import PurchasePlan from "../PurchasePlan";
 
 function Step5() {
   const { isLoggedIn, userInfo } = useAuth();

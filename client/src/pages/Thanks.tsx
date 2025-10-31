@@ -10,7 +10,6 @@ import {
   RedirectValue,
   UnknownDestinationDataTypes,
 } from "../types/types";
-import logo from "../assets/logos/planible_airplane_logo.webp";
 import { useAuth } from "../contexts/AuthContext";
 
 type StoredUserResponseData = {
@@ -23,13 +22,9 @@ type StoredUserResponseData = {
 function Thanks() {
   const navigate = useNavigate();
   const { userInfo, setUserInfo } = useAuth();
-  const { plan, setAppState } = useAppContext();
-  const {
-    knownDestinationData,
-    setKnownDestinationData,
-    unknownDestinationData,
-    setUnknownDestinationData,
-  } = useQuestionsResponses();
+  const { setAppState } = useAppContext();
+  const { setKnownDestinationData, setUnknownDestinationData } =
+    useQuestionsResponses();
   const [purchaseConfirmationData, setPurchaseConfirmationData] = useState<{
     customer_email: string;
     amount_total: number | null;

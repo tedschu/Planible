@@ -30,7 +30,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     isShareModalOpen,
     setIsShareModalOpen,
     setPlanShareData,
-    setPlan,
     setRevisedPlan,
     isEditModalOpen,
     setIsEditModalOpen,

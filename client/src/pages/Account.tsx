@@ -7,7 +7,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteAccountModal from "../components/DeleteAccountModal";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import { div } from "motion/react-client";
 
 type PurchaseData = {
   amount_paid: number;

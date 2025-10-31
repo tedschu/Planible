@@ -1,11 +1,10 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { UserInfo } from "../types/types";
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import Header from "../components/Header";
 
 function Login() {
-  const { userInfo, setUserInfo, setIsLoggedIn } = useAuth();
+  const { setUserInfo, setIsLoggedIn } = useAuth();
   const [loginFailed, setLoginFailed] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [showUserMessage, setShowUserMessage] = useState(false);

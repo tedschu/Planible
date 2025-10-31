@@ -10,7 +10,6 @@ import { useAppContext } from "../contexts/AppContext";
 import RedirectState from "../components/RedirectState";
 import { useNavigate } from "react-router-dom";
 import Results_Full_Unknown from "../components/destinationUnknownPath/results/Results_Full_Unknown";
-import { Preview, Try } from "@mui/icons-material";
 
 function ResultsDestinationUnknown() {
   const { userInfo, setUserInfo } = useAuth();
@@ -189,6 +188,7 @@ function ResultsDestinationUnknown() {
         ]);
 
         console.log("This is secondDestData: ", secondDestData);
+        console.log("Here's thumbnailData: ", thumbnailData);
 
         // STEP 2: Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
         if (secondDestData?.success) {

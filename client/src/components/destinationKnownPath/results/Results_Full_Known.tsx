@@ -28,7 +28,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     isShareModalOpen,
     setIsShareModalOpen,
     setPlanShareData,
-    setPlan,
+
     isEditModalOpen,
     setIsEditModalOpen,
     setRevisedPlan,

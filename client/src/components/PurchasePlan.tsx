@@ -1,19 +1,13 @@
-import { PlanKnown } from "../types/types";
-
-import { useAppContext } from "../contexts/AppContext";
+// import { useAppContext } from "../contexts/AppContext";
 import { useAuth } from "../contexts/AuthContext";
 import StripeImg from "../assets/stripe-secure-logo.webp";
 import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
-import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
+
 import { Link } from "react-router-dom";
 
 function PurchasePlan() {
-  // const { showCheckoutModal, setShowCheckoutModal, setCurrentThumbnailArray } =
-  //   useAppContext();
-
   const navigate = useNavigate();
-  const { plan } = useAppContext();
+  // const { plan } = useAppContext();
   const { userInfo, isLoggedIn } = useAuth();
 
   function handleSelectPlan(
