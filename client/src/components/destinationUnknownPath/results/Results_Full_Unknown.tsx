@@ -525,7 +525,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       </div>
 
       {/* PLAN COMPARISON BOX */}
-      {!isComparisonLoading ? (
+      {plan?.comparison_data_unknown && (
         <div className="comparisonContentContainer">
           <h2
             className="comparisonTitle"
@@ -604,16 +604,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               {plan?.comparison_data_unknown?.other_tips}
             </div>
           </div>
-        </div>
-      ) : (
-        <div className="imageLoadingContainer">
-          <Skeleton
-            variant="rounded"
-            width={210}
-            height={90}
-            sx={{ bgcolor: "lightgray" }}
-          />
-          <p style={{ color: "white" }}>Generating your plan comparison...</p>
         </div>
       )}
 
