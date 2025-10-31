@@ -29,7 +29,10 @@ function ResultsDestinationKnown() {
     if (appState !== "LOADING") return;
 
     // Check credits first
-    if (userInfo.plansRemainingCurrent <= 0) {
+    if (
+      userInfo.plansRemainingCurrent <= 0 &&
+      userInfo.freePlansGenerated > 0
+    ) {
       navigate("/pricing");
       return;
     }
@@ -303,8 +306,6 @@ function ResultsDestinationKnown() {
     try {
       console.log("Calling getFirstThumbnails...");
 
-      // REMOVE THIS AFTER TESTING
-      return null;
       const response = await fetch(
         "/api/google-places-api/get-thumbnail-images",
         {
@@ -488,6 +489,8 @@ function ResultsDestinationKnown() {
     setAppState("LOADING");
     getTripResults();
   };
+
+  console.log(appState);
 
   // const handleShowFullResults = () => {
   //   setAppState("FULL_RESULTS");

@@ -43,8 +43,6 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
   const [showEditFeatureModal, setShowEditFeatureModal] = useState(false);
 
-  console.log(userInfo);
-
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
     // Update planID state value
     // Open modal with SharePlan component
@@ -76,6 +74,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
 
     setIsEditModalOpen(true);
   };
+
+  console.log("This is userInfo (for plansPurchasedTotal): ", userInfo);
+  console.log("This is showUpgradePrompt: ", showUpgradePrompt);
 
   // If the user did not create the plan, do not show the share button
   // Also, show banner for upgrade if a first-time visitor

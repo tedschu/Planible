@@ -69,7 +69,7 @@ function Restaurants({ plan, setIsImageModalOpen }: ResultsProps) {
               <span style={{ fontWeight: "bold" }}>
                 {place.restaurant_name}
               </span>{" "}
-              ({place.restaurant_type}): {place.description}{" "}
+              ({place.restaurant_type}) in {place.location}: {place.description}{" "}
               {place.google_maps_link ? (
                 <IconButton
                   component="a"

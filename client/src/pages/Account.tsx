@@ -79,7 +79,7 @@ function Account() {
       const data = await response.json();
 
       if (response.ok) {
-        console.log("This is data from purchaseHistory: ", data);
+        // console.log("This is data from purchaseHistory: ", data);
 
         setPurchaseHistory(data);
       }
@@ -285,8 +285,6 @@ function Account() {
     );
   };
 
-  console.log(userInfo);
-
   const displayDate = new Date(
     userInfo.subscriptionExpiresAt ?? ""
   ).toLocaleDateString("en-US", {
@@ -443,14 +441,20 @@ function Account() {
           <h2>Settings</h2>
 
           <div className="accountPurchaseBox">
-            <p
-              style={{
-                margin: "5px 0",
-                fontSize: "14px",
-              }}
-            >
-              Analytics tracking:
-            </p>
+            <div>
+              <p
+                style={{
+                  margin: "5px 0",
+                  fontSize: "14px",
+                }}
+              >
+                Analytics tracking:
+              </p>
+              <p style={{ color: "gray", margin: "0", fontSize: "12px" }}>
+                Analytics help us improve Planible. Opting out disables tracking
+                without affecting functionality.
+              </p>
+            </div>
             <p>
               {hasOptedOut ? (
                 <span style={{ color: "red" }}>Disabled</span>
@@ -467,7 +471,6 @@ function Account() {
           </div>
 
           <div className="accountDeleteContainer">
-            <p>Danger zone</p>
             <button
               type="button"
               className="deleteAccount"

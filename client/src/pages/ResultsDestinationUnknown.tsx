@@ -36,7 +36,10 @@ function ResultsDestinationUnknown() {
     if (appState !== "LOADING") return;
 
     // Check credits first
-    if (userInfo.plansRemainingCurrent <= 0) {
+    if (
+      userInfo.plansRemainingCurrent <= 0 &&
+      userInfo.freePlansGenerated > 0
+    ) {
       navigate("/pricing");
       return;
     }

@@ -15,8 +15,6 @@ function PurchasePlan() {
   const navigate = useNavigate();
   const { plan } = useAppContext();
   const { userInfo, isLoggedIn } = useAuth();
-  const { knownDestinationData, unknownDestinationData } =
-    useQuestionsResponses();
 
   function handleSelectPlan(
     productType: "pay_per_plan" | "pack_10" | "pack_20"
@@ -39,8 +37,8 @@ function PurchasePlan() {
   //   // }
   // }, []);
 
-  console.log("knownDestinationdata: ", knownDestinationData);
-  console.log(userInfo);
+  // console.log("knownDestinationdata: ", knownDestinationData);
+  // console.log(userInfo);
 
   return (
     <>
@@ -66,17 +64,32 @@ function PurchasePlan() {
             </p>
           </div>
         )}
-        {userInfo.plansRemainingCurrent === 0 && isLoggedIn && (
-          <div className="purchasePlanReminder">
-            <p style={{ fontWeight: "bold", fontSize: "18px" }}>
-              Welcome back, {userInfo.firstName}.
-            </p>
-            <p>
-              You're out of plan credits. Choose a package below to continue
-              planning your adventures.
-            </p>
-          </div>
-        )}
+        {userInfo.plansRemainingCurrent === 0 &&
+          isLoggedIn &&
+          userInfo.plansPurchasedTotal > 0 && (
+            <div className="purchasePlanReminder">
+              <p style={{ fontWeight: "bold", fontSize: "18px" }}>
+                Welcome back, {userInfo.firstName}.
+              </p>
+              <p>
+                You're out of plan credits. Choose a package below to continue
+                planning your adventures.
+              </p>
+            </div>
+          )}
+        {userInfo.freePlansGenerated === 1 &&
+          isLoggedIn &&
+          userInfo.plansPurchasedTotal === 0 && (
+            <div className="purchasePlanReminder">
+              <p style={{ fontSize: "18px" }}>
+                Hey there, {userInfo.firstName}.
+              </p>
+              <p style={{ fontWeight: "bold" }}>
+                Choose a package below to create additional plans and unlock
+                plan editing.
+              </p>
+            </div>
+          )}
         <h1>Get your personalized travel plan</h1>
         <p>In each plan:</p>
 
@@ -132,12 +145,16 @@ function PurchasePlan() {
               <li>1 personalized travel plan</li>
               <li>Pay when you plan</li>
             </ul>
+
             {userInfo.email ? (
               <button
                 className="purchasePlanButton"
                 onClick={() => handleSelectPlan("pay_per_plan")}
               >
-                Get this plan
+                {userInfo.freePlansGenerated === 1 &&
+                userInfo.plansPurchasedTotal === 0
+                  ? "Get 1 more plan"
+                  : "Get 1 plan"}
               </button>
             ) : (
               <button

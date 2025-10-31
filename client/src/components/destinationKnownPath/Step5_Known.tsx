@@ -66,6 +66,8 @@ function Step5() {
       })
     );
 
+    console.log("Here is userInfo in handleClick: ", userInfo);
+
     if (!isLoggedIn) {
       // Opens login / register modal
       openModal();

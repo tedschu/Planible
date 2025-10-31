@@ -155,7 +155,7 @@ function Step1() {
           </div>
           <div className="multiFormInputBlock">
             <div className="multiFormInputContent short">
-              <h3>Dates / date ranges:</h3>
+              <h3>Dates / length of trip:</h3>
               <textarea
                 name="datesTraveling"
                 value={knownDestinationData.datesTraveling}

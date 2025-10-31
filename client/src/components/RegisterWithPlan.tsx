@@ -74,10 +74,17 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
         setAppState("LOADING");
         setIsModalOpen(false);
 
-        if (planType === "DESTINATION_UNKNOWN") {
-          navigate("/your-destination-plan");
-        } else if (planType === "DESTINATION_KNOWN") {
-          navigate("/your-plan");
+        // If the logged in / registered user has plans available OR is a first-time user with free plans, route accordingly:
+        if (data.freePlansGenerated === 0 || data.plansRemainingCurrent > 0) {
+          if (planType === "DESTINATION_UNKNOWN") {
+            navigate("/your-destination-plan");
+          } else if (planType === "DESTINATION_KNOWN") {
+            navigate("/your-plan");
+          }
+        } else {
+          // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
+          // User is required to purchase an individual or pack of plans to proceed to plan creation. So, load PurchasePlan:
+          navigate("/pricing");
         }
       }
     } catch (error) {
@@ -127,12 +134,22 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
 
         setLoginFailed(false);
         setErrorMessage("");
-        if (planType === "DESTINATION_UNKNOWN") {
-          navigate("/your-destination-plan");
-        } else if (planType === "DESTINATION_KNOWN") {
-          navigate("/your-plan");
-        }
         setIsModalOpen(false);
+
+        console.log("Here is data within login handleClick: ", data);
+
+        // If the logged in / registered user has plans available OR is a first-time user with free plans, route accordingly:
+        if (data.freePlansGenerated === 0 || data.plansRemainingCurrent > 0) {
+          if (planType === "DESTINATION_UNKNOWN") {
+            navigate("/your-destination-plan");
+          } else if (planType === "DESTINATION_KNOWN") {
+            navigate("/your-plan");
+          }
+        } else {
+          // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
+          // User is required to purchase an individual or pack of plans to proceed to plan creation. So, load PurchasePlan:
+          navigate("/pricing");
+        }
       }
     } catch (error) {
       console.error("Error during login", error);

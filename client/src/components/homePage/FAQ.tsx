@@ -66,21 +66,28 @@ function FAQ() {
 
       <div className="faqRowContainer">
         <div className="faqQuestionBox" onClick={() => handleClick(1)}>
-          <h3>Do you offer subscriptions rather than charging per plan?</h3>
+          <h3>Why do you charge for plans?</h3>
           {isOpen[1] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
         </div>
         {isOpen[1] && (
           <div className="faqAnswerBox">
             <p>
-              We use per-plan pricing because it aligns with how people actually
-              travel - you plan trips when you need them, not on a monthly
-              schedule. This means you only pay when you're actually getting
-              value.
+              We believe the best travel recommendations come from a service
+              that's aligned with your interests, not advertisers' interests.
+              Here's what our pricing model means for you:
             </p>
+            <ul>
+              <li>No ads cluttering your experience</li>
+              <li>No data selling - your privacy is protected</li>
+              <li>
+                Unbiased recommendations - we're not paid to promote specific
+                hotels, restaurants, or destinations
+              </li>
+            </ul>
             <p>
-              That said, we're always listening to our users. If you're a
-              frequent traveler who'd prefer a subscription model, we'd love to
-              hear about your specific use case: feedback@planible.co.
+              When you pay for the service, you're the customer. When it's free,
+              you're often the product. We chose to build a service where your
+              trust and satisfaction come first.
             </p>
           </div>
         )}
@@ -206,14 +213,14 @@ function FAQ() {
         {isOpen[5] && (
           <div className="faqAnswerBox">
             <p>
-              You can edit your plan up to 2 times to fine-tune your trip. We've
-              found that most travelers get their ideal plan within 1-2
-              iterations, and this approach helps us maintain quality while
-              keeping costs reasonable.
+              Once you've purchased at least one plan, you can edit it up to 2
+              times to fine-tune your trip. We've found that most travelers get
+              their ideal plan within 1-2 iterations, and this approach helps us
+              maintain quality while keeping costs reasonable.
             </p>
             <p>
-              If you are viewing a plan that's been shared with you, we don't
-              allow you to edit it.
+              If you haven't purchased a plan yet, or if you are viewing a plan
+              that's been shared with you, editing won't be available.
             </p>
             <p>
               Need more changes? You can always create a fresh plan with updated

@@ -40,7 +40,7 @@ function PlanDetail() {
 
       const planResult = await checkPlanIds();
 
-      console.log("This is planResult in PlanDetail: ", planResult);
+      // console.log("This is planResult in PlanDetail: ", planResult);
 
       // If it's been 28+ days since the last plan view, re-call function to update the thumbnails
       const needsRefreshedThumbnails =
