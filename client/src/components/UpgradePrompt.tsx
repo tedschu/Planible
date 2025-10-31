@@ -14,8 +14,8 @@ function UpgradePrompt({ setShowUpgradePrompt }: UpgradePromptProps) {
       <div className="upgradePromptSubContainer upgradeLeft">
         <ErrorOutlineIcon />
         <p style={{ fontSize: "12px" }}>
-          You're viewing your free plan. Purchase credits to generate additional
-          recommendations and unlock plan editing.
+          Like this plan? Purchase credits to edit it, generate more
+          destinations, and unlock full customization.
         </p>
       </div>
       <div className="upgradePromptSubContainer upgradeRight">
