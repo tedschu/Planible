@@ -15,13 +15,9 @@ import express from "express";
 
 const router = express.Router();
 
-// Creates a checkout session, returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
-router.post("/create-checkout-session", async (req, res) => {
-  const { plan_id } = req.body;
-
-  if (!plan_id) {
-    res.status(400).send({ error: "plan_id is required." });
-  }
+// Creates a checkout session for single ($9 plans), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session/single", async (req, res) => {
+  // TODO: Needs a param that specifies whether the session should return to the plan (e.g. bought from preview screen) OR to the loading screen ("Results", e.g. bought plan or subscription in advance)
 
   try {
     const session = await stripe.checkout.sessions.create({
@@ -34,7 +30,55 @@ router.post("/create-checkout-session", async (req, res) => {
         },
       ],
       mode: "payment",
-      return_url: `${process.env.FRONTEND_URL}/plans/${plan_id}?session_id={CHECKOUT_SESSION_ID}`,
+      return_url: `${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}`,
+      automatic_tax: { enabled: true },
+      allow_promotion_codes: true,
+    });
+
+    res.send({ clientSecret: session.client_secret });
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+});
+
+// Creates a checkout session for 10-pack ($39 plans), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session/pack-10", async (req, res) => {
+  try {
+    const session = await stripe.checkout.sessions.create({
+      ui_mode: "embedded",
+      line_items: [
+        {
+          // ******** TODO: UPDATE WITH PRICE_ID FROM LIVE / PRODUCTION STRIPE VIEW
+          price: "price_1SLMAR7RpeDZo5kJmh5cDPyq",
+          quantity: 1,
+        },
+      ],
+      mode: "payment",
+      return_url: `${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}`,
+      automatic_tax: { enabled: true },
+      allow_promotion_codes: true,
+    });
+
+    res.send({ clientSecret: session.client_secret });
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+});
+
+// Creates a checkout session for 20-pack ($59), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session/pack-20", async (req, res) => {
+  try {
+    const session = await stripe.checkout.sessions.create({
+      ui_mode: "embedded",
+      line_items: [
+        {
+          // ******** TODO: UPDATE WITH PRICE_ID FROM LIVE / PRODUCTION STRIPE VIEW
+          price: "price_1SLMCR7RpeDZo5kJZIurTJBJ",
+          quantity: 1,
+        },
+      ],
+      mode: "payment",
+      return_url: `${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}`,
       automatic_tax: { enabled: true },
       allow_promotion_codes: true,
     });
@@ -48,7 +92,7 @@ router.post("/create-checkout-session", async (req, res) => {
 router.get("/session-status", verifyToken, async (req, res) => {
   const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
 
-  console.log("THis is session within session-status call: ", session);
+  // console.log("THis is session within session-status call: ", session);
 
   res.send({
     status: session.status,
@@ -56,6 +100,9 @@ router.get("/session-status", verifyToken, async (req, res) => {
     customer_email: session.customer_details.email,
     session_id: session.session_id,
     cart_amount: session.amount_total, // will show 0 if a coupon was applied
+    total_discount: session.total_details.amount_discount,
+    amount_subtotal: session.amount_subtotal, // specifies the type of purchase made ($9, $39, $59)
+    stripe_order_id: session.id,
   });
 });
 

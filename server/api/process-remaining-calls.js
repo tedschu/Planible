@@ -73,22 +73,36 @@ router.post("/", async (req, res) => {
       );
 
       // Calls for second_destination thumbnail image URLs
+      try {
+        const thumbnailResponse = await fetch(
+          `${process.env.BASE_URL}/api/google-places-api/get-thumbnail-images`,
+          {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-type": "application/json",
+            },
+            body: JSON.stringify({
+              destination: textData,
+              planId: planId,
+              destination_type: "second_destination",
+            }),
+          }
+        );
 
-      fetch(
-        `${process.env.BASE_URL}/api/google-places-api/get-thumbnail-images`,
-        {
-          method: "POST",
-          keepalive: true,
-          headers: {
-            "Content-type": "application/json",
-          },
-          body: JSON.stringify({
-            destination: textData,
-            planId: planId,
-            destination_type: "second_destination",
-          }),
+        if (!thumbnailResponse.ok) {
+          console.error(
+            "Failed to get second destination thumbnails:",
+            thumbnailResponse.status
+          );
+          // Don't throw - let the rest continue
+        } else {
+          const thumbnailData = await thumbnailResponse.json();
+          console.log("Second destination thumbnails fetched:", thumbnailData);
         }
-      );
+      } catch (error) {
+        console.error("Error fetching second destination thumbnails:", error);
+      }
 
       // Checks whether there is a cached image for the given destination
       // IF a cached image is found, checkForCachedImage route updates DB Plan table with the URL
@@ -376,13 +390,6 @@ router.post("/", async (req, res) => {
     }
   };
 
-  // Main execution - don't wait for response since client disconnects
-  res.json({
-    status: "Background processing started",
-    success: true,
-  });
-
-  // Then process in background
   try {
     // console.log("checking for cached image...");
     // const hasCachedFirstImage = await checkForCachedImage(
@@ -398,8 +405,18 @@ router.post("/", async (req, res) => {
     );
     await getSecondTripResults();
     console.log(`All background processing complete for plan ${planId}`);
+
+    res.json({
+      status: "Background processing completed",
+      success: true,
+    });
   } catch (error) {
     console.error("Background processing error:", error);
+    res.status(500).json({
+      status: "Background processing failed",
+      success: false,
+      error: error.message,
+    });
   }
 });
 

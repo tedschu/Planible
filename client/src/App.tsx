@@ -30,6 +30,9 @@ import PlanDetailExample1 from "./pages/homeExamplePlans/PlanDetailExample1";
 import PlanDetailExample2 from "./pages/homeExamplePlans/PlanDetailExample2";
 import NotFound from "./pages/NotFound";
 import { useAppContext } from "./contexts/AppContext";
+import Checkout from "./pages/Checkout";
+import Pricing from "./pages/Pricing";
+import Thanks from "./pages/Thanks";
 
 declare global {
   interface Window {
@@ -175,6 +178,7 @@ function AppContent() {
       <Route path="/example-plan-1" element={<PlanDetailExample1 />} />
       <Route path="/example-plan-2" element={<PlanDetailExample2 />} />
       <Route path="/plans/:plan_id" element={<PlanDetail />} />
+      <Route path="/pricing" element={<Pricing />} />
 
       {/* Protected routes, e.g. must be logged in */}
       <Route
@@ -214,6 +218,22 @@ function AppContent() {
         element={
           <ProtectedRoutes>
             <Account></Account>
+          </ProtectedRoutes>
+        }
+      />
+      <Route
+        path="/checkout"
+        element={
+          <ProtectedRoutes>
+            <Checkout></Checkout>
+          </ProtectedRoutes>
+        }
+      />
+      <Route
+        path="/thanks"
+        element={
+          <ProtectedRoutes>
+            <Thanks></Thanks>
           </ProtectedRoutes>
         }
       />

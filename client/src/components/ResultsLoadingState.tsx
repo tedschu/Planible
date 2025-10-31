@@ -10,9 +10,10 @@ import newOrleans from "../assets/images/destinations/new_orleans.png";
 import olympic from "../assets/images/destinations/olympic_national_park.png";
 import thailand from "../assets/images/destinations/thailand.png";
 // import { useNavigate } from "react-router-dom";
-import LinearProgress from "@mui/material/LinearProgress";
-import Box from "@mui/material/Box";
+// import LinearProgress from "@mui/material/LinearProgress";
+// import Box from "@mui/material/Box";
 // import { useAppContext } from "../contexts/AppContext";
+import { CircularProgress } from "@mui/material";
 
 function ResultsLoadingState() {
   const images = [
@@ -42,6 +43,7 @@ function ResultsLoadingState() {
 
   // const navigate = useNavigate();
 
+  //@ts-ignore
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     setProgress(0);
@@ -72,10 +74,19 @@ function ResultsLoadingState() {
         {/* @ts-ignore */}
         {/* <CircularProgress color="#f7bc21" /> */}
 
-        <h2 style={{ textAlign: "center", fontSize: "18px" }}>
-          Creating your personalized travel plan...
+        <h2
+          style={{
+            textAlign: "center",
+            fontSize: "18px",
+            margin: "10px 0 2px 0",
+          }}
+        >
+          Creating your personalized travel plan
         </h2>
-        <Box
+        <p style={{ fontSize: "16px", margin: "5px 0 10px 0" }}>
+          This may take up to 1 minute
+        </p>
+        {/* <Box
           sx={{
             width: "80%",
             margin: "10px 0 25px 0",
@@ -86,12 +97,26 @@ function ResultsLoadingState() {
           }}
         >
           <LinearProgress variant="determinate" value={progress} />
-        </Box>
+        </Box> */}
+        <svg width={0} height={0}>
+          <defs>
+            <linearGradient id="my_gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#4a90e2" />
+              <stop offset="100%" stopColor="#d4b24f" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <CircularProgress
+          sx={{
+            "svg circle": { stroke: "url(#my_gradient)" },
+            margin: "12px 0",
+          }}
+        />
 
         <h1
           style={{
             // color: "var(--action-coral)",
-            margin: "0",
+            margin: "10px 0 5px 0",
             textAlign: "center",
             fontSize: "18px",
           }}
@@ -105,7 +130,7 @@ function ResultsLoadingState() {
           style={{
             position: "relative",
             width: "90%",
-            maxWidth: "350px",
+            maxWidth: "320px",
             aspectRatio: "3/4",
             overflow: "hidden",
             margin: "20px auto",
@@ -116,7 +141,7 @@ function ResultsLoadingState() {
               key={index}
               direction="left"
               in={index === currentIndex}
-              timeout={500}
+              timeout={600}
               mountOnEnter
               unmountOnExit
             >

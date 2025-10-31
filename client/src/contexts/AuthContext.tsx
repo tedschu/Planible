@@ -13,7 +13,6 @@ type AuthContextType = {
   setUserInfo: React.Dispatch<React.SetStateAction<UserInfo>>;
   isLoggedIn: boolean;
   setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
-
   logout: () => void;
 };
 
@@ -31,6 +30,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
     email: "",
     password: "",
     id: null,
+    purchaserType: "none",
+    freePlansGenerated: 0,
+    plansPurchasedTotal: 0,
+    plansRemainingCurrent: 0,
+    subscriptionExpiresAt: null,
   });
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -52,6 +56,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
       email: "",
       password: "",
       id: null,
+      purchaserType: "none",
+      freePlansGenerated: 0,
+      plansPurchasedTotal: 0,
+      plansRemainingCurrent: 0,
+      subscriptionExpiresAt: null,
     });
 
     navigate("/");

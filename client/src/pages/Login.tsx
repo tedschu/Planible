@@ -1,15 +1,15 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { UserInfo } from "../types/types";
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import Header from "../components/Header";
 
 function Login() {
-  const { userInfo, setUserInfo, setIsLoggedIn } = useAuth();
+  const { setUserInfo, setIsLoggedIn } = useAuth();
   const [loginFailed, setLoginFailed] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [showUserMessage, setShowUserMessage] = useState(false);
   const [userMessage, setUserMessage] = useState("");
+  const [loginForm, setLoginForm] = useState({ email: "", password: "" });
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -27,9 +27,9 @@ function Login() {
   ) => {
     const { name, value } = event.target;
 
-    setUserInfo((prev) => ({
+    setLoginForm((prev) => ({
       ...prev,
-      [name as keyof UserInfo]: value,
+      [name as keyof typeof loginForm]: value,
     }));
   };
 
@@ -43,13 +43,14 @@ function Login() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            email: userInfo.email,
-            password: userInfo.password,
+            email: loginForm.email,
+            password: loginForm.password,
           }),
         }
       );
 
       const data = await response.json();
+      console.log("Here is data post login: ", data);
 
       if (!response.ok) {
         // throw new Error("Login failed");
@@ -61,12 +62,9 @@ function Login() {
       } else {
         // localStorage.setItem("token", data.token); // SETS TOKEN TO LOCALSTORAGE IN BROWSER
         // localStorage.setItem("userId", data.id); // SETS USER ID INTO LOCALSTORAGE TO HELP WITH RENDERING USER DATA ON GAME AND ACCOUNT PAGES
-        setUserInfo((prev) => ({
-          ...prev,
-          firstName: data.firstName,
-          id: data.id,
-        }));
+        setUserInfo(data);
         setIsLoggedIn(true);
+        setLoginForm({ email: "", password: "" });
         setLoginFailed(false);
         const from = location.state?.from?.pathname || "/me"; // Default to /me
         navigate(from, { replace: true });
@@ -127,7 +125,7 @@ function Login() {
               type="text"
               placeholder="Email"
               name="email"
-              value={userInfo.email}
+              value={loginForm.email}
               onChange={setFormValues}
             />
             <input
@@ -136,7 +134,7 @@ function Login() {
               //   placeholder="example: Count Woofula"
               name="password"
               placeholder="Password"
-              value={userInfo.password}
+              value={loginForm.password}
               onChange={setFormValues}
             />
 
@@ -153,7 +151,7 @@ function Login() {
                   className="register"
                   style={{ margin: "10px 0 0 0" }}
                   onClick={() => {
-                    handleForgottenPassword(userInfo.email);
+                    handleForgottenPassword(loginForm.email);
                   }}
                 >
                   Email me reset link

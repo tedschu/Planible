@@ -255,6 +255,11 @@ router.get("/me", verifyToken, async (req, res) => {
         first_name: true,
         email: true,
         id: true,
+        plans_purchased_total: true,
+        plans_remaining_current: true,
+        purchaser_type: true,
+        subscription_expires_at: true,
+        free_plans_generated: true,
       },
     });
 
@@ -262,6 +267,11 @@ router.get("/me", verifyToken, async (req, res) => {
       firstName: userData.first_name,
       email: userData.email,
       id: userData.id,
+      plansPurchasedTotal: userData.plans_purchased_total,
+      plansRemainingCurrent: userData.plans_remaining_current,
+      purchaserType: userData.purchaser_type,
+      subscriptionExpiresAt: userData.subscription_expires_at,
+      freePlansGenerated: userData.free_plans_generated,
     });
   } catch (error) {
     console.log(error);
@@ -494,6 +504,202 @@ router.post("/delete-user-account", verifyToken, async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Failed to delete account" });
+  }
+});
+
+// PATCH: After a purchase, updates:
+// User table to increment running totals for tracking a user's access (e.g. plans_remaining_current)
+// Order table to store the order data (e.g. stripe_order_id)
+router.patch("/update-purchase-data", verifyToken, async (req, res) => {
+  try {
+    const user_id = req.user;
+    const {
+      plans_purchased_in_order,
+      package_purchased,
+      stripe_order_id,
+      amount_paid,
+      discount_amount,
+    } = req.body;
+
+    console.log("Sending to backend: ", {
+      user_id,
+      plans_purchased_in_order,
+      package_purchased,
+      stripe_order_id,
+      amount_paid,
+      discount_amount,
+    });
+
+    // Checking for required fields
+    if (
+      !plans_purchased_in_order ||
+      !package_purchased ||
+      !stripe_order_id ||
+      amount_paid === null ||
+      amount_paid === undefined ||
+      discount_amount === null ||
+      discount_amount === undefined
+    ) {
+      return res.status(400).json({ error: "MIssing required fields." });
+    }
+
+    if (plans_purchased_in_order <= 0)
+      return res
+        .status(400)
+        .json({ error: "plans_purchased needs to be at least 1." });
+
+    console.log("Still here, looking at existingPurchase...");
+    // Verifying that order hasn't already been processed / avoiding double-counting
+    const existingPurchase = await prisma.order.findUnique({
+      where: {
+        stripe_order_id,
+      },
+    });
+
+    if (existingPurchase) {
+      return res.status(400).json({
+        error: "This stripe_order_id (order) has already been processed.",
+      });
+    }
+
+    // Creating variable to store date one year from today (end of subscription)
+    const today = new Date();
+    const oneYearFromNow = new Date(today);
+    oneYearFromNow.setFullYear(oneYearFromNow.getFullYear() + 1);
+
+    console.log("Still here, about to update the tables...");
+    // Use a prisma transaction to update both tables AND ensure that they BOTH update (or no updates at all)
+    const [purchase, updatedUser] = await prisma.$transaction([
+      prisma.order.create({
+        data: {
+          stripe_order_id,
+          amount_paid,
+          plans_purchased_in_order,
+          package_type: package_purchased,
+          user_id,
+          discount_amount,
+        },
+      }),
+      prisma.user.update({
+        where: {
+          id: user_id,
+        },
+        data: {
+          plans_purchased_total: { increment: plans_purchased_in_order },
+          plans_remaining_current: { increment: plans_purchased_in_order },
+          purchaser_type: package_purchased,
+          subscription_expires_at: oneYearFromNow,
+        },
+      }),
+    ]);
+
+    console.log("Here is purchase and updatedUser: ", purchase, updatedUser);
+
+    res.json({ success: true, updatedUser, purchase });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ error: "Failed to update User table with purchase data" });
+  }
+});
+
+// When a user successfully creates a plan, this route will update the number of plan "credits" they have remaining
+// If this is a first-time user, the function will increment free_plans_generated (to 1)
+// If this is a return user / user with purchased plan credits, the function will decrement their plans_remaining_current by 1
+router.patch("/update-plan-count", verifyToken, async (req, res) => {
+  try {
+    const user_id = req.user;
+
+    // IF a user's free_plans === 0, set to 1
+    // IF a user's free_plans > 0, decrement plans_remaining_current
+
+    const planCount = await prisma.user.findUnique({
+      where: {
+        id: user_id,
+      },
+      select: {
+        free_plans_generated: true,
+        plans_remaining_current: true,
+      },
+    });
+
+    if (!planCount) {
+      return res.status(404).json({
+        error: "User not found.",
+      });
+    }
+
+    // If the user has no free plans used, increment and return:
+    if (planCount.free_plans_generated === 0) {
+      const incrementFreePlan = await prisma.user.update({
+        where: {
+          id: user_id,
+        },
+        data: {
+          free_plans_generated: { increment: 1 },
+        },
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "Incremented freePlan count",
+        data: incrementFreePlan,
+      });
+      // If the user has no free plans but has purchased plans, decrement those and return:
+    } else if (planCount.plans_remaining_current > 0) {
+      const decrementPlanCount = await prisma.user.update({
+        where: {
+          id: user_id,
+        },
+        data: {
+          plans_remaining_current: { decrement: 1 },
+        },
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "Decremented plansRemaining count",
+        data: decrementPlanCount,
+      });
+      // If the user (somehow) has arrived with no free plans and no paid credits, set error and return:
+    } else {
+      return res.status(403).json({
+        success: false,
+        message: "No free or paid plans were available!",
+      });
+    }
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ error: "Failed to update User table with updated plan counts" });
+  }
+});
+
+router.get("/account-purchase-history", verifyToken, async (req, res) => {
+  try {
+    const user_id = req.user;
+    // const { user_id } = req.body;
+
+    console.log(typeof user_id);
+
+    const planPurchases = await prisma.order.findMany({
+      where: {
+        user_id: user_id,
+      },
+      select: {
+        amount_paid: true,
+        plans_purchased_in_order: true,
+        created_at: true,
+        discount_amount: true,
+      },
+    });
+
+    res.json(planPurchases);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to get user account history" });
   }
 });
 

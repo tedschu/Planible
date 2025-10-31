@@ -10,13 +10,7 @@ import { useAdminAuth } from "../contexts/AdminAuthContext";
 
 function PlanDetail() {
   const { plan_id } = useParams();
-  const {
-    plan,
-    setPlan,
-    setAppState,
-    showCheckoutModal,
-    setShowCheckoutModal,
-  } = useAppContext();
+  const { plan, setPlan, setAppState, showCheckoutModal } = useAppContext();
   const [planError, setPlanError] = useState(false);
 
   const { isAdminLoggedIn } = useAdminAuth();
@@ -32,92 +26,46 @@ function PlanDetail() {
 
     const initializePage = async () => {
       setAppState("REDIRECT");
-      const urlParams = new URLSearchParams(window.location.search);
-      const sessionId = urlParams.get("session_id");
 
-      // This path is post Stripe purchase (there are Stripe params on URL)
-      if (sessionId) {
-        try {
-          console.log("SessionId is true??..");
+      // If there is no session_id (normal page load flow, not post-purchase), just check ID and load plan data
 
-          // Calls Stripe function to return status of checkout (returns "complete" or "open")
-          const checkoutStatus = await verifyCheckoutSuccess(sessionId);
+      // First check the last_viewed date (before checkPlanIds / getPlan updates it)
+      const lastViewedDate = await lastViewed();
 
-          // If Stripe checkout didn't complete or errored ("open"), re-open checkout modal
-          if (checkoutStatus && checkoutStatus.status === "open") {
-            setShowCheckoutModal(true);
-            await checkPlanIds();
-            // If Stripe DID complete ("complete" status)...
-          } else if (checkoutStatus && checkoutStatus.status === "complete") {
-            setShowCheckoutModal(false);
-            // ...update DB "is_paid" column to "true"
-            await updatePlanPurchaseData(planId);
-            // ...then get plan data (including updated 'true' value in is_paid)
-            const planData = await getPlanDetail();
+      const planResult = await checkPlanIds();
 
-            // Send confirmation email to customer
-            if (
-              checkoutStatus.customer_email &&
-              planData?.plan?.photos_first_destination?.[0]
-            ) {
-              sendCustomerConfirmationEmail(
-                checkoutStatus.customer_email,
-                planId,
-                planData.plan.photos_first_destination[0],
-                planData.plan.plan_data.destination.location,
-                checkoutStatus.cart_amount
-              );
-            }
-          }
-        } catch (error) {
-          console.error("Error handling checkout:", error);
-          setPlanError(true);
-        } finally {
-          // This removes all params from the URL after the Stripe functions return
-          // This way, if a user shares the URL, they won't share with the ?params (thus causing re-send of confirm email)
-          window.history.replaceState(
-            {},
-            document.title,
-            window.location.pathname
+      // console.log("This is planResult in PlanDetail: ", planResult);
+
+      // If it's been 28+ days since the last plan view, re-call function to update the thumbnails
+      const needsRefreshedThumbnails =
+        Date.now() - new Date(lastViewedDate.last_viewed).getTime() >
+        28 * 24 * 60 * 60 * 1000;
+
+      if (needsRefreshedThumbnails) {
+        (async () => {
+          const firstThumbnails = await getThumbnails(
+            planResult.plan.plan_data.destination,
+            planResult.plan.plan_id,
+            "destination"
           );
-        }
-        // If there is no session_id (normal page load flow, not post-purchase), just check ID and load plan data
-      } else {
-        const planResult = await checkPlanIds();
-        console.log("This is planResult in PlanDetail: ", planResult);
 
-        // If it's been 28+ days since the last plan view, re-call function to update the thumbnails
-        const needsRefreshedThumbnails =
-          !planResult.plan.last_viewed ||
-          Date.now() - new Date(planResult.plan.last_viewed).getTime() >
-            28 * 24 * 60 * 60 * 1000;
-
-        if (needsRefreshedThumbnails) {
-          (async () => {
-            const firstThumbnails = await getThumbnails(
+          // Re-calls function for a second_destination if it is present (for Unknown plans)
+          let secondThumbnails = null;
+          if (planResult.plan.plan_data.second_destination) {
+            secondThumbnails = await getThumbnails(
               planResult.plan.plan_data.destination,
               planResult.plan.plan_id,
-              "destination"
+              "second_destination"
             );
+          }
 
-            // Re-calls function for a second_destination if it is present (for Unknown plans)
-            let secondThumbnails = null;
-            if (planResult.plan.plan_data.second_destination) {
-              secondThumbnails = await getThumbnails(
-                planResult.plan.plan_data.destination,
-                planResult.plan.plan_id,
-                "second_destination"
-              );
-            }
-
-            const finalPlan = secondThumbnails?.plan || firstThumbnails?.plan;
-            console.log("Here is finalPlan: ", finalPlan);
-            if (finalPlan) {
-              console.log("Updating state after adding thumbnails...``  `");
-              setPlan(finalPlan);
-            }
-          })();
-        }
+          const finalPlan = secondThumbnails?.plan || firstThumbnails?.plan;
+          console.log("Here is finalPlan: ", finalPlan);
+          if (finalPlan) {
+            console.log("Updating state after adding thumbnails...``  `");
+            setPlan(finalPlan);
+          }
+        })();
       }
     };
 
@@ -167,6 +115,8 @@ function PlanDetail() {
 
       // Checks to see if user has access to planId
       if (data.includes(planId)) {
+        // Check date of last plan view
+
         const planData = await getPlanDetail();
         return planData;
       } else {
@@ -174,6 +124,24 @@ function PlanDetail() {
       }
     } catch (error) {
       setPlanError(true);
+    }
+  };
+
+  const lastViewed = async () => {
+    try {
+      const response = await fetch(`/api/plans/last-view/${plan_id}`, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          "Content-type": "application/json",
+        },
+      });
+
+      const data = await response.json();
+
+      return data;
+    } catch (error) {
+      console.error(error);
     }
   };
 
@@ -223,86 +191,86 @@ function PlanDetail() {
     }
   };
 
-  const verifyCheckoutSuccess = async (sessionId: string) => {
-    try {
-      const response = await fetch(
-        `/api/stripe/session-status?session_id=${sessionId}`,
-        {
-          method: "GET",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-        }
-      );
+  // const verifyCheckoutSuccess = async (sessionId: string) => {
+  //   try {
+  //     const response = await fetch(
+  //       `/api/stripe/session-status?session_id=${sessionId}`,
+  //       {
+  //         method: "GET",
+  //         credentials: "include",
+  //         headers: {
+  //           "Content-type": "application/json",
+  //         },
+  //       }
+  //     );
 
-      return await response.json();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  //     return await response.json();
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
-  const updatePlanPurchaseData = async (plan_id: number) => {
-    console.log("Updating DB fields for post-purchase...");
-    try {
-      const response = await fetch(
-        `/api/stripe/${plan_id}/update-paid-status`,
-        {
-          method: "PATCH",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-        }
-      );
+  // const updatePlanPurchaseData = async (plan_id: number) => {
+  //   console.log("Updating DB fields for post-purchase...");
+  //   try {
+  //     const response = await fetch(
+  //       `/api/stripe/${plan_id}/update-paid-status`,
+  //       {
+  //         method: "PATCH",
+  //         credentials: "include",
+  //         headers: {
+  //           "Content-type": "application/json",
+  //         },
+  //       }
+  //     );
 
-      if (!response.ok) {
-        throw new Error(`HTTP error, status: ${response.status}`);
-      }
+  //     if (!response.ok) {
+  //       throw new Error(`HTTP error, status: ${response.status}`);
+  //     }
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      return data;
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  //     return data;
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
-  const sendCustomerConfirmationEmail = async (
-    email: string,
-    plan_id: number,
-    imgUrl: string,
-    destination: string,
-    cart_amount: number
-  ) => {
-    try {
-      const response = await fetch("/api/emails/send-purchase-confirmation", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-          planId: plan_id,
-          imgUrl: imgUrl,
-          destination: destination,
-          cart_amount: Number(cart_amount),
-        }),
-      });
+  // const sendCustomerConfirmationEmail = async (
+  //   email: string,
+  //   plan_id: number,
+  //   imgUrl: string,
+  //   destination: string,
+  //   cart_amount: number
+  // ) => {
+  //   try {
+  //     const response = await fetch("/api/emails/send-purchase-confirmation", {
+  //       method: "POST",
+  //       credentials: "include",
+  //       headers: {
+  //         "Content-type": "application/json",
+  //       },
+  //       body: JSON.stringify({
+  //         email: email,
+  //         planId: plan_id,
+  //         imgUrl: imgUrl,
+  //         destination: destination,
+  //         cart_amount: Number(cart_amount),
+  //       }),
+  //     });
 
-      if (!response.ok)
-        throw new Error(`HTTP error status: ${response.status}`);
+  //     if (!response.ok)
+  //       throw new Error(`HTTP error status: ${response.status}`);
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      console.log("Here is data within sendCustomerConfirmationEmail:", data);
+  //     console.log("Here is data within sendCustomerConfirmationEmail:", data);
 
-      return data;
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  //     return data;
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
   const getPublicShareStatus = async () => {
     try {

@@ -1,6 +1,5 @@
 import { PlanKnown } from "../../../types/types";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import StripeCheckout from "../../StripeCheckout";
 import { useAppContext } from "../../../contexts/AppContext";
 import Accommodations from "../../planFillerText/Accommodations";
 import Restaurants from "../../planFillerText/Restaurants";
@@ -26,8 +25,7 @@ function Results_Pre_Known({
 }: // openCheckoutModal,
 // setShowFullResults,
 ResultsProps) {
-  const { showCheckoutModal, setShowCheckoutModal, setCurrentThumbnailArray } =
-    useAppContext();
+  const { setShowCheckoutModal, setCurrentThumbnailArray } = useAppContext();
   const [isImageLoading, setIsImageLoading] = useState(true);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
@@ -49,12 +47,11 @@ ResultsProps) {
 
   return (
     <>
-      {showCheckoutModal && typeof plan.plan_id === "number" && (
-        <StripeCheckout
-          plan_id={plan.plan_id}
-          closeCheckoutModal={() => setShowCheckoutModal(false)}
-        />
-      )}
+      {/* {showCheckoutModal && typeof plan.plan_id === "number" && (
+        // <StripeCheckout
+        // // needs productType passed
+        // />
+      )} */}
       <div className="resultContentContainer" id="destination">
         {isImageModalOpen && (
           <PlanImageCarousel setIsImageModalOpen={setIsImageModalOpen} />

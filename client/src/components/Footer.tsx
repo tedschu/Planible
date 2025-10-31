@@ -19,6 +19,7 @@ function Footer() {
           <div className="footerTopLinks">
             <Link to={"/about"}>About</Link>
             <Link to={"/login"}>Log In</Link>
+            <Link to={"/pricing"}>Pricing</Link>
             <a
               href="mailto:hello@planible.co?subject=Planible Feedback"
               className="footerLinks"

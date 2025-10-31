@@ -17,6 +17,8 @@ import Activities from "../../resultsItems/Activities";
 import PlacesToStaySecond from "../../resultsItemsSecondDest/PlacesToStaySecond";
 import RestaurantsSecond from "../../resultsItemsSecondDest/RestaurantsSecond";
 import ActivitiesSecond from "../../resultsItemsSecondDest/ActivitiesSecond";
+import UpgradePrompt from "../../UpgradePrompt";
+import EditFeaturePopup from "../../EditFeaturePopup";
 
 type ResultsProps = {
   plan: Plan;
@@ -28,7 +30,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     isShareModalOpen,
     setIsShareModalOpen,
     setPlanShareData,
-    setPlan,
     setRevisedPlan,
     isEditModalOpen,
     setIsEditModalOpen,
@@ -40,8 +41,11 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [isSecondImageLoading, setIsSecondImageLoading] = useState(false);
   const [isSecondPlanLoading, setIsSecondPlanLoading] = useState(false);
+  const [isComparisonLoading, setIsComparisonLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
+  const [showEditFeatureModal, setShowEditFeatureModal] = useState(false);
 
   const openSharePlan = (
     id: number,
@@ -95,134 +99,162 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       }
     }
 
+    if (userInfo.plansPurchasedTotal === 0) {
+      setShowUpgradePrompt(true);
+    }
+
     // For logged out users (e.g. for publicly shared plans), do not show share / edit buttons
     if (!userInfo?.id) setShowShareButton(false);
   }, [userInfo?.id, plan?.user_id]);
 
-  // useEffect to trigger re-render when second_destination data is updated in Plan state
+  // useEffect to update loading states:
   useEffect(() => {
-    // Early exit if all data is already loaded
-    if (
-      plan?.photos_second_destination?.length > 0 &&
-      plan?.photos_first_destination?.length > 0 &&
-      plan?.plan_data?.second_destination?.location &&
-      plan?.comparison_data_unknown
-    ) {
-      console.log("All data already exists. No polling needed.");
-      setIsSecondPlanLoading(false);
+    if (plan?.photos_first_destination?.length > 0) {
       setIsImageLoading(false);
+    } else setIsImageLoading(true);
+
+    if (plan?.photos_second_destination?.length > 0) {
       setIsSecondImageLoading(false);
-      return;
-    }
+    } else setIsSecondImageLoading(true);
 
-    // The following are checks to update loading states based on what's currently in the Plan state
-    if (!plan?.photos_first_destination?.length) setIsImageLoading(true);
-    if (!plan?.plan_data?.second_destination?.location)
-      setIsSecondPlanLoading(true);
-    if (!plan?.photos_second_destination?.length) setIsSecondImageLoading(true);
-
-    const fetchPlanData = async () => {
-      try {
-        console.log("Fetching planData...");
-        const response = await fetch(`/api/plans/${planID}`, {
-          method: "GET",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-        });
-
-        const data = await response.json();
-        console.log("Here is data: ", data);
-
-        // Track whether we should update plan state
-        let shouldUpdatePlanState = false;
-
-        // Update state and remove loading state for first image when this data returns
-        if (
-          data?.plan?.photos_first_destination?.length > 0 &&
-          !plan?.photos_first_destination?.length
-        ) {
-          console.log("First image loaded successfully...");
-          shouldUpdatePlanState = true;
-          setIsImageLoading(false);
-        }
-
-        // Update state and remove loading state for second plan (no image) when this data returns
-        if (
-          data?.plan?.plan_data?.second_destination.location &&
-          !plan?.plan_data?.second_destination?.location
-        ) {
-          console.log("Second plan loaded successfully...");
-          shouldUpdatePlanState = true;
-          setIsSecondPlanLoading(false);
-        }
-
-        // Update state and remove loading state for comparison data when this data returns
-        if (
-          data?.plan?.comparison_data_unknown &&
-          !plan.comparison_data_unknown
-        ) {
-          console.log("Comparison loaded successfully...");
-          shouldUpdatePlanState = true;
-        }
-
-        // Check for second image
-        if (
-          data?.plan?.photos_second_destination?.length > 0 &&
-          !plan?.photos_second_destination?.length
-        ) {
-          console.log("Second image loaded successfully");
-          setIsSecondImageLoading(false);
-          shouldUpdatePlanState = true;
-        }
-
-        // Update plan state once if any new data came in
-        if (shouldUpdatePlanState) {
-          setPlan(data.plan);
-        }
-
-        // Stop polling when everything is loaded
-        if (
-          data?.plan?.plan_data?.second_destination?.location &&
-          data?.plan?.photos_second_destination?.length > 0 &&
-          data?.plan?.photos_first_destination?.length > 0 &&
-          data?.plan?.comparison_data_unknown
-        ) {
-          console.log("All data loaded, stopping poll");
-          clearInterval(interval);
-        }
-      } catch (error) {
-        console.error("Error fetching plan data during polling:", error);
-      }
-    };
-
-    // Call for planData immediately on mount
-    console.log("Calling fetchPlanData on mount...");
-    fetchPlanData();
-
-    const interval = setInterval(fetchPlanData, 20000);
-
-    // Stop polling after 2 minutes
-    const timeout = setTimeout(() => {
-      console.log("polling timeout / 2 minutes");
-      setIsImageLoading(false);
-      setIsSecondImageLoading(false);
+    if (plan?.plan_data?.second_destination?.location) {
       setIsSecondPlanLoading(false);
-      clearInterval(interval);
-    }, 120000);
+    } else setIsSecondPlanLoading(true);
 
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-    };
+    if (plan?.comparison_data_unknown) {
+      setIsComparisonLoading(false);
+    } else setIsComparisonLoading(true);
   }, [
-    planID,
-    plan?.photos_first_destination?.length,
-    plan?.photos_second_destination?.length,
+    plan?.photos_first_destination,
+    plan?.photos_second_destination,
     plan?.plan_data?.second_destination?.location,
     plan?.comparison_data_unknown,
   ]);
+
+  // useEffect to trigger re-render when second_destination data is updated in Plan state
+  // useEffect(() => {
+  //   // Early exit if all data is already loaded
+  //   if (
+  //     plan?.photos_second_destination?.length > 0 &&
+  //     plan?.photos_first_destination?.length > 0 &&
+  //     plan?.plan_data?.second_destination?.location &&
+  //     plan?.comparison_data_unknown
+  //   ) {
+  //     console.log("All data already exists. No polling needed.");
+  //     setIsSecondPlanLoading(false);
+  //     setIsImageLoading(false);
+  //     setIsSecondImageLoading(false);
+  //     return;
+  //   }
+
+  //   // The following are checks to update loading states based on what's currently in the Plan state
+  //   if (!plan?.photos_first_destination?.length) setIsImageLoading(true);
+  //   if (!plan?.plan_data?.second_destination?.location)
+  //     setIsSecondPlanLoading(true);
+  //   if (!plan?.photos_second_destination?.length) setIsSecondImageLoading(true);
+
+  //   const fetchPlanData = async () => {
+  //     try {
+  //       console.log("Fetching planData...");
+  //       const response = await fetch(`/api/plans/${planID}`, {
+  //         method: "GET",
+  //         credentials: "include",
+  //         headers: {
+  //           "Content-type": "application/json",
+  //         },
+  //       });
+
+  //       const data = await response.json();
+  //       console.log("Here is data: ", data);
+
+  //       // Track whether we should update plan state
+  //       let shouldUpdatePlanState = false;
+
+  //       // Update state and remove loading state for first image when this data returns
+  //       if (
+  //         data?.plan?.photos_first_destination?.length > 0 &&
+  //         !plan?.photos_first_destination?.length
+  //       ) {
+  //         console.log("First image loaded successfully...");
+  //         shouldUpdatePlanState = true;
+  //         setIsImageLoading(false);
+  //       }
+
+  //       // Update state and remove loading state for second plan (no image) when this data returns
+  //       if (
+  //         data?.plan?.plan_data?.second_destination.location &&
+  //         !plan?.plan_data?.second_destination?.location
+  //       ) {
+  //         console.log("Second plan loaded successfully...");
+  //         shouldUpdatePlanState = true;
+  //         setIsSecondPlanLoading(false);
+  //       }
+
+  //       // Update state and remove loading state for comparison data when this data returns
+  //       if (
+  //         data?.plan?.comparison_data_unknown &&
+  //         !plan.comparison_data_unknown
+  //       ) {
+  //         console.log("Comparison loaded successfully...");
+  //         shouldUpdatePlanState = true;
+  //       }
+
+  //       // Check for second image
+  //       if (
+  //         data?.plan?.photos_second_destination?.length > 0 &&
+  //         !plan?.photos_second_destination?.length
+  //       ) {
+  //         console.log("Second image loaded successfully");
+  //         setIsSecondImageLoading(false);
+  //         shouldUpdatePlanState = true;
+  //       }
+
+  //       // Update plan state once if any new data came in
+  //       if (shouldUpdatePlanState) {
+  //         setPlan(data.plan);
+  //       }
+
+  //       // Stop polling when everything is loaded
+  //       if (
+  //         data?.plan?.plan_data?.second_destination?.location &&
+  //         data?.plan?.photos_second_destination?.length > 0 &&
+  //         data?.plan?.photos_first_destination?.length > 0 &&
+  //         data?.plan?.comparison_data_unknown
+  //       ) {
+  //         console.log("All data loaded, stopping poll");
+  //         clearInterval(interval);
+  //       }
+  //     } catch (error) {
+  //       console.error("Error fetching plan data during polling:", error);
+  //     }
+  //   };
+
+  //   // Call for planData immediately on mount
+  //   console.log("Calling fetchPlanData on mount...");
+  //   fetchPlanData();
+
+  //   const interval = setInterval(fetchPlanData, 20000);
+
+  //   // Stop polling after 2 minutes
+  //   const timeout = setTimeout(() => {
+  //     console.log("polling timeout / 2 minutes");
+  //     setIsImageLoading(false);
+  //     setIsSecondImageLoading(false);
+  //     setIsSecondPlanLoading(false);
+  //     clearInterval(interval);
+  //   }, 120000);
+
+  //   return () => {
+  //     clearInterval(interval);
+  //     clearTimeout(timeout);
+  //   };
+  // }, [
+  //   planID,
+  //   plan?.photos_first_destination?.length,
+  //   plan?.photos_second_destination?.length,
+  //   plan?.plan_data?.second_destination?.location,
+  //   plan?.comparison_data_unknown,
+  // ]);
 
   const downloadPDF = async (plan_data: Destination, imgURL: string) => {
     try {
@@ -278,6 +310,11 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
           <h1>{plan?.plan_data?.destination?.location}</h1>
 
           <div className="iconsContainer">
+            {showEditFeatureModal && (
+              <EditFeaturePopup
+                setShowEditFeatureModal={setShowEditFeatureModal}
+              />
+            )}
             {showShareButton && (
               <>
                 <button
@@ -294,20 +331,32 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                 >
                   <PeopleIcon sx={{ fontSize: "extra large" }} />
                 </button>
-                {(plan.modified_first_destination_count ?? 0) < 2 && (
+                {(plan.modified_first_destination_count ?? 0) < 2 &&
+                  userInfo.plansPurchasedTotal > 0 && (
+                    <button
+                      type="button"
+                      className="icons"
+                      onClick={() =>
+                        openEditModal(
+                          planID,
+                          plan.plan_data.destination,
+                          "destination",
+                          plan.modified_first_destination_count ?? 0
+                        )
+                      }
+                    >
+                      <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                    </button>
+                  )}
+                {userInfo.plansPurchasedTotal === 0 && (
                   <button
                     type="button"
-                    className="icons"
-                    onClick={() =>
-                      openEditModal(
-                        planID,
-                        plan.plan_data.destination,
-                        "destination",
-                        plan.modified_first_destination_count ?? 0
-                      )
-                    }
+                    className="iconsGray"
+                    onClick={() => setShowEditFeatureModal(true)}
                   >
-                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                    <ModeEditIcon
+                      sx={{ fontSize: "extra large", fill: "white" }}
+                    />
                   </button>
                 )}
                 {showTooltip && (
@@ -347,7 +396,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               <Skeleton
                 variant="rounded"
                 width={210}
-                height={210}
+                height={55}
                 sx={{ bgcolor: "lightgray" }}
               />
               <p style={{ color: "gray" }}>
@@ -476,7 +525,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       </div>
 
       {/* PLAN COMPARISON BOX */}
-      {plan.comparison_data_unknown ? (
+      {!isComparisonLoading ? (
         <div className="comparisonContentContainer">
           <h2
             className="comparisonTitle"
@@ -593,6 +642,11 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               <h1>{plan?.plan_data?.second_destination?.location}</h1>
 
               <div className="iconsContainer">
+                {showEditFeatureModal && (
+                  <EditFeaturePopup
+                    setShowEditFeatureModal={setShowEditFeatureModal}
+                  />
+                )}
                 {showShareButton && (
                   <>
                     <button
@@ -609,20 +663,32 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     >
                       <PeopleIcon sx={{ fontSize: "extra large" }} />
                     </button>
-                    {(plan.modified_second_destination_count ?? 0) < 2 && (
+                    {(plan.modified_second_destination_count ?? 0) < 2 &&
+                      userInfo.plansPurchasedTotal > 0 && (
+                        <button
+                          type="button"
+                          className="icons"
+                          onClick={() =>
+                            openEditModal(
+                              planID,
+                              plan.plan_data.second_destination,
+                              "second_destination",
+                              plan.modified_second_destination_count ?? 0
+                            )
+                          }
+                        >
+                          <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                        </button>
+                      )}
+                    {userInfo.plansPurchasedTotal === 0 && (
                       <button
                         type="button"
-                        className="icons"
-                        onClick={() =>
-                          openEditModal(
-                            planID,
-                            plan.plan_data.second_destination,
-                            "second_destination",
-                            plan.modified_second_destination_count ?? 0
-                          )
-                        }
+                        className="iconsGray"
+                        onClick={() => setShowEditFeatureModal(true)}
                       >
-                        <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                        <ModeEditIcon
+                          sx={{ fontSize: "extra large", fill: "white" }}
+                        />
                       </button>
                     )}
                   </>
@@ -663,7 +729,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                   <Skeleton
                     variant="rounded"
                     width={210}
-                    height={210}
+                    height={55}
                     sx={{ bgcolor: "lightgray" }}
                   />
                   <p style={{ color: "gray" }}>
@@ -799,6 +865,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               </div>
             </div>
           </div>
+          {showUpgradePrompt && (
+            <UpgradePrompt setShowUpgradePrompt={setShowUpgradePrompt} />
+          )}
         </>
       )}
     </>

@@ -49,13 +49,30 @@ model User {
   created_at DateTime @default(now())
   password_reset_token String? @unique
   password_reset_token_expires DateTime?
+  // Below are used to keep running order / plan count totals associated to the user
   purchaser_type PurchaserType @default(NONE)
   plans_purchased_total Int @default(0)
   plans_remaining_current Int @default(0)
   subscription_expires_at DateTime?
+  free_plans_generated Int @default(0)
   plan Plan[]
   planShares PlanShares[]
   destinationImageCache DestinationImageCache[]
+  order Order[]
+}
+
+// Used to track each Stripe order
+model Order {
+  id Int @id @default(autoincrement())
+  stripe_order_id String @unique
+  amount_paid Int
+  plans_purchased_in_order Int
+  package_type PurchaserType
+  discount_amount Int
+  created_at DateTime @default(now())
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id Int
+  @@index([user_id])
 }
 
 model Plan {
@@ -68,7 +85,8 @@ model Plan {
   preview_plan_data Json?
   photos_first_destination String[] @default([])
   photos_second_destination String[] @default([])
-  is_paid Boolean @default(false)
+  // Previously was set to default "false", but with new subscription model, defaulting to 'true'
+  is_paid Boolean @default(true)
   order_id String?
   created_at DateTime @default(now())
   last_viewed DateTime @default(now())

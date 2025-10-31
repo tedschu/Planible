@@ -10,7 +10,7 @@ import FormAlert from "../FormAlert";
 import RegisterWithPlan from "../RegisterWithPlan";
 
 function Step5() {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, userInfo } = useAuth();
 
   const {
     currentStep,
@@ -28,6 +28,7 @@ function Step5() {
   const openModal = () => {
     setIsModalOpen(true);
   };
+
   const navigate = useNavigate();
 
   const setFormValues = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -36,6 +37,8 @@ function Step5() {
     const tempObj = { ...knownDestinationData, [key]: value };
     setKnownDestinationData(tempObj);
   };
+
+  console.log("This is userInfo: ", userInfo);
 
   function handleClick() {
     if (knownDestinationData.placesToAvoid) {
@@ -48,11 +51,39 @@ function Step5() {
       }
     }
 
+    // For first time user, always send to plan creation (post login / register)
+    // For !first time user, if NOT a subscriber with remaining plans, show popup to subscribe or purchase the plan BEFORE creation
+    // For !first time user, if a subscriber with remaining plans, take to normal flow
+
+    // Set user's responses (knownDestinationData) to localStorage so they persist if the user has to check out (page refresh wipes out state / context)
+    localStorage.setItem(
+      "pendingPlanData",
+      JSON.stringify({
+        knownDestinationData: knownDestinationData,
+        planType: "DESTINATION_KNOWN",
+        redirectValue: "to_results_loading",
+      })
+    );
+
+    console.log("Here is userInfo in handleClick: ", userInfo);
+
     if (!isLoggedIn) {
+      // Opens login / register modal
       openModal();
     } else if (isLoggedIn) {
-      setAppState("LOADING");
-      navigate("/your-plan");
+      // Case: logged in, creating a free plan (first time user) OR a subscriber with remaining plans
+      if (
+        userInfo.freePlansGenerated === 0 ||
+        userInfo.plansRemainingCurrent > 0
+      ) {
+        setAppState("LOADING");
+        navigate("/your-plan");
+      } else {
+        // Case: logged in, return user with no free plans remaining AND no subscription in place / no remaining plans (used all of them)
+
+        // User is required to purchase an individual or pack of plans to proceed to plan creation. So, load PurchasePlan:
+        navigate("/pricing");
+      }
     }
   }
 

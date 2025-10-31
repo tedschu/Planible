@@ -106,7 +106,7 @@ function Me() {
 
       const data = await response.json();
 
-      console.log("here is data within getUserSharedPlans:", data);
+      // console.log("here is data within getUserSharedPlans:", data);
 
       if (data) {
         setUserSharedPlans(data.plansFormattedDates);

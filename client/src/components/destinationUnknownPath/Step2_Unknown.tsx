@@ -107,8 +107,6 @@ function Step2() {
     }
   };
 
-  console.log(unknownDestinationData);
-
   return (
     <div className="stepContainer">
       <form className="multiFormContainer" action="">

@@ -1,7 +1,6 @@
 import { Plan } from "../../../types/types";
 import spain from "../../../assets/images/destinations/spain_no_title.png";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import StripeCheckout from "../../StripeCheckout";
 import { useAppContext } from "../../../contexts/AppContext";
 import Accommodations from "../../planFillerText/Accommodations";
 import Restaurants from "../../planFillerText/Restaurants";
@@ -78,12 +77,12 @@ ResultsProps) {
         "...and the typeof: ",
         typeof plan.plan_id
       )}
-      {showCheckoutModal && typeof plan.plan_id === "number" && (
+      {/* {showCheckoutModal && typeof plan.plan_id === "number" && (
         <StripeCheckout
           plan_id={plan.plan_id}
           closeCheckoutModal={() => setShowCheckoutModal(false)}
         />
-      )}
+      )} */}
       <div className="resultContentContainer">
         {isImageModalOpen && (
           <PlanImageCarousel setIsImageModalOpen={setIsImageModalOpen} />

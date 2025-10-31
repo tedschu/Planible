@@ -15,6 +15,8 @@ import PlanImageCarousel from "../../PlanImageCarousel";
 import PlacesToStay from "../../resultsItems/PlacesToStay";
 import Restaurants from "../../resultsItems/Restaurants";
 import Activities from "../../resultsItems/Activities";
+import UpgradePrompt from "../../UpgradePrompt";
+import EditFeaturePopup from "../../EditFeaturePopup";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -26,7 +28,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     isShareModalOpen,
     setIsShareModalOpen,
     setPlanShareData,
-    setPlan,
+
     isEditModalOpen,
     setIsEditModalOpen,
     setRevisedPlan,
@@ -38,6 +40,8 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
+  const [showEditFeatureModal, setShowEditFeatureModal] = useState(false);
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
     // Update planID state value
@@ -71,7 +75,11 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     setIsEditModalOpen(true);
   };
 
+  console.log("This is userInfo (for plansPurchasedTotal): ", userInfo);
+  console.log("This is showUpgradePrompt: ", showUpgradePrompt);
+
   // If the user did not create the plan, do not show the share button
+  // Also, show banner for upgrade if a first-time visitor
   useEffect(() => {
     // Ensure we have the necessary data before making a comparison
     if (!plan?.user_id) return;
@@ -85,79 +93,20 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       }
     }
 
+    if (userInfo.plansPurchasedTotal === 0) {
+      setShowUpgradePrompt(true);
+    }
+
     // For logged out users (e.g. for publicly shared plans), do not show share / edit buttons
     if (!userInfo?.id) setShowShareButton(false);
   }, [userInfo?.id, plan?.user_id]);
 
-  // useEffect to trigger re-render when image is updated in Plan state
+  // useEffect to update loading state for hero image:
   useEffect(() => {
-    // console.log(
-    //   "In useEffect, here is photos_first_dest:",
-    //   plan.photos_first_destination
-    // );
-
-    // If image already exists in array by the time the page renders, do not make further calls and exit function
-    if (plan?.photos_first_destination.length > 0) {
-      console.log(
-        "Image is already in the array - no polling / further calls are needed..."
-      );
+    if (plan?.photos_first_destination?.length > 0) {
       setIsImageLoading(false);
-      return;
-    }
-
-    // If image doesn't exist in Plan state yet, render loading state
-    if (!plan?.photos_first_destination.length) setIsImageLoading(true);
-
-    const fetchPlanData = async () => {
-      try {
-        console.log("Fetching plan data...");
-        const response = await fetch(`/api/plans/${planID}`, {
-          method: "GET",
-          credentials: "include",
-          headers: {
-            "Content-type": "application/json",
-          },
-        });
-
-        const data = await response.json();
-        console.log("Here is data: ", data);
-
-        if (data?.plan?.photos_first_destination?.length > 0) {
-          console.log("Image loaded successfully...");
-          setPlan(data.plan);
-          setIsImageLoading(false);
-          clearInterval(interval);
-          return;
-        }
-      } catch (error) {
-        console.error("Error fetching plan data during polling:", error);
-      }
-    };
-
-    //Fetch immediately on mount
-    console.log("Calling fetchPlanData on mount...");
-    fetchPlanData();
-
-    // If it hits here, image doesn't exist yet, so we start "polling" or re-calling every 15 seconds...
-    const interval = setInterval(fetchPlanData, 15000);
-
-    // Stop polling after 2 minutes
-    const timeout = setTimeout(() => {
-      console.log("polling timeout / 2 minutes");
-      setIsImageLoading(false);
-      clearInterval(interval);
-    }, 120000);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-    };
-  }, [planID, plan?.photos_first_destination.length]);
-
-  // console.log("Here is showShareButton: ", showShareButton);
-  // console.log("Here is userInfo.id: ", userInfo.id);
-  // console.log("here is plan.user_id:", plan.user_id);
-  // console.log("here is plan:", plan);
+    } else setIsImageLoading(true);
+  }, [plan?.photos_first_destination]);
 
   const downloadPDF = async () => {
     try {
@@ -210,6 +159,11 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           <h1>{plan?.plan_data?.destination?.location}</h1>
 
           <div className="iconsContainer">
+            {showEditFeatureModal && (
+              <EditFeaturePopup
+                setShowEditFeatureModal={setShowEditFeatureModal}
+              />
+            )}
             {showShareButton && (
               <>
                 <button
@@ -225,19 +179,31 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 >
                   <PeopleIcon sx={{ fontSize: "extra large" }} />
                 </button>
-                {(plan.modified_first_destination_count ?? 0) < 2 && (
+                {(plan.modified_first_destination_count ?? 0) < 2 &&
+                  userInfo.plansPurchasedTotal > 0 && (
+                    <button
+                      type="button"
+                      className="icons"
+                      onClick={() =>
+                        openEditModal(
+                          planID,
+                          plan.plan_data.destination,
+                          plan.modified_first_destination_count ?? 0
+                        )
+                      }
+                    >
+                      <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                    </button>
+                  )}
+                {userInfo.plansPurchasedTotal === 0 && (
                   <button
                     type="button"
-                    className="icons"
-                    onClick={() =>
-                      openEditModal(
-                        planID,
-                        plan.plan_data.destination,
-                        plan.modified_first_destination_count ?? 0
-                      )
-                    }
+                    className="iconsGray"
+                    onClick={() => setShowEditFeatureModal(true)}
                   >
-                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                    <ModeEditIcon
+                      sx={{ fontSize: "extra large", fill: "white" }}
+                    />
                   </button>
                 )}
                 {showTooltip && (
@@ -272,7 +238,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
               <Skeleton
                 variant="rounded"
                 width={210}
-                height={210}
+                height={55}
                 sx={{ bgcolor: "lightgray" }}
               />
               <p style={{ color: "gray" }}>
@@ -416,21 +382,22 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 >
                   <PeopleIcon sx={{ fontSize: "extra large" }} />
                 </button>
-                {(plan.modified_first_destination_count ?? 0) < 2 && (
-                  <button
-                    type="button"
-                    className="icons"
-                    onClick={() =>
-                      openEditModal(
-                        planID,
-                        plan.plan_data.destination,
-                        plan.modified_first_destination_count ?? 0
-                      )
-                    }
-                  >
-                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
-                  </button>
-                )}
+                {(plan.modified_first_destination_count ?? 0) < 2 &&
+                  userInfo.plansPurchasedTotal > 0 && (
+                    <button
+                      type="button"
+                      className="icons"
+                      onClick={() =>
+                        openEditModal(
+                          planID,
+                          plan.plan_data.destination,
+                          plan.modified_first_destination_count ?? 0
+                        )
+                      }
+                    >
+                      <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                    </button>
+                  )}
               </>
             )}
 
@@ -453,6 +420,9 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           </div>
         </div>
       </div>
+      {showUpgradePrompt && (
+        <UpgradePrompt setShowUpgradePrompt={setShowUpgradePrompt} />
+      )}
     </>
   );
 }
