@@ -1435,6 +1435,53 @@ button {
   background: linear-gradient(135deg, #061d30 0%, #0a2945 50%, #061d30 100%);
 }
 
+/* ********* UPGRADE PROMPT BANNER IN PLAN VIEW ******** */
+/* For first-time viewers of a plan */
+.upgradePromptContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: linear-gradient(#1d4ed8 0%, #2563eb 100%);
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+
+  right: 0;
+  z-index: 9999;
+}
+
+.upgradePromptSubContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.upgradeRight {
+  width: 140px;
+}
+
+.upgradeLeft {
+  flex: 1;
+}
+
+.upgradePromptContainer * {
+  color: white;
+  fill: white;
+}
+
+.upgradePromptButton {
+  background-color: white;
+  color: #1d4ed8;
+  padding: 5px 10px;
+  font-weight: bold;
+}
+
 /* ******* Photo carousel modal in plan view ******** */
 
 .planImageCarouselOverlay {
@@ -2030,6 +2077,21 @@ button {
 
 .icons:nth-child(3) {
   animation-delay: 0.7s;
+}
+
+.iconsGray {
+  background-color: rgb(172, 172, 172);
+  transition: transform 0.2s ease;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* border: 1px solid var(--back-sky-blue); */
+  box-shadow: 2px 2px 3px lightgray;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  animation: buttonPop 0.3s ease-out backwards;
 }
 
 @keyframes buttonPop {
@@ -3165,6 +3227,63 @@ button {
 .faqQuestionBox h3 {
   font-weight: normal;
   margin: 0;
+}
+
+/* ******** EDIT FEATURE POPUP COMPONENT ********* */
+.editFeaturePopupContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: absolute;
+  padding: 15px;
+
+  background: white;
+  border-radius: 13px;
+  width: 250px;
+  gap: 10px;
+  box-shadow: 0px 3px 15px gray;
+  top: 55px;
+  left: -67px;
+  z-index: 50;
+}
+
+.editFeaturePopupContainer::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid white;
+}
+
+.editFeaturePopupContainer * {
+  color: var(--text-dark-navy);
+  font-size: 12px;
+}
+
+.editFeatureText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.editFeatureText * {
+  margin: 0;
+}
+
+.editFeatureButton {
+  background-color: white;
+  background: linear-gradient(#1d4ed8 0%, #2563eb 100%);
+  padding: 5px 10px;
+  font-weight: bold;
+  width: 100%;
+  font-size: 16px;
 }
 
 /* **** PATH SCREEN **** */

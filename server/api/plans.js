@@ -75,6 +75,33 @@ router.get("/:plan_id", verifyToken, async (req, res) => {
   }
 });
 
+router.get("/last-view/:plan_id", verifyToken, async (req, res) => {
+  try {
+    const user_id = parseInt(req.user);
+    const plan_id = parseInt(req.params.plan_id);
+
+    if (isNaN(user_id) || isNaN(plan_id)) {
+      console.log("Invalid user_id or plan_id");
+      return res.status(400).json({ error: "Invalid user or plan ID" });
+    }
+
+    const viewDate = await prisma.plan.findFirst({
+      where: {
+        id: plan_id,
+      },
+      select: {
+        last_viewed: true,
+      },
+    });
+
+    res.status(200).send(viewDate);
+  } catch (error) {
+    console.error("Error in plan route:", error);
+    console.error("Error stack:", error.stack);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 // GET an invididual plan (shared via another user and made public)
 // Accessed through URL sharing
 router.get("/public/:plan_id", async (req, res) => {

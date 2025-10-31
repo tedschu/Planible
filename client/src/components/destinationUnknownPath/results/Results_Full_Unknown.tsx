@@ -17,6 +17,8 @@ import Activities from "../../resultsItems/Activities";
 import PlacesToStaySecond from "../../resultsItemsSecondDest/PlacesToStaySecond";
 import RestaurantsSecond from "../../resultsItemsSecondDest/RestaurantsSecond";
 import ActivitiesSecond from "../../resultsItemsSecondDest/ActivitiesSecond";
+import UpgradePrompt from "../../UpgradePrompt";
+import EditFeaturePopup from "../../EditFeaturePopup";
 
 type ResultsProps = {
   plan: Plan;
@@ -43,6 +45,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
   const [isComparisonLoading, setIsComparisonLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
+  const [showEditFeatureModal, setShowEditFeatureModal] = useState(false);
 
   const openSharePlan = (
     id: number,
@@ -94,6 +98,10 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       if (!hasSeenTooltip) {
         setShowTooltip(true);
       }
+    }
+
+    if (userInfo.plansPurchasedTotal === 0) {
+      setShowUpgradePrompt(true);
     }
 
     // For logged out users (e.g. for publicly shared plans), do not show share / edit buttons
@@ -303,6 +311,11 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
           <h1>{plan?.plan_data?.destination?.location}</h1>
 
           <div className="iconsContainer">
+            {showEditFeatureModal && (
+              <EditFeaturePopup
+                setShowEditFeatureModal={setShowEditFeatureModal}
+              />
+            )}
             {showShareButton && (
               <>
                 <button
@@ -319,20 +332,32 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                 >
                   <PeopleIcon sx={{ fontSize: "extra large" }} />
                 </button>
-                {(plan.modified_first_destination_count ?? 0) < 2 && (
+                {(plan.modified_first_destination_count ?? 0) < 2 &&
+                  userInfo.plansPurchasedTotal > 0 && (
+                    <button
+                      type="button"
+                      className="icons"
+                      onClick={() =>
+                        openEditModal(
+                          planID,
+                          plan.plan_data.destination,
+                          "destination",
+                          plan.modified_first_destination_count ?? 0
+                        )
+                      }
+                    >
+                      <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                    </button>
+                  )}
+                {userInfo.plansPurchasedTotal === 0 && (
                   <button
                     type="button"
-                    className="icons"
-                    onClick={() =>
-                      openEditModal(
-                        planID,
-                        plan.plan_data.destination,
-                        "destination",
-                        plan.modified_first_destination_count ?? 0
-                      )
-                    }
+                    className="iconsGray"
+                    onClick={() => setShowEditFeatureModal(true)}
                   >
-                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                    <ModeEditIcon
+                      sx={{ fontSize: "extra large", fill: "white" }}
+                    />
                   </button>
                 )}
                 {showTooltip && (
@@ -372,7 +397,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               <Skeleton
                 variant="rounded"
                 width={210}
-                height={210}
+                height={55}
                 sx={{ bgcolor: "lightgray" }}
               />
               <p style={{ color: "gray" }}>
@@ -618,6 +643,11 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               <h1>{plan?.plan_data?.second_destination?.location}</h1>
 
               <div className="iconsContainer">
+                {showEditFeatureModal && (
+                  <EditFeaturePopup
+                    setShowEditFeatureModal={setShowEditFeatureModal}
+                  />
+                )}
                 {showShareButton && (
                   <>
                     <button
@@ -634,20 +664,32 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     >
                       <PeopleIcon sx={{ fontSize: "extra large" }} />
                     </button>
-                    {(plan.modified_second_destination_count ?? 0) < 2 && (
+                    {(plan.modified_second_destination_count ?? 0) < 2 &&
+                      userInfo.plansPurchasedTotal > 0 && (
+                        <button
+                          type="button"
+                          className="icons"
+                          onClick={() =>
+                            openEditModal(
+                              planID,
+                              plan.plan_data.second_destination,
+                              "second_destination",
+                              plan.modified_second_destination_count ?? 0
+                            )
+                          }
+                        >
+                          <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                        </button>
+                      )}
+                    {userInfo.plansPurchasedTotal === 0 && (
                       <button
                         type="button"
-                        className="icons"
-                        onClick={() =>
-                          openEditModal(
-                            planID,
-                            plan.plan_data.second_destination,
-                            "second_destination",
-                            plan.modified_second_destination_count ?? 0
-                          )
-                        }
+                        className="iconsGray"
+                        onClick={() => setShowEditFeatureModal(true)}
                       >
-                        <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                        <ModeEditIcon
+                          sx={{ fontSize: "extra large", fill: "white" }}
+                        />
                       </button>
                     )}
                   </>
@@ -688,7 +730,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                   <Skeleton
                     variant="rounded"
                     width={210}
-                    height={210}
+                    height={55}
                     sx={{ bgcolor: "lightgray" }}
                   />
                   <p style={{ color: "gray" }}>
@@ -824,6 +866,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               </div>
             </div>
           </div>
+          {showUpgradePrompt && (
+            <UpgradePrompt setShowUpgradePrompt={setShowUpgradePrompt} />
+          )}
         </>
       )}
     </>
