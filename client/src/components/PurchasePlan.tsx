@@ -49,7 +49,8 @@ function PurchasePlan() {
               Welcome back, {userInfo.firstName}.
             </p>
             <p>
-              You currently have {userInfo.plansRemainingCurrent} plans
+              You currently have {userInfo.plansRemainingCurrent}{" "}
+              {userInfo.plansRemainingCurrent === 1 ? "plan" : "plans"}{" "}
               remaining. See details{" "}
               <Link style={{ color: "white" }} to={"/account"}>
                 here
@@ -79,8 +80,8 @@ function PurchasePlan() {
                 Hey there, {userInfo.firstName}.
               </p>
               <p style={{ fontWeight: "bold" }}>
-                Choose a package below to create additional plans and unlock
-                plan editing.
+                You've used your free plan. Choose a package below to create
+                additional plans and unlock plan editing.
               </p>
             </div>
           )}
