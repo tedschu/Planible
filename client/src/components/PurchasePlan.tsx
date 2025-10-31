@@ -49,7 +49,8 @@ function PurchasePlan() {
               Welcome back, {userInfo.firstName}.
             </p>
             <p>
-              You currently have {userInfo.plansRemainingCurrent} plans
+              You currently have {userInfo.plansRemainingCurrent}{" "}
+              {userInfo.plansRemainingCurrent === 1 ? "plan" : "plans"}{" "}
               remaining. See details{" "}
               <Link style={{ color: "white" }} to={"/account"}>
                 here
