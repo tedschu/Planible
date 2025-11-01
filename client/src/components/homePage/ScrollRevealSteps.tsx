@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
+import { Link } from "react-router-dom";
 // import MapIcon from "@mui/icons-material/Map";
 // import DirectionsIcon from "@mui/icons-material/Directions";
 import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
@@ -98,8 +98,11 @@ const ScrollRevealSteps = () => {
           />
           <h3>Explore</h3>
           <p>
-            Get a free preview of your personalized itinerary and travel guide.
-            Unlock the complete plan for just $9.
+            Get your first plan free, then{" "}
+            <Link to={"/pricing"} style={{ color: "var(--ocean-blue)" }}>
+              purchase a package
+            </Link>{" "}
+            to unlock more features and create additional plans.
           </p>
         </div>
       </div>
