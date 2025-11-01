@@ -86,8 +86,11 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     setIsEditModalOpen(true);
   };
 
+  console.log(showUpgradePrompt);
+
   // If the user did not create the plan, do not show the share button
   useEffect(() => {
+    console.log("In useEffect inside FullUnknonwn: ", userInfo);
     if (!plan?.user_id) return;
 
     // Signed-in users: Verify if share /edit buttons should be shown, and if tooltip should be shown
@@ -299,6 +302,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
     <>
       {isImageModalOpen && (
         <PlanImageCarousel setIsImageModalOpen={setIsImageModalOpen} />
+      )}
+      {showUpgradePrompt && (
+        <UpgradePrompt setShowUpgradePrompt={setShowUpgradePrompt} />
       )}
       <div className="resultContentContainer">
         {isShareModalOpen && <SharePlan />}
@@ -856,9 +862,6 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               </div>
             </div>
           </div>
-          {showUpgradePrompt && (
-            <UpgradePrompt setShowUpgradePrompt={setShowUpgradePrompt} />
-          )}
         </>
       )}
     </>

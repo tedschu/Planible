@@ -13,7 +13,7 @@ function UpgradePrompt({ setShowUpgradePrompt }: UpgradePromptProps) {
     <div className="upgradePromptContainer">
       <div className="upgradePromptSubContainer upgradeLeft">
         <ErrorOutlineIcon />
-        <p style={{ fontSize: "12px" }}>
+        <p style={{ fontSize: "14px" }}>
           Like this plan? Purchase credits to edit it, generate more
           destinations, and unlock full customization.
         </p>

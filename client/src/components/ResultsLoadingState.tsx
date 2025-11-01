@@ -14,6 +14,7 @@ import thailand from "../assets/images/destinations/thailand.png";
 // import Box from "@mui/material/Box";
 // import { useAppContext } from "../contexts/AppContext";
 import { CircularProgress } from "@mui/material";
+import { useAuth } from "../contexts/AuthContext";
 
 function ResultsLoadingState() {
   const images = [
@@ -30,10 +31,13 @@ function ResultsLoadingState() {
 
   // const { plan } = useAppContext();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { userInfo } = useAuth();
 
   // TODO: RE-WRITE TO SIMPLIFY AND ENSURE THAT IMAGES ARE NOT CUT OFF
 
   useEffect(() => {
+    console.log("Here's userInfo inside ResultsLoadingStae: ", userInfo);
+
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
     }, 5000);
@@ -43,41 +47,18 @@ function ResultsLoadingState() {
 
   // const navigate = useNavigate();
 
-  //@ts-ignore
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    setProgress(0);
-
-    const timer = setInterval(() => {
-      setProgress((oldProgress) => {
-        const increment = 100 / 600; // 60 seconds
-        const newProgress = oldProgress + increment;
-
-        if (newProgress >= 100) {
-          return 100;
-        }
-
-        return newProgress;
-      });
-    }, 100);
-
-    return () => {
-      clearInterval(timer);
-    };
-  }, []);
-
   return (
     <>
       <div className="resultLoadingContainer">
         {/* <div className="backgroundImage"></div> */}
 
-        {/* @ts-ignore */}
-        {/* <CircularProgress color="#f7bc21" /> */}
-
+        {userInfo.freePlansGenerated === 0 && (
+          <div className="free-badge">✨ Free Plan</div>
+        )}
         <h2
           style={{
             textAlign: "center",
-            fontSize: "18px",
+            fontSize: "22px",
             margin: "10px 0 2px 0",
           }}
         >
@@ -86,18 +67,7 @@ function ResultsLoadingState() {
         <p style={{ fontSize: "16px", margin: "5px 0 10px 0" }}>
           This may take up to 1 minute
         </p>
-        {/* <Box
-          sx={{
-            width: "80%",
-            margin: "10px 0 25px 0",
-            backgroundColor: "#e0e0e0",
-            "& .MuiLinearProgress-bar": {
-              backgroundColor: "var(--ocean-blue)",
-            },
-          }}
-        >
-          <LinearProgress variant="determinate" value={progress} />
-        </Box> */}
+
         <svg width={0} height={0}>
           <defs>
             <linearGradient id="my_gradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -113,12 +83,29 @@ function ResultsLoadingState() {
           }}
         />
 
+        {userInfo.freePlansGenerated === 0 && (
+          <p
+            style={{
+              textAlign: "center",
+              color: "#93c5fd",
+              fontSize: "16px",
+              margin: "5px 0 20px 0",
+              fontWeight: "bold",
+              width: "80%",
+            }}
+          >
+            Purchase credits anytime to generate unlimited personalized plans
+            and unlock full customization
+          </p>
+        )}
+
         <h1
           style={{
             // color: "var(--action-coral)",
-            margin: "10px 0 5px 0",
+            margin: "20px 0 5px 0",
             textAlign: "center",
             fontSize: "18px",
+            fontWeight: "normal",
           }}
         >
           While you wait, here are some destinations other travelers have

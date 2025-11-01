@@ -325,7 +325,9 @@ function Thanks() {
             In total, you now have
           </p>
           <h2 style={{ color: "white", fontSize: "28px" }}>
-            {userInfo.plansRemainingCurrent} plan credits
+            {userInfo.plansRemainingCurrent === 1
+              ? `${userInfo.plansRemainingCurrent} plan credit`
+              : `${userInfo.plansRemainingCurrent} plan credits`}
           </h2>
         </div>
         <hr style={{ color: "white" }} />
