@@ -1447,12 +1447,11 @@ button {
   padding: 10px;
   box-sizing: border-box;
   position: fixed;
-  bottom: 0;
+  bottom: env(safe-area-inset-bottom, 0);
   left: 0;
 
   right: 0;
   z-index: 9999;
-  transform: translateY(calc(100dvh - 100vh));
 }
 
 .upgradePromptSubContainer {
