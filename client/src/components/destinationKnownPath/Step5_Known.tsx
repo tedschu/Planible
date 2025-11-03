@@ -38,8 +38,6 @@ function Step5() {
     setKnownDestinationData(tempObj);
   };
 
-  console.log("This is userInfo: ", userInfo);
-
   function handleClick() {
     if (knownDestinationData.placesToAvoid) {
       if (containsBadWords(knownDestinationData.placesToAvoid)) {

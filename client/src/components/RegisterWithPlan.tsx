@@ -23,11 +23,30 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
 
   const navigate = useNavigate();
 
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   // Submit button for account registration via Planible
   const submitRegister = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    registerUser();
+    if (
+      userInfo.email === "" ||
+      userInfo.firstName === "" ||
+      userInfo.password === ""
+    ) {
+      setErrorMessage("Make sure you've added all fields");
+      setRegisterError(true);
+      return;
+    }
+
+    if (emailRegex.test(userInfo.email) === true) {
+      registerUser();
+    } else {
+      setErrorMessage("Enter a valid email address");
+      setRegisterError(true);
+      return;
+    }
+    // ;
   };
 
   const submitLogin = (event: React.FormEvent<HTMLFormElement>) => {
@@ -47,6 +66,8 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
       [name as keyof UserInfo]: value,
     }));
   };
+
+  console.log(userInfo);
 
   const registerUser = async () => {
     try {
@@ -196,9 +217,8 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
                     fontWeight: "bold",
                   }}
                 >
-                  Create an account to see your personalized preview, then
-                  unlock the full plan for $9. Here's what you'll get (and
-                  more):
+                  Sign in to get your free personalized travel plan, then
+                  purchase credits to create more. Here's what you'll get:
                 </p>
               ) : (
                 <p
@@ -208,8 +228,8 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
                     fontWeight: "bold",
                   }}
                 >
-                  Sign in to see your personalized preview, then unlock the full
-                  plan for $9. Here's what you'll get (and more):
+                  Sign in to get your free personalized travel plan, then
+                  purchase credits to create more. Here's what you'll get:
                 </p>
               )}
               <p className="registerModalList">
