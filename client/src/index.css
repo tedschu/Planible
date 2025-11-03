@@ -1432,7 +1432,13 @@ button {
   background-position: center top;
   background-repeat: no-repeat;
   background-attachment: fixed;  */
-  background: linear-gradient(135deg, #061d30 0%, #0a2945 50%, #061d30 100%);
+  /* background: linear-gradient(135deg, #061d30 0%, #0a2945 50%, #061d30 100%); */
+  background: linear-gradient(
+    135deg,
+    rgba(15, 32, 58, 0.95) 0%,
+    rgba(14, 40, 75, 0.9) 50%,
+    rgba(20, 45, 80, 0.95) 100%
+  );
 }
 
 /* ********* UPGRADE PROMPT BANNER IN PLAN VIEW ******** */

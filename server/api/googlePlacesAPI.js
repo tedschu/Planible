@@ -28,7 +28,7 @@ router.post("/get-thumbnail-images", async (req, res) => {
     console.log("here is planId: ", planId);
 
     // REMOVE THIS: USING TO SKIP IMAGE GENERATION DURING TESTING *****
-    //return null;
+    return null;
 
     // Stores the final image URLs for each object (to be added to DB table)
     const restaurantURLs = [];
