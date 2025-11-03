@@ -8,6 +8,7 @@ const { PrismaClient } = pkg;
 
 import { hash } from "crypto";
 import verifyToken from "../utilities/verifyToken.mjs";
+import verifyAdminToken from "../utilities/verifyAdminToken.mjs";
 import crypto from "crypto";
 
 const prisma = new PrismaClient();
@@ -84,6 +85,14 @@ router.post("/login", async (req, res) => {
 router.post("/logout", verifyToken, async (req, res) => {
   res.clearCookie("adminAuthToken");
   res.status(200).json({ message: "Logged out successfully" });
+});
+
+router.get("/me", verifyAdminToken, async (req, res) => {
+  try {
+    const adminData = req.user;
+
+    console.log(adminData);
+  } catch (error) {}
 });
 
 export default router;

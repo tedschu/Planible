@@ -4,7 +4,7 @@ import React, {
   useState,
   ReactNode,
   useCallback,
-  useEffect,
+  // useEffect,
 } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -23,7 +23,7 @@ type AdminAuthContextType = {
   setIsAdminLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
   setAdminUser: React.Dispatch<React.SetStateAction<AdminUser | null>>;
   logout: () => void;
-  checkAdminAuth: () => Promise<void>;
+  // checkAdminAuth: () => Promise<void>;
 };
 
 const AdminAuthContext = createContext<AdminAuthContextType | undefined>(
@@ -38,39 +38,46 @@ export function AdminAuthProvider({ children }: AdminAuthProviderProps) {
   const navigate = useNavigate();
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
+  // @ts-ignore
   const [isLoading, setIsLoading] = useState(true);
 
-  // Check if admin is already logged in (on app load)
-  const checkAdminAuth = useCallback(async () => {
-    try {
-      const response = await fetch("/api/admin/auth/me", {
-        credentials: "include",
-      });
+  // // Check if admin is already logged in (on app load)
+  // const checkAdminAuth = useCallback(async () => {
+  //   try {
+  //     const response = await fetch("/admin/auth/me", {
+  //       method: "GET",
+  //       credentials: "include",
+  //       headers: {
+  //         "Content-type": "application/json",
+  //       },
+  //     });
 
-      if (response.ok) {
-        const userData = await response.json();
-        setAdminUser({
-          id: userData.id,
-          firstName: userData.first_name,
-          lastName: userData.last_name,
-          email: userData.email,
-          role: userData.role,
-        });
-        setIsAdminLoggedIn(true);
-      } else {
-        setIsAdminLoggedIn(false);
-        setAdminUser(null);
-      }
-    } catch (error) {
-      console.error("Error checking admin auth:", error);
-      setIsAdminLoggedIn(false);
-      setAdminUser(null);
+  //     if (response.ok) {
+  //       const userData = await response.json();
+  //       setAdminUser({
+  //         id: userData.id,
+  //         firstName: userData.first_name,
+  //         lastName: userData.last_name,
+  //         email: userData.email,
+  //         role: userData.role,
+  //       });
+  //       setIsAdminLoggedIn(true);
+  //     } else {
+  //       setIsAdminLoggedIn(false);
+  //       setAdminUser(null);
+  //       const errorData = await response.json();
+  //       console.log(errorData);
+  //     }
+  //   } catch (error) {
+  //     console.error("Error checking admin auth:", error);
+  //     setIsAdminLoggedIn(false);
+  //     setAdminUser(null);
 
-      navigate("/admin/plans");
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+  //     navigate("/admin/plans");
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // }, []);
 
   // Logout function
   const logout = useCallback(async () => {
@@ -92,9 +99,9 @@ export function AdminAuthProvider({ children }: AdminAuthProviderProps) {
   }, [navigate]);
 
   // Check auth on mount
-  useEffect(() => {
-    checkAdminAuth();
-  }, [checkAdminAuth]);
+  // useEffect(() => {
+  //   checkAdminAuth();
+  // }, [checkAdminAuth]);
 
   const value = {
     isAdminLoggedIn,
@@ -103,7 +110,7 @@ export function AdminAuthProvider({ children }: AdminAuthProviderProps) {
     setIsAdminLoggedIn,
     setAdminUser,
     logout,
-    checkAdminAuth,
+    // checkAdminAuth,
   };
 
   return (
