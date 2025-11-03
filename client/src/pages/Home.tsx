@@ -152,7 +152,7 @@ function Home() {
             </h2> */}
             <h2>
               Discover AI-powered recommendations for destinations and
-              experiences matched to how you travel—in minutes.
+              experiences, matched to how you travel...in minutes.
             </h2>
 
             <div className="heroButtonContainer">
@@ -171,7 +171,7 @@ function Home() {
               /> */}
             </div>
             <div className="homeExplainerContainer">
-              <div>Free to start</div>
+              <div>First plan free</div>
               <div>Just 5 questions</div>
               <div>Share & revise your plan</div>
             </div>
