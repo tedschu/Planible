@@ -144,10 +144,15 @@ function Home() {
         </div>
         <div className="homeHeroContainer">
           <div className="homeHeroTextContainer">
-            <h1>Plan Smarter. Travel Better.</h1>
-            <h2>
+            {/* <h1>Plan Smarter. Travel Better.</h1> */}
+            <h1>Travel plans that get you</h1>
+            {/* <h2>
               Answer 5 questions and get a complete travel plan that saves you
               hours of research in minutes.
+            </h2> */}
+            <h2>
+              Discover AI-powered recommendations for destinations and
+              experiences matched to how you travel—in minutes.
             </h2>
 
             <div className="heroButtonContainer">
@@ -156,7 +161,7 @@ function Home() {
                 onClick={() => navigate("/path")}
               >
                 <span style={{ fontWeight: "bold", color: "white" }}>
-                  Start planning my trip
+                  Let's go
                 </span>{" "}
               </button>
               {/* <img
@@ -164,6 +169,11 @@ function Home() {
                 alt="paper airplane"
                 className="airplaneTrail"
               /> */}
+            </div>
+            <div className="homeExplainerContainer">
+              <div>Free to start</div>
+              <div>Just 5 questions</div>
+              <div>Share & revise your plan</div>
             </div>
           </div>
 
