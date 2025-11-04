@@ -630,6 +630,8 @@ router.patch("/update-plan-count", verifyToken, async (req, res) => {
       });
     }
 
+    console.log("Here is planCount: ", planCount);
+
     // If the user has no free plans used, increment and return:
     if (planCount.free_plans_generated === 0) {
       const incrementFreePlan = await prisma.user.update({
@@ -640,6 +642,8 @@ router.patch("/update-plan-count", verifyToken, async (req, res) => {
           free_plans_generated: { increment: 1 },
         },
       });
+
+      console.log("Here is incrementFreePlan: ", incrementFreePlan);
 
       return res.status(200).json({
         success: true,
@@ -656,6 +660,8 @@ router.patch("/update-plan-count", verifyToken, async (req, res) => {
           plans_remaining_current: { decrement: 1 },
         },
       });
+
+      console.log("Here is decrementPlan: ", decrementPlanCount);
 
       return res.status(200).json({
         success: true,
