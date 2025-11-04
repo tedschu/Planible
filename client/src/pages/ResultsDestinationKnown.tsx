@@ -167,6 +167,8 @@ function ResultsDestinationKnown() {
           getFirstThumbnails(planData, textData),
         ]);
 
+        console.log("Promise.all completed...");
+
         // Clears the known / unknownDestinationData (user's responses) from localStorage once the plan is created and data is saved to DB
         localStorage.removeItem("pendingPlanData");
 
@@ -213,6 +215,7 @@ function ResultsDestinationKnown() {
       }
 
       const planCountsResponse = await response.json();
+      console.log(planCountsResponse);
 
       if (planCountsResponse.success) {
         console.log(
@@ -306,6 +309,9 @@ function ResultsDestinationKnown() {
   const getFirstThumbnails = async (planData: any, textData: any) => {
     try {
       console.log("Calling getFirstThumbnails...");
+
+      // console.log("Returning null in thumbnails for testing...");
+      // return null;
 
       const response = await fetch(
         "/api/google-places-api/get-thumbnail-images",
