@@ -10,7 +10,7 @@ function Terms() {
           <h1 className="privacyHeader" style={{ fontWeight: "normal" }}>
             Planible Terms of Use
           </h1>
-          <p>Last updated: August, 2025</p>
+          <p>Last updated: November, 2025</p>
 
           <h2>Acceptance of the Terms of Use</h2>
           <p>
@@ -96,6 +96,20 @@ function Terms() {
             our sole discretion for any or no reason, including if, in our
             opinion, you have violated any provision of these Terms of Use.
           </p>
+          <h2>Refunds</h2>
+          <p>
+            Refunds Our goal is to ensure you're completely satisfied with your
+            travel plan. If you encounter any issues or have concerns about your
+            purchase, please contact us at support@planible.co and we'll work
+            with you to make it right. If we're unable to resolve your concerns,
+            we offer a 50% refund on all purchases within 30 days. To request a
+            refund, email support@planible.co with your order confirmation
+            number. Refunds will be processed within 7 business days and
+            returned to your original payment method. We reserve the right to
+            deny refund requests that we determine, in our sole discretion, are
+            fraudulent or abusive.
+          </p>
+
           <h2>Intellectual Property Rights</h2>
           <p>
             The Website and its entire contents, features, and functionality
@@ -651,8 +665,9 @@ function Terms() {
           <h2>Your Comments, Feedback, and Concerns</h2>
           <p>
             This website is operated by Far West LLC. All feedback, comments,
-            requests for technical support, and other communications relating to
-            the Website should be directed to: support@planible.co.
+            requests for technical support, refund requests, and other
+            communications relating to the Website should be directed to:
+            support@planible.co.
           </p>
         </div>
       </div>
