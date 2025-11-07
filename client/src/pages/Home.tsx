@@ -175,7 +175,7 @@ function Home() {
               // </Link>
               <p
                 onClick={() => navigate("/login")}
-                style={{ margin: "0", paddingTop: "7px" }}
+                style={{ margin: "0", paddingTop: "7px", cursor: "pointer" }}
               >
                 Sign in
               </p>
