@@ -11,7 +11,6 @@ import Testimonials from "../components/homePage/Testimonials";
 import FAQ from "../components/homePage/FAQ";
 import planibleLogo from "../assets/logos/planible_logo_dark_small.webp";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
-import LoginIcon from "@mui/icons-material/Login";
 import hero1 from "../assets/images/homePage/hero-1-2.webp";
 import hero2 from "../assets/images/homePage/hero-2.webp";
 import hero3 from "../assets/images/homePage/hero-3.webp";
