@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import { Link } from "react-router-dom";
 
 function Privacy() {
   return (
@@ -412,6 +413,21 @@ function Privacy() {
             information about you from service providers that we engage to
             perform services on our behalf, such as payment processors, and
             analytics, security and anti-fraud services.
+          </p>
+          {/* REMOVE AFTER TESTING: NOVEMBER 2025 */}
+          <p>
+            We partner with Microsoft Clarity and Microsoft Advertising to
+            capture how you use and interact with our website through behavioral
+            metrics, heatmaps, and session replay to improve and market our
+            products/services. Website usage data is captured using first and
+            third-party cookies and other tracking technologies to determine the
+            popularity of products/services and online activity. Additionally,
+            we use this information for site optimization, fraud/security
+            purposes, and advertising. For more information about how Microsoft
+            collects and uses your data, visit the{" "}
+            <Link to="https://www.microsoft.com/en-us/privacy/privacystatement">
+              Microsoft Privacy Statement.
+            </Link>
           </p>
           <h2>How We Use Your Information</h2>
           <p>
