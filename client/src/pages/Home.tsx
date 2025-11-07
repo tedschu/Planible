@@ -185,7 +185,10 @@ function Home() {
         <div className="homeHeroContainer">
           <div className="homeHeroTextContainer">
             {/* <h1>Plan Smarter. Travel Better.</h1> */}
-            <h1>Travel plans that get you</h1>
+            <h1>
+              Travel plans that <span className="headerEmphasis">get</span> you
+            </h1>
+
             {/* <h2>
               Answer 5 questions and get a complete travel plan that saves you
               hours of research in minutes.

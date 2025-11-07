@@ -2340,6 +2340,21 @@ button {
   line-height: 92%;
 }
 
+.headerEmphasis {
+  /* font-style: italic; */
+  font-family: "Sugo";
+  font-weight: 500;
+  line-height: 92%;
+  /* background: linear-gradient(
+    180deg,
+    transparent 60%,
+    rgb(255, 122, 90, 0.9) 60%
+  ); */
+  background: linear-gradient(180deg, transparent 87%, var(--ocean-blue) 60%);
+  /* padding: 0 6px; */
+  /* color: var(--ocean-blue); */
+}
+
 .homeHeroTextContainer > h2 {
   font-size: clamp(1.4rem, 4vw, 3rem);
   margin: 5px;
