@@ -12,15 +12,25 @@ import FAQ from "../components/homePage/FAQ";
 import planibleLogo from "../assets/logos/planible_logo_dark_small.webp";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import LoginIcon from "@mui/icons-material/Login";
-import hero1 from "../assets/images/homePage/hero-1.webp";
+import hero1 from "../assets/images/homePage/hero-1-2.webp";
 import hero2 from "../assets/images/homePage/hero-2.webp";
 import hero3 from "../assets/images/homePage/hero-3.webp";
 // import paperAirplane from "../assets/logos/airplane.webp";
 // import airplaneTrail from "../assets/images/homePage/airplane_trail.webp";
+import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 function Home() {
   const { isLoggedIn, setUserInfo } = useAuth();
   const [showCookieBanner, setShowCookieBanner] = useState(false);
+  const {
+    setUnknownDestinationData,
+    setKnownDestinationData,
+    knownDestinationData,
+    unknownDestinationData,
+  } = useQuestionsResponses();
+  const [departure, setDeparture] = useState("");
+  const [showNavButtons, setShowNavButtons] = useState(false);
 
   const navigate = useNavigate();
 
@@ -69,6 +79,19 @@ function Home() {
     }, 500);
   }, []);
 
+  const setFormValues = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    // const key = name as keyof typeof knownDestinationData;
+    // const tempObj = { ...knownDestinationData, [key]: value };
+    // setKnownDestinationData(tempObj);
+    setDeparture(value);
+    if (value.length > 1) {
+      setShowNavButtons(true);
+    } else {
+      setShowNavButtons(false);
+    }
+  };
+
   const getUserData = async () => {
     try {
       const response = await fetch("/api/users/me", {
@@ -103,6 +126,18 @@ function Home() {
     }
   });
 
+  const handleKnownClick = () => {
+    const tempObj = { ...knownDestinationData, departingFrom: departure };
+    setKnownDestinationData(tempObj);
+    navigate("/build-plan");
+  };
+
+  const handleUnknownClick = () => {
+    const tempObj = { ...unknownDestinationData, departingFrom: departure };
+    setUnknownDestinationData(tempObj);
+    navigate("/find-destination");
+  };
+
   return (
     <>
       <div className="homeContainer">
@@ -130,15 +165,21 @@ function Home() {
                 />
               </Link>
             ) : (
-              <Link to={"/login"}>
-                <LoginIcon
-                  style={{
-                    // fill: "rgba(255, 255, 255, 0.8)",
-                    fontSize: "27px",
-                    fill: "var(--text-dark-navy)",
-                  }}
-                />
-              </Link>
+              // <Link to={"/login"}>
+              //   <LoginIcon
+              //     style={{
+              //       // fill: "rgba(255, 255, 255, 0.8)",
+              //       fontSize: "27px",
+              //       fill: "var(--text-dark-navy)",
+              //     }}
+              //   />
+              // </Link>
+              <p
+                onClick={() => navigate("/login")}
+                style={{ margin: "0", paddingTop: "7px" }}
+              >
+                Sign in
+              </p>
             )}
           </div>
         </div>
@@ -155,20 +196,61 @@ function Home() {
               experiences, matched to how you travel...in minutes.
             </h2>
 
-            <div className="heroButtonContainer">
-              <button
-                className="homeHeroButton"
-                onClick={() => navigate("/path")}
+            <div className="heroFormContainer">
+              <p
+                style={{
+                  margin: "0",
+                  color: "gray",
+                  fontSize: "16px",
+                }}
               >
-                <span style={{ fontWeight: "bold", color: "white" }}>
-                  Let's go
-                </span>{" "}
-              </button>
-              {/* <img
-                src={airplaneTrail}
-                alt="paper airplane"
-                className="airplaneTrail"
-              /> */}
+                Let's get started...
+              </p>
+              <label htmlFor="departure" className="heroQuestionLabel">
+                Where are you traveling from?
+              </label>
+              <input
+                name="departure"
+                value={departure}
+                onChange={setFormValues}
+                className="heroQuestionInput"
+                placeholder="Enter your departure city..."
+              ></input>
+
+              <div
+                className={`heroNavButtonContainer ${
+                  showNavButtons ? "navVisible" : ""
+                }`}
+              >
+                <div
+                  className="homeHeroSelector heroFirst"
+                  onClick={handleKnownClick}
+                >
+                  <div>
+                    <h2 className="homeHeroSelectorTitle">
+                      I know where I'm going
+                    </h2>
+                    <p className="homeHeroSelectorSubtitle">
+                      I need a plan for while I'm there
+                    </p>
+                  </div>
+                  <ArrowForwardIcon sx={{ fill: "white" }} />
+                </div>
+                <div
+                  className="homeHeroSelector heroSecond"
+                  onClick={handleUnknownClick}
+                >
+                  <div>
+                    <h2 className="homeHeroSelectorTitle">
+                      I need destination ideas
+                    </h2>
+                    <p className="homeHeroSelectorSubtitle">
+                      Help me find places to explore
+                    </p>
+                  </div>
+                  <ArrowForwardIcon sx={{ fill: "white" }} />
+                </div>
+              </div>
             </div>
             <div className="homeExplainerContainer">
               <div>First plan free</div>
