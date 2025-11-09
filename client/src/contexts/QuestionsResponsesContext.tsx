@@ -130,7 +130,7 @@ export function QuestionsResponsesProvider({
       datesTraveling: "",
       otherTravelers: "",
       plansSoFar: "",
-      budgetRange: [1000, 5000],
+      budgetRange: [2000, 5000],
       experiencePriorities: [],
       dayStructurePreferences: [],
       tripStylePace: "",
@@ -169,7 +169,7 @@ export function QuestionsResponsesProvider({
       departingFrom: "",
       destinationPreferences: [], // climate / environment chips
       experiencePreferences: [], // Activity / experience chips
-      budgetRange: [1000, 3000],
+      budgetRange: [2000, 5000],
       maxTravelDistance: undefined, // Max distance willing to travel
       dietaryRestrictions: "",
       accessibilityNeeds: false,
