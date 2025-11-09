@@ -2,6 +2,7 @@ import BadWordsAlert from "../BadWordsAlert";
 import { useAppContext } from "../../contexts/AppContext";
 import { useQuestionsResponses } from "../../contexts/QuestionsResponsesContext";
 import QuestionProgressBar from "../progress/QuestionProgressBar";
+import CircularColor from "../progress/CircularColor";
 
 function Step3() {
   const {
@@ -11,10 +12,12 @@ function Step3() {
     setKnownDestinationData,
     knownDestinationDynamicQuestions,
   } = useQuestionsResponses();
-  const { showBadWordsAlert } = useAppContext();
+  const { showBadWordsAlert, isLoading, setIsLoading } = useAppContext();
 
   function handleClick() {
-    setCurrentStep(4);
+    // setCurrentStep(4);
+    setIsLoading(true);
+    getBudgetRangeEstimate();
   }
 
   const handleChipClick = (chip: string) => {
@@ -53,6 +56,53 @@ function Step3() {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault(); // Prevents new line
       handleClick(); // Calls the same function as the Next step button
+    }
+  };
+
+  const getBudgetRangeEstimate = async () => {
+    try {
+      const response = await fetch(
+        "/api/geminiAPI/generate-budget-ranges-known-gemini",
+        {
+          method: "POST",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            destination: knownDestinationData.destination,
+            otherTravelers: knownDestinationData.otherTravelers,
+            departingFrom: knownDestinationData.departingFrom,
+            datesTraveling: knownDestinationData.datesTraveling,
+          }),
+        }
+      );
+
+      console.log("HEre's teh Gemini response: ", response);
+
+      if (!response.ok) {
+        console.warn(`API call failed with status: ${response.status}`);
+        setIsLoading(false);
+        setCurrentStep(4);
+        return;
+      }
+
+      const textData = await response.json();
+
+      console.log("This is textdata from the response: ", textData);
+
+      if (textData[0] > 0 && textData[1] > 0) {
+        setKnownDestinationData((prev) => ({
+          ...prev,
+          budgetRange: textData,
+        }));
+
+        setIsLoading(false);
+        setCurrentStep(4);
+      }
+    } catch (error) {
+      setIsLoading(false);
+      setCurrentStep(4);
+      console.error(error);
     }
   };
 
@@ -102,6 +152,7 @@ function Step3() {
             </button>
           )}
           {showBadWordsAlert && <BadWordsAlert />}
+          {isLoading && <CircularColor />}
         </div>
         <QuestionProgressBar currentStep={currentStep} totalSteps={5} />
       </div>

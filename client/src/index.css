@@ -306,6 +306,11 @@ button {
   margin: 15px 0 5px 0;
 }
 
+.multiFormContainer p {
+  color: rgb(190, 190, 190);
+  margin: 0;
+}
+
 .multiFormContainer textarea::placeholder {
   color: rgb(180, 180, 180);
   font-style: italic;

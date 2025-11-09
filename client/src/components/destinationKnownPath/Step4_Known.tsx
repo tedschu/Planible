@@ -24,6 +24,10 @@ function Step4() {
     <div className="stepContainer">
       <div className="multiFormContainer">
         <h3>Do you have an estimated budget range for the trip?</h3>
+        <p>
+          We've set a realistic range based on your trip & preferences - you can
+          adjust this:
+        </p>
 
         <div className="budgetSliderContainer">
           <RangeSlider onKeyDown={handleKeyDown} />

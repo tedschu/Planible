@@ -27,6 +27,7 @@ function Home() {
     setKnownDestinationData,
     knownDestinationData,
     unknownDestinationData,
+    setCurrentStep,
   } = useQuestionsResponses();
   const [departure, setDeparture] = useState("");
   const [showNavButtons, setShowNavButtons] = useState(false);
@@ -128,12 +129,14 @@ function Home() {
   const handleKnownClick = () => {
     const tempObj = { ...knownDestinationData, departingFrom: departure };
     setKnownDestinationData(tempObj);
+    setCurrentStep(1);
     navigate("/build-plan");
   };
 
   const handleUnknownClick = () => {
     const tempObj = { ...unknownDestinationData, departingFrom: departure };
     setUnknownDestinationData(tempObj);
+    setCurrentStep(1);
     navigate("/find-destination");
   };
 

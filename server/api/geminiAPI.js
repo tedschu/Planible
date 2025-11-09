@@ -1184,6 +1184,64 @@ Your response must be parseable by JSON.parse() with no modifications.`;
   }
 );
 
+// Route to return dynamic budget ranges based on destination, trip length, travelers (KNOWN)
+router.post("/generate-budget-ranges-known-gemini", async (req, res) => {
+  try {
+    // Previous question / answer
+    const { destination, otherTravelers, departingFrom, datesTraveling } =
+      req.body;
+
+    // stringify the data to pass to the AAPI
+    const requestString = JSON.stringify({
+      destination: destination,
+      otherTravelers: otherTravelers,
+      departingFrom: departingFrom,
+      datesTraveling: datesTraveling,
+    });
+
+    const contents = `Review the trip information below and generate a realistic budget range for this trip.
+
+Trip Information:
+${requestString}
+
+CRITICAL INSTRUCTIONS:
+- Your ENTIRE response must be a single, valid JSON array with two numbers: [lowEstimate, highEstimate]
+- Do NOT include any text, explanations, or markdown
+- Do NOT use backticks or code fences
+- Budget range must be in US Dollars
+- Both estimates should be in increments of 250 (ex. 1000, 1250, 1500)
+- Low estimate: minimum $500
+- High estimate: maximum $10,000
+- If there are only date ranges and not specific dates, assume a trip of 5 days
+
+Consider factors like:
+- Destination cost of living
+- Trip duration
+- Accommodation style
+- Activities and experiences
+- Transportation costs
+
+Return ONLY a JSON array like: [1500, 3000]
+
+Your response must be parseable by JSON.parse() with no modifications.`;
+
+    const systemInstruction =
+      "You are an enthusiastic local travel expert who loves sharing detailed, insider knowledge. Write as if you're personally guiding a friend through the destination. Be conversational, specific, and generous with details - include timing, what to expect, why places are special, and practical tips.";
+
+    // NOTE THAT THIS CALLS THE SECOND CALLER FUNCTION TO HIT THE FLASH-LITE MODEL (FASTEST)
+    const response = await callGeminiAPIFlashLite(contents, systemInstruction);
+
+    console.log(response);
+    res.json(response);
+  } catch (error) {
+    console.error("Error returning data:", error);
+    res.status(500).json({
+      error: "Failed to retrieve a response",
+      response: error.response,
+    });
+  }
+});
+
 export default router;
 
 // ********** THIS IS A PREVIOUS VERSION OF THE PROMPT, REPLACED ON 9/18/25 TO STREAMLINE INPUT TOKENS **********
