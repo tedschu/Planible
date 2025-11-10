@@ -285,9 +285,7 @@ function Home() {
               <TravelExploreIcon
                 style={{ fill: "var(--brand-slate-light)", fontSize: "35px" }}
               />
-              <h1>
-                Skip the endless research with a personalized travel plan.
-              </h1>
+              <h1>Skip the endless research with a personalized travel plan</h1>
               <p>
                 Most travelers spend{" "}
                 <span style={{ fontStyle: "italic" }}>20+ hours</span> planning
