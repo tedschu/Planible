@@ -2345,6 +2345,13 @@ button {
   line-height: 92%;
 }
 
+.homeHeroTextContainer > h2 {
+  font-size: clamp(1.4rem, 4vw, 3rem);
+  margin: 15px 0 5px 0;
+  color: var(--text-dark-navy);
+  font-weight: 300;
+}
+
 .headerEmphasis {
   /* font-style: italic; */
   font-family: "Sugo";
@@ -2358,13 +2365,6 @@ button {
   background: linear-gradient(180deg, transparent 87%, var(--ocean-blue) 60%);
   /* padding: 0 6px; */
   /* color: var(--ocean-blue); */
-}
-
-.homeHeroTextContainer > h2 {
-  font-size: clamp(1.4rem, 4vw, 3rem);
-  margin: 5px;
-  color: var(--text-dark-navy);
-  font-weight: 300;
 }
 
 .heroFormContainer {
@@ -2532,7 +2532,7 @@ button {
   display: grid;
   grid-template: 1fr / 1fr;
   width: 90%;
-  padding: 15px;
+  padding: 5px;
   box-sizing: border-box;
 }
 
@@ -2578,13 +2578,13 @@ button {
 
 .heroImg.animate {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(-15px);
   animation-delay: 0s;
 }
 
 .heroImg2.animate {
   opacity: 1;
-  transform: translate(0px, 20px); /* original position */
+  transform: translate(0px, 40px); /* original position */
   animation-delay: 0.15s;
 }
 
