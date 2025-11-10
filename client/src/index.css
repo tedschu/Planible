@@ -679,6 +679,105 @@ button {
   margin: 0 10px 0 0;
 }
 
+.multiDestContentContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+  max-width: 500px;
+  /* background: rgb(26, 37, 43, 0.7); */
+  border-radius: 10px;
+  overflow: hidden;
+  /* border: 1px solid rgb(212, 178, 79, 0.4); */
+  margin: 40px 0 10px 0;
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 1px 2px 8px rgba(101, 101, 101, 0.5);
+  padding: 0;
+}
+
+.multiDestContentContainer > h2 {
+  color: white;
+  font-size: 20px;
+  margin: 0;
+  font-weight: normal;
+}
+
+.multiDestSelectContainer {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  /* gap: 15px; */
+}
+
+.multiDestSelector {
+  display: flex;
+  /* border-radius: 11px; */
+  padding: 10px 10px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+
+.multiSelected {
+  /* background: rgb(74, 144, 226, 0.4); */
+  /* border: 2px solid var(--ocean-blue); */
+  /* background: var(--ocean-blue); */
+  background: rgb(74, 144, 226, 0.7);
+}
+
+.multiSelected:hover {
+  background: rgba(64, 132, 208);
+}
+
+.multiUnselected {
+  /* background: rgba(181, 210, 244, 0.4); */
+  /* border: 2px solid rgb(223, 223, 223); */
+  /* border: 1px solid rgba(181, 210, 244, 0.2); */
+  box-sizing: border-box;
+  color: white;
+  background: rgba(49, 69, 81, 0.7);
+}
+
+.multiUnselected:hover {
+  background: rgba(77, 106, 122, 0.9);
+}
+
+.multiPulse {
+  color: lightgray;
+  /* font-style: italic; */
+  font-weight: normal;
+  font-size: 14px;
+  animation: pulse 1.5s infinite ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2); /* Expands slightly beyond the button size */
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0); /* Resets for the next iteration */
+    opacity: 0.4;
+  }
+}
+
+.multiDestLocation {
+  margin: 0;
+  flex: 1;
+  font-size: 16px;
+  color: white;
+}
+
 .resultsFullContentContainer {
   width: 90%;
   display: flex;
