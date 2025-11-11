@@ -12,9 +12,12 @@ function Testimonials() {
     {
       name: "Caitlin M.",
       quote_first_paragraph:
-        "Planible is my new favorite travel site. The interface is incredibly easy to use, and has so many thoughtful details built into the experience. It asks about things most travel tools overlook—like dietary restrictions and accessibility needs—so I feel like my trip is tailored to me, not just a generic itinerary.",
+        "Planible is my new favorite travel site. The interface is incredibly easy to use, and has so many thoughtful details built in. It asks about things most travel tools overlook—like dietary restrictions and accessibility needs—so I feel like my trip is tailored to me.",
       quote_second_paragraph:
-        "It’s like having a personalized travel guide in my pocket, one that thinks ahead about the details that actually matter to you and your family. For anyone who wants stress-free travel planning with a personal touch, I’d highly recommend it.",
+        "For anyone who wants stress-free travel planning with a personal touch, I’d highly recommend it.",
+      //     quote_second_paragraph:
+      // "It’s like having a personalized travel guide in my pocket, one that thinks ahead about the details that actually matter to you and your family. For anyone who wants stress-free travel planning with a personal touch, I’d highly recommend it.",
+
       link_text: "See her plans for Lisbon + New Orleans",
       plan_img_src: itineraryExample,
       headshot_img_src: caitlin,

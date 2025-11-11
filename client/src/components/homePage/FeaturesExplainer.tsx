@@ -30,16 +30,7 @@ function FeaturesExplainer() {
         to your plans.
       </p>
       <div className="homeFeaturesImageContainer">
-        <img
-          src={itineraryImageTop}
-          alt=""
-          style={{
-            borderRadius: "15px",
-            maxWidth: "750px",
-            width: "90%",
-            margin: "30px 0",
-          }}
-        />
+        <img src={itineraryImageTop} alt="itinerary" />
         {/* <img
           src={itineraryImageCompare}
           alt=""

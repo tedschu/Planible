@@ -3334,6 +3334,16 @@ button {
   position: relative;
   justify-content: center;
   align-items: center;
+  border: 9px solid rgb(228, 228, 219);
+  max-width: 750px;
+  width: 90%;
+  border-radius: 12px;
+  margin: 30px 0;
+}
+
+.homeFeaturesImageContainer > img {
+  width: 100%;
+  border-radius: 10px;
 }
 
 .homeFeaturesImgCompare {
@@ -3372,6 +3382,7 @@ button {
   padding: 0px 20px 15px 20px;
   gap: 25px;
   animation: fadeIn 0.9s ease-in-out;
+  /* min-height: 500px; */
 
   /* padding: 40px 0; */
   /* background-image: url("../src/assets/images/starry-background_small.webp");
