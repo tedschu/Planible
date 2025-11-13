@@ -21,7 +21,7 @@ function ResultsDestinationUnknown() {
   // State tracking whether first API call is complete
   // const [hasResponse, setHasResponse] = useState(false);
 
-  // const [showFullResults, setShowFullResults] = useState(false);
+  // const [showFullResults, setShowFullResults] = useState(false;
   // const [isGeminiLoading, setIsGeminiLoading] = useState(false);
   const [error, setError] = useState<string>("");
 
