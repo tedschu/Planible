@@ -98,7 +98,6 @@ function ResultsDestinationUnknown() {
       // const response = await fetch("/api/anthropicAPI/recommendation", {
 
       const response = await fetch(
-        // "/api/anthropicAPI/recommendation-unknown-first",
         "/api/geminiAPI/recommendation-unknown-first-gemini",
 
         {
@@ -190,16 +189,11 @@ function ResultsDestinationUnknown() {
         console.log("This is secondDestData: ", secondDestData);
         console.log("Here's thumbnailData: ", thumbnailData);
 
-        // STEP 2: Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
-        if (secondDestData?.success) {
-          await updatePlanCounts();
-          // STEP 3: Send confirmation email with trip plan to user
-          await sendConfirmationEmail(planData, textData, imageURL);
-        } else {
-          console.error(
-            "Second destination had an error - did not charge customer (decrement plan count) or send confirmation email"
-          );
-        }
+        //Removed validation from these steps (can fix image generation error afterwards):
+        // Step 2: Update the planCounts in the DB (increment free plan OR decrement paid plans)
+        await updatePlanCounts();
+        // STEP 3: Send confirmation email with trip plan to user
+        await sendConfirmationEmail(planData, textData, imageURL);
 
         // Once the plan is completed and state updated, send the user to their full (paid / free) plan page (planible.co/plans/123):
         navigate(`/plans/${planData.planId}`);

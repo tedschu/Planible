@@ -217,6 +217,14 @@ async function callGeminiAPIFlashLite(contents, systemInstruction) {
 }
 
 router.post("/recommendation-unknown-first-gemini", async (req, res) => {
+  // Simplest SSE alternative in order to keep client-side connection alive
+  // Had sometimes timed out at ~40 seconds (particularly on mobile)
+  // This will just add a " " to the JSON response every 20 seconds, keeping the connection alive
+
+  res.setHeader("Content-Type", "application/json");
+  res.setHeader("Transfer-Encoding", "chunked");
+  const heartbeat = setInterval(() => res.write(" "), 20000);
+
   try {
     const { firstName } = req.body;
 
@@ -316,18 +324,40 @@ CRITICAL RULES:
 
     console.log("This is response from the prompt:", response);
 
-    res.json(response);
+    clearInterval(heartbeat);
+
+    // res.json(response);
+    res.write(JSON.stringify(response));
+    res.end();
   } catch (error) {
-    console.error("Error returning data:", error);
-    res.status(500).json({
-      error: "Failed to retrieve a response",
-      response: error.response,
-    });
+    clearInterval(heartbeat);
+
+    // console.error("Error returning data:", error);
+    // res.status(500).json({
+    //   error: "Failed to retrieve a response",
+    //   response: error.response,
+    // });
+    res.statusCode = 500;
+    res.write(
+      JSON.stringify({
+        error: "Failed to retrieve a response",
+        response: error.response,
+      })
+    );
+    res.end();
   }
 });
 
 // Call to get second set of recommendations (server-side)
 router.post("/recommendation-unknown-second-gemini", async (req, res) => {
+  // Simplest SSE alternative in order to keep client-side connection alive
+  // Had sometimes timed out at ~40 seconds (particularly on mobile)
+  // This will just add a " " to the JSON response every 20 seconds, keeping the connection alive
+
+  res.setHeader("Content-Type", "application/json");
+  res.setHeader("Transfer-Encoding", "chunked");
+  const heartbeat = setInterval(() => res.write(" "), 20000);
+
   try {
     const { firstName, firstDestination } = req.body;
 
@@ -428,18 +458,39 @@ CRITICAL RULES:
 
     console.log("This is response from the prompt:", response);
 
-    res.json(response);
+    // res.json(response);
+
+    clearInterval(heartbeat);
+
+    res.write(JSON.stringify(response));
+    res.end();
   } catch (error) {
-    console.error("Error returning data:", error);
-    res.status(500).json({
-      error: "Failed to retrieve a response",
-      response: error.response,
-    });
+    // console.error("Error returning data:", error);
+    // res.status(500).json({
+    //   error: "Failed to retrieve a response",
+    //   response: error.response,
+    // });
+    res.statusCode = 500;
+    res.write(
+      JSON.stringify({
+        error: "Failed to retrieve a response",
+        response: error.response,
+      })
+    );
+    res.end();
   }
 });
 
 // "Known" path FULL CALL (e.g. user knows destination already) call to get recommendations
 router.post("/recommendation-known-gemini", async (req, res) => {
+  // Simplest SSE alternative in order to keep client-side connection alive
+  // Had sometimes timed out at ~40 seconds (particularly on mobile)
+  // This will just add a " " to the JSON response every 20 seconds, keeping the connection alive
+
+  res.setHeader("Content-Type", "application/json");
+  res.setHeader("Transfer-Encoding", "chunked");
+  const heartbeat = setInterval(() => res.write(" "), 20000);
+
   try {
     const { firstName } = req.body;
 
@@ -545,14 +596,26 @@ CRITICAL RULES:
 
     const response = await callGeminiAPI(contents, systemInstruction);
 
-    console.log(response);
-    res.json(response);
+    clearInterval(heartbeat);
+
+    // res.json(response);
+    res.write(JSON.stringify(response));
+    res.end();
   } catch (error) {
-    console.error("Error returning data:", error);
-    res.status(500).json({
-      error: "Failed to retrieve a response",
-      response: error.response,
-    });
+    // console.error("Error returning data:", error);
+    // res.status(500).json({
+    //   error: "Failed to retrieve a response",
+    //   response: error.response,
+    // });
+
+    res.statusCode = 500;
+    res.write(
+      JSON.stringify({
+        error: "Failed to retrieve a response",
+        response: error.response,
+      })
+    );
+    res.end();
   }
 });
 

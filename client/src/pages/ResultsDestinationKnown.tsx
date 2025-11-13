@@ -101,6 +101,8 @@ function ResultsDestinationKnown() {
         }
       );
 
+      console.log("Here's the Gemini response: ", response);
+
       if (!response.ok) {
         // Handle retryable errors
         if (
