@@ -745,7 +745,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                 />
               </div>
               <div className="planContentBlock">
-                <h2>Places to eat:</h2>
+                <h2 className="resultsSectionHeader">Places to eat:</h2>
 
                 <RestaurantsSecond
                   plan={plan}
