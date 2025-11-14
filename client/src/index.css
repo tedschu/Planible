@@ -662,10 +662,10 @@ button {
   );
 }
 
-.resultContentContainer h2 {
+/* .resultContentContainer > h2 {
   font-size: 20px;
   margin: 15px 0 5px 0;
-}
+} */
 
 .resultContentContainer li {
   list-style: none;
@@ -893,27 +893,108 @@ button {
 .resultsInfoBox {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--moss-green);
+  /* border: 1px solid rgb(231, 231, 231); */
+  justify-content: center;
+  align-items: center;
   border-radius: 10px;
   margin: 15px 0;
   text-align: left;
   box-sizing: border-box;
+  /* background: rgb(230, 230, 230); */
+}
+
+.resultsSectionHeader {
+  text-align: center;
+  /* background: linear-gradient(to bottom, var(--ocean-blue) 0%, #3672b6 100%); */
+  /* padding: 5px 0; */
+  /* border-radius: 12px; */
+  color: var(--text-dark-navy);
+  margin: 20px 0 0 0;
+  font-size: 22px;
+}
+
+.itineraryTip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(255, 248, 211);
+  margin: 15px 0 0 7px;
+  gap: 1px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid rgb(224, 191, 1);
+  position: relative;
+}
+
+.itineraryTipPopup {
+  position: absolute;
+  width: 250px;
+  top: 40px;
+  left: -170px;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 2px 1px 5px rgb(183, 183, 183);
+  border: 1px solid gold;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.itineraryTipPopupText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+}
+
+.itineraryTipPopupText > h2 {
+  margin: 0;
+}
+
+.itineraryTipPopupText > p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* arrow */
+.itineraryTipTriangle {
+  position: absolute;
+  left: 184px;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  background-color: white;
+  border-left: 1px solid gold;
+  border-top: 1px solid gold;
+  transform: rotate(45deg);
+}
+
+.resultsInfoBoxWrapper {
+  display: flex;
+  flex-direction: column;
+  /* row */
+  justify-content: center;
+  align-items: center;
+  /* flex-start */
+  border-top: 1px solid rgb(226, 226, 226);
+  margin: 5px 0 0 0;
+}
+
+.infoBoxBottom {
+  border-bottom: 1px solid rgb(226, 226, 226);
+  margin-bottom: 10px;
 }
 
 .resultsInfoBoxText {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--moss-green);
-  /* gap: 10px; */
   padding: 10px;
-}
-
-.resultsInfoBox * {
   font-size: 14px;
-}
-
-.resultsInfoBox > h2 {
-  padding: 0 5px;
 }
 
 .resultsInfoBoxText-header {
@@ -923,11 +1004,18 @@ button {
   align-items: center;
   text-align: center;
   /* background-color: var(--forest-green); */
-  color: var(--forest-green);
+  color: var(--text-dark-navy);
   padding: 0px 10px;
   margin-bottom: 5px;
   box-sizing: border-box;
   font-weight: bold;
+  font-size: 16px;
+}
+
+.itineraryHeaderContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .resultsInfoBoxText-p {
@@ -5105,12 +5193,18 @@ button {
   }
 
   .resultsInfoBoxText {
-    flex-direction: row;
-    padding: 7px 0;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    font-size: 14px;
   }
 
   .resultsInfoBoxText-header {
-    margin-bottom: 0px;
+    display: flex;
+    justify-content: flex-start;
+    text-align: left;
+    margin-bottom: 5px;
+    padding: 0;
   }
 
   .multiFormInputBlock {
@@ -5279,6 +5373,14 @@ button {
 
   .homeHeroSelectorTitle {
     font-size: 20px;
+  }
+
+  .resultsInfoBoxWrapper {
+    flex-direction: row;
+    /* row */
+
+    align-items: flex-start;
+    /* flex-start */
   }
 }
 

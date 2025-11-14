@@ -17,6 +17,12 @@ import Restaurants from "../../resultsItems/Restaurants";
 import Activities from "../../resultsItems/Activities";
 import UpgradePrompt from "../../UpgradePrompt";
 import EditFeaturePopup from "../../EditFeaturePopup";
+import DateRangeIcon from "@mui/icons-material/DateRange";
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import LuggageIcon from "@mui/icons-material/Luggage";
+import LightbulbOutlineIcon from "@mui/icons-material/LightbulbOutline";
+import PlaceIcon from "@mui/icons-material/Place";
+import ItineraryTipPopup from "../../ItineraryTipPopup";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -42,6 +48,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
   const [showEditFeatureModal, setShowEditFeatureModal] = useState(false);
+  const [showItineraryTip, setShowItineraryTip] = useState(false);
 
   const openSharePlan = (id: number, destination: string, imageUrl: string) => {
     // Update planID state value
@@ -253,7 +260,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
             />
           )}
           <div className="planContentBlock">
-            <h2>Where to stay:</h2>
+            <h2 className="resultsSectionHeader">Where to stay:</h2>
 
             <PlacesToStay
               plan={plan}
@@ -262,7 +269,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           </div>
 
           <div className="planContentBlock">
-            <h2>Places to eat:</h2>
+            <h2 className="resultsSectionHeader">Places to eat:</h2>
 
             <Restaurants
               plan={plan}
@@ -271,45 +278,118 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
           </div>
 
           <div className="planContentBlock">
-            <h2>Things to do while you're there:</h2>
+            <h2 className="resultsSectionHeader">
+              Things to do while you're there:
+            </h2>
             <Activities setIsImageModalOpen={setIsImageModalOpen} plan={plan} />
           </div>
 
           <div className="resultsInfoBox">
-            <h2 style={{ textAlign: "center", fontWeight: "normal" }}>
+            <h2 className="resultsSectionHeader">
               Important info for your trip:
             </h2>
-            <div className="resultsInfoBoxText">
-              <div className="resultsInfoBoxText-header">Best time to go:</div>
-              <div className="resultsInfoBoxText-p">
-                {plan?.plan_data?.destination?.time_to_go}
+            <div className="resultsInfoBoxWrapper">
+              <DateRangeIcon
+                sx={{
+                  backgroundColor: "rgba(230, 230, 230, 1)",
+                  padding: "5px",
+                  borderRadius: "10px",
+                  marginTop: "15px",
+                }}
+              />
+              <div className="resultsInfoBoxText">
+                <div className="resultsInfoBoxText-header">Best time to go</div>
+                <div className="resultsInfoBoxText-p">
+                  {plan?.plan_data?.destination?.time_to_go}
+                </div>
               </div>
             </div>
-            <div className="resultsInfoBoxText">
-              <div className="resultsInfoBoxText-header">Estimated cost:</div>
-              <div className="resultsInfoBoxText-p">
-                {plan?.plan_data?.destination?.estimated_cost}
+            <div className="resultsInfoBoxWrapper">
+              <AttachMoneyIcon
+                sx={{
+                  backgroundColor: "rgba(230, 230, 230, 1)",
+                  padding: "5px",
+                  borderRadius: "10px",
+                  marginTop: "15px",
+                }}
+              />
+              <div className="resultsInfoBoxText">
+                <div className="resultsInfoBoxText-header">Estimated cost</div>
+                <div className="resultsInfoBoxText-p">
+                  {plan?.plan_data?.destination?.estimated_cost}
+                </div>
               </div>
             </div>
+
             {plan?.plan_data?.destination?.what_to_pack && (
-              <>
+              <div className="resultsInfoBoxWrapper">
+                <LuggageIcon
+                  sx={{
+                    backgroundColor: "rgba(230, 230, 230, 1)",
+                    padding: "5px",
+                    borderRadius: "10px",
+                    marginTop: "15px",
+                  }}
+                />
                 <div className="resultsInfoBoxText">
-                  <div className="resultsInfoBoxText-header">What to pack:</div>
+                  <div className="resultsInfoBoxText-header">What to pack</div>
                   <div className="resultsInfoBoxText-p">
-                    {plan?.plan_data?.destination?.what_to_pack}
+                    {plan?.plan_data.destination?.what_to_pack}
                   </div>
                 </div>
-              </>
+              </div>
             )}
-            <div className="resultsInfoBoxText">
-              <div className="resultsInfoBoxText-header">Other tips:</div>
-              <div className="resultsInfoBoxText-p">
-                {plan?.plan_data?.destination?.helpful_tips}
+
+            <div className="resultsInfoBoxWrapper infoBoxBottom">
+              <PlaceIcon
+                sx={{
+                  backgroundColor: "rgba(230, 230, 230, 1)",
+                  padding: "5px",
+                  borderRadius: "10px",
+                  marginTop: "15px",
+                }}
+              />
+              <div className="resultsInfoBoxText">
+                <div className="resultsInfoBoxText-header">Other tips</div>
+                <div className="resultsInfoBoxText-p">
+                  {plan?.plan_data?.destination?.helpful_tips}
+                </div>
               </div>
             </div>
           </div>
+
           <div className="resultsItineraryContainer">
-            <h2>Your itinerary:</h2>
+            <div className="itineraryHeaderContainer">
+              <h2 className="resultsSectionHeader">Your itinerary</h2>
+              <div
+                className="itineraryTip"
+                onClick={() => setShowItineraryTip(true)}
+              >
+                <LightbulbOutlineIcon
+                  sx={{
+                    fill: "rgba(131, 111, 0, 1)",
+                    width: "16px",
+                    height: "16px",
+
+                    // background: "gold",
+                  }}
+                />
+                <p
+                  style={{
+                    margin: "0",
+                    color: "rgba(131, 111, 0, 1)",
+                    fontSize: "12px",
+                  }}
+                >
+                  Tip
+                </p>
+                {showItineraryTip && (
+                  <ItineraryTipPopup
+                    setShowItineraryTip={setShowItineraryTip}
+                  />
+                )}
+              </div>
+            </div>
             {plan?.plan_data?.destination?.itinerary?.map((day, index) => {
               return (
                 <div className="itineraryDayContainer" key={index}>
