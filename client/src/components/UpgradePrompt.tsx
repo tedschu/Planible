@@ -14,7 +14,7 @@ function UpgradePrompt({ setShowUpgradePrompt }: UpgradePromptProps) {
       <div className="upgradePromptSubContainer upgradeLeft">
         <ErrorOutlineIcon />
         <p style={{ fontSize: "14px" }}>
-          Like this plan? Unlock all 3 days plus editing, downloads, and
+          Like this plan? Unlock the full itinerary plus editing, downloads, and
           sharing.
         </p>
       </div>

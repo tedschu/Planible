@@ -255,6 +255,10 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                     sx={{ fontSize: "extra large", fill: "white" }}
                   />
                 </button>
+
+                {showTooltip && (
+                  <PlanEditTooltip setShowTooltip={setShowTooltip} />
+                )}
               </>
             )}
           </div>

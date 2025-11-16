@@ -276,6 +276,7 @@ function Home() {
             alt="paper airplane"
           /> */}
         </div>
+        <div className="homeDivider"></div>
         {/* <div className="divider"> t</div>
 
         {/* BOTTOM HALF / CONTENT SECTION */}

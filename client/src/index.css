@@ -2558,7 +2558,7 @@ button {
   max-width: 1400px;
   /* height: 600px; */
   padding: 40px 0 50px 0;
-  margin: 25px 0;
+  margin: 25px 0 5px 0;
   overflow: hidden;
   /* background: linear-gradient(
     to bottom,
@@ -2576,6 +2576,13 @@ button {
   /* box-sizing: border-box; */
   position: relative;
   box-sizing: border-box;
+}
+
+.homeDivider {
+  width: 90%;
+  height: 1px;
+  background: #dde1e5;
+  margin: 10px 0 40px 0;
 }
 
 .homeHeroTextContainer {

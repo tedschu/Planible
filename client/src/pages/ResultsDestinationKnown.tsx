@@ -316,8 +316,8 @@ function ResultsDestinationKnown() {
     try {
       console.log("Calling getFirstThumbnails...");
 
-      console.log("Returning null in thumbnails for testing...");
-      return null;
+      // console.log("Returning null in thumbnails for testing...");
+      // return null;
 
       const response = await fetch(
         "/api/google-places-api/get-thumbnail-images",

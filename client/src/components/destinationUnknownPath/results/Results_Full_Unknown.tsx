@@ -25,6 +25,8 @@ import LuggageIcon from "@mui/icons-material/Luggage";
 import LightbulbOutlineIcon from "@mui/icons-material/LightbulbOutline";
 import PlaceIcon from "@mui/icons-material/Place";
 import ItineraryTipPopup from "../../ItineraryTipPopup";
+import PlanUpgradeBox from "../../PlanUpgradeBox";
+import PlanUpgradeBoxUnknown from "../../PlanUpgradeBoxUnknown";
 
 type ResultsProps = {
   plan: Plan;
@@ -198,6 +200,8 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       {showUpgradePrompt && (
         <UpgradePrompt setShowUpgradePrompt={setShowUpgradePrompt} />
       )}
+
+      {/* DESTINATION SELECTOR AT THE TOP OF THE PAGE */}
       <div className="multiDestContentContainer">
         {/* <h2>Your destinations</h2> */}
         <div className="multiDestSelectContainer">
@@ -245,76 +249,105 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                 setShowEditFeatureModal={setShowEditFeatureModal}
               />
             )}
-            {showShareButton && (
+
+            {plan.is_paid ? (
+              // PLAN IS PAID
               <>
-                <button
-                  type="button"
-                  className="icons"
-                  onClick={() =>
-                    openSharePlan(
-                      planID,
-                      plan.plan_data.destination.location,
-                      plan.plan_data.second_destination.location,
-                      plan.photos_first_destination[0]
-                    )
-                  }
-                >
-                  <PeopleIcon sx={{ fontSize: "extra large" }} />
-                </button>
-                {(plan.modified_first_destination_count ?? 0) < 2 &&
-                  userInfo.plansPurchasedTotal > 0 && (
+                {showShareButton && (
+                  <>
                     <button
                       type="button"
                       className="icons"
                       onClick={() =>
-                        openEditModal(
+                        openSharePlan(
                           planID,
-                          plan.plan_data.destination,
-                          "destination",
-                          plan.modified_first_destination_count ?? 0
+                          plan.plan_data.destination.location,
+                          plan.plan_data.second_destination.location,
+                          plan.photos_first_destination[0]
                         )
                       }
                     >
-                      <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                      <PeopleIcon sx={{ fontSize: "extra large" }} />
                     </button>
-                  )}
-                {userInfo.plansPurchasedTotal === 0 && (
+                    {(plan.modified_first_destination_count ?? 0) < 2 &&
+                      userInfo.plansPurchasedTotal > 0 && (
+                        <button
+                          type="button"
+                          className="icons"
+                          onClick={() =>
+                            openEditModal(
+                              planID,
+                              plan.plan_data.destination,
+                              "destination",
+                              plan.modified_first_destination_count ?? 0
+                            )
+                          }
+                        >
+                          <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                        </button>
+                      )}
+                  </>
+                )}
+
+                {isDownloading ? (
                   <button
                     type="button"
-                    className="iconsGray"
-                    onClick={() => setShowEditFeatureModal(true)}
+                    className="icons"
+                    disabled={isDownloading}
                   >
-                    <ModeEditIcon
-                      sx={{ fontSize: "extra large", fill: "white" }}
+                    <DownloadIcon
+                      sx={{ fontSize: "extra large", opacity: "0.3" }}
                     />
                   </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadPDF(
+                        plan.plan_data.destination,
+                        plan.photos_first_destination[0]
+                      )
+                    }
+                    className="icons"
+                    disabled={isDownloading}
+                  >
+                    <DownloadIcon sx={{ fontSize: "extra large" }} />
+                  </button>
                 )}
+              </>
+            ) : (
+              // PLAN IS NOT PAID
+              <>
+                <button
+                  type="button"
+                  className="iconsGray"
+                  onClick={() => setShowEditFeatureModal(true)}
+                >
+                  <PeopleIcon sx={{ fontSize: "extra large", fill: "white" }} />
+                </button>
+                <button
+                  type="button"
+                  className="iconsGray"
+                  onClick={() => setShowEditFeatureModal(true)}
+                >
+                  <ModeEditIcon
+                    sx={{ fontSize: "extra large", fill: "white" }}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowEditFeatureModal(true)}
+                  className="iconsGray"
+                >
+                  <DownloadIcon
+                    sx={{ fontSize: "extra large", fill: "white" }}
+                  />
+                </button>
+
                 {showTooltip && (
                   <PlanEditTooltip setShowTooltip={setShowTooltip} />
                 )}
               </>
-            )}
-
-            {isDownloading ? (
-              <button type="button" className="icons" disabled={isDownloading}>
-                <DownloadIcon
-                  sx={{ fontSize: "extra large", opacity: "0.3" }}
-                />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() =>
-                  downloadPDF(
-                    plan.plan_data.destination,
-                    plan.photos_first_destination[0]
-                  )
-                }
-                className="icons"
-                disabled={isDownloading}
-              >
-                <DownloadIcon sx={{ fontSize: "extra large" }} />
-              </button>
             )}
           </div>
 
@@ -474,6 +507,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               </div>
             </div>
             {plan?.plan_data?.destination?.itinerary?.map((day, index) => {
+              // If this is an unpaid (ex. free) plan, only render the first day in the itinerary
+              if (!plan.is_paid && index > 0) return null;
+
               return (
                 <div className="itineraryDayContainer" key={index}>
                   <div className="itineraryDayHeader">
@@ -524,6 +560,9 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
               );
             })}
           </div>
+
+          {/* Plan upgrade box (shown for unpaid plans) */}
+          {!plan.is_paid && <PlanUpgradeBox plan={plan} planID={planID} />}
         </div>
       </div>
 
@@ -640,77 +679,107 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                     setShowEditFeatureModal={setShowEditFeatureModal}
                   />
                 )}
-                {showShareButton && (
+
+                {plan.is_paid ? (
+                  // PLAN IS PAID
                   <>
-                    <button
-                      type="button"
-                      className="icons"
-                      onClick={() =>
-                        openSharePlan(
-                          planID,
-                          plan.plan_data.destination.location,
-                          plan.plan_data.second_destination.location,
-                          plan.photos_second_destination[0]
-                        )
-                      }
-                    >
-                      <PeopleIcon sx={{ fontSize: "extra large" }} />
-                    </button>
-                    {(plan.modified_second_destination_count ?? 0) < 2 &&
-                      userInfo.plansPurchasedTotal > 0 && (
+                    {showShareButton && (
+                      <>
                         <button
                           type="button"
                           className="icons"
                           onClick={() =>
-                            openEditModal(
+                            openSharePlan(
                               planID,
-                              plan.plan_data.second_destination,
-                              "second_destination",
-                              plan.modified_second_destination_count ?? 0
+                              plan.plan_data.destination.location,
+                              plan.plan_data.second_destination.location,
+                              plan.photos_second_destination[0]
                             )
                           }
                         >
-                          <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                          <PeopleIcon sx={{ fontSize: "extra large" }} />
                         </button>
-                      )}
-                    {userInfo.plansPurchasedTotal === 0 && (
+                        {(plan.modified_second_destination_count ?? 0) < 2 &&
+                          userInfo.plansPurchasedTotal > 0 && (
+                            <button
+                              type="button"
+                              className="icons"
+                              onClick={() =>
+                                openEditModal(
+                                  planID,
+                                  plan.plan_data.second_destination,
+                                  "second_destination",
+                                  plan.modified_second_destination_count ?? 0
+                                )
+                              }
+                            >
+                              <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                            </button>
+                          )}
+                      </>
+                    )}
+
+                    {isDownloading ? (
                       <button
                         type="button"
-                        className="iconsGray"
-                        onClick={() => setShowEditFeatureModal(true)}
+                        className="icons"
+                        disabled={isDownloading}
                       >
-                        <ModeEditIcon
-                          sx={{ fontSize: "extra large", fill: "white" }}
+                        <DownloadIcon
+                          sx={{ fontSize: "extra large", opacity: "0.3" }}
                         />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadPDF(
+                            plan.plan_data.second_destination,
+                            plan.photos_second_destination[0]
+                          )
+                        }
+                        className="icons"
+                        disabled={isDownloading}
+                      >
+                        <DownloadIcon sx={{ fontSize: "extra large" }} />
                       </button>
                     )}
                   </>
-                )}
-
-                {isDownloading ? (
-                  <button
-                    type="button"
-                    className="icons"
-                    disabled={isDownloading}
-                  >
-                    <DownloadIcon
-                      sx={{ fontSize: "extra large", opacity: "0.3" }}
-                    />
-                  </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      downloadPDF(
-                        plan.plan_data.second_destination,
-                        plan.photos_second_destination[0]
-                      )
-                    }
-                    className="icons"
-                    disabled={isDownloading}
-                  >
-                    <DownloadIcon sx={{ fontSize: "extra large" }} />
-                  </button>
+                  // PLAN IS NOT PAID
+                  <>
+                    <button
+                      type="button"
+                      className="iconsGray"
+                      onClick={() => setShowEditFeatureModal(true)}
+                    >
+                      <PeopleIcon
+                        sx={{ fontSize: "extra large", fill: "white" }}
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      className="iconsGray"
+                      onClick={() => setShowEditFeatureModal(true)}
+                    >
+                      <ModeEditIcon
+                        sx={{ fontSize: "extra large", fill: "white" }}
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowEditFeatureModal(true)}
+                      className="iconsGray"
+                    >
+                      <DownloadIcon
+                        sx={{ fontSize: "extra large", fill: "white" }}
+                      />
+                    </button>
+
+                    {showTooltip && (
+                      <PlanEditTooltip setShowTooltip={setShowTooltip} />
+                    )}
+                  </>
                 )}
               </div>
 
@@ -737,198 +806,213 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
                 />
               )}
 
-              <div className="planContentBlock">
-                <h2 className="resultsSectionHeader">Where to stay:</h2>
-                <PlacesToStaySecond
-                  plan={plan}
-                  setIsImageModalOpen={setIsImageModalOpen}
-                />
-              </div>
-              <div className="planContentBlock">
-                <h2 className="resultsSectionHeader">Places to eat:</h2>
-
-                <RestaurantsSecond
-                  plan={plan}
-                  setIsImageModalOpen={setIsImageModalOpen}
-                />
-              </div>
-
-              <div className="planContentBlock">
-                <h2 className="resultsSectionHeader">
-                  Things to do while you're there:
-                </h2>
-
-                <ActivitiesSecond
-                  plan={plan}
-                  setIsImageModalOpen={setIsImageModalOpen}
-                />
-              </div>
-
-              <div className="resultsInfoBox">
-                <h2 className="resultsSectionHeader">
-                  Important info for your trip:
-                </h2>
-                <div className="resultsInfoBoxWrapper">
-                  <DateRangeIcon
-                    sx={{
-                      backgroundColor: "rgba(230, 230, 230, 1)",
-                      padding: "5px",
-                      borderRadius: "10px",
-                      marginTop: "15px",
-                    }}
-                  />
-                  <div className="resultsInfoBoxText">
-                    <div className="resultsInfoBoxText-header">
-                      Best time to go
-                    </div>
-                    <div className="resultsInfoBoxText-p">
-                      {plan?.plan_data?.second_destination?.time_to_go}
-                    </div>
-                  </div>
-                </div>
-                <div className="resultsInfoBoxWrapper">
-                  <AttachMoneyIcon
-                    sx={{
-                      backgroundColor: "rgba(230, 230, 230, 1)",
-                      padding: "5px",
-                      borderRadius: "10px",
-                      marginTop: "15px",
-                    }}
-                  />
-                  <div className="resultsInfoBoxText">
-                    <div className="resultsInfoBoxText-header">
-                      Estimated cost
-                    </div>
-                    <div className="resultsInfoBoxText-p">
-                      {plan?.plan_data?.second_destination?.estimated_cost}
-                    </div>
-                  </div>
-                </div>
-
-                {plan?.plan_data?.second_destination?.what_to_pack && (
-                  <div className="resultsInfoBoxWrapper">
-                    <LuggageIcon
-                      sx={{
-                        backgroundColor: "rgba(230, 230, 230, 1)",
-                        padding: "5px",
-                        borderRadius: "10px",
-                        marginTop: "15px",
-                      }}
+              {/* ONLY RENDER THIS CONTENT IF THE PLAN IS PAID (plan.is_paid) */}
+              {plan.is_paid ? (
+                <>
+                  <div className="planContentBlock">
+                    <h2 className="resultsSectionHeader">Where to stay:</h2>
+                    <PlacesToStaySecond
+                      plan={plan}
+                      setIsImageModalOpen={setIsImageModalOpen}
                     />
-                    <div className="resultsInfoBoxText">
-                      <div className="resultsInfoBoxText-header">
-                        What to pack
-                      </div>
-                      <div className="resultsInfoBoxText-p">
-                        {plan?.plan_data.second_destination?.what_to_pack}
-                      </div>
-                    </div>
                   </div>
-                )}
+                  <div className="planContentBlock">
+                    <h2 className="resultsSectionHeader">Places to eat:</h2>
 
-                <div className="resultsInfoBoxWrapper infoBoxBottom">
-                  <PlaceIcon
-                    sx={{
-                      backgroundColor: "rgba(230, 230, 230, 1)",
-                      padding: "5px",
-                      borderRadius: "10px",
-                      marginTop: "15px",
-                    }}
-                  />
-                  <div className="resultsInfoBoxText">
-                    <div className="resultsInfoBoxText-header">Other tips</div>
-                    <div className="resultsInfoBoxText-p">
-                      {plan?.plan_data?.second_destination?.helpful_tips}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="resultsItineraryContainer">
-                <div className="itineraryHeaderContainer">
-                  <h2 className="resultsSectionHeader">Your itinerary</h2>
-                  <div
-                    className="itineraryTip"
-                    onClick={() => setShowItineraryTip(true)}
-                  >
-                    <LightbulbOutlineIcon
-                      sx={{
-                        fill: "rgba(131, 111, 0, 1)",
-                        width: "16px",
-                        height: "16px",
-
-                        // background: "gold",
-                      }}
+                    <RestaurantsSecond
+                      plan={plan}
+                      setIsImageModalOpen={setIsImageModalOpen}
                     />
-                    <p
-                      style={{
-                        margin: "0",
-                        color: "rgba(131, 111, 0, 1)",
-                        fontSize: "12px",
-                      }}
-                    >
-                      Tip
-                    </p>
-                    {showItineraryTip && (
-                      <ItineraryTipPopup
-                        setShowItineraryTip={setShowItineraryTip}
+                  </div>
+
+                  <div className="planContentBlock">
+                    <h2 className="resultsSectionHeader">
+                      Things to do while you're there:
+                    </h2>
+
+                    <ActivitiesSecond
+                      plan={plan}
+                      setIsImageModalOpen={setIsImageModalOpen}
+                    />
+                  </div>
+
+                  <div className="resultsInfoBox">
+                    <h2 className="resultsSectionHeader">
+                      Important info for your trip:
+                    </h2>
+                    <div className="resultsInfoBoxWrapper">
+                      <DateRangeIcon
+                        sx={{
+                          backgroundColor: "rgba(230, 230, 230, 1)",
+                          padding: "5px",
+                          borderRadius: "10px",
+                          marginTop: "15px",
+                        }}
                       />
+                      <div className="resultsInfoBoxText">
+                        <div className="resultsInfoBoxText-header">
+                          Best time to go
+                        </div>
+                        <div className="resultsInfoBoxText-p">
+                          {plan?.plan_data?.second_destination?.time_to_go}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="resultsInfoBoxWrapper">
+                      <AttachMoneyIcon
+                        sx={{
+                          backgroundColor: "rgba(230, 230, 230, 1)",
+                          padding: "5px",
+                          borderRadius: "10px",
+                          marginTop: "15px",
+                        }}
+                      />
+                      <div className="resultsInfoBoxText">
+                        <div className="resultsInfoBoxText-header">
+                          Estimated cost
+                        </div>
+                        <div className="resultsInfoBoxText-p">
+                          {plan?.plan_data?.second_destination?.estimated_cost}
+                        </div>
+                      </div>
+                    </div>
+
+                    {plan?.plan_data?.second_destination?.what_to_pack && (
+                      <div className="resultsInfoBoxWrapper">
+                        <LuggageIcon
+                          sx={{
+                            backgroundColor: "rgba(230, 230, 230, 1)",
+                            padding: "5px",
+                            borderRadius: "10px",
+                            marginTop: "15px",
+                          }}
+                        />
+                        <div className="resultsInfoBoxText">
+                          <div className="resultsInfoBoxText-header">
+                            What to pack
+                          </div>
+                          <div className="resultsInfoBoxText-p">
+                            {plan?.plan_data.second_destination?.what_to_pack}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="resultsInfoBoxWrapper infoBoxBottom">
+                      <PlaceIcon
+                        sx={{
+                          backgroundColor: "rgba(230, 230, 230, 1)",
+                          padding: "5px",
+                          borderRadius: "10px",
+                          marginTop: "15px",
+                        }}
+                      />
+                      <div className="resultsInfoBoxText">
+                        <div className="resultsInfoBoxText-header">
+                          Other tips
+                        </div>
+                        <div className="resultsInfoBoxText-p">
+                          {plan?.plan_data?.second_destination?.helpful_tips}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="resultsItineraryContainer">
+                    <div className="itineraryHeaderContainer">
+                      <h2 className="resultsSectionHeader">Your itinerary</h2>
+                      <div
+                        className="itineraryTip"
+                        onClick={() => setShowItineraryTip(true)}
+                      >
+                        <LightbulbOutlineIcon
+                          sx={{
+                            fill: "rgba(131, 111, 0, 1)",
+                            width: "16px",
+                            height: "16px",
+
+                            // background: "gold",
+                          }}
+                        />
+                        <p
+                          style={{
+                            margin: "0",
+                            color: "rgba(131, 111, 0, 1)",
+                            fontSize: "12px",
+                          }}
+                        >
+                          Tip
+                        </p>
+                        {showItineraryTip && (
+                          <ItineraryTipPopup
+                            setShowItineraryTip={setShowItineraryTip}
+                          />
+                        )}
+                      </div>
+                    </div>
+                    {plan?.plan_data?.second_destination?.itinerary?.map(
+                      (day, index) => {
+                        return (
+                          <div className="itineraryDayContainer" key={index}>
+                            <div className="itineraryDayHeader">
+                              <h3
+                                style={{
+                                  margin: "10px 0 5px 0",
+                                  color: "var(--ocean-blue)",
+                                  fontSize: "22px",
+                                }}
+                              >{`Day ${day.day_num}: ${day.summary}`}</h3>
+                            </div>
+                            <div className="itineraryDayListContainer">
+                              <div className="itineraryDayListItemContainer">
+                                <div className="itineraryListItemTime">
+                                  <h4 className="resultsItineraryH4">
+                                    Morning
+                                  </h4>
+                                </div>
+                                <div className="lineDivider"></div>
+                                <div className="itineraryListItemContent">
+                                  <p className="itinerary-unknown-p-mod">
+                                    {day?.morning}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className="itineraryDayListItemContainer">
+                                <div className="itineraryListItemTime">
+                                  <h4 className="resultsItineraryH4">
+                                    Afternoon
+                                  </h4>
+                                </div>
+                                <div className="lineDivider"></div>
+                                <div className="itineraryListItemContent">
+                                  <p className="itinerary-unknown-p-mod">
+                                    {day?.afternoon}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className="itineraryDayListItemContainer">
+                                <div className="itineraryListItemTime">
+                                  <h4 className="resultsItineraryH4">
+                                    Evening
+                                  </h4>
+                                </div>
+                                <div className="lineDivider"></div>
+                                <div className="itineraryListItemContent">
+                                  <p className="itinerary-unknown-p-mod">
+                                    {day?.evening}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      }
                     )}
                   </div>
-                </div>
-                {plan?.plan_data?.second_destination?.itinerary?.map(
-                  (day, index) => {
-                    return (
-                      <div className="itineraryDayContainer" key={index}>
-                        <div className="itineraryDayHeader">
-                          <h3
-                            style={{
-                              margin: "10px 0 5px 0",
-                              color: "var(--ocean-blue)",
-                              fontSize: "22px",
-                            }}
-                          >{`Day ${day.day_num}: ${day.summary}`}</h3>
-                        </div>
-                        <div className="itineraryDayListContainer">
-                          <div className="itineraryDayListItemContainer">
-                            <div className="itineraryListItemTime">
-                              <h4 className="resultsItineraryH4">Morning</h4>
-                            </div>
-                            <div className="lineDivider"></div>
-                            <div className="itineraryListItemContent">
-                              <p className="itinerary-unknown-p-mod">
-                                {day?.morning}
-                              </p>
-                            </div>
-                          </div>
-                          <div className="itineraryDayListItemContainer">
-                            <div className="itineraryListItemTime">
-                              <h4 className="resultsItineraryH4">Afternoon</h4>
-                            </div>
-                            <div className="lineDivider"></div>
-                            <div className="itineraryListItemContent">
-                              <p className="itinerary-unknown-p-mod">
-                                {day?.afternoon}
-                              </p>
-                            </div>
-                          </div>
-                          <div className="itineraryDayListItemContainer">
-                            <div className="itineraryListItemTime">
-                              <h4 className="resultsItineraryH4">Evening</h4>
-                            </div>
-                            <div className="lineDivider"></div>
-                            <div className="itineraryListItemContent">
-                              <p className="itinerary-unknown-p-mod">
-                                {day?.evening}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  }
-                )}
-              </div>
+                </>
+              ) : (
+                <PlanUpgradeBoxUnknown plan={plan} planID={planID} />
+              )}
             </div>
           </div>
         </>

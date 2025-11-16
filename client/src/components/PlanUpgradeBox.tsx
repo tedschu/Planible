@@ -28,7 +28,10 @@ function PlanUpgradeBox({ plan, planID }: UpgradeProps) {
         create.
       </p>
       <div className="planUpgradeFeatures">
-        <li>Complete 3-day detailed itinerary with all activities</li>
+        <li>
+          Complete {plan.plan_data.destination.itinerary.length}-day detailed
+          itinerary with all activities
+        </li>
         <li>All restaurant, accommodation, and activity plans</li>
         <li>Edit your plan to further customize</li>
         <li>Download as PDF for offline access</li>
