@@ -191,87 +191,6 @@ function PlanDetail() {
     }
   };
 
-  // const verifyCheckoutSuccess = async (sessionId: string) => {
-  //   try {
-  //     const response = await fetch(
-  //       `/api/stripe/session-status?session_id=${sessionId}`,
-  //       {
-  //         method: "GET",
-  //         credentials: "include",
-  //         headers: {
-  //           "Content-type": "application/json",
-  //         },
-  //       }
-  //     );
-
-  //     return await response.json();
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
-  // const updatePlanPurchaseData = async (plan_id: number) => {
-  //   console.log("Updating DB fields for post-purchase...");
-  //   try {
-  //     const response = await fetch(
-  //       `/api/stripe/${plan_id}/update-paid-status`,
-  //       {
-  //         method: "PATCH",
-  //         credentials: "include",
-  //         headers: {
-  //           "Content-type": "application/json",
-  //         },
-  //       }
-  //     );
-
-  //     if (!response.ok) {
-  //       throw new Error(`HTTP error, status: ${response.status}`);
-  //     }
-
-  //     const data = await response.json();
-
-  //     return data;
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
-  // const sendCustomerConfirmationEmail = async (
-  //   email: string,
-  //   plan_id: number,
-  //   imgUrl: string,
-  //   destination: string,
-  //   cart_amount: number
-  // ) => {
-  //   try {
-  //     const response = await fetch("/api/emails/send-purchase-confirmation", {
-  //       method: "POST",
-  //       credentials: "include",
-  //       headers: {
-  //         "Content-type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         email: email,
-  //         planId: plan_id,
-  //         imgUrl: imgUrl,
-  //         destination: destination,
-  //         cart_amount: Number(cart_amount),
-  //       }),
-  //     });
-
-  //     if (!response.ok)
-  //       throw new Error(`HTTP error status: ${response.status}`);
-
-  //     const data = await response.json();
-
-  //     console.log("Here is data within sendCustomerConfirmationEmail:", data);
-
-  //     return data;
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
   const getPublicShareStatus = async () => {
     try {
       const response = await fetch(
@@ -354,8 +273,8 @@ function PlanDetail() {
 
   return (
     <>
-      {/* Renders paid (Full) plan */}
-      {!planError && plan && plan.is_paid && (
+      {/* Renders (Full) plan */}
+      {!planError && plan && (
         <div className="resultPageContainer">
           <div className="backgroundImageNoVillage"></div>
           <Header variant="relative" shade="light" />
@@ -369,38 +288,27 @@ function PlanDetail() {
       )}
 
       {/* Renders unpaid (preview) plan */}
-      {!planError && plan && !plan.is_paid && (
+      {/* {!planError && plan && !plan.is_paid && (
         <div className="resultPageContainer">
           <div className="backgroundImageNoVillage"></div>
           <Header variant="relative" shade="light" />
-          {/* {typeof plan.plan_id === "number" && showCheckoutModal && (
-            <StripeCheckout
-              plan_id={plan.plan_id}
-              closeCheckoutModal={() => setShowCheckoutModal(false)}
-            />
-          )} */}
+      
           {plan && plan.plan_type === "DESTINATION_UNKNOWN" && (
             <Results_Pre_Unknown
               plan={plan}
               hasResponse={true}
-              // openCheckoutModal={() => {
-              //   window.scrollTo({ top: 0, behavior: "instant" });
-              //   setShowCheckoutModal(true);
-              // }}
+
             />
           )}
           {plan && plan.plan_type === "DESTINATION_KNOWN" && (
             <Results_Pre_Known
               plan={plan as any}
               hasResponse={true}
-              // openCheckoutModal={() => {
-              //   window.scrollTo({ top: 0, behavior: "instant" });
-              //   setShowCheckoutModal(true);
-              // }}
+ 
             />
           )}
         </div>
-      )}
+      )} */}
 
       {planError && (
         <div className="resultPageContainer backgroundImageFixed">

@@ -77,8 +77,6 @@ function Step3() {
         }
       );
 
-      console.log("HEre's teh Gemini response: ", response);
-
       if (!response.ok) {
         console.warn(`API call failed with status: ${response.status}`);
         setIsLoading(false);
@@ -87,8 +85,6 @@ function Step3() {
       }
 
       const textData = await response.json();
-
-      console.log("This is textdata from the response: ", textData);
 
       if (textData[0] > 0 && textData[1] > 0) {
         setKnownDestinationData((prev) => ({

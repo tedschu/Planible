@@ -1129,6 +1129,74 @@ button {
   color: white;
 }
 
+.planUpgradeContainer {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(#1d4ed8 0%, #2563eb 100%);
+  margin: 10px 0 30px 0;
+  border-radius: 10px;
+  padding: 15px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.planUpgradeContainer * {
+  color: white;
+}
+
+.planUpgradeFeatures {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  background-color: #1643c0;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.planUpgradeFeatures li {
+  font-size: 14px;
+  line-height: 1.6;
+  padding-left: 8px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.planUpgradeFeatures li::before {
+  content: "✓";
+  color: #d4a574;
+  font-weight: 700;
+  margin-right: 12px;
+  font-size: 15px;
+}
+
+.planUpgradeContainer button {
+  align-self: center;
+  padding: 15px;
+
+  /* background: linear-gradient(135deg, #397fcf 0%, #4a90e2 50%, #3378c7 100%); */
+  /* background: linear-gradient(#d4b24f 0%, #ba9d45 50%, #d4b24f 100%); */
+  background: linear-gradient(#df6547 0%, #dd694c 50%, #d86244 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 1px 3px 8px rgba(75, 75, 75, 0.9);
+  transition: transform 0.3s ease;
+  width: 90%;
+  max-width: 300px;
+  margin: 30px 0 15px 0;
+}
+
+.planUpgradeContainer button:hover {
+  background: #c4563a;
+  transform: scale(1.02);
+}
+
 /* *********** THANKS / CONFIRMATION PAGE ************ */
 .thanksContainer {
   width: 100%;

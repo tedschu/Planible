@@ -49,8 +49,6 @@ function Step2() {
         }
       );
 
-      console.log("Here's the Gemini response: ", response);
-
       if (!response.ok) {
         console.warn(`API call failed with status: ${response.status}`);
         setIsLoading(false);

@@ -80,8 +80,8 @@ function PurchasePlan() {
                 Hey there, {userInfo.firstName}.
               </p>
               <p style={{ fontWeight: "bold" }}>
-                You've used your free plan. Choose a package below to create
-                additional plans and unlock plan editing.
+                You've created your first plan! Choose a package below to unlock
+                the full itinerary, premium features, and create more plans.
               </p>
             </div>
           )}
@@ -137,7 +137,13 @@ function PurchasePlan() {
               Perfect for trying out Planible or planning your next adventure
             </p>
             <ul className="purchasePlanFeatures">
-              <li>1 personalized travel plan</li>
+              <li>
+                {" "}
+                {userInfo.freePlansGenerated === 1 &&
+                userInfo.plansPurchasedTotal === 0
+                  ? "Unlock your plan + create 1 more"
+                  : "1 personalized travel plan"}
+              </li>
               <li>Pay when you plan</li>
             </ul>
 
@@ -146,10 +152,7 @@ function PurchasePlan() {
                 className="purchasePlanButton"
                 onClick={() => handleSelectPlan("pay_per_plan")}
               >
-                {userInfo.freePlansGenerated === 1 &&
-                userInfo.plansPurchasedTotal === 0
-                  ? "Get 1 more plan"
-                  : "Get 1 plan"}
+                Get 1 plan
               </button>
             ) : (
               <button
@@ -173,7 +176,12 @@ function PurchasePlan() {
               Ideal for exploring multiple destinations throughout the year
             </p>
             <ul className="purchasePlanFeatures">
-              <li>10 custom travel plans</li>
+              <li>
+                {userInfo.freePlansGenerated === 1 &&
+                userInfo.plansPurchasedTotal === 0
+                  ? "Unlock your plan + create 10 more"
+                  : "10 custom travel plans"}
+              </li>
               <li>Only $3.90 per plan</li>
             </ul>
             {userInfo.email ? (
@@ -206,7 +214,12 @@ function PurchasePlan() {
               For frequent travelers, families, or those planning multiple trips
             </p>
             <ul className="purchasePlanFeatures">
-              <li>20 custom travel plans</li>
+              <li>
+                {userInfo.freePlansGenerated === 1 &&
+                userInfo.plansPurchasedTotal === 0
+                  ? "Unlock your plan + create 20 more"
+                  : "20 custom travel plans"}
+              </li>
               <li>Only $2.95 per plan</li>
             </ul>
             {userInfo.email ? (
