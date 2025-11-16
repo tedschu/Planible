@@ -6,7 +6,7 @@ type UpgradeProps = {
   planID: number;
 };
 
-function PlanUpgradeBox({ plan, planID }: UpgradeProps) {
+function PlanUpgradeBox({ plan }: UpgradeProps) {
   const navigate = useNavigate();
 
   return (
