@@ -263,6 +263,8 @@ function Thanks() {
     }
   };
 
+  console.log(redirectData);
+
   return (
     // TODO: go to "account" to always seen an upt-odate count
 
@@ -394,11 +396,15 @@ function Thanks() {
             Go to my plan
           </button>
         )}
-        {redirectData?.redirectValue === "to_plan" && (
-          <button className="thanksButtonPlan" onClick={() => navigate("/me")}>
-            View my plans
-          </button>
-        )}
+        {redirectData?.redirectValue === "to_plan" ||
+          (!redirectData.redirectValue && (
+            <button
+              className="thanksButtonPlan"
+              onClick={() => navigate("/me")}
+            >
+              View my plans
+            </button>
+          ))}
         {redirectData?.redirectValue === "to_path_selector" ||
           (!redirectData.redirectValue && (
             <button

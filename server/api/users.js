@@ -13,13 +13,27 @@ const prisma = new PrismaClient();
 
 // PLAN CREATION ROUTES
 
-// POST a new plan (Plan) and responses / questions (UserResponse) when the Anthropic API returns data
+// POST a new plan (Plan) and responses / questions (UserResponse) when the Gemini API returns data
 router.post("/plan", verifyToken, async (req, res) => {
   try {
     const plan_data = req.body.plan_data;
     const plan_type = req.body.plan_type;
     const form_data = req.body.form_data;
     const user_id = parseInt(req.user);
+
+    // Step 1: check if the user has plans purchased (User > plans_remainaining_current).
+    // If there are purchased plans avaialble, set "is_paid" to TRUE
+
+    const user = await prisma.user.findUnique({
+      where: {
+        id: user_id,
+      },
+      select: {
+        plans_remaining_current: true,
+      },
+    });
+
+    const isPaidUser = user?.plans_remaining_current > 0;
 
     // create a new plan row
     const newPlan = await prisma.plan.create({
@@ -28,6 +42,7 @@ router.post("/plan", verifyToken, async (req, res) => {
         plan_type: plan_type,
         status: "DRAFT",
         plan_data: plan_data,
+        is_paid: isPaidUser,
       },
     });
 
@@ -562,6 +577,20 @@ router.patch("/update-purchase-data", verifyToken, async (req, res) => {
       });
     }
 
+    const totalExistingOrders = await prisma.user.findUnique({
+      where: {
+        id: user_id,
+      },
+      select: {
+        plans_purchased_total: true,
+      },
+    });
+
+    console.log(
+      "This is plans_purchased_total before update: ",
+      totalExistingOrders
+    );
+
     // Creating variable to store date one year from today (end of subscription)
     const today = new Date();
     const oneYearFromNow = new Date(today);
@@ -593,9 +622,33 @@ router.patch("/update-purchase-data", verifyToken, async (req, res) => {
       }),
     ]);
 
+    const mostRecentPlan = await prisma.plan.findFirst({
+      where: {
+        user_id: user_id,
+      },
+      orderBy: {
+        created_at: "desc",
+      },
+    });
+
+    if (totalExistingOrders.plans_purchased_total === 0) {
+      await prisma.plan.update({
+        where: {
+          id: mostRecentPlan.id,
+        },
+        data: {
+          is_paid: true,
+        },
+      });
+    }
+
     console.log("Here is purchase and updatedUser: ", purchase, updatedUser);
 
-    res.json({ success: true, updatedUser, purchase });
+    res.json({
+      success: true,
+      updatedUser,
+      purchase,
+    });
   } catch (error) {
     console.error(error);
     res
@@ -610,10 +663,12 @@ router.patch("/update-purchase-data", verifyToken, async (req, res) => {
 router.patch("/update-plan-count", verifyToken, async (req, res) => {
   try {
     const user_id = req.user;
+    const { plan_id } = req.body;
 
     // IF a user's free_plans === 0, set to 1
     // IF a user's free_plans > 0, decrement plans_remaining_current
 
+    // Finds the count of free plans and plans purchased (remaining) for the user
     const planCount = await prisma.user.findUnique({
       where: {
         id: user_id,
@@ -623,6 +678,11 @@ router.patch("/update-plan-count", verifyToken, async (req, res) => {
         plans_remaining_current: true,
       },
     });
+
+    // Validate plan_id
+    if (!plan_id) {
+      return res.status(400).json({ error: "plan_id is required" });
+    }
 
     if (!planCount) {
       return res.status(404).json({
@@ -650,8 +710,18 @@ router.patch("/update-plan-count", verifyToken, async (req, res) => {
         message: "Incremented freePlan count",
         data: incrementFreePlan,
       });
-      // If the user has no free plans but has purchased plans, decrement those and return:
+      // If the user has no free plans but has purchased plans, decrement those and return
+      // Also if the user is using a paid plan credit, set the plan to is_paid = true
     } else if (planCount.plans_remaining_current > 0) {
+      const setPlanToPaid = await prisma.plan.update({
+        where: {
+          id: plan_id,
+        },
+        data: {
+          is_paid: true,
+        },
+      });
+
       const decrementPlanCount = await prisma.user.update({
         where: {
           id: user_id,
@@ -662,11 +732,13 @@ router.patch("/update-plan-count", verifyToken, async (req, res) => {
       });
 
       console.log("Here is decrementPlan: ", decrementPlanCount);
+      console.log("Here is setPlantoPaid: ", setPlanToPaid);
 
       return res.status(200).json({
         success: true,
-        message: "Decremented plansRemaining count",
+        message: "Decremented plansRemaining count and updated plan to paid",
         data: decrementPlanCount,
+        planData: setPlanToPaid,
       });
       // If the user (somehow) has arrived with no free plans and no paid credits, set error and return:
     } else {

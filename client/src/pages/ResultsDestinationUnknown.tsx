@@ -191,7 +191,7 @@ function ResultsDestinationUnknown() {
 
         //Removed validation from these steps (can fix image generation error afterwards):
         // Step 2: Update the planCounts in the DB (increment free plan OR decrement paid plans)
-        await updatePlanCounts();
+        await updatePlanCounts(planData.planId);
         // STEP 3: Send confirmation email with trip plan to user
         await sendConfirmationEmail(planData, textData, imageURL);
 
@@ -210,7 +210,8 @@ function ResultsDestinationUnknown() {
   };
 
   // STEP 1: Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
-  const updatePlanCounts = async () => {
+  // Also updates plan status is_paid to 'true' IF the user has available credits
+  const updatePlanCounts = async (plan_id: number) => {
     try {
       console.log("Updating plan counts in the User table...");
 
@@ -221,6 +222,9 @@ function ResultsDestinationUnknown() {
         headers: {
           "Content-type": "application/json",
         },
+        body: JSON.stringify({
+          plan_id: plan_id,
+        }),
       });
 
       if (!response.ok) {

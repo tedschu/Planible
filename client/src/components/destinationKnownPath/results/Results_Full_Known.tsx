@@ -23,6 +23,7 @@ import LuggageIcon from "@mui/icons-material/Luggage";
 import LightbulbOutlineIcon from "@mui/icons-material/LightbulbOutline";
 import PlaceIcon from "@mui/icons-material/Place";
 import ItineraryTipPopup from "../../ItineraryTipPopup";
+import PlanUpgradeBox from "../../PlanUpgradeBox";
 
 type ResultsProps = {
   plan: PlanKnown;
@@ -151,7 +152,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     }
   };
 
-  // console.log(plan);
+  console.log(plan);
 
   return (
     <>
@@ -171,69 +172,94 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 setShowEditFeatureModal={setShowEditFeatureModal}
               />
             )}
-            {showShareButton && (
+
+            {plan.is_paid ? (
+              // PLAN IS PAID
+              <>
+                {showShareButton && (
+                  <button
+                    type="button"
+                    className="icons"
+                    onClick={() =>
+                      openSharePlan(
+                        planID,
+                        plan.plan_data.destination.location,
+                        plan.photos_first_destination[0]
+                      )
+                    }
+                  >
+                    <PeopleIcon sx={{ fontSize: "extra large" }} />
+                  </button>
+                )}
+                {(plan.modified_first_destination_count ?? 0) < 2 && (
+                  <button
+                    type="button"
+                    className="icons"
+                    onClick={() =>
+                      openEditModal(
+                        planID,
+                        plan.plan_data.destination,
+                        plan.modified_first_destination_count ?? 0
+                      )
+                    }
+                  >
+                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                  </button>
+                )}
+                {isDownloading ? (
+                  <button
+                    type="button"
+                    className="icons"
+                    disabled={isDownloading}
+                  >
+                    <DownloadIcon
+                      sx={{ fontSize: "extra large", opacity: "0.3" }}
+                    />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={downloadPDF}
+                    className="icons"
+                    disabled={isDownloading}
+                  >
+                    <DownloadIcon sx={{ fontSize: "extra large" }} />
+                  </button>
+                )}
+              </>
+            ) : (
+              // PLAN IS NOT PAID
               <>
                 <button
                   type="button"
-                  className="icons"
-                  onClick={() =>
-                    openSharePlan(
-                      planID,
-                      plan.plan_data.destination.location,
-                      plan.photos_first_destination[0]
-                    )
-                  }
+                  className="iconsGray"
+                  onClick={() => setShowEditFeatureModal(true)}
                 >
-                  <PeopleIcon sx={{ fontSize: "extra large" }} />
+                  <PeopleIcon sx={{ fontSize: "extra large", fill: "white" }} />
                 </button>
-                {(plan.modified_first_destination_count ?? 0) < 2 &&
-                  userInfo.plansPurchasedTotal > 0 && (
-                    <button
-                      type="button"
-                      className="icons"
-                      onClick={() =>
-                        openEditModal(
-                          planID,
-                          plan.plan_data.destination,
-                          plan.modified_first_destination_count ?? 0
-                        )
-                      }
-                    >
-                      <ModeEditIcon sx={{ fontSize: "extra large" }} />
-                    </button>
-                  )}
-                {userInfo.plansPurchasedTotal === 0 && (
-                  <button
-                    type="button"
-                    className="iconsGray"
-                    onClick={() => setShowEditFeatureModal(true)}
-                  >
-                    <ModeEditIcon
-                      sx={{ fontSize: "extra large", fill: "white" }}
-                    />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="iconsGray"
+                  onClick={() => setShowEditFeatureModal(true)}
+                >
+                  <ModeEditIcon
+                    sx={{ fontSize: "extra large", fill: "white" }}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowEditFeatureModal(true)}
+                  className="iconsGray"
+                >
+                  <DownloadIcon
+                    sx={{ fontSize: "extra large", fill: "white" }}
+                  />
+                </button>
+
                 {showTooltip && (
                   <PlanEditTooltip setShowTooltip={setShowTooltip} />
                 )}
               </>
-            )}
-
-            {isDownloading ? (
-              <button type="button" className="icons" disabled={isDownloading}>
-                <DownloadIcon
-                  sx={{ fontSize: "extra large", opacity: "0.3" }}
-                />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={downloadPDF}
-                className="icons"
-                disabled={isDownloading}
-              >
-                <DownloadIcon sx={{ fontSize: "extra large" }} />
-              </button>
             )}
           </div>
 
@@ -390,7 +416,14 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
                 )}
               </div>
             </div>
+
+            {/* Itinerary */}
             {plan?.plan_data?.destination?.itinerary?.map((day, index) => {
+              // If the plan isn't paid yet, only show the first day (index) of the itinerary (return null for rest)
+              if (!plan.is_paid && index > 0) {
+                return null;
+              }
+
               return (
                 <div className="itineraryDayContainer" key={index}>
                   <div className="itineraryDayHeader">
@@ -446,58 +479,67 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
               );
             })}
           </div>
-          <div className="iconsContainerBottom">
-            {showShareButton && (
-              <>
+
+          {!plan.is_paid && <PlanUpgradeBox plan={plan} planID={planID} />}
+
+          {plan.is_paid && (
+            <div className="iconsContainerBottom">
+              {showShareButton && (
+                <>
+                  <button
+                    type="button"
+                    className="icons"
+                    onClick={() =>
+                      openSharePlan(
+                        planID,
+                        plan.plan_data.destination.location,
+                        plan.photos_first_destination[0]
+                      )
+                    }
+                  >
+                    <PeopleIcon sx={{ fontSize: "extra large" }} />
+                  </button>
+                  {(plan.modified_first_destination_count ?? 0) < 2 &&
+                    userInfo.plansPurchasedTotal > 0 && (
+                      <button
+                        type="button"
+                        className="icons"
+                        onClick={() =>
+                          openEditModal(
+                            planID,
+                            plan.plan_data.destination,
+                            plan.modified_first_destination_count ?? 0
+                          )
+                        }
+                      >
+                        <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                      </button>
+                    )}
+                </>
+              )}
+
+              {isDownloading ? (
                 <button
                   type="button"
                   className="icons"
-                  onClick={() =>
-                    openSharePlan(
-                      planID,
-                      plan.plan_data.destination.location,
-                      plan.photos_first_destination[0]
-                    )
-                  }
+                  disabled={isDownloading}
                 >
-                  <PeopleIcon sx={{ fontSize: "extra large" }} />
+                  <DownloadIcon
+                    sx={{ fontSize: "extra large", opacity: "0.3" }}
+                  />
                 </button>
-                {(plan.modified_first_destination_count ?? 0) < 2 &&
-                  userInfo.plansPurchasedTotal > 0 && (
-                    <button
-                      type="button"
-                      className="icons"
-                      onClick={() =>
-                        openEditModal(
-                          planID,
-                          plan.plan_data.destination,
-                          plan.modified_first_destination_count ?? 0
-                        )
-                      }
-                    >
-                      <ModeEditIcon sx={{ fontSize: "extra large" }} />
-                    </button>
-                  )}
-              </>
-            )}
-
-            {isDownloading ? (
-              <button type="button" className="icons" disabled={isDownloading}>
-                <DownloadIcon
-                  sx={{ fontSize: "extra large", opacity: "0.3" }}
-                />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={downloadPDF}
-                className="icons"
-                disabled={isDownloading}
-              >
-                <DownloadIcon sx={{ fontSize: "extra large" }} />
-              </button>
-            )}
-          </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={downloadPDF}
+                  className="icons"
+                  disabled={isDownloading}
+                >
+                  <DownloadIcon sx={{ fontSize: "extra large" }} />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
       {showUpgradePrompt && (

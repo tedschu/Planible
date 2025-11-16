@@ -14,8 +14,8 @@ function UpgradePrompt({ setShowUpgradePrompt }: UpgradePromptProps) {
       <div className="upgradePromptSubContainer upgradeLeft">
         <ErrorOutlineIcon />
         <p style={{ fontSize: "14px" }}>
-          Like this plan? Purchase credits to edit it, generate more
-          destinations, and unlock full customization.
+          Like this plan? Unlock the full itinerary plus editing, downloads, and
+          sharing.
         </p>
       </div>
       <div className="upgradePromptSubContainer upgradeRight">
@@ -23,7 +23,7 @@ function UpgradePrompt({ setShowUpgradePrompt }: UpgradePromptProps) {
           className="upgradePromptButton"
           onClick={() => navigate("/pricing")}
         >
-          Get Credits
+          View pricing
         </button>
         <CloseIcon onClick={() => setShowUpgradePrompt(false)} />
       </div>

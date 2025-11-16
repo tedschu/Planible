@@ -175,7 +175,7 @@ function ResultsDestinationKnown() {
         localStorage.removeItem("pendingPlanData");
 
         // Updates plan counts in User table
-        await updatePlanCounts();
+        await updatePlanCounts(planData.planId);
 
         // STEP 3: Send confirmation email with trip plan to user
         await sendConfirmationEmail(planData, textData, imageURL);
@@ -198,7 +198,8 @@ function ResultsDestinationKnown() {
   };
 
   // Updates plan count data in the User table (e.g. free_plans_generated OR decrements plans_remaining_current)
-  const updatePlanCounts = async () => {
+  // Also updates plan status is_paid to 'true' IF the user has available credits
+  const updatePlanCounts = async (plan_id: number) => {
     try {
       console.log("Updating plan counts in the User table...");
 
@@ -209,6 +210,9 @@ function ResultsDestinationKnown() {
         headers: {
           "Content-type": "application/json",
         },
+        body: JSON.stringify({
+          plan_id: plan_id,
+        }),
       });
 
       if (!response.ok) {

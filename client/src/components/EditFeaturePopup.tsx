@@ -25,12 +25,12 @@ function EditFeaturePopup({ setShowEditFeatureModal }: FeaturePromptProps) {
       </div>
       <div className="editFeatureText">
         <h3 style={{ fontSize: "18px", margin: "0 0 5px 0" }}>
-          Unlock plan editing
+          Unlock all features
         </h3>
         <p>
-          Plan editing is available for paid users. Unlock this feature to
-          refine and customize your vacation recommendations on this plan and
-          all future plans.
+          Plan editing, sharing, and downloading plans is available for paid
+          users. Unlock this feature to refine and customize your vacation
+          recommendations on this plan and all future plans.
         </p>
       </div>
       <button
@@ -38,7 +38,7 @@ function EditFeaturePopup({ setShowEditFeatureModal }: FeaturePromptProps) {
         style={{ color: "white" }}
         onClick={() => navigate("/pricing")}
       >
-        Get credits
+        View pricing
       </button>
     </div>
   );

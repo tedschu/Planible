@@ -85,8 +85,8 @@ model Plan {
   preview_plan_data Json?
   photos_first_destination String[] @default([])
   photos_second_destination String[] @default([])
-  // Previously was set to default "false", but with new subscription model, defaulting to 'true'
-  is_paid Boolean @default(true)
+
+  is_paid Boolean @default(false)
   order_id String?
   created_at DateTime @default(now())
   last_viewed DateTime @default(now())
