@@ -24,8 +24,7 @@ function PlanUpgradeBox({ plan, planID }: UpgradeProps) {
       >
         You're viewing day 1 of your{" "}
         {plan.plan_data.destination.itinerary.length}-day plan. Unlock the
-        complete itinerary, premium features, AND get 1 additional plan to
-        create.
+        complete itinerary and all premium features.
       </p>
       <div className="planUpgradeFeatures">
         <li>
@@ -36,7 +35,7 @@ function PlanUpgradeBox({ plan, planID }: UpgradeProps) {
         <li>Edit your plan to further customize</li>
         <li>Download as PDF for offline access</li>
         <li>Share with your travel companions</li>
-        <li>Get 1 bonus plan to plan your next adventure</li>
+        <li>Get a bonus plan for your next adventure</li>
       </div>
       <button type="button" onClick={() => navigate("/pricing")}>
         View pricing & unlock

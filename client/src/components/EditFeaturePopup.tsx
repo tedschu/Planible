@@ -38,7 +38,7 @@ function EditFeaturePopup({ setShowEditFeatureModal }: FeaturePromptProps) {
         style={{ color: "white" }}
         onClick={() => navigate("/pricing")}
       >
-        Get credits
+        View pricing
       </button>
     </div>
   );
