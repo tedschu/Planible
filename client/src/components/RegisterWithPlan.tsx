@@ -20,6 +20,8 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
   const [errorMessage, setErrorMessage] = useState("");
   const [loginFailed, setLoginFailed] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [showUserMessage, setShowUserMessage] = useState(false);
+  const [userMessage, setUserMessage] = useState("");
 
   const navigate = useNavigate();
 
@@ -147,6 +149,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
       if (!response.ok) {
         setLoginFailed(true);
         setErrorMessage(data.error);
+        setShowUserMessage(false);
         throw new Error("Login failed");
       } else {
         setIsLoggedIn(true);
@@ -175,9 +178,48 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
     } catch (error) {
       console.error("Error during login", error);
       setLoginFailed(true);
-      setErrorMessage("Oops. " + error);
+      setErrorMessage("Login error");
+      setShowUserMessage(false);
     }
   }
+
+  const handleForgottenPassword = async (email: string) => {
+    console.log("Starting forgot password for:", email); // Debug log
+
+    try {
+      console.log("aabout to make fetch request...");
+      const response = await fetch("/auth/forgot-password", {
+        method: "POST",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+        }),
+      });
+
+      console.log("Response status:", response.status); // Debug log
+      console.log("Response ok:", response.ok); // Debug log
+
+      if (response.ok) {
+        setLoginFailed(false);
+        setShowUserMessage(true);
+        setErrorMessage("");
+        setUserMessage(
+          "If that email exists, you'll receive an email link shortly."
+        );
+        console.log("Should have set showUserMessage to true"); // Debug log
+      } else {
+        console.log("Response not ok, status:", response.status);
+        const errorData = await response.json();
+        console.log("Error data:", errorData);
+      }
+    } catch (error) {
+      console.error("Fetch error:", error);
+    }
+  };
+
+  console.log(userInfo);
 
   return (
     <>
@@ -213,35 +255,25 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
                 <p
                   style={{
                     margin: "10px 0",
-                    fontSize: "18px",
+                    fontSize: "16px",
                     fontWeight: "bold",
                   }}
                 >
                   Sign in to get your free personalized travel plan, then
-                  purchase credits to create more. Here's what you'll get:
+                  purchase credits to create more.
                 </p>
               ) : (
                 <p
                   style={{
                     margin: "10px 0",
-                    fontSize: "18px",
+                    fontSize: "16px",
                     fontWeight: "bold",
                   }}
                 >
                   Sign in to get your free personalized travel plan, then
-                  purchase credits to create more. Here's what you'll get:
+                  purchase credits to create more.
                 </p>
               )}
-              <p className="registerModalList">
-                • Day-by-day itineraries with specific recommendations
-              </p>
-              <p className="registerModalList">
-                • Restaurant and experience suggestions
-              </p>
-              <p className="registerModalList">
-                • Accommodation options within your budget
-              </p>
-              <p className="registerModalList">• Save and share your plans</p>
             </div>
           </div>
 
@@ -328,7 +360,31 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
             </>
           )}
           {(registerError || loginFailed) && (
-            <h3 style={{ margin: "2px", color: "red" }}>{errorMessage}</h3>
+            <>
+              <h3 style={{ margin: "2px", color: "red" }}>{errorMessage}</h3>
+              <div className="loginForgotPassword">
+                <h4>Password doesn't match. Want to reset?</h4>
+                <button
+                  type="button"
+                  className="register"
+                  style={{
+                    margin: "10px 0 0 0",
+                    color: "white",
+                    fontSize: "14px",
+                  }}
+                  onClick={() => {
+                    handleForgottenPassword(userInfo.email);
+                  }}
+                >
+                  Email me reset link
+                </button>
+              </div>
+            </>
+          )}
+          {showUserMessage && (
+            <div className="loginForgotPassword">
+              <h4>{userMessage}</h4>{" "}
+            </div>
           )}
         </div>
       </div>
