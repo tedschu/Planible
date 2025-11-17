@@ -110,7 +110,7 @@ function Results_Full_Unknown({ plan, planID }: ResultsProps) {
       }
     }
 
-    if (userInfo.plansPurchasedTotal === 0) {
+    if (!plan.is_paid) {
       setShowUpgradePrompt(true);
     }
 

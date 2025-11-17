@@ -101,7 +101,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       }
     }
 
-    if (userInfo.plansPurchasedTotal === 0) {
+    if (!plan.is_paid) {
       setShowUpgradePrompt(true);
     }
 
@@ -115,6 +115,8 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
       setIsImageLoading(false);
     } else setIsImageLoading(true);
   }, [plan?.photos_first_destination]);
+
+  console.log(plan.is_paid);
 
   const downloadPDF = async () => {
     try {
