@@ -295,6 +295,8 @@ function Account() {
   const purchaseType = {
     PACK_10: "10 pack",
     PACK_20: "20 pack",
+    PACK_3: "3 pack",
+    PACK_5: "5 pack",
     PAY_PER_PLAN: "1 plan",
     none: "N/A",
   };

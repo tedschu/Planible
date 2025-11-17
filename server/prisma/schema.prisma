@@ -30,6 +30,8 @@ enum PlanStatus {
 enum PurchaserType {
   NONE
   PAY_PER_PLAN
+  PACK_3
+  PACK_5
   PACK_10
   PACK_20
 }

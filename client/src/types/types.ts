@@ -23,10 +23,21 @@ export type UserInfo = {
   subscriptionExpiresAt: string | null;
 };
 
-export type PurchaserType = "none" | "pay_per_plan" | "pack_10" | "pack_20";
+export type PurchaserType =
+  | "none"
+  | "pay_per_plan"
+  | "pack_10"
+  | "pack_20"
+  | "pack_3"
+  | "pack_5";
 
 // To distinguish between the different Stripe products when loading its component
-export type ProductType = "pay_per_plan" | "pack_10" | "pack_20";
+export type ProductType =
+  | "pay_per_plan"
+  | "pack_10"
+  | "pack_20"
+  | "pack_3"
+  | "pack_5";
 
 // Post-purchase eturn values
 // to_plan when the user was on a plan page and purchased (e.g. first time user)

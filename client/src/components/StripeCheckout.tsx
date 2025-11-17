@@ -16,6 +16,8 @@ function StripeCheckout({ productType }: { productType: ProductType }) {
     pay_per_plan: "single",
     pack_10: "pack-10",
     pack_20: "pack-20",
+    pack_3: "pack-3",
+    pack_5: "pack-5",
   };
 
   const route = routeMap[productType];

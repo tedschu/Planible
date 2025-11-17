@@ -41,6 +41,54 @@ router.post("/create-checkout-session/single", async (req, res) => {
   }
 });
 
+// Creates a checkout session for 3-pack ($17 plans), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session/pack-3", async (req, res) => {
+  try {
+    const session = await stripe.checkout.sessions.create({
+      ui_mode: "embedded",
+      line_items: [
+        {
+          // ******** TODO: UPDATE WITH PRICE_ID FROM LIVE / PRODUCTION STRIPE VIEW
+          price: "price_1SUImC7RpeDZo5kJrJDWpqWf",
+          quantity: 1,
+        },
+      ],
+      mode: "payment",
+      return_url: `${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}`,
+      automatic_tax: { enabled: true },
+      allow_promotion_codes: true,
+    });
+
+    res.send({ clientSecret: session.client_secret });
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+});
+
+// Creates a checkout session for 5-pack ($25 plans), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
+router.post("/create-checkout-session/pack-5", async (req, res) => {
+  try {
+    const session = await stripe.checkout.sessions.create({
+      ui_mode: "embedded",
+      line_items: [
+        {
+          // ******** TODO: UPDATE WITH PRICE_ID FROM LIVE / PRODUCTION STRIPE VIEW
+          price: "price_1SUImz7RpeDZo5kJeoYZI62B",
+          quantity: 1,
+        },
+      ],
+      mode: "payment",
+      return_url: `${process.env.FRONTEND_URL}/thanks?session_id={CHECKOUT_SESSION_ID}`,
+      automatic_tax: { enabled: true },
+      allow_promotion_codes: true,
+    });
+
+    res.send({ clientSecret: session.client_secret });
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+});
+
 // Creates a checkout session for 10-pack ($39 plans), returning a "client_secret" key to pass to frontend, which will use the key to load the checkout view.
 router.post("/create-checkout-session/pack-10", async (req, res) => {
   try {

@@ -11,12 +11,12 @@ function PurchasePlan() {
   const { userInfo, isLoggedIn } = useAuth();
 
   function handleSelectPlan(
-    productType: "pay_per_plan" | "pack_10" | "pack_20"
+    productType: "pay_per_plan" | "pack_10" | "pack_20" | "pack_3" | "pack_5"
   ) {
     if (productType === "pay_per_plan")
       navigate(`/checkout?product=${productType}`);
-    if (productType === "pack_10") navigate(`/checkout?product=${productType}`);
-    if (productType === "pack_20") navigate(`/checkout?product=${productType}`);
+    if (productType === "pack_3") navigate(`/checkout?product=${productType}`);
+    if (productType === "pack_5") navigate(`/checkout?product=${productType}`);
   }
 
   // IF a user comes to /Pricing directly or from home page, there will be no data to pass to Stripe
@@ -165,12 +165,12 @@ function PurchasePlan() {
           </div>
           <div className="purchasePlanCompare featured">
             <div className="purchase10Chip">Best value</div>
-            <h2 className="purchasePlanTitle">10-Plan Pack</h2>
-            <h1>$39</h1>
+            <h2 className="purchasePlanTitle">3-Plan Pack</h2>
+            <h1>$18</h1>
             <p className="purchasePlanGrayText">One-time payment</p>
             <div className="purchasePlanPriceHighlight">
-              <p className="originalPrice">$90</p>
-              <p className="newPrice">Save $51 (57% off)</p>
+              <p className="originalPrice">$27</p>
+              <p className="newPrice">Save $9 (33% off)</p>
             </div>
             <p className="purchaseText">
               Ideal for exploring multiple destinations throughout the year
@@ -179,17 +179,17 @@ function PurchasePlan() {
               <li>
                 {userInfo.freePlansGenerated === 1 &&
                 userInfo.plansPurchasedTotal === 0
-                  ? "Unlock your plan + create 10 more"
-                  : "10 custom travel plans"}
+                  ? "Unlock your plan + create 3 more"
+                  : "3 custom travel plans"}
               </li>
-              <li>Only $3.90 per plan</li>
+              <li>Only $6 per plan</li>
             </ul>
             {userInfo.email ? (
               <button
                 className="purchasePlanButton"
-                onClick={() => handleSelectPlan("pack_10")}
+                onClick={() => handleSelectPlan("pack_3")}
               >
-                Get 10 Plans
+                Get 3 Plans
               </button>
             ) : (
               <button
@@ -203,12 +203,12 @@ function PurchasePlan() {
           <div className="purchasePlanCompare">
             <div className="purchase20Chip">Maximum savings</div>
 
-            <h2 className="purchasePlanTitle">20-Plan Pack</h2>
-            <h1>$59</h1>
+            <h2 className="purchasePlanTitle">5-Plan Pack</h2>
+            <h1>$25</h1>
             <p className="purchasePlanGrayText">One-time payment</p>
             <div className="purchasePlanPriceHighlight">
-              <p className="originalPrice">$180</p>
-              <p className="newPrice">Save $121 (67% off)</p>
+              <p className="originalPrice">$45</p>
+              <p className="newPrice">Save $20 (42% off)</p>
             </div>
             <p className="purchaseText">
               For frequent travelers, families, or those planning multiple trips
@@ -217,17 +217,17 @@ function PurchasePlan() {
               <li>
                 {userInfo.freePlansGenerated === 1 &&
                 userInfo.plansPurchasedTotal === 0
-                  ? "Unlock your plan + create 20 more"
-                  : "20 custom travel plans"}
+                  ? "Unlock your plan + create 5 more"
+                  : "5 custom travel plans"}
               </li>
-              <li>Only $2.95 per plan</li>
+              <li>Only $5 per plan</li>
             </ul>
             {userInfo.email ? (
               <button
                 className="purchasePlanButton"
-                onClick={() => handleSelectPlan("pack_20")}
+                onClick={() => handleSelectPlan("pack_5")}
               >
-                Get 20 Plans
+                Get 5 Plans
               </button>
             ) : (
               <button

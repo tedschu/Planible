@@ -11,7 +11,7 @@ function Checkout() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  // productType is: "pay_per_plan", "pack_10", or "pack_20" (same as PurchaserType in types.ts)
+  // productType is: "pay_per_plan", "pack_3", "pack_5", "pack_10", or "pack_20" (same as PurchaserType in types.ts)
   // Used to point to the correct route / load the right product in the Stripe checkout
   const productType = searchParams.get("product");
 

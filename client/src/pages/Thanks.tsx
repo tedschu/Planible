@@ -52,6 +52,16 @@ function Thanks() {
       plans: 1,
       packageType: "PAY_PER_PLAN",
     },
+    1800: {
+      price: 18.0,
+      plans: 3,
+      packageType: "PACK_3",
+    },
+    2500: {
+      price: 25.0,
+      plans: 5,
+      packageType: "PACK_5",
+    },
     3999: {
       price: 39.99,
       plans: 10,
