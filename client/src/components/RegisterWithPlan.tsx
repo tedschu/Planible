@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { UserInfo, PlanType } from "../types/types";
+import {
+  UserInfo,
+  PlanType,
+  KnownDestinationDataTypes,
+  UnknownDestinationDataTypes,
+} from "../types/types";
 import { useAuth } from "../contexts/AuthContext";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { useAppContext } from "../contexts/AppContext";
@@ -9,9 +14,14 @@ import logo from "../assets/logos/planible_logo_dark_small.webp";
 type RegisterWithPlanProps = {
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   planType: PlanType;
+  responseData: KnownDestinationDataTypes | UnknownDestinationDataTypes;
 };
 
-function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
+function RegisterWithPlan({
+  setIsModalOpen,
+  planType,
+  responseData,
+}: RegisterWithPlanProps) {
   // Will always show as a modal, whereas login will be a page accessed from hamburger menu
   const { userInfo, setUserInfo, setIsLoggedIn } = useAuth();
   const { setAppState } = useAppContext();
@@ -69,7 +79,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
     }));
   };
 
-  console.log(userInfo);
+  console.log(planType);
 
   const registerUser = async () => {
     try {
@@ -195,6 +205,7 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
         },
         body: JSON.stringify({
           email,
+          redirect: planType,
         }),
       });
 
@@ -202,6 +213,8 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
       console.log("Response ok:", response.ok); // Debug log
 
       if (response.ok) {
+        await storeResponseData();
+
         setLoginFailed(false);
         setShowUserMessage(true);
         setErrorMessage("");
@@ -219,7 +232,29 @@ function RegisterWithPlan({ setIsModalOpen, planType }: RegisterWithPlanProps) {
     }
   };
 
-  console.log(userInfo);
+  // When a user has completed the survey and needs to reset their password, this will store their responses for loading once they login again
+  const storeResponseData = async () => {
+    try {
+      const response = await fetch("/api/users/store-temp-response-data", {
+        method: "POST",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          email: userInfo.email,
+          redirectParam: planType,
+          responseData: responseData,
+        }),
+      });
+
+      const data = await response.json();
+
+      console.log("Here is storedResponseData: ", data);
+      return data;
+    } catch (error) {
+      console.error("Error saving user's responses: ", error);
+    }
+  };
 
   return (
     <>

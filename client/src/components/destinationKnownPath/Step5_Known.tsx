@@ -53,16 +53,6 @@ function Step5() {
     // For !first time user, if NOT a subscriber with remaining plans, show popup to subscribe or purchase the plan BEFORE creation
     // For !first time user, if a subscriber with remaining plans, take to normal flow
 
-    // Set user's responses (knownDestinationData) to localStorage so they persist if the user has to check out (page refresh wipes out state / context)
-    localStorage.setItem(
-      "pendingPlanData",
-      JSON.stringify({
-        knownDestinationData: knownDestinationData,
-        planType: "DESTINATION_KNOWN",
-        redirectValue: "to_results_loading",
-      })
-    );
-
     console.log("Here is userInfo in handleClick: ", userInfo);
 
     if (!isLoggedIn) {
@@ -405,6 +395,7 @@ function Step5() {
           <RegisterWithPlan
             setIsModalOpen={setIsModalOpen}
             planType="DESTINATION_KNOWN"
+            responseData={knownDestinationData}
           />
         )}
       </div>

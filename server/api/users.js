@@ -1,4 +1,4 @@
-import express from "express";
+import express, { response } from "express";
 const router = express.Router();
 import jwt from "jsonwebtoken";
 
@@ -7,6 +7,7 @@ import jwt from "jsonwebtoken";
 import verifyToken from "../utilities/verifyToken.mjs";
 import { verify } from "crypto";
 import pkg from "@prisma/client";
+import { create } from "domain";
 const { PrismaClient } = pkg;
 
 const prisma = new PrismaClient();
@@ -778,6 +779,93 @@ router.get("/account-purchase-history", verifyToken, async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Failed to get user account history" });
+  }
+});
+
+router.post("/store-temp-response-data", async (req, res) => {
+  try {
+    const { email, redirectParam, responseData } = req.body;
+
+    // Validate data
+    if (!email || !redirectParam || !responseData) {
+      return res
+        .status(400)
+        .json({ error: "Missing required data for store-temp-response" });
+    }
+
+    await prisma.tempResponseData.create({
+      data: {
+        email: email,
+        redirectParam: redirectParam,
+        user_question_response_data: responseData,
+      },
+    });
+
+    res.status(200).json({
+      message: "Data stored to temp table",
+    });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ error: "Failed to add temp user response data to DB" });
+  }
+});
+
+router.get("/get-temp-response-data/:email", async (req, res) => {
+  try {
+    const { email } = req.params;
+    console.log("this is email: ", email);
+
+    if (!email) {
+      res.status(400).json({ error: "Missing email." });
+    }
+
+    const tempData = await prisma.tempResponseData.findUnique({
+      where: {
+        email: email,
+      },
+      select: {
+        redirectParam: true,
+        user_question_response_data: true,
+        created_at: true,
+      },
+    });
+
+    if (!tempData) {
+      return res
+        .status(204)
+        .json({ error: "No temp data found for this user." });
+    }
+
+    const now = new Date();
+    const createdAt = new Date(tempData.created_at);
+    const thirtyMinsInMilliseconds = 30 * 60 * 1000;
+    const timeDifference = now - createdAt;
+
+    if (timeDifference > thirtyMinsInMilliseconds) {
+      // If the time has expired (more than 30 mins), delete the record
+      await prisma.tempResponseData.delete({
+        where: { email: email },
+      });
+      return res.status(410).json({ error: "Temp data has expired" });
+    }
+
+    // Similarly, if the time hasn't expired, we still want to clear out the record
+    if (timeDifference <= thirtyMinsInMilliseconds) {
+      await prisma.tempResponseData.delete({
+        where: { email: email },
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: {
+        redirectParam: tempData.redirectParam,
+        user_question_response_data: tempData.user_question_response_data,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Failed to fetch temp data." });
   }
 });
 

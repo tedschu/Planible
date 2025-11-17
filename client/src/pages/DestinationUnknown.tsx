@@ -4,11 +4,7 @@ import Step2 from "../components/destinationUnknownPath/Step2_Unknown";
 import Step3 from "../components/destinationUnknownPath/Step3_Unknown";
 import Step4 from "../components/destinationUnknownPath/Step4_Unknown";
 import Step5 from "../components/destinationUnknownPath/Step5_Unknown";
-import Step6 from "../components/destinationUnknownPath/Step6_Unknown";
-import Step7 from "../components/destinationUnknownPath/Step7_Unknown";
-import Step8 from "../components/destinationUnknownPath/Step8_Unknown";
-import Step9 from "../components/destinationUnknownPath/Step9_Unknown";
-import Step10 from "../components/destinationUnknownPath/Step10_Unknown";
+
 // import JourneyProgress from "../components/JourneyProgress";
 
 import { AnimatePresence, motion } from "motion/react";
@@ -25,18 +21,7 @@ function DestinationUnknown() {
   //   setShowBadWordsAlert,
   // } = useAppContext();
 
-  const steps = [
-    Step1,
-    Step2,
-    Step3,
-    Step4,
-    Step5,
-    Step6,
-    Step7,
-    Step8,
-    Step9,
-    Step10,
-  ];
+  const steps = [Step1, Step2, Step3, Step4, Step5];
 
   const motionProps = {
     initial: { opacity: 0.2, y: -100 },

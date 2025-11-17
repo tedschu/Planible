@@ -65,6 +65,19 @@ router.post("/", async (req, res) => {
       const textData = await secondDestinationResponse.json();
       console.log("Here is textData from Gemini call: ", textData);
 
+      if (textData.error) {
+        // Retry on malformed response
+        if (retryCount < maxRetries) {
+          console.log(
+            `Retrying due to malformed response... attempt ${
+              retryCount + 1
+            }/${maxRetries}`
+          );
+          await new Promise((resolve) => setTimeout(resolve, 6000));
+          return await getSecondTripResults(retryCount + 1);
+        }
+      }
+
       // postPlanResults contains first/second destination, userResponse objects (passes to plan comparison function)
       const postPlanResults = await postPlan(textData, req, planId);
       console.log(

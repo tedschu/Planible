@@ -115,6 +115,17 @@ model PlanShares {
   @@unique([plan_id, email]) // ensures that no one can share a plan with an email twice
 }
 
+// Used for handling a user's survey response data when they want to reset their password (e.g. will redirect them propertly after login)
+model TempResponseData {
+  id Int @id @default(autoincrement())
+  email String @unique
+  redirectParam String
+  user_question_response_data Json
+  created_at DateTime @default(now())
+
+  @@index([created_at]) // Helps with cleanup queries
+}
+
 model UserResponse {
   id Int @id @default(autoincrement())
   plan Plan @relation(fields: [plan_id], references: [id])

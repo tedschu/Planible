@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import Header from "../components/Header";
+import { useQuestionsResponses } from "../contexts/QuestionsResponsesContext";
 
 function Login() {
   const { setUserInfo, setIsLoggedIn } = useAuth();
@@ -10,6 +11,8 @@ function Login() {
   const [showUserMessage, setShowUserMessage] = useState(false);
   const [userMessage, setUserMessage] = useState("");
   const [loginForm, setLoginForm] = useState({ email: "", password: "" });
+  const { setCurrentStep, setKnownDestinationData, setUnknownDestinationData } =
+    useQuestionsResponses();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -60,20 +63,71 @@ function Login() {
           setLoginFailed(false);
         }, 6000);
       } else {
-        // localStorage.setItem("token", data.token); // SETS TOKEN TO LOCALSTORAGE IN BROWSER
-        // localStorage.setItem("userId", data.id); // SETS USER ID INTO LOCALSTORAGE TO HELP WITH RENDERING USER DATA ON GAME AND ACCOUNT PAGES
+        const redirectParam = await checkForTempResponseData(loginForm.email);
+        console.log("This is redirectParam: ", redirectParam);
+
         setUserInfo(data);
         setIsLoggedIn(true);
         setLoginForm({ email: "", password: "" });
         setLoginFailed(false);
-        const from = location.state?.from?.pathname || "/me"; // Default to /me
-        navigate(from, { replace: true });
+
+        // TODO: UPDATE LOGIC FOR POINTING NAVIGATE BASED ON EXISTINCE OR NOT OF DATA IN TEMP USER TABLE
+
+        if (redirectParam === "DESTINATION_KNOWN") {
+          navigate("/build-plan");
+        } else if (redirectParam === "DESTINATION_UNKNOWN") {
+          navigate("/find-destination");
+        } else {
+          const from = location.state?.from?.pathname || "/me"; // Default to /me
+          navigate(from, { replace: true });
+        }
       }
     } catch (error) {
       console.error("Error during login", error);
       setLoginFailed(true);
     }
   }
+
+  const checkForTempResponseData = async (email: string) => {
+    try {
+      const response = await fetch(
+        `/api/users/get-temp-response-data/${email}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-type": "application/json",
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        // 404 is expected when there's no temp data - don't log it
+        if (response.status !== 404) {
+          console.error("Unexpected error checking temp data:", result.error);
+        }
+        return null;
+      }
+
+      if (response.ok && result.success) {
+        // return redirectParam
+        // update State
+        setCurrentStep(5);
+
+        if (result.data.redirectParam === "DESTINATION_KNOWN") {
+          setKnownDestinationData(result.data.user_question_response_data);
+        } else if (result.data.redirectParam === "DESTINATION_UNKNOWN") {
+          setUnknownDestinationData(result.data.user_question_response_data);
+        }
+
+        return result.data.redirectParam;
+      }
+    } catch (error) {
+      // console.error("Error retrieving response data", error);
+      return null;
+    }
+  };
 
   const handleForgottenPassword = async (email: string) => {
     console.log("Starting forgot password for:", email); // Debug log

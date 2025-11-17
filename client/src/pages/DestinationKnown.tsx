@@ -4,9 +4,7 @@ import Step2 from "../components/destinationKnownPath/Step2_Known";
 import Step3 from "../components/destinationKnownPath/Step3_Known";
 import Step4 from "../components/destinationKnownPath/Step4_Known";
 import Step5 from "../components/destinationKnownPath/Step5_Known";
-import Step6 from "../components/destinationKnownPath/Step6_Known";
-import Step7 from "../components/destinationKnownPath/Step7_Known";
-import Step8 from "../components/destinationKnownPath/Step8_Known";
+
 // import JourneyProgress from "../components/JourneyProgress";
 
 import { AnimatePresence, motion } from "motion/react";
@@ -31,7 +29,7 @@ function DestinationKnown() {
   //   setShowBadWordsAlert,
   // } = useAppContext();
 
-  const steps = [Step1, Step2, Step3, Step4, Step5, Step6, Step7, Step8];
+  const steps = [Step1, Step2, Step3, Step4, Step5];
 
   const motionProps = {
     initial: { opacity: 0.2, y: -100 },
