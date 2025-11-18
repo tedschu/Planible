@@ -7,11 +7,13 @@ import Results_Full_Known from "../components/destinationKnownPath/results/Resul
 import Header from "../components/Header";
 import { useAppContext } from "../contexts/AppContext";
 import { useAdminAuth } from "../contexts/AdminAuthContext";
+import { useAuth } from "../contexts/AuthContext";
 
 function PlanDetail() {
   const { plan_id } = useParams();
   const { plan, setPlan, setAppState, showCheckoutModal } = useAppContext();
   const [planError, setPlanError] = useState(false);
+  const { isLoggedIn } = useAuth();
 
   const { isAdminLoggedIn } = useAdminAuth();
 
@@ -71,6 +73,8 @@ function PlanDetail() {
 
     initializePage();
   }, [plan_id]);
+
+  console.log(isLoggedIn);
 
   // When the checkout modal is visible, this locks scrolling (applies overflow: hidden) on body
   useEffect(() => {
@@ -315,9 +319,22 @@ function PlanDetail() {
           <h2 style={{ color: "white" }}>
             It looks like you don't have access to this plan.
           </h2>
-          <button className="register" onClick={() => navigate("/me")}>
-            Go back to my plans
-          </button>
+
+          {isLoggedIn ? (
+            <button className="register" onClick={() => navigate("/me")}>
+              Go back to my plans
+            </button>
+          ) : (
+            <>
+              <p style={{ color: "white" }}>
+                If you are trying to view a shared plan, make sure you login or
+                create an account first.
+              </p>
+              <button className="register" onClick={() => navigate("/login")}>
+                Log in or register
+              </button>
+            </>
+          )}
         </div>
       )}
     </>
