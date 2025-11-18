@@ -294,8 +294,8 @@ function RegisterWithPlan({
                     fontWeight: "bold",
                   }}
                 >
-                  Sign in to get your free personalized travel plan, then
-                  purchase credits to create more.
+                  Quickly create an account to see your free travel plan
+                  preview!
                 </p>
               ) : (
                 <p
@@ -305,8 +305,7 @@ function RegisterWithPlan({
                     fontWeight: "bold",
                   }}
                 >
-                  Sign in to get your free personalized travel plan, then
-                  purchase credits to create more.
+                  Sign in to see your personalized travel plan!
                 </p>
               )}
             </div>
