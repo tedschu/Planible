@@ -2550,7 +2550,7 @@ button {
 
 .homeHeroContainer {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1600px;
   /* height: 600px; */
   padding: 40px 0 50px 0;
   margin: 25px 0 5px 0;
@@ -3035,7 +3035,7 @@ button {
 .homeBottomTextContainer {
   text-align: center;
   width: 80%;
-  max-width: 1000px;
+  max-width: 1200px;
   text-align: center;
   margin: 30px 0 45px 0;
 }
@@ -3396,7 +3396,7 @@ button {
 
 .homeFeaturesContainer > p {
   font-size: 16px;
-  max-width: 700px;
+  max-width: 750px;
   width: 90%;
 }
 
@@ -3493,7 +3493,7 @@ button {
   justify-content: center;
   align-items: center;
   border: 9px solid rgb(228, 228, 219);
-  max-width: 750px;
+  max-width: 850px;
   width: 90%;
   border-radius: 12px;
   margin: 30px 0;
