@@ -154,8 +154,7 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
     }
   };
 
-  console.log(plan);
-
+  console.log("This is plan: ", plan);
   return (
     <>
       <div className="resultContentContainer" id="destination">
@@ -179,34 +178,37 @@ function Results_Full_Known({ plan, planID }: ResultsProps) {
               // PLAN IS PAID
               <>
                 {showShareButton && (
-                  <button
-                    type="button"
-                    className="icons"
-                    onClick={() =>
-                      openSharePlan(
-                        planID,
-                        plan.plan_data.destination.location,
-                        plan.photos_first_destination[0]
-                      )
-                    }
-                  >
-                    <PeopleIcon sx={{ fontSize: "extra large" }} />
-                  </button>
-                )}
-                {(plan.modified_first_destination_count ?? 0) < 2 && (
-                  <button
-                    type="button"
-                    className="icons"
-                    onClick={() =>
-                      openEditModal(
-                        planID,
-                        plan.plan_data.destination,
-                        plan.modified_first_destination_count ?? 0
-                      )
-                    }
-                  >
-                    <ModeEditIcon sx={{ fontSize: "extra large" }} />
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="icons"
+                      onClick={() =>
+                        openSharePlan(
+                          planID,
+                          plan.plan_data.destination.location,
+                          plan.photos_first_destination[0]
+                        )
+                      }
+                    >
+                      <PeopleIcon sx={{ fontSize: "extra large" }} />
+                    </button>
+
+                    {(plan.modified_first_destination_count ?? 0) < 2 && (
+                      <button
+                        type="button"
+                        className="icons"
+                        onClick={() =>
+                          openEditModal(
+                            planID,
+                            plan.plan_data.destination,
+                            plan.modified_first_destination_count ?? 0
+                          )
+                        }
+                      >
+                        <ModeEditIcon sx={{ fontSize: "extra large" }} />
+                      </button>
+                    )}
+                  </>
                 )}
                 {isDownloading ? (
                   <button

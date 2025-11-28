@@ -179,6 +179,7 @@ router.get("/:plan_id/example", async (req, res) => {
         modified_first_destination_count: true,
         modified_second_destination_count: true,
         comparison_data_unknown: true,
+        is_paid: true,
       },
     });
 
