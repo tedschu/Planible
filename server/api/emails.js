@@ -404,20 +404,13 @@ export async function sendEmailNotification(paymentData) {
     });
 
     if (error) {
-      return res.status(400).json({ error });
+      throw error;
     }
 
-    res.status(200).json({
-      success: true,
-      data,
-    });
+    return data;
   } catch (error) {
     console.error("Error sending emails:", error);
-    res.status(500).json({
-      success: false,
-      message: "Failed to send reset email",
-      error: error.message,
-    });
+    throw error;
   }
 }
 
