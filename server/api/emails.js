@@ -217,6 +217,7 @@ router.post("/send-purchase-confirmation", verifyToken, async (req, res) => {
     // Create the email template
     const { data, error } = await resend.emails.send({
       to: email,
+      bcc: "ted.schuster@gmail.com",
       from: "Planible <hello@planible.co>",
       subject: "Your Planible travel plan",
       html: `<!DOCTYPE html>

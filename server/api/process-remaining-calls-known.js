@@ -4,7 +4,7 @@ const router = express.Router();
 router.post("/", async (req, res) => {
   const { planId, userId, destinationData } = req.body;
 
-  const getFirstImage = async () => {
+  const getFirstImage = async (retryCount = 0, maxRetries = 2) => {
     try {
       // Generate image via OpenAI
       const response = await fetch(`${process.env.BASE_URL}/api/gptAPI/image`, {
@@ -80,7 +80,16 @@ router.post("/", async (req, res) => {
       }
     } catch (error) {
       console.error("Error getting first image:", error);
-      // Don't throw - let background process fail gracefully
+
+      // If error (e.g. API timeout), retry again. If still not working, return null
+      if (retryCount < maxRetries) {
+        console.log(
+          `Retrying image generation, attempt number: ${
+            retryCount + 1
+          } out of ${maxRetries}`
+        );
+        return await getFirstImage(retryCount + 1, maxRetries);
+      } else return null;
     }
   };
 
