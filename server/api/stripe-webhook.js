@@ -1,6 +1,7 @@
 import express from "express";
 const router = express.Router();
 import Stripe from "stripe";
+import { sendEmailNotification } from "./emails";
 
 const stripe = new Stripe(process.env.STRIPE_API_KEY);
 
@@ -9,7 +10,7 @@ const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 router.post(
   "/",
   express.raw({ type: "application/json" }),
-  (request, response) => {
+  async (request, response) => {
     let event = request.body;
 
     console.log("Inside the stripe webhook function...");
@@ -37,9 +38,12 @@ router.post(
     );
 
     switch (event.type) {
-      case "checkout.session.completed":
-        console.log("We got the right event type:");
-        console.log(event.type);
+      case "payment_intent.succeeded":
+        const session = event.data.object;
+        console.log("Here is session: ", session);
+
+        await sendEmailNotification(session);
+
         break;
 
       default:

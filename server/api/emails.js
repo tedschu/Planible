@@ -375,4 +375,50 @@ router.post("/send-purchase-confirmation", verifyToken, async (req, res) => {
   }
 });
 
+export async function sendEmailNotification(paymentData) {
+  try {
+    console.log("inside sendEmailNotification...");
+    console.log(
+      "here is amount_total in paymentData: ",
+      paymentData.amount_total
+    );
+
+    // Create the email template
+    const { data, error } = await resend.emails.send({
+      to: "ted.schuster@gmail.com",
+      from: "Planible <noreply@planible.co>",
+      subject: "Notification: a Planible purchase was made via Stripe",
+      html: `<html>
+    <head>
+      <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    </head>
+    <body style="font-family: 'Parkinsans', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; text-align: center">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #113a67; margin: 0; font-weight: 700;">Planible purhcase w/Stripe</h1>
+        <p>Here is the subtotal (cost of plans): ${paymentData.amount_subtotal}</p>
+        <p>Here is the amount actually paid (if a code was used): ${paymentData.amount_total}</p>
+      </div>
+      
+    </body>
+  </html>`,
+    });
+
+    if (error) {
+      return res.status(400).json({ error });
+    }
+
+    res.status(200).json({
+      success: true,
+      data,
+    });
+  } catch (error) {
+    console.error("Error sending emails:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to send reset email",
+      error: error.message,
+    });
+  }
+}
+
 export default router;
