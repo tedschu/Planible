@@ -38,7 +38,7 @@ router.post(
     );
 
     switch (event.type) {
-      case "payment_intent.succeeded":
+      case "checkout.session.completed":
         const session = event.data.object;
         console.log("Here is session: ", session);
 
