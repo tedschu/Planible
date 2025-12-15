@@ -10,10 +10,9 @@ router.post(
   "/",
   express.raw({ type: "application/json" }),
   (request, response) => {
-    let event = request.body;
+    let event;
 
     console.log("Inside the stripe webhook function...");
-    console.log("this is the stripe event initially: ", event);
 
     if (endpointSecret) {
       const signature = request.headers["stripe-signature"];
@@ -23,6 +22,8 @@ router.post(
           signature,
           endpointSecret
         );
+
+        console.log("Event built successfully: ", event);
       } catch (error) {
         console.log("Webhook signature verification failed");
         return response.sendStatus(400);
@@ -30,6 +31,10 @@ router.post(
     }
 
     console.log("this is the stripe event after constructevent: ", event);
+    console.log(
+      "This is the JSON stringify'd version: ",
+      JSON.stringify(event, null, 2)
+    );
 
     switch (event.type) {
       case "checkout.session.completed":
