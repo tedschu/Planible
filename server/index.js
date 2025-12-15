@@ -28,6 +28,7 @@ import adminPlanRoutes from "./admin/adminPlans.js";
 import pdfRoutes from "./api/pdf.js";
 import stripeRoutes from "./api/stripe.js";
 import googlePlacesRoutes from "./api/googlePlacesAPI.js";
+import stripeWebhookRoute from "./api/stripe-webhook.js";
 
 // import { PrismaClient } from "./generated/prisma/client.ts";
 import pkg from "@prisma/client";
@@ -74,6 +75,7 @@ app.use("/admin/plans", adminPlanRoutes);
 app.use("/api/pdf", pdfRoutes);
 app.use("/api/stripe", stripeRoutes);
 app.use("/api/google-places-api", googlePlacesRoutes);
+app.use("/api/stripe-webhook", stripeWebhookRoute);
 
 app.use(express.static(path.join(__dirname, "../client/dist")));
 // app.use("*", express.static(path.join(__dirname, "../client/dist")));
