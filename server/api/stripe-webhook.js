@@ -16,20 +16,18 @@ router.post(
     console.log("THis is event: ", event);
     console.log("this is request: ", request);
 
-    if (endpointSecret) {
-      const signature = request.headers["stripe-signature"];
-      try {
-        event = stripe.webhooks.constructEvent(
-          request.body,
-          signature,
-          endpointSecret
-        );
+    const signature = request.headers["stripe-signature"];
+    try {
+      event = stripe.webhooks.constructEvent(
+        request.body,
+        signature,
+        endpointSecret
+      );
 
-        console.log("Event built successfully: ", event);
-      } catch (error) {
-        console.log("Webhook signature verification failed");
-        return response.sendStatus(400);
-      }
+      console.log("Event built successfully: ", event);
+    } catch (error) {
+      console.log("Webhook signature verification failed");
+      return response.sendStatus(400);
     }
 
     console.log("this is the stripe event after constructevent: ", event);
