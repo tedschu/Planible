@@ -1,7 +1,7 @@
 import express from "express";
 const router = express.Router();
 import Stripe from "stripe";
-import { sendEmailNotification } from "./emails";
+import { sendEmailNotification } from "./emails.js";
 
 const stripe = new Stripe(process.env.STRIPE_API_KEY);
 
