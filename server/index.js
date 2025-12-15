@@ -10,6 +10,8 @@ import cookieParser from "cookie-parser";
 import path from "path";
 import { fileURLToPath } from "url";
 
+app.use("/api/stripe-webhook", stripeWebhookRoute);
+
 // Sets the port to receive HTTP requests from frontend
 const port = process.env.PORT || 8080;
 
@@ -75,7 +77,6 @@ app.use("/admin/plans", adminPlanRoutes);
 app.use("/api/pdf", pdfRoutes);
 app.use("/api/stripe", stripeRoutes);
 app.use("/api/google-places-api", googlePlacesRoutes);
-app.use("/api/stripe-webhook", stripeWebhookRoute);
 
 app.use(express.static(path.join(__dirname, "../client/dist")));
 // app.use("*", express.static(path.join(__dirname, "../client/dist")));
