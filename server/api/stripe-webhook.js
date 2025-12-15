@@ -10,9 +10,11 @@ router.post(
   "/",
   express.raw({ type: "application/json" }),
   (request, response) => {
-    let event;
+    let event = request.body;
 
     console.log("Inside the stripe webhook function...");
+    console.log("THis is event: ", event);
+    console.log("this is request: ", request);
 
     if (endpointSecret) {
       const signature = request.headers["stripe-signature"];
