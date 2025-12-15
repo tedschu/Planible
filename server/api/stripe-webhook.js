@@ -7,7 +7,7 @@ const stripe = new Stripe(process.env.STRIPE_API_KEY);
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
 router.post(
-  "/stripe-webhook",
+  "/",
   express.raw({ type: "application/json" }),
   (request, response) => {
     let event = request.body;
