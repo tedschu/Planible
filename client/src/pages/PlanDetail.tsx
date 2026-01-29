@@ -48,7 +48,7 @@ function PlanDetail() {
           const firstThumbnails = await getThumbnails(
             planResult.plan.plan_data.destination,
             planResult.plan.plan_id,
-            "destination"
+            "destination",
           );
 
           // Re-calls function for a second_destination if it is present (for Unknown plans)
@@ -57,7 +57,7 @@ function PlanDetail() {
             secondThumbnails = await getThumbnails(
               planResult.plan.plan_data.destination,
               planResult.plan.plan_id,
-              "second_destination"
+              "second_destination",
             );
           }
 
@@ -204,7 +204,7 @@ function PlanDetail() {
           headers: {
             "Content-type": "application/json",
           },
-        }
+        },
       );
 
       if (!response.ok) return false;
@@ -224,7 +224,7 @@ function PlanDetail() {
   const getThumbnails = async (
     destination: string,
     planId: number,
-    destination_type: string
+    destination_type: string,
   ) => {
     try {
       console.log("Calling for thumbnail images...");
@@ -232,7 +232,7 @@ function PlanDetail() {
         "Here are the passed variables: ",
         destination,
         planId,
-        destination_type
+        destination_type,
       );
       const response = await fetch(
         "/api/google-places-api/get-thumbnail-images",
@@ -247,13 +247,13 @@ function PlanDetail() {
             planId: planId,
             destination_type: destination_type,
           }),
-        }
+        },
       );
 
       const data = await response.json();
       console.log(
         "This is data from response in thumbnailPromise call: ",
-        data
+        data,
       );
 
       if (data.success) {
@@ -290,29 +290,6 @@ function PlanDetail() {
           )}
         </div>
       )}
-
-      {/* Renders unpaid (preview) plan */}
-      {/* {!planError && plan && !plan.is_paid && (
-        <div className="resultPageContainer">
-          <div className="backgroundImageNoVillage"></div>
-          <Header variant="relative" shade="light" />
-      
-          {plan && plan.plan_type === "DESTINATION_UNKNOWN" && (
-            <Results_Pre_Unknown
-              plan={plan}
-              hasResponse={true}
-
-            />
-          )}
-          {plan && plan.plan_type === "DESTINATION_KNOWN" && (
-            <Results_Pre_Known
-              plan={plan as any}
-              hasResponse={true}
- 
-            />
-          )}
-        </div>
-      )} */}
 
       {planError && (
         <div className="resultPageContainer backgroundImageFixed">

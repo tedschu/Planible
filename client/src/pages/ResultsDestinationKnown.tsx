@@ -55,7 +55,7 @@ function ResultsDestinationKnown() {
     } else {
       console.log("hasValidResponses was false....");
       setError(
-        "Your session has expired. Please go back and create another plan to generate travel recommendations."
+        "Your session has expired. Please go back and create another plan to generate travel recommendations.",
       );
       setAppState("ERROR");
       // console.log("setting appState to refresh");
@@ -98,7 +98,7 @@ function ResultsDestinationKnown() {
             ...knownDestinationData,
             firstName: userInfo?.firstName,
           }),
-        }
+        },
       );
 
       console.log("Here's the Gemini response: ", response);
@@ -114,14 +114,14 @@ function ResultsDestinationKnown() {
             console.log(
               `API overloaded, retrying... (${
                 apiRetriesRef.current + 1
-              }/${maxRetries})`
+              }/${maxRetries})`,
             );
             apiRetriesRef.current += 1;
             setTimeout(getTripResults, 5000);
             return;
           } else {
             throw new Error(
-              "Service temporarily unavailable. Please try again later."
+              "Service temporarily unavailable. Please try again later.",
             );
           }
         } else {
@@ -191,7 +191,7 @@ function ResultsDestinationKnown() {
     } catch (error) {
       console.error("Error in getTripResults:", error);
       setError(
-        error instanceof Error ? error.message : "An unexpected error occurred"
+        error instanceof Error ? error.message : "An unexpected error occurred",
       );
       setAppState("ERROR");
     }
@@ -226,7 +226,7 @@ function ResultsDestinationKnown() {
       if (planCountsResponse.success) {
         console.log(
           "Updated plan counts successfully. ",
-          planCountsResponse.message
+          planCountsResponse.message,
         );
 
         console.log("Updating userInfo after updating plan counts...");
@@ -257,7 +257,7 @@ function ResultsDestinationKnown() {
       const hasCachedImage = await checkForCachedImage(
         planData.planId,
         textData.destination.location,
-        "photos_first_destination"
+        "photos_first_destination",
       );
 
       let imageURL;
@@ -269,7 +269,7 @@ function ResultsDestinationKnown() {
       } else {
         // If no cached image is found...
         console.log(
-          "No cached image found. Calling server-side getFirstImage..."
+          "No cached image found. Calling server-side getFirstImage...",
         );
 
         // Calls for first destination image...
@@ -332,7 +332,7 @@ function ResultsDestinationKnown() {
             planId: planData.planId,
             destination_type: "destination",
           }),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -357,7 +357,7 @@ function ResultsDestinationKnown() {
   const sendConfirmationEmail = async (
     planData: any,
     textData: any,
-    imageURL: string
+    imageURL: string,
   ) => {
     try {
       const response = await fetch("/api/emails/send-purchase-confirmation", {
@@ -392,14 +392,14 @@ function ResultsDestinationKnown() {
   const checkForCachedImage = async (
     planId: any,
     destination: string,
-    photos_param: string
+    photos_param: string,
   ) => {
     try {
       console.log(
         "Looking for cached image. This is planID, destination, and photos_param:",
         planId,
         destination,
-        photos_param
+        photos_param,
       );
 
       const destinationNormalized = normalizeDestination(destination);
@@ -440,7 +440,7 @@ function ResultsDestinationKnown() {
             "Content-type": "application/json",
           },
           credentials: "include",
-        }
+        },
       );
 
       if (!response.ok) console.log("Error returning image URL");
@@ -487,7 +487,7 @@ function ResultsDestinationKnown() {
   function normalizeDestination(destination: string) {
     console.log(
       "Inside normalizeDestination...here's destination:",
-      destination
+      destination,
     );
     return destination
       .toLowerCase()

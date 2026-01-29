@@ -44,7 +44,7 @@ function DestinationKnown() {
 
   return (
     <div className={"pageContainer"} data-question={currentStep}>
-      <div className="backgroundImage"></div>
+      <div className="backgroundImageNoVillage"></div>
       <Header variant="header-fixed" shade="light" />
 
       {/* Maps through steps array and outputs the component that matches the currentStep state */}
