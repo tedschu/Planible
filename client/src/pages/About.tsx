@@ -107,7 +107,7 @@ function About() {
             />
             <h2>Ted Schuster</h2>
             <p>
-              Ted is a software engineer and product leader who focuses on the
+              Ted is a software engineer and product leader who consults on the
               technical side of Planible, from conception to design to
               implementation and testing. Most recently, he worked in product
               strategy and UX at Google, bringing some of their largest products
