@@ -149,7 +149,7 @@ async function callGeminiAPI(contents, systemInstruction) {
 async function callGeminiAPIFlashLite(contents, systemInstruction) {
   try {
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-flash-lite", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
+      model: "gemini-3.1-flash-lite", // also "gemini-2.5-pro" or "flash" for lighter-weight model (faster)
       contents: contents, // this is the prompt
       config: {
         systemInstruction: systemInstruction, // this is the system prompt
